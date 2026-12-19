@@ -151,6 +151,24 @@
           "count": 10
         },
         {
+          "id": "math-2022-s1-p1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022 - الورقة الأولى",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 14
+        },
+        {
+          "id": "math-2022-s1-p2",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022 - الورقة الثانية",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 12
+        },
+        {
           "id": "math-2026-trial-1",
           "title": "النموذج التجريبي الأول",
           "year": 2026,
@@ -244,6 +262,15 @@
           "count": 10
         },
         {
+          "id": "physics-2022-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 14
+        },
+        {
           "id": "physics-2026-trial-1",
           "title": "النموذج التجريبي الأول",
           "year": 2026,
@@ -325,6 +352,15 @@
           "type": "final",
           "duration": 30,
           "count": 10
+        },
+        {
+          "id": "chemistry-2022-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 15
         }
       ]
     },
@@ -399,6 +435,15 @@
           "type": "final",
           "duration": 30,
           "count": 10
+        },
+        {
+          "id": "biology-2022-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 14
         }
       ]
     },
@@ -610,6 +655,15 @@
           "type": "final",
           "duration": 30,
           "count": 10
+        },
+        {
+          "id": "it-2022-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 30,
+          "count": 15
         }
       ]
     }
