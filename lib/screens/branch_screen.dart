@@ -17,12 +17,12 @@ class BranchScreen extends StatelessWidget {
       body: SafeArea(
         child: Loader(
           future: loadCatalog(),
-          builder: (catalog) => Padding(
+          builder: (catalog) => SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Spacer(),
+                const SizedBox(height: 32),
                 Icon(Icons.school, size: 72, color: theme.colorScheme.primary),
                 const SizedBox(height: 16),
                 Text('نماذج التوجيهي',
@@ -30,14 +30,14 @@ class BranchScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text('امتحانات التوجيهي الفلسطيني التجريبية والوزارية السابقة، حلّها بمؤقت وراجع إجاباتك',
                     textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
-                const Spacer(),
+                const SizedBox(height: 40),
                 Text('اختر فرعك', style: theme.textTheme.titleMedium),
                 const SizedBox(height: 12),
                 for (final b in catalog.branches)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.only(bottom: 10),
                     child: FilledButton.tonal(
-                      style: FilledButton.styleFrom(padding: const EdgeInsets.all(18)),
+                      style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
                       onPressed: () async {
                         await Store.instance.setBranch(b.id);
                         if (changing && context.mounted) Navigator.pop(context);
@@ -45,7 +45,6 @@ class BranchScreen extends StatelessWidget {
                       child: Text('الفرع ${b.name}', style: const TextStyle(fontSize: 18)),
                     ),
                   ),
-                const Spacer(),
               ],
             ),
           ),
