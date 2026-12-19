@@ -54,6 +54,18 @@ jobs:
           size=$(awk "BEGIN {printf \"%.1f\", $(stat -c%s _site/tawjihi-exams.apk)/1048576}")
           sed -i "s/__APK_SIZE__/$size/; s/__BUILD_DATE__/$(date -u +%Y-%m-%d)/" _site/index.html
 
+      - name: Package tutor server (PHP + vendor) for cPanel upload
+        run: |
+          cd server/tutor
+          composer install --no-dev --optimize-autoloader --no-interaction --quiet
+          php -l chat.php && php -l books.php && php -l lib.php
+          zip -qr ../../tutor-server.zip . -x config.php
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tutor-server
+          path: tutor-server.zip
+
       - uses: actions/upload-artifact@v4
         with:
           name: tawjihi-exams-apk

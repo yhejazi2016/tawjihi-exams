@@ -1,0 +1,13 @@
+{
+  "name": "pathtek/tawjihi-tutor",
+  "description": "Server-side proxy for the Tawjihi AI tutor. Keeps the Claude API key off students' devices.",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "anthropic-ai/sdk": "^1.23",
+    "guzzlehttp/guzzle": "^7.9"
+  },
+  "config": {
+    "optimize-autoloader": true
+  }
+}
