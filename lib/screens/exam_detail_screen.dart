@@ -1,0 +1,112 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../models.dart';
+import '../store.dart';
+import '../ui.dart';
+import 'quiz_screen.dart';
+
+class ExamDetailScreen extends StatefulWidget {
+  final ExamSummary summary;
+  const ExamDetailScreen({super.key, required this.summary});
+  @override
+  State<ExamDetailScreen> createState() => _ExamDetailScreenState();
+}
+
+class _ExamDetailScreenState extends State<ExamDetailScreen> {
+  late Future<Exam> _exam = data.exam(widget.summary.id);
+
+  Future<void> _start(Exam exam, {required bool resume}) async {
+    if (!resume) await Store.instance.clearProgress(exam.id);
+    if (!mounted) return;
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => QuizScreen(exam: exam)));
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.summary;
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(s.title)),
+      body: Loader<Exam>(
+        future: _exam,
+        onRetry: () => setState(() => _exam = data.exam(s.id)),
+        builder: (exam) {
+          final progress = Store.instance.progress(exam.id);
+          final best = Store.instance.bestFor(exam.id);
+          final units = {for (final q in exam.questions) if (q.unit != null) q.unit!}.toList();
+          return ListView(
+            padding: const EdgeInsets.all(20),
+            children: [
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(children: [
+                    Text('${exam.title} · ${s.year} ${s.session}',
+                        textAlign: TextAlign.center, style: theme.textTheme.titleLarge),
+                    const SizedBox(height: 4),
+                    Chip(label: Text(s.typeLabel)),
+                    const Divider(height: 32),
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
+                      _Info(Icons.help_outline, '${exam.questions.length}', 'سؤال'),
+                      _Info(Icons.timer_outlined, '${exam.duration}', 'دقيقة'),
+                      _Info(Icons.emoji_events_outlined,
+                          best == null ? '—' : '${best.percent.round()}%', 'أفضل نتيجة'),
+                    ]),
+                  ]),
+                ),
+              ),
+              if (units.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Text('الوحدات المشمولة', style: theme.textTheme.titleMedium),
+                const SizedBox(height: 8),
+                Wrap(spacing: 8, runSpacing: 8, children: [for (final u in units) Chip(label: Text(u))]),
+              ],
+              if (exam.source != null) ...[
+                const SizedBox(height: 16),
+                Text(exam.source!, style: theme.textTheme.bodySmall),
+              ],
+              const SizedBox(height: 24),
+              const Text('• سؤال في كل صفحة، ويمكنك التنقل بين الأسئلة وتعليم أي سؤال للمراجعة.\n'
+                  '• يُسلَّم الامتحان تلقائياً عند انتهاء الوقت.\n'
+                  '• إذا أغلقت التطبيق، تُحفظ إجاباتك وتستطيع المتابعة لاحقاً.'),
+              const SizedBox(height: 24),
+              if (progress != null) ...[
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
+                  onPressed: () => _start(exam, resume: true),
+                  icon: const Icon(Icons.play_arrow),
+                  label: Text('متابعة المحاولة (${formatDuration(progress['remaining'] as int)} متبقية)'),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton(
+                  onPressed: () => _start(exam, resume: false),
+                  child: const Text('البدء من جديد'),
+                ),
+              ] else
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
+                  onPressed: () => _start(exam, resume: false),
+                  icon: const Icon(Icons.play_arrow),
+                  label: const Text('ابدأ الامتحان', style: TextStyle(fontSize: 18)),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _Info extends StatelessWidget {
+  final IconData icon;
+  final String value, label;
+  const _Info(this.icon, this.value, this.label);
+  @override
+  Widget build(BuildContext context) => Column(children: [
+        Icon(icon, color: Theme.of(context).colorScheme.primary),
+        const SizedBox(height: 4),
+        Text(value, style: Theme.of(context).textTheme.titleLarge),
+        Text(label),
+      ]);
+}

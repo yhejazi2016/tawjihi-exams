@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updated": "2026-12-19",
+  "branches": [
+    { "id": "science", "name": "العلمي" },
+    { "id": "literary", "name": "الأدبي" }
+  ],
+  "subjects": [
+    {
+      "id": "math",
+      "name": "الرياضيات",
+      "icon": "calculate",
+      "color": "#1565C0",
+      "branches": ["science"],
+      "exams": [
+        { "id": "math-2026-trial-1", "title": "النموذج التجريبي الأول", "year": 2026, "session": "شتوية", "type": "trial", "duration": 20, "count": 10 },
+        { "id": "math-2025-final-demo", "title": "نموذج توضيحي بصيغة الوزاري", "year": 2025, "session": "صيفية", "type": "final", "duration": 12, "count": 6 }
+      ]
+    },
+    {
+      "id": "physics",
+      "name": "الفيزياء",
+      "icon": "bolt",
+      "color": "#6A1B9A",
+      "branches": ["science"],
+      "exams": [
+        { "id": "physics-2026-trial-1", "title": "النموذج التجريبي الأول", "year": 2026, "session": "شتوية", "type": "trial", "duration": 20, "count": 10 }
+      ]
+    },
+    { "id": "chemistry", "name": "الكيمياء", "icon": "science", "color": "#2E7D32", "branches": ["science"], "exams": [] },
+    { "id": "biology", "name": "العلوم الحياتية", "icon": "eco", "color": "#00838F", "branches": ["science"], "exams": [] },
+    { "id": "arabic", "name": "اللغة العربية", "icon": "menu_book", "color": "#AD1457", "branches": ["science", "literary"], "exams": [] },
+    { "id": "english", "name": "اللغة الإنجليزية", "icon": "translate", "color": "#EF6C00", "branches": ["science", "literary"], "exams": [] },
+    { "id": "islamic", "name": "التربية الإسلامية", "icon": "mosque", "color": "#558B2F", "branches": ["science", "literary"], "exams": [] },
+    { "id": "history", "name": "تاريخ الأردن", "icon": "history_edu", "color": "#6D4C41", "branches": ["science", "literary"], "exams": [] }
+  ]
+}

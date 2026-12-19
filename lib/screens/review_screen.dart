@@ -1,0 +1,109 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../models.dart';
+import '../ui.dart';
+
+/// Every question with the student's answer and the correct one.
+class ReviewScreen extends StatefulWidget {
+  final Exam exam;
+  final Attempt attempt;
+  const ReviewScreen({super.key, required this.exam, required this.attempt});
+  @override
+  State<ReviewScreen> createState() => _ReviewScreenState();
+}
+
+class _ReviewScreenState extends State<ReviewScreen> {
+  bool _onlyWrong = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final qs = widget.exam.questions;
+    final answers = widget.attempt.answers;
+    final indices = [
+      for (var i = 0; i < qs.length; i++)
+        if (!_onlyWrong || answers[i] != qs[i].answer) i,
+    ];
+    return Scaffold(
+      appBar: AppBar(title: const Text('مراجعة الإجابات')),
+      body: Column(children: [
+        SwitchListTile(
+          title: const Text('الأخطاء فقط'),
+          value: _onlyWrong,
+          onChanged: (v) => setState(() => _onlyWrong = v),
+        ),
+        Expanded(
+          child: ListView.separated(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            itemCount: indices.length,
+            separatorBuilder: (_, _) => const SizedBox(height: 12),
+            itemBuilder: (context, k) => _ReviewCard(index: indices[k], q: qs[indices[k]], chosen: answers[indices[k]]),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+class _ReviewCard extends StatelessWidget {
+  final int index;
+  final Question q;
+  final int? chosen;
+  const _ReviewCard({required this.index, required this.q, required this.chosen});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final right = chosen == q.answer;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(chosen == null ? Icons.remove_circle_outline : right ? Icons.check_circle : Icons.cancel,
+                color: chosen == null ? Colors.grey : right ? Colors.green : Colors.red),
+            const SizedBox(width: 8),
+            Text('سؤال ${index + 1}', style: theme.textTheme.titleMedium),
+            const Spacer(),
+            if (chosen == null) const Text('بدون إجابة', style: TextStyle(color: Colors.grey)),
+          ]),
+          const SizedBox(height: 8),
+          Text(bidi(q.text), style: theme.textTheme.bodyLarge?.copyWith(height: 1.6)),
+          const SizedBox(height: 10),
+          for (var o = 0; o < q.options.length; o++)
+            Container(
+              margin: const EdgeInsets.only(bottom: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color: o == q.answer
+                    ? Colors.green.withValues(alpha: .12)
+                    : o == chosen
+                        ? Colors.red.withValues(alpha: .12)
+                        : null,
+                border: Border.all(
+                  color: o == q.answer ? Colors.green : o == chosen ? Colors.red : theme.colorScheme.outlineVariant,
+                ),
+              ),
+              child: Row(children: [
+                Expanded(child: Text(q.options[o], textDirection: textDirectionOf(q.options[o]), textAlign: TextAlign.right)),
+                if (o == q.answer) const Text('الصحيحة', style: TextStyle(color: Colors.green)),
+                if (o == chosen && o != q.answer) const Text('إجابتك', style: TextStyle(color: Colors.red)),
+              ]),
+            ),
+          if (q.explanation != null) ...[
+            const SizedBox(height: 6),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.secondaryContainer,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text('الحل: ${bidi(q.explanation!)}'),
+            ),
+          ],
+        ]),
+      ),
+    );
+  }
+}

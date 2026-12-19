@@ -1,0 +1,201 @@
+class Branch {
+  final String id;
+  final String name;
+  Branch(this.id, this.name);
+  factory Branch.fromJson(Map<String, dynamic> j) => Branch(j['id'], j['name']);
+}
+
+class ExamSummary {
+  final String id;
+  final String subjectId;
+  final String title;
+  final int year;
+  final String session;
+  final String type; // trial | final
+  final int duration; // minutes
+  final int count;
+
+  ExamSummary({
+    required this.id,
+    required this.subjectId,
+    required this.title,
+    required this.year,
+    required this.session,
+    required this.type,
+    required this.duration,
+    required this.count,
+  });
+
+  bool get isFinal => type == 'final';
+  String get typeLabel => isFinal ? 'وزاري' : 'تجريبي';
+
+  factory ExamSummary.fromJson(Map<String, dynamic> j, String subjectId) => ExamSummary(
+        id: j['id'],
+        subjectId: subjectId,
+        title: j['title'],
+        year: j['year'],
+        session: j['session'] ?? '',
+        type: j['type'] ?? 'trial',
+        duration: j['duration'] ?? 30,
+        count: j['count'] ?? 0,
+      );
+}
+
+class Subject {
+  final String id;
+  final String name;
+  final String icon;
+  final int color;
+  final List<String> branches;
+  final List<ExamSummary> exams;
+
+  Subject({
+    required this.id,
+    required this.name,
+    required this.icon,
+    required this.color,
+    required this.branches,
+    required this.exams,
+  });
+
+  factory Subject.fromJson(Map<String, dynamic> j) {
+    final hex = (j['color'] as String? ?? '#1565C0').replaceFirst('#', '');
+    return Subject(
+      id: j['id'],
+      name: j['name'],
+      icon: j['icon'] ?? 'book',
+      color: int.parse('FF$hex', radix: 16),
+      branches: List<String>.from(j['branches'] ?? const []),
+      exams: [for (final e in (j['exams'] as List? ?? const [])) ExamSummary.fromJson(e, j['id'])],
+    );
+  }
+}
+
+class Catalog {
+  final List<Branch> branches;
+  final List<Subject> subjects;
+  Catalog(this.branches, this.subjects);
+
+  factory Catalog.fromJson(Map<String, dynamic> j) => Catalog(
+        [for (final b in j['branches']) Branch.fromJson(b)],
+        [for (final s in j['subjects']) Subject.fromJson(s)],
+      );
+
+  Subject? subject(String id) {
+    for (final s in subjects) {
+      if (s.id == id) return s;
+    }
+    return null;
+  }
+
+  ExamSummary? exam(String id) {
+    for (final s in subjects) {
+      for (final e in s.exams) {
+        if (e.id == id) return e;
+      }
+    }
+    return null;
+  }
+}
+
+class Question {
+  final int id;
+  final String text;
+  final String? image;
+  final String? unit;
+  final List<String> options;
+  final int answer;
+  final String? explanation;
+
+  Question({
+    required this.id,
+    required this.text,
+    this.image,
+    this.unit,
+    required this.options,
+    required this.answer,
+    this.explanation,
+  });
+
+  factory Question.fromJson(Map<String, dynamic> j) => Question(
+        id: j['id'],
+        text: j['text'],
+        image: j['image'],
+        unit: j['unit'],
+        options: List<String>.from(j['options']),
+        answer: j['answer'],
+        explanation: j['explanation'],
+      );
+}
+
+class Exam {
+  final String id;
+  final String subjectId;
+  final String title;
+  final int year;
+  final String type;
+  final int duration;
+  final String? source;
+  final List<Question> questions;
+
+  Exam({
+    required this.id,
+    required this.subjectId,
+    required this.title,
+    required this.year,
+    required this.type,
+    required this.duration,
+    this.source,
+    required this.questions,
+  });
+
+  factory Exam.fromJson(Map<String, dynamic> j) => Exam(
+        id: j['id'],
+        subjectId: j['subject'],
+        title: j['title'],
+        year: j['year'],
+        type: j['type'] ?? 'trial',
+        duration: j['duration'] ?? 30,
+        source: j['source'],
+        questions: [for (final q in j['questions']) Question.fromJson(q)],
+      );
+}
+
+/// A finished attempt, kept on the device.
+class Attempt {
+  final String examId;
+  final DateTime finishedAt;
+  final int seconds;
+  final Map<int, int> answers; // question index -> chosen option
+  final int correct;
+  final int total;
+
+  Attempt({
+    required this.examId,
+    required this.finishedAt,
+    required this.seconds,
+    required this.answers,
+    required this.correct,
+    required this.total,
+  });
+
+  double get percent => total == 0 ? 0 : correct * 100 / total;
+
+  Map<String, dynamic> toJson() => {
+        'examId': examId,
+        'finishedAt': finishedAt.toIso8601String(),
+        'seconds': seconds,
+        'answers': answers.map((k, v) => MapEntry('$k', v)),
+        'correct': correct,
+        'total': total,
+      };
+
+  factory Attempt.fromJson(Map<String, dynamic> j) => Attempt(
+        examId: j['examId'],
+        finishedAt: DateTime.parse(j['finishedAt']),
+        seconds: j['seconds'],
+        answers: (j['answers'] as Map).map((k, v) => MapEntry(int.parse(k), v as int)),
+        correct: j['correct'],
+        total: j['total'],
+      );
+}

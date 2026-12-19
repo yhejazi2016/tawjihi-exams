@@ -1,0 +1,255 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../models.dart';
+import '../store.dart';
+import '../ui.dart';
+import 'branch_screen.dart';
+import 'exam_detail_screen.dart';
+import 'exams_screen.dart';
+import 'result_screen.dart';
+
+void openExam(BuildContext context, ExamSummary exam) => Navigator.push(
+    context, MaterialPageRoute(builder: (_) => ExamDetailScreen(summary: exam)));
+
+class Shell extends StatefulWidget {
+  const Shell({super.key});
+  @override
+  State<Shell> createState() => _ShellState();
+}
+
+class _ShellState extends State<Shell> {
+  int _tab = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    const titles = ['نماذج التوجيهي', 'المفضلة', 'سجل محاولاتي'];
+    return Scaffold(
+      appBar: AppBar(title: Text(titles[_tab])),
+      body: ListenableBuilder(
+        listenable: Store.instance,
+        builder: (context, _) => Loader<Catalog>(
+          future: loadCatalog(),
+          onRetry: () => setState(() => loadCatalog(refresh: true)),
+          builder: (catalog) => RefreshIndicator(
+            onRefresh: () async {
+              setState(() => loadCatalog(refresh: true));
+              await loadCatalog();
+            },
+            child: [_Home(catalog), _Favorites(catalog), _History(catalog)][_tab],
+          ),
+        ),
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _tab,
+        onDestinationSelected: (i) => setState(() => _tab = i),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'الرئيسية'),
+          NavigationDestination(icon: Icon(Icons.star_border), selectedIcon: Icon(Icons.star), label: 'المفضلة'),
+          NavigationDestination(icon: Icon(Icons.history), label: 'سجلي'),
+        ],
+      ),
+    );
+  }
+}
+
+class _Home extends StatelessWidget {
+  final Catalog catalog;
+  const _Home(this.catalog);
+
+  @override
+  Widget build(BuildContext context) {
+    final store = Store.instance;
+    final branch = catalog.branches.where((b) => b.id == store.branch).firstOrNull;
+    final subjects = catalog.subjects.where((s) => s.branches.contains(store.branch)).toList();
+    final recent = [
+      for (final id in store.recentExamIds.take(5))
+        ?catalog.exam(id),
+    ];
+    final theme = Theme.of(context);
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Row(children: [
+          Expanded(child: Text('موادّ الفرع ${branch?.name ?? ''}', style: theme.textTheme.titleLarge)),
+          TextButton.icon(
+            onPressed: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => const BranchScreen(changing: true))),
+            icon: const Icon(Icons.swap_horiz),
+            label: const Text('تغيير'),
+          ),
+        ]),
+        const SizedBox(height: 8),
+        GridView.count(
+          crossAxisCount: MediaQuery.sizeOf(context).width > 700 ? 4 : 2,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 12,
+          crossAxisSpacing: 12,
+          childAspectRatio: 1.3,
+          children: [for (final s in subjects) _SubjectCard(s)],
+        ),
+        if (recent.isNotEmpty) ...[
+          const SizedBox(height: 24),
+          Text('آخر ما حللت', style: theme.textTheme.titleLarge),
+          const SizedBox(height: 8),
+          for (final e in recent)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: ExamTile(
+                exam: e,
+                subject: catalog.subject(e.subjectId),
+                onTap: () => openExam(context, e),
+                trailing: _ScoreChip(store.bestFor(e.id)),
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+}
+
+class _SubjectCard extends StatelessWidget {
+  final Subject subject;
+  const _SubjectCard(this.subject);
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Color(subject.color);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => Navigator.push(
+            context, MaterialPageRoute(builder: (_) => ExamsScreen(subject: subject))),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [color, color.withValues(alpha: .75)],
+              begin: Alignment.topRight,
+              end: Alignment.bottomLeft,
+            ),
+          ),
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(subjectIcon(subject.icon), color: Colors.white, size: 32),
+              const Spacer(),
+              Text(subject.name,
+                  style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+              Text(subject.exams.isEmpty ? 'قريباً' : '${subject.exams.length} نموذج',
+                  style: const TextStyle(color: Colors.white70)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ScoreChip extends StatelessWidget {
+  final Attempt? attempt;
+  const _ScoreChip(this.attempt);
+
+  @override
+  Widget build(BuildContext context) {
+    final a = attempt;
+    if (a == null) return const SizedBox.shrink();
+    return Text('${a.percent.round()}%',
+        style: TextStyle(color: gradeColor(a.percent), fontWeight: FontWeight.bold, fontSize: 16));
+  }
+}
+
+class _Favorites extends StatelessWidget {
+  final Catalog catalog;
+  const _Favorites(this.catalog);
+
+  @override
+  Widget build(BuildContext context) {
+    final favs = [
+      for (final id in Store.instance.favorites)
+        ?catalog.exam(id),
+    ];
+    if (favs.isEmpty) {
+      return ListView(children: const [
+        SizedBox(height: 80),
+        EmptyState(Icons.star_border, 'اضغط على النجمة بجانب أي نموذج ليظهر هنا'),
+      ]);
+    }
+    return ListView.separated(
+      padding: const EdgeInsets.all(16),
+      itemCount: favs.length,
+      separatorBuilder: (_, _) => const SizedBox(height: 8),
+      itemBuilder: (context, i) => ExamTile(
+        exam: favs[i],
+        subject: catalog.subject(favs[i].subjectId),
+        onTap: () => openExam(context, favs[i]),
+        trailing: IconButton(
+          icon: const Icon(Icons.star, color: Colors.amber),
+          onPressed: () => Store.instance.toggleFavorite(favs[i].id),
+        ),
+      ),
+    );
+  }
+}
+
+class _History extends StatelessWidget {
+  final Catalog catalog;
+  const _History(this.catalog);
+
+  @override
+  Widget build(BuildContext context) {
+    final attempts = Store.instance.attempts;
+    if (attempts.isEmpty) {
+      return ListView(children: const [
+        SizedBox(height: 80),
+        EmptyState(Icons.history, 'لم تحل أي نموذج بعد. ابدأ من الرئيسية'),
+      ]);
+    }
+    final avg = attempts.map((a) => a.percent).reduce((a, b) => a + b) / attempts.length;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
+              _Stat('${attempts.length}', 'محاولة'),
+              _Stat('${avg.round()}%', 'المعدل'),
+              _Stat('${Store.instance.recentExamIds.length}', 'نموذج مختلف'),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 12),
+        for (final a in attempts)
+          if (catalog.exam(a.examId) case final e?)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Card(
+                child: ListTile(
+                  title: Text('${catalog.subject(e.subjectId)?.name ?? ''} · ${e.title}'),
+                  subtitle: Text('${formatDate(a.finishedAt)} · ${a.correct}/${a.total} · ${formatDuration(a.seconds)}'),
+                  trailing: _ScoreChip(a),
+                  onTap: () async {
+                    final exam = await data.exam(e.id);
+                    if (!context.mounted) return;
+                    Navigator.push(context,
+                        MaterialPageRoute(builder: (_) => ResultScreen(exam: exam, attempt: a)));
+                  },
+                ),
+              ),
+            ),
+      ],
+    );
+  }
+}
+
+class _Stat extends StatelessWidget {
+  final String value, label;
+  const _Stat(this.value, this.label);
+  @override
+  Widget build(BuildContext context) => Column(children: [
+        Text(value, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+        Text(label),
+      ]);
+}

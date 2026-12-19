@@ -1,0 +1,56 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../store.dart';
+import '../ui.dart';
+
+/// First launch: the student picks a branch so the home screen
+/// shows only that branch's subjects.
+class BranchScreen extends StatelessWidget {
+  final bool changing;
+  const BranchScreen({super.key, this.changing = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: changing ? AppBar(title: const Text('تغيير الفرع')) : null,
+      body: SafeArea(
+        child: Loader(
+          future: loadCatalog(),
+          builder: (catalog) => Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Spacer(),
+                Icon(Icons.school, size: 72, color: theme.colorScheme.primary),
+                const SizedBox(height: 16),
+                Text('نماذج التوجيهي',
+                    textAlign: TextAlign.center, style: theme.textTheme.headlineMedium),
+                const SizedBox(height: 8),
+                Text('حل الامتحانات التجريبية والوزارية السابقة بمؤقت، وراجع إجاباتك',
+                    textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
+                const Spacer(),
+                Text('اختر فرعك', style: theme.textTheme.titleMedium),
+                const SizedBox(height: 12),
+                for (final b in catalog.branches)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: FilledButton.tonal(
+                      style: FilledButton.styleFrom(padding: const EdgeInsets.all(18)),
+                      onPressed: () async {
+                        await Store.instance.setBranch(b.id);
+                        if (changing && context.mounted) Navigator.pop(context);
+                      },
+                      child: Text('الفرع ${b.name}', style: const TextStyle(fontSize: 18)),
+                    ),
+                  ),
+                const Spacer(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
