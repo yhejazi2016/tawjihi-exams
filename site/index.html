@@ -23,18 +23,52 @@
     .card span { color: var(--muted); }
     .note { margin-top: 24px; color: var(--muted); font-size: .95rem; text-align: center; }
     footer { text-align: center; color: var(--muted); padding: 24px; font-size: .9rem; }
+    .topbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
+    .topbar strong { color: var(--blue); }
+    .topbar a { background: #2E7D32; color: #fff; padding: 8px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; white-space: nowrap; }
+    .download { background: #fff; border: 3px solid #2E7D32; border-radius: 20px; padding: 24px; text-align: center; box-shadow: 0 6px 24px rgba(46,125,50,.18); margin-bottom: 18px; }
+    .download h2 { margin: 0 0 6px; color: #2E7D32; }
+    .apk-btn { display: inline-flex; align-items: center; gap: 10px; background: #2E7D32; color: #fff; padding: 18px 34px; border-radius: 16px; text-decoration: none; font-size: 1.3rem; font-weight: 800; margin: 10px 0; }
+    .apk-btn:hover { background: #1B5E20; }
+    .apk-btn svg { width: 28px; height: 28px; fill: currentColor; }
+    .meta { color: var(--muted); font-size: .95rem; }
+    .link { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+    .link code { direction: ltr; background: #f1f3f6; padding: 8px 12px; border-radius: 8px; font-size: .9rem; word-break: break-all; }
+    .link button { border: 1px solid #c9ced8; background: #fff; border-radius: 8px; padding: 8px 14px; cursor: pointer; font: inherit; }
+    .steps { text-align: right; max-width: 460px; margin: 14px auto 0; color: var(--muted); padding-right: 20px; }
   </style>
 </head>
 <body>
+  <div class="topbar">
+    <strong>نماذج التوجيهي</strong>
+    <a href="tawjihi-exams.apk" download>⬇ تحميل APK</a>
+  </div>
   <header>
     <h1>نماذج التوجيهي</h1>
     <p>امتحانات التوجيهي الفلسطيني التجريبية والوزارية السابقة، وفق المنهاج الفلسطيني. حلّها بمؤقت كما في قاعة الامتحان، ثم راجع إجاباتك مع الحل الصحيح.</p>
     <div class="actions">
-      <a class="btn primary" href="tawjihi-exams.apk" download>تحميل تطبيق أندرويد</a>
+      <a class="btn primary" href="#download">تحميل تطبيق أندرويد</a>
       <a class="btn ghost" href="app/">افتح نسخة الويب</a>
     </div>
   </header>
   <main>
+    <section class="download" id="download">
+      <h2>تطبيق أندرويد (APK)</h2>
+      <a class="apk-btn" href="tawjihi-exams.apk" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v10.17l-3.59-3.58L7 10l5 5 5-5-1.41-1.41L13 12.17V2h-2z"/></svg>
+        تحميل التطبيق
+      </a>
+      <div class="meta">الحجم: __APK_SIZE__ ميغابايت · آخر تحديث: __BUILD_DATE__</div>
+      <div class="link">
+        <code id="apk-url">https://yhejazi2016.github.io/tawjihi-exams/tawjihi-exams.apk</code>
+        <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('apk-url').textContent).then(()=>{this.textContent='تم النسخ'})">نسخ الرابط</button>
+      </div>
+      <ol class="steps">
+        <li>اضغط "تحميل التطبيق" من هاتف أندرويد.</li>
+        <li>افتح الملف بعد اكتمال التحميل.</li>
+        <li>إذا طلب الهاتف ذلك، اسمح بالتثبيت من هذا المصدر ثم اضغط "تثبيت".</li>
+      </ol>
+    </section>
     <div class="grid">
       <div class="card"><b>المواد حسب فرعك</b><span>العلمي، الأدبي، الشرعي، الريادي، التكنولوجي: اختر فرعك فتظهر موادّه فقط.</span></div>
       <div class="card"><b>تجريبي ووزاري</b><span>فلترة النماذج حسب السنة والنوع.</span></div>
@@ -43,7 +77,6 @@
       <div class="card"><b>المفضلة وآخر ما حللت</b><span>ارجع لأي نموذج بسرعة.</span></div>
       <div class="card"><b>يعمل دون إنترنت</b><span>تُحفظ محاولتك إذا أغلقت التطبيق، وتتابع لاحقاً.</span></div>
     </div>
-    <p class="note">عند تثبيت ملف APK قد يطلب منك أندرويد السماح بالتثبيت من مصادر غير معروفة.</p>
   </main>
   <footer>نسخة تجريبية</footer>
 </body>
