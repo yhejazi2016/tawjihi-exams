@@ -613,6 +613,15 @@
           "type": "final",
           "duration": 20,
           "count": 10
+        },
+        {
+          "id": "history-2022-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 25,
+          "count": 13
         }
       ]
     },
@@ -840,6 +849,15 @@
           "type": "final",
           "duration": 20,
           "count": 9
+        },
+        {
+          "id": "mathlit-2022-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 14
         }
       ]
     },
@@ -973,6 +991,15 @@
           "type": "final",
           "duration": 20,
           "count": 10
+        },
+        {
+          "id": "sciculture-2022-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 25,
+          "count": 13
         }
       ]
     }
