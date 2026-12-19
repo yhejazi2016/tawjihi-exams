@@ -28,7 +28,7 @@ class BranchScreen extends StatelessWidget {
                 Text('نماذج التوجيهي',
                     textAlign: TextAlign.center, style: theme.textTheme.headlineMedium),
                 const SizedBox(height: 8),
-                Text('حل الامتحانات التجريبية والوزارية السابقة بمؤقت، وراجع إجاباتك',
+                Text('امتحانات التوجيهي الفلسطيني التجريبية والوزارية السابقة، حلّها بمؤقت وراجع إجاباتك',
                     textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
                 const Spacer(),
                 Text('اختر فرعك', style: theme.textTheme.titleMedium),
