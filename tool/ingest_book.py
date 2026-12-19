@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Turn a textbook into an SQL file for the tutor's search index.
+"""Turn a textbook into an SQL file for the tutor's search index (Cloudflare D1).
 
 Input is either a PDF with a real text layer, or a folder of per-page .txt files
 named 1.txt, 2.txt, ... (for scanned books that were OCR'd or transcribed first).
 
     python3 tool/ingest_book.py book.pdf --id physics-12-1 --subject physics \
         --title "الفيزياء للصف الثاني عشر - الجزء الأول" --part "الجزء الأول" \
-        --pdf-url https://api.pathtek.online/tutor/books/physics-12-1.pdf > physics-12-1.sql
+        --pdf-url https://github.com/yhejazi2016/tawjihi-exams/releases/download/books/physics-12-1.pdf \
+    > worker/books/physics-12-1.sql
 
-Then import the .sql file from phpMyAdmin. Re-running replaces the book.
+Commit the .sql file: on merge, GitHub Actions loads every file in worker/books/
+into the database. Re-running replaces the book.
 Needs `pdftotext` (poppler-utils) for PDFs.
 """
 
@@ -29,7 +31,7 @@ _SPLIT = re.compile(r"[^\w]+|_")
 
 
 def normalize(text: str) -> str:
-    """Must stay identical to normalize_ar() in server/tutor/lib.php."""
+    """Must stay identical to normalizeAr() in worker/src/normalize.ts."""
     text = _DIACRITICS.sub("", text).translate(_TRANS).lower()
     out = []
     for t in _SPLIT.split(text):
@@ -75,7 +77,7 @@ def sql(value) -> str:
         return "NULL"
     if isinstance(value, int):
         return str(value)
-    return "'" + str(value).replace("\\", "\\\\").replace("'", "''") + "'"
+    return "'" + str(value).replace("'", "''") + "'"
 
 
 def main() -> None:
@@ -92,9 +94,9 @@ def main() -> None:
     a = ap.parse_args()
 
     pages = txt_pages(a.source) if a.source.is_dir() else pdf_pages(a.source)
-    print("SET NAMES utf8mb4;")
+    print(f"DELETE FROM chunks_fts WHERE rowid IN (SELECT id FROM chunks WHERE book_id = {sql(a.id)});")
     print(f"DELETE FROM chunks WHERE book_id = {sql(a.id)};")
-    print("REPLACE INTO books (id, subject, title, grade, part, pdf_url, pages) VALUES "
+    print("INSERT OR REPLACE INTO books (id, subject, title, grade, part, pdf_url, pages) VALUES "
           f"({sql(a.id)}, {sql(a.subject)}, {sql(a.title)}, {sql(a.grade)}, {sql(a.part)}, "
           f"{sql(a.pdf_url)}, {len(pages)});")
     n = 0
@@ -102,8 +104,9 @@ def main() -> None:
         for chunk in chunks(text):
             if len(normalize(chunk)) < 40:
                 continue
-            print("INSERT INTO chunks (book_id, page, text, norm) VALUES "
-                  f"({sql(a.id)}, {i - a.page_offset}, {sql(chunk)}, {sql(normalize(chunk))});")
+            print("INSERT INTO chunks (book_id, page, text) VALUES "
+                  f"({sql(a.id)}, {i - a.page_offset}, {sql(chunk)});")
+            print(f"INSERT INTO chunks_fts (rowid, norm) VALUES (last_insert_rowid(), {sql(normalize(chunk))});")
             n += 1
     print(f"-- {n} chunks from {len(pages)} pages", file=sys.stderr)
 

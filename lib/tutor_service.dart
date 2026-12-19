@@ -5,21 +5,24 @@ import 'package:http/http.dart' as http;
 import 'models.dart';
 import 'store.dart';
 
-/// Talks to the tutor proxy on api.pathtek.online. The Claude API key lives
-/// only on that server; the app sends the conversation and gets a reply.
+/// Talks to the tutor worker on Cloudflare (see worker/). The Claude API key
+/// lives only there; the app sends the conversation and gets a reply.
+/// CI passes the worker's address with --dart-define=TUTOR_URL=...
 class TutorService {
-  static const base = String.fromEnvironment('TUTOR_URL', defaultValue: 'https://api.pathtek.online/tutor/');
+  static const base = String.fromEnvironment('TUTOR_URL');
+  static const _notReady = 'المعلم الذكي غير مفعّل بعد. سيكون متاحاً قريباً إن شاء الله';
 
   static Future<TutorReply> ask({
     required List<ChatMessage> messages,
     Subject? subject,
     TutorQuestion? question,
   }) async {
+    if (base.isEmpty) throw TutorError(_notReady);
     final http.Response res;
     try {
       res = await http
           .post(
-            Uri.parse('${base}chat.php'),
+            Uri.parse('${base}chat'),
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode({
               'device': Store.instance.deviceId,
@@ -49,7 +52,8 @@ class TutorService {
   }
 
   static Future<List<Book>> books({String? subject}) async {
-    final uri = Uri.parse('${base}books.php').replace(queryParameters: subject == null ? null : {'subject': subject});
+    if (base.isEmpty) throw TutorError(_notReady);
+    final uri = Uri.parse('${base}books').replace(queryParameters: subject == null ? null : {'subject': subject});
     final res = await http.get(uri).timeout(const Duration(seconds: 20));
     if (res.statusCode != 200) throw TutorError('تعذّر تحميل قائمة الكتب');
     final body = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;

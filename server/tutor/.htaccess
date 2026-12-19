@@ -1,6 +1,0 @@
-# لا تسمح بقراءة الإعدادات أو المكتبات أو ملفات SQL من المتصفح
-<FilesMatch "^(config(\.sample)?\.php|lib\.php|composer\.(json|lock)|.*\.sql)$">
-    Require all denied
-</FilesMatch>
-RedirectMatch 404 ^/(.*/)?vendor/
-Options -Indexes

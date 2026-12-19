@@ -47,7 +47,7 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# tutor server
-server/tutor/vendor/
-server/tutor/config.php
-server/tutor/composer.lock
+# tutor worker
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars
