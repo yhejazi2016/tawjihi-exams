@@ -420,6 +420,9 @@ $('publish').onclick = async () => {
     const gh = github();
     const { sha, json } = await gh.readJson('data/index.json');
     index = json;
+    const m = draft.meta;
+    const same = index.subjects.find((s) => s.id === m.subject)?.exams.filter((e) => e.year === m.year && e.session === m.session && e.type === m.type) || [];
+    if (same.length && !confirm(`يوجد في التطبيق نموذج لنفس المادة والسنة والدورة:\n${same.map((e) => e.title).join('\n')}\n\nهل تريد إضافة هذا كورقة إضافية؟`)) return;
     const { id, files: out } = buildFiles(draft, index, gh.repo);
     await gh.commit(sha, out, `إضافة نموذج: ${id}`);
     draft = null;

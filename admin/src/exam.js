@@ -1,13 +1,17 @@
 // Turns a reviewed draft into the files the app reads, with the same checks
 // as tool/validate_data.py so a bad exam never reaches the build.
 
-export function examId(index, subject, year, type) {
+const SESSION_NO = { 'الدورة الأولى': 1, 'الدورة الثانية': 2, 'الدورة الاستكمالية': 3 };
+
+/** Same ids as the existing exams: <subject>-<year>-s<session>[-p<paper>]; trials get -trial-<n>. */
+export function examId(index, subject, year, type, session) {
   const taken = new Set(index.subjects.flatMap((s) => s.exams.map((e) => e.id)));
-  const base = `${subject}-${year}-${type}`;
-  for (let n = 1; ; n++) {
-    const id = `${base}-${n}`;
-    if (!taken.has(id)) return id;
+  if (type === 'final' && SESSION_NO[session]) {
+    const base = `${subject}-${year}-s${SESSION_NO[session]}`;
+    if (!taken.has(base)) return base;
+    for (let n = 2; ; n++) if (!taken.has(`${base}-p${n}`)) return `${base}-p${n}`;
   }
+  for (let n = 1; ; n++) if (!taken.has(`${subject}-${year}-trial-${n}`)) return `${subject}-${year}-trial-${n}`;
 }
 
 export function validate(draft) {
@@ -41,7 +45,7 @@ function sourceText(source, questions) {
 /** Builds the exam file, the updated index and any question images. */
 export function buildFiles(draft, index, repo, branch = 'main') {
   const m = draft.meta;
-  const id = examId(index, m.subject, m.year, m.type);
+  const id = examId(index, m.subject, m.year, m.type, m.session);
   const images = [];
   const questions = draft.questions.map((q, i) => {
     const out = { id: i + 1 };
