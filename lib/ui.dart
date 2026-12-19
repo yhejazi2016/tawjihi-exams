@@ -21,6 +21,9 @@ const _icons = <String, IconData>{
   'translate': Icons.translate,
   'mosque': Icons.mosque,
   'history_edu': Icons.history_edu,
+  'public': Icons.public,
+  'lightbulb': Icons.lightbulb,
+  'computer': Icons.computer,
 };
 
 IconData subjectIcon(String name) => _icons[name] ?? Icons.book;

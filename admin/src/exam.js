@@ -76,24 +76,7 @@ export function buildFiles(draft, index, repo, branch = 'main') {
   };
 }
 
-/** Same layout as the hand-written index.json: one line per exam. */
+/** Same layout as data/index.json: two-space JSON, all keys kept. */
 export function formatIndex(index) {
-  const line = (o) => JSON.stringify(o).replace(/,"/g, ', "').replace(/":/g, '": ').replace(/^\{/, '{ ').replace(/\}$/, ' }');
-  const subject = (s) => {
-    const { exams, ...rest } = s;
-    if (!exams.length) return `    ${line({ ...rest, exams: [] }).replace('"exams": []', '"exams": []')}`;
-    const head = Object.entries(rest).map(([k, v]) => `      ${JSON.stringify(k)}: ${JSON.stringify(v).replace(/","/g, '", "')}`);
-    return `    {\n${head.join(',\n')},\n      "exams": [\n${exams.map((e) => `        ${line(e)}`).join(',\n')}\n      ]\n    }`;
-  };
-  return `{
-  "version": ${index.version},
-  "updated": ${JSON.stringify(index.updated)},
-  "branches": [
-${index.branches.map((b) => `    ${line(b)}`).join(',\n')}
-  ],
-  "subjects": [
-${index.subjects.map(subject).join(',\n')}
-  ]
-}
-`;
+  return JSON.stringify(index, null, 2) + '\n';
 }
