@@ -559,7 +559,35 @@
         "literary",
         "sharia"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "history-2025-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 17
+        },
+        {
+          "id": "history-2025-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 30,
+          "count": 17
+        },
+        {
+          "id": "history-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 30,
+          "count": 17
+        }
+      ]
     },
     {
       "id": "geography",
@@ -570,7 +598,35 @@
         "literary",
         "sharia"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "geography-2025-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 16
+        },
+        {
+          "id": "geography-2025-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 30,
+          "count": 15
+        },
+        {
+          "id": "geography-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 30,
+          "count": 15
+        }
+      ]
     },
     {
       "id": "entrepreneurship",
@@ -664,6 +720,124 @@
           "type": "final",
           "duration": 30,
           "count": 15
+        }
+      ]
+    },
+    {
+      "id": "mathlit",
+      "name": "الرياضيات",
+      "icon": "calculate",
+      "color": "#1565C0",
+      "branches": [
+        "literary",
+        "sharia"
+      ],
+      "exams": [
+        {
+          "id": "mathlit-2025-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 35,
+          "count": 18
+        },
+        {
+          "id": "mathlit-2025-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 35,
+          "count": 15
+        },
+        {
+          "id": "mathlit-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 30,
+          "count": 13
+        }
+      ]
+    },
+    {
+      "id": "itlit",
+      "name": "تكنولوجيا المعلومات",
+      "icon": "computer",
+      "color": "#37474F",
+      "branches": [
+        "literary",
+        "sharia",
+        "entrepreneurship",
+        "agricultural"
+      ],
+      "exams": [
+        {
+          "id": "itlit-2025-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 17
+        },
+        {
+          "id": "itlit-2025-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 30,
+          "count": 17
+        },
+        {
+          "id": "itlit-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 30,
+          "count": 18
+        }
+      ]
+    },
+    {
+      "id": "sciculture",
+      "name": "الثقافة العلمية",
+      "icon": "science",
+      "color": "#2E7D32",
+      "branches": [
+        "literary"
+      ],
+      "exams": [
+        {
+          "id": "sciculture-2025-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 25,
+          "count": 13
+        },
+        {
+          "id": "sciculture-2025-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 25,
+          "count": 14
+        },
+        {
+          "id": "sciculture-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 25,
+          "count": 16
         }
       ]
     }
