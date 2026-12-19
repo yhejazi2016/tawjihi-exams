@@ -43,6 +43,114 @@
       ],
       "exams": [
         {
+          "id": "math-2025-s1-p1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025 - الورقة الأولى",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 35,
+          "count": 17
+        },
+        {
+          "id": "math-2025-s1-p2",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025 - الورقة الثانية",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 35,
+          "count": 17
+        },
+        {
+          "id": "math-2025-s2-p1",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025 - الورقة الأولى",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 45,
+          "count": 16
+        },
+        {
+          "id": "math-2025-s2-p2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025 - الورقة الثانية",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 45,
+          "count": 17
+        },
+        {
+          "id": "math-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 50,
+          "count": 18
+        },
+        {
+          "id": "math-2024-s1-p1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2024 - الورقة الأولى",
+          "year": 2024,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 8
+        },
+        {
+          "id": "math-2024-s1-p2",
+          "title": "الامتحان الوزاري - الدورة الأولى 2024 - الورقة الثانية",
+          "year": 2024,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "math-2024-s2-p1",
+          "title": "الامتحان الوزاري - الدورة الثانية 2024 - الورقة الأولى",
+          "year": 2024,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "math-2024-s2-p2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2024 - الورقة الثانية",
+          "year": 2024,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 9
+        },
+        {
+          "id": "math-2024-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "math-2023-final-1",
+          "title": "الامتحان الوزاري 2023 - الورقة الأولى",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 10
+        },
+        {
+          "id": "math-2023-final-2",
+          "title": "الامتحان الوزاري 2023 - الورقة الثانية",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 10
+        },
+        {
           "id": "math-2026-trial-1",
           "title": "النموذج التجريبي الأول",
           "year": 2026,
@@ -73,6 +181,69 @@
       ],
       "exams": [
         {
+          "id": "physics-2025-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 40,
+          "count": 18
+        },
+        {
+          "id": "physics-2025-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 40,
+          "count": 18
+        },
+        {
+          "id": "physics-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 35,
+          "count": 17
+        },
+        {
+          "id": "physics-2024-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2024",
+          "year": 2024,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 9
+        },
+        {
+          "id": "physics-2024-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2024",
+          "year": 2024,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 8
+        },
+        {
+          "id": "physics-2024-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 15,
+          "count": 7
+        },
+        {
+          "id": "physics-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 10
+        },
+        {
           "id": "physics-2026-trial-1",
           "title": "النموذج التجريبي الأول",
           "year": 2026,
@@ -91,7 +262,71 @@
       "branches": [
         "science"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "chemistry-2025-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 40,
+          "count": 18
+        },
+        {
+          "id": "chemistry-2025-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 35,
+          "count": 17
+        },
+        {
+          "id": "chemistry-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 35,
+          "count": 17
+        },
+        {
+          "id": "chemistry-2024-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2024",
+          "year": 2024,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "chemistry-2024-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2024",
+          "year": 2024,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 9
+        },
+        {
+          "id": "chemistry-2024-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "chemistry-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 10
+        }
+      ]
     },
     {
       "id": "biology",
@@ -101,7 +336,71 @@
       "branches": [
         "science"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "biology-2025-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 40,
+          "count": 17
+        },
+        {
+          "id": "biology-2025-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 35,
+          "count": 18
+        },
+        {
+          "id": "biology-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 35,
+          "count": 16
+        },
+        {
+          "id": "biology-2024-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2024",
+          "year": 2024,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 9
+        },
+        {
+          "id": "biology-2024-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2024",
+          "year": 2024,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 9
+        },
+        {
+          "id": "biology-2024-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "biology-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 10
+        }
+      ]
     },
     {
       "id": "arabic",
@@ -117,7 +416,17 @@
         "industrial",
         "agricultural"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "arabic-2023-final-1",
+          "title": "الامتحان الوزاري 2023 - الورقة الأولى",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 11
+        }
+      ]
     },
     {
       "id": "english",
@@ -133,7 +442,17 @@
         "industrial",
         "agricultural"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "english-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 25,
+          "count": 21
+        }
+      ]
     },
     {
       "id": "islamic",
@@ -149,7 +468,42 @@
         "industrial",
         "agricultural"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "islamic-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 25,
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "christian",
+      "name": "التربية المسيحية",
+      "icon": "church",
+      "color": "#5D4037",
+      "branches": [
+        "science",
+        "literary",
+        "entrepreneurship",
+        "technology",
+        "industrial",
+        "agricultural"
+      ],
+      "exams": [
+        {
+          "id": "christian-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 25,
+          "count": 8
+        }
+      ]
     },
     {
       "id": "history",
@@ -189,9 +543,75 @@
       "icon": "computer",
       "color": "#37474F",
       "branches": [
-        "technology"
+        "science",
+        "technology",
+        "industrial"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "it-2025-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 40,
+          "count": 18
+        },
+        {
+          "id": "it-2025-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 40,
+          "count": 18
+        },
+        {
+          "id": "it-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 40,
+          "count": 17
+        },
+        {
+          "id": "it-2024-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2024",
+          "year": 2024,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "it-2024-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2024",
+          "year": 2024,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "it-2024-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "it-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 10
+        }
+      ]
     }
   ],
   "curriculum": "المنهاج الفلسطيني - وزارة التربية والتعليم الفلسطينية"

@@ -1,0 +1,255 @@
+{
+  "id": "english-2023-final-1",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الأولى 2023",
+  "year": 2023,
+  "session": "الدورة الأولى",
+  "type": "final",
+  "duration": 25,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع العلمي، 12/06/2023 - فقرات الاختيار فقط من الأسئلة: الثاني (C)، الثالث (E)، الرابع (C1)، الخامس (A1، B1). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Reading",
+      "text": "Coincidences text: The writer suggests some strategies to ________ the number of coincidences we face.",
+      "options": [
+        "decrease",
+        "increase",
+        "reduce",
+        "lower"
+      ],
+      "answer": 1,
+      "explanation": "The text offers strategies for those who 'want to face more coincidences'."
+    },
+    {
+      "id": 2,
+      "unit": "Reading",
+      "text": "Coincidences text: Coincidences often happen more to people who are ________ the surroundings.",
+      "options": [
+        "aware of",
+        "careless about",
+        "neglecting",
+        "not caring about"
+      ],
+      "answer": 0,
+      "explanation": "'Coincidences happen to people who are mindful and notice things.'"
+    },
+    {
+      "id": 3,
+      "unit": "Reading",
+      "text": "Coincidences text: Trying to find the meaning of any coincidence ________ the occurrence of coincidences.",
+      "options": [
+        "affects",
+        "doesn't affect",
+        "prevents",
+        "stops"
+      ],
+      "answer": 0,
+      "explanation": "'Look for meaning' is one of the strategies that increase coincidences."
+    },
+    {
+      "id": 4,
+      "unit": "Reading",
+      "text": "Coincidences text: You can find some connections with your neighbor if you ________ him.",
+      "options": [
+        "avoid",
+        "ignore",
+        "communicate with",
+        "disconnect"
+      ],
+      "answer": 2,
+      "explanation": "'If you don't introduce yourself to your neighbour, you can't possibly know...'"
+    },
+    {
+      "id": 5,
+      "unit": "Reading",
+      "text": "\"You are on holiday in Paris. You write a postcard to a friend at home and set off to post it.\" The pronoun (it) refers to ________.",
+      "options": [
+        "Paris",
+        "holiday",
+        "home",
+        "postcard"
+      ],
+      "answer": 3,
+      "explanation": "You set off to post the postcard."
+    },
+    {
+      "id": 6,
+      "unit": "Reading",
+      "text": "\"Some notice their occurring all the time while others dismiss and miss their happening all the time.\" The pronoun (others) refers to ________.",
+      "options": [
+        "people",
+        "events",
+        "coincidences",
+        "strategies"
+      ],
+      "answer": 0,
+      "explanation": "'People react differently ... some ... while others' = other people."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "(Job prospect / Job description) states the job's duties, tasks, responsibilities, and qualifications.",
+      "options": [
+        "Job prospect",
+        "Job description"
+      ],
+      "answer": 1,
+      "explanation": "A job description lists the duties and qualifications of a job."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "I have to tell my driver (in danger / in advance) what time to pick me up from the hotel.",
+      "options": [
+        "in danger",
+        "in advance"
+      ],
+      "answer": 1,
+      "explanation": "in advance = beforehand."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "Her old car was unreliable, so the trip was postponed because of (break downs / breakdowns).",
+      "options": [
+        "break downs",
+        "breakdowns"
+      ],
+      "answer": 1,
+      "explanation": "The noun is one word: breakdown(s); 'break down' is the phrasal verb."
+    },
+    {
+      "id": 10,
+      "unit": "Vocabulary",
+      "text": "The company is trying to attract customers with (upmarket / financial markets) luxury products.",
+      "options": [
+        "upmarket",
+        "financial markets"
+      ],
+      "answer": 0,
+      "explanation": "upmarket = expensive, high quality, for rich customers."
+    },
+    {
+      "id": 11,
+      "unit": "Vocabulary",
+      "text": "I decided not to (hand on / hand over) this document to the police.",
+      "options": [
+        "hand on",
+        "hand over"
+      ],
+      "answer": 1,
+      "explanation": "hand over = give something to someone in authority."
+    },
+    {
+      "id": 12,
+      "unit": "Vocabulary",
+      "text": "Why were there not more policemen (on business / on duty) when the accident happened?",
+      "options": [
+        "on business",
+        "on duty"
+      ],
+      "answer": 1,
+      "explanation": "on duty = working at that time."
+    },
+    {
+      "id": 13,
+      "unit": "Language",
+      "text": "She is not an active student and doesn't study hard, so she (probably won't / could) pass her final exams.",
+      "options": [
+        "probably won't",
+        "could"
+      ],
+      "answer": 0,
+      "explanation": "The context predicts a negative result."
+    },
+    {
+      "id": 14,
+      "unit": "Language",
+      "text": "When he finishes his research, he's (going to publish / publishing) it in world journals.",
+      "options": [
+        "going to publish",
+        "publishing"
+      ],
+      "answer": 0,
+      "explanation": "A future plan/intention: be going to + infinitive."
+    },
+    {
+      "id": 15,
+      "unit": "Language",
+      "text": "Only experts and qualified scientists (may / may well) find the solution to this problem.",
+      "options": [
+        "may",
+        "may well"
+      ],
+      "answer": 1,
+      "explanation": "'may well' expresses strong probability, suitable for experts."
+    },
+    {
+      "id": 16,
+      "unit": "Language",
+      "text": "The doctor advised me to stop (eating / to eat) sweets before meals.",
+      "options": [
+        "eating",
+        "to eat"
+      ],
+      "answer": 0,
+      "explanation": "stop + -ing = quit an activity."
+    },
+    {
+      "id": 17,
+      "unit": "Language",
+      "text": "Thank you for agreeing (helping / to help) me with this work.",
+      "options": [
+        "helping",
+        "to help"
+      ],
+      "answer": 1,
+      "explanation": "agree + to-infinitive."
+    },
+    {
+      "id": 18,
+      "unit": "Language",
+      "text": "I'd love (to attend / attending) the party, but I won't be able to.",
+      "options": [
+        "to attend",
+        "attending"
+      ],
+      "answer": 0,
+      "explanation": "would love + to-infinitive."
+    },
+    {
+      "id": 19,
+      "unit": "Language",
+      "text": "I had a (mistaking / mistaken) view of what was happening.",
+      "options": [
+        "mistaking",
+        "mistaken"
+      ],
+      "answer": 1,
+      "explanation": "mistaken (adjective) = wrong."
+    },
+    {
+      "id": 20,
+      "unit": "Language",
+      "text": "My new co-worker is so (annoying / annoyed). He is too talkative!",
+      "options": [
+        "annoying",
+        "annoyed"
+      ],
+      "answer": 0,
+      "explanation": "-ing adjectives describe the cause of the feeling."
+    },
+    {
+      "id": 21,
+      "unit": "Language",
+      "text": "Many have tried to find the ruins of the (lost / losing) city.",
+      "options": [
+        "lost",
+        "losing"
+      ],
+      "answer": 0,
+      "explanation": "Past participle as adjective with passive meaning: the city that was lost."
+    }
+  ]
+}

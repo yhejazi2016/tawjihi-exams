@@ -29,6 +29,15 @@ export function validate(draft) {
   return errors;
 }
 
+const AI_NOTE = 'الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.';
+
+// Same wording the existing exams use when answers were not from the ministry key.
+function sourceText(source, questions) {
+  let s = source.trim();
+  if (questions.some((q) => q.source === 'solved') && !s.includes('Claude')) s = s ? `${s} ${AI_NOTE}` : AI_NOTE;
+  return s || undefined;
+}
+
 /** Builds the exam file, the updated index and any question images. */
 export function buildFiles(draft, index, repo, branch = 'main') {
   const m = draft.meta;
@@ -40,7 +49,7 @@ export function buildFiles(draft, index, repo, branch = 'main') {
     out.text = q.text.trim();
     if (q.image) {
       const ext = q.image.mime.split('/')[1].replace('jpeg', 'jpg');
-      const path = `data/images/${id}/q${i + 1}.${ext}`;
+      const path = `data/images/${id}-q${i + 1}.${ext}`;
       images.push({ path, base64: q.image.base64 });
       out.image = `https://raw.githubusercontent.com/${repo}/${branch}/${path}`;
     }
@@ -57,14 +66,15 @@ export function buildFiles(draft, index, repo, branch = 'main') {
     session: m.session,
     type: m.type,
     duration: m.duration,
-    source: m.source.trim() || undefined,
+    source: sourceText(m.source, draft.questions),
     questions,
   };
   const summary = { id, title: exam.title, year: m.year, session: m.session, type: m.type, duration: m.duration, count: questions.length };
   const next = structuredClone(index);
   const subject = next.subjects.find((s) => s.id === m.subject);
-  subject.exams.push(summary);
-  subject.exams.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title, 'ar'));
+  // Newest years first; keep the existing order and put the new exam after others of its year.
+  const at = subject.exams.findIndex((e) => e.year < m.year);
+  subject.exams.splice(at === -1 ? subject.exams.length : at, 0, summary);
   next.updated = new Date().toISOString().slice(0, 10);
   return {
     id,

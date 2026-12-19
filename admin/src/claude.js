@@ -36,7 +36,7 @@ const QUESTION_SCHEMA = {
 const SYSTEM = `You convert scanned Palestinian Tawjihi papers (الثانوية العامة / الإنجاز, Palestinian Ministry of Education curriculum) into structured multiple-choice questions for a student practice app. The curriculum and papers are Palestinian; never describe them as Jordanian and never use Jordanian curriculum terms or unit names.
 
 Rules:
-- Extract every multiple-choice question in order. Keep the Arabic wording exactly as printed; fix only obvious OCR noise.
+- Palestinian papers usually group several multiple-choice items (فقرات الاختيار من متعدد) inside larger numbered questions. Extract every multiple-choice item from every question, in order. Keep the Arabic wording exactly as printed; fix only obvious OCR noise.
 - Remove the option labels (أ، ب، ج، د or a, b, c, d) from the option text, and keep the printed order.
 - Write math and science notation as plain Unicode text the way a student reads it, e.g. f′(x) = 3x² − 2, ∫₀² 2x dx, √3, π, H₂SO₄, 10⁻³. Never use LaTeX or Markdown.
 - If the files include an answer key, take the answer from it and set answer_source to "key". Otherwise solve the question carefully and set answer_source to "solved".
