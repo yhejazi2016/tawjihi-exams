@@ -32,6 +32,6 @@
     { "id": "arabic", "name": "اللغة العربية", "icon": "menu_book", "color": "#AD1457", "branches": ["science", "literary"], "exams": [] },
     { "id": "english", "name": "اللغة الإنجليزية", "icon": "translate", "color": "#EF6C00", "branches": ["science", "literary"], "exams": [] },
     { "id": "islamic", "name": "التربية الإسلامية", "icon": "mosque", "color": "#558B2F", "branches": ["science", "literary"], "exams": [] },
-    { "id": "history", "name": "تاريخ الأردن", "icon": "history_edu", "color": "#6D4C41", "branches": ["science", "literary"], "exams": [] }
+    { "id": "history", "name": "التاريخ", "icon": "history_edu", "color": "#6D4C41", "branches": ["science", "literary"], "exams": [] }
   ]
 }
