@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>لوحة رفع النماذج</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header>
+    <h1>لوحة رفع النماذج</h1>
+    <nav>
+      <button data-step="upload" class="tab active">١. الرفع</button>
+      <button data-step="review" class="tab">٢. المراجعة</button>
+      <button data-step="settings" class="tab">الإعدادات</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="toast" hidden></div>
+
+    <!-- Settings -->
+    <section id="step-settings" hidden>
+      <div class="card">
+        <h2>المفاتيح</h2>
+        <p class="muted">تُحفظ المفاتيح في هذا المتصفح فقط، ولا تُرفع إلى أي مكان غير Anthropic وGitHub. لا تفتح اللوحة على جهاز مشترك.</p>
+        <label>مفتاح Claude API
+          <input id="anthropicKey" type="password" autocomplete="off" placeholder="sk-ant-...">
+        </label>
+        <p class="hint">من <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a>. يُفضّل أن تضع له حد إنفاق شهري.</p>
+        <label>رمز GitHub (Fine-grained token)
+          <input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_...">
+        </label>
+        <p class="hint">من <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إعدادات GitHub</a>: اختر مستودع <b>tawjihi-exams</b> فقط، وصلاحية <b>Contents: Read and write</b>.</p>
+        <label>المستودع
+          <input id="repo" dir="ltr" placeholder="yhejazi2016/tawjihi-exams">
+        </label>
+        <div class="row">
+          <button id="saveSettings" class="primary">حفظ</button>
+          <button id="testSettings">فحص الاتصال</button>
+          <button id="clearSettings" class="danger-ghost">مسح المفاتيح من هذا المتصفح</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upload -->
+    <section id="step-upload">
+      <div class="card">
+        <h2>بيانات النموذج</h2>
+        <div class="grid">
+          <label>المادة <select id="subject"></select></label>
+          <label>النوع
+            <select id="type">
+              <option value="trial">تجريبي</option>
+              <option value="final">وزاري</option>
+            </select>
+          </label>
+          <label>السنة <input id="year" type="number" min="2000" max="2100"></label>
+          <label>الدورة
+            <select id="session">
+              <option>الدورة الأولى</option>
+              <option>الدورة الثانية</option>
+              <option>الدورة الاستكمالية</option>
+            </select>
+          </label>
+          <label>العنوان <input id="title" placeholder="مثلاً: الامتحان الوزاري"></label>
+          <label>المدة بالدقائق <input id="duration" type="number" min="1" value="30"></label>
+          <label class="wide">المصدر <input id="source" placeholder="مثلاً: وزارة التربية والتعليم العالي الفلسطينية"></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>الملفات</h2>
+        <p class="muted">ارفع ورقة الأسئلة بصيغة PDF أو صور، ومعها مفتاح الإجابات إن وُجد. إن لم يوجد مفتاح، يحل Claude الأسئلة وتظهر لك إجاباته للمراجعة.</p>
+        <div id="drop" class="drop">
+          <input id="files" type="file" multiple accept="application/pdf,image/png,image/jpeg,image/webp,image/gif">
+          <span>اسحب الملفات إلى هنا أو اضغط للاختيار</span>
+        </div>
+        <ul id="fileList" class="files"></ul>
+        <label>ملاحظات لـ Claude (اختياري)
+          <textarea id="notes" rows="2" placeholder="مثلاً: الأسئلة من 1 إلى 25 فقط، أو مفتاح الإجابة في الصفحة الأخيرة"></textarea>
+        </label>
+        <div class="row">
+          <button id="extract" class="primary">استخراج الأسئلة</button>
+          <span id="progress" class="muted"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Review -->
+    <section id="step-review" hidden>
+      <div class="card sticky">
+        <div class="row between">
+          <div>
+            <h2 id="reviewTitle">المراجعة</h2>
+            <span id="reviewStats" class="muted"></span>
+          </div>
+          <div class="row">
+            <button id="addQuestion">إضافة سؤال</button>
+            <button id="discard" class="danger-ghost">تجاهل المسودة</button>
+            <button id="publish" class="primary">نشر في التطبيق</button>
+          </div>
+        </div>
+        <p id="aiNotes" class="notes" hidden></p>
+      </div>
+      <div id="questions"></div>
+    </section>
+  </main>
+
+  <template id="qTemplate">
+    <article class="card question">
+      <div class="row between">
+        <b class="qnum"></b>
+        <div class="row">
+          <span class="badge"></span>
+          <button class="up" title="أعلى">▲</button>
+          <button class="down" title="أسفل">▼</button>
+          <button class="remove danger-ghost">حذف</button>
+        </div>
+      </div>
+      <label>الوحدة <input class="unit"></label>
+      <label>نص السؤال <textarea class="text" rows="3"></textarea></label>
+      <p class="figure muted" hidden></p>
+      <div class="image-box">
+        <img class="preview" hidden alt="">
+        <div class="row">
+          <label class="file-btn">صورة للسؤال<input class="image" type="file" accept="image/*" hidden></label>
+          <button class="paste">لصق صورة</button>
+          <button class="unimage danger-ghost" hidden>إزالة الصورة</button>
+        </div>
+      </div>
+      <div class="options"></div>
+      <button class="addOption">إضافة خيار</button>
+      <label>شرح الحل <textarea class="explanation" rows="2"></textarea></label>
+    </article>
+  </template>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
