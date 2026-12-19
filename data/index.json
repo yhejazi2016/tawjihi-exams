@@ -586,6 +586,33 @@
           "type": "final",
           "duration": 30,
           "count": 17
+        },
+        {
+          "id": "history-2024-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2024",
+          "year": 2024,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "history-2024-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2024",
+          "year": 2024,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 8
+        },
+        {
+          "id": "history-2024-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 20,
+          "count": 10
         }
       ]
     },
@@ -625,6 +652,33 @@
           "type": "final",
           "duration": 30,
           "count": 15
+        },
+        {
+          "id": "geography-2024-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2024",
+          "year": 2024,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "geography-2024-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2024",
+          "year": 2024,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 6
+        },
+        {
+          "id": "geography-2024-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 20,
+          "count": 10
         }
       ]
     },
@@ -759,6 +813,33 @@
           "type": "final",
           "duration": 30,
           "count": 13
+        },
+        {
+          "id": "mathlit-2024-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2024",
+          "year": 2024,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "mathlit-2024-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2024",
+          "year": 2024,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "mathlit-2024-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 20,
+          "count": 9
         }
       ]
     },
@@ -800,6 +881,33 @@
           "type": "final",
           "duration": 30,
           "count": 18
+        },
+        {
+          "id": "itlit-2024-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2024",
+          "year": 2024,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "itlit-2024-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2024",
+          "year": 2024,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "itlit-2024-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 20,
+          "count": 10
         }
       ]
     },
@@ -838,6 +946,33 @@
           "type": "final",
           "duration": 25,
           "count": 16
+        },
+        {
+          "id": "sciculture-2024-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2024",
+          "year": 2024,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 8
+        },
+        {
+          "id": "sciculture-2024-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2024",
+          "year": 2024,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 9
+        },
+        {
+          "id": "sciculture-2024-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 20,
+          "count": 10
         }
       ]
     }
