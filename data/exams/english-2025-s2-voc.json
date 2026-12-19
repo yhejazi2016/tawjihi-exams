@@ -1,0 +1,196 @@
+{
+  "id": "english-2025-s2-voc",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الثانية 2025 - الفروع المهنية",
+  "year": 2025,
+  "session": "الدورة الثانية",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية، اللغة الإنجليزية، 16/08/2025 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Reading",
+      "text": "(Reading: communication past and present) What was a major challenge of communication in the past?",
+      "options": [
+        "Lack of devices",
+        "Slow delivery of messages",
+        "Overuse of social media",
+        "Limited use of handwriting"
+      ],
+      "answer": 1,
+      "explanation": "Letters took a long time to arrive."
+    },
+    {
+      "id": 2,
+      "unit": "Reading",
+      "text": "(Reading: communication past and present) Which of the following is a benefit of modern communication?",
+      "options": [
+        "Longer time to respond",
+        "Limited sharing of ideas",
+        "Restricted access to remote areas",
+        "Immediate connectivity"
+      ],
+      "answer": 3,
+      "explanation": "Modern tools connect people instantly."
+    },
+    {
+      "id": 3,
+      "unit": "Reading",
+      "text": "(Reading: communication past and present) What is one disadvantage of modern communication mentioned in the essay?",
+      "options": [
+        "Lack of global interaction",
+        "Too many face-to-face meetings",
+        "Addiction to devices",
+        "Slow response times"
+      ],
+      "answer": 2,
+      "explanation": "Device addiction is a disadvantage."
+    },
+    {
+      "id": 4,
+      "unit": "Reading",
+      "text": "(Reading: communication past and present) What question does the text raise about modern communication?",
+      "options": [
+        "Has it made relationships stronger or weaker?",
+        "Should people stop using technology?",
+        "Is writing letters better than calling?",
+        "Is social media only for entertainment?"
+      ],
+      "answer": 0,
+      "explanation": "The essay ends by asking about its effect on relationships."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "She is an expert ______ artificial intelligence and machine learning.",
+      "options": [
+        "in",
+        "on"
+      ],
+      "answer": 0,
+      "explanation": "expert in a field."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "We need to do ______ to find out if people will buy your products.",
+      "options": [
+        "market research",
+        "market value"
+      ],
+      "answer": 0,
+      "explanation": "market research studies customers."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "The firemen were told to ______ for further instructions.",
+      "options": [
+        "stand by",
+        "standby"
+      ],
+      "answer": 0,
+      "explanation": "Verb form: stand by."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "These shoes are ______ for 50% off today only!",
+      "options": [
+        "on sale",
+        "on purpose"
+      ],
+      "answer": 0,
+      "explanation": "on sale = reduced price."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "Because of today's economic problems, there aren't many ______.",
+      "options": [
+        "job opportunities",
+        "job description"
+      ],
+      "answer": 0,
+      "explanation": "job opportunities = available jobs."
+    },
+    {
+      "id": 10,
+      "unit": "Vocabulary",
+      "text": "Passengers must show their passports ______ at immigration control.",
+      "options": [
+        "on arrival",
+        "on duty"
+      ],
+      "answer": 0,
+      "explanation": "on arrival = when they arrive."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "If you don't try hard, I am sure you ______.",
+      "options": [
+        "won't succeed",
+        "aren't succeeding"
+      ],
+      "answer": 0,
+      "explanation": "'will' for a confident prediction."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "We ______ get there on time, but I don't think so.",
+      "options": [
+        "might",
+        "might well"
+      ],
+      "answer": 0,
+      "explanation": "'might' = weak possibility; 'might well' would contradict 'I don't think so'."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "I remember ______ him; I gave him the whole amount of money.",
+      "options": [
+        "to pay",
+        "paying"
+      ],
+      "answer": 1,
+      "explanation": "remember + -ing for a past action."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "Try turning the machine off, then on. It ______ work again.",
+      "options": [
+        "may",
+        "will"
+      ],
+      "answer": 0,
+      "explanation": "'may' for possibility."
+    },
+    {
+      "id": 15,
+      "unit": "Grammar",
+      "text": "He is ______ a new laptop, but he hasn't chosen the model yet.",
+      "options": [
+        "going to buy",
+        "buying"
+      ],
+      "answer": 0,
+      "explanation": "An intention without fixed arrangements: going to."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "I shouldn't ______ so late last night.",
+      "options": [
+        "have stayed up",
+        "stay up"
+      ],
+      "answer": 0,
+      "explanation": "shouldn't have + p.p. for past regret."
+    }
+  ]
+}
