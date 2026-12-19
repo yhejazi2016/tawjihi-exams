@@ -43,6 +43,24 @@
       ],
       "exams": [
         {
+          "id": "math-2023-final-1",
+          "title": "الامتحان الوزاري 2023 - الورقة الأولى",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 10
+        },
+        {
+          "id": "math-2023-final-2",
+          "title": "الامتحان الوزاري 2023 - الورقة الثانية",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 10
+        },
+        {
           "id": "math-2026-trial-1",
           "title": "النموذج التجريبي الأول",
           "year": 2026,
@@ -73,6 +91,15 @@
       ],
       "exams": [
         {
+          "id": "physics-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 10
+        },
+        {
           "id": "physics-2026-trial-1",
           "title": "النموذج التجريبي الأول",
           "year": 2026,
@@ -91,7 +118,17 @@
       "branches": [
         "science"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "chemistry-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 10
+        }
+      ]
     },
     {
       "id": "biology",
@@ -101,7 +138,17 @@
       "branches": [
         "science"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "biology-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 10
+        }
+      ]
     },
     {
       "id": "arabic",
@@ -117,7 +164,17 @@
         "industrial",
         "agricultural"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "arabic-2023-final-1",
+          "title": "الامتحان الوزاري 2023 - الورقة الأولى",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 11
+        }
+      ]
     },
     {
       "id": "english",
@@ -133,7 +190,17 @@
         "industrial",
         "agricultural"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "english-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 25,
+          "count": 21
+        }
+      ]
     },
     {
       "id": "islamic",
@@ -149,7 +216,42 @@
         "industrial",
         "agricultural"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "islamic-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 25,
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "christian",
+      "name": "التربية المسيحية",
+      "icon": "church",
+      "color": "#5D4037",
+      "branches": [
+        "science",
+        "literary",
+        "entrepreneurship",
+        "technology",
+        "industrial",
+        "agricultural"
+      ],
+      "exams": [
+        {
+          "id": "christian-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 25,
+          "count": 8
+        }
+      ]
     },
     {
       "id": "history",
@@ -189,9 +291,21 @@
       "icon": "computer",
       "color": "#37474F",
       "branches": [
-        "technology"
+        "science",
+        "technology",
+        "industrial"
       ],
-      "exams": []
+      "exams": [
+        {
+          "id": "it-2023-final-1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2023",
+          "year": 2023,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 10
+        }
+      ]
     }
   ],
   "curriculum": "المنهاج الفلسطيني - وزارة التربية والتعليم الفلسطينية"
