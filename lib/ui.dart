@@ -20,6 +20,7 @@ const _icons = <String, IconData>{
   'menu_book': Icons.menu_book,
   'translate': Icons.translate,
   'mosque': Icons.mosque,
+  'church': Icons.church,
   'history_edu': Icons.history_edu,
   'public': Icons.public,
   'lightbulb': Icons.lightbulb,
