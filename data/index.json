@@ -785,12 +785,75 @@
       ],
       "exams": [
         {
+          "id": "islamic-2025-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 15
+        },
+        {
+          "id": "islamic-2025-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 17
+        },
+        {
+          "id": "islamic-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 20,
+          "count": 15
+        },
+        {
+          "id": "islamic-2024-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2024",
+          "year": 2024,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 7
+        },
+        {
+          "id": "islamic-2024-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2024",
+          "year": 2024,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 8
+        },
+        {
+          "id": "islamic-2024-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 20,
+          "count": 9
+        },
+        {
           "id": "islamic-2023-final-1",
           "title": "الامتحان الوزاري - الدورة الأولى 2023",
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
           "duration": 25,
+          "count": 8
+        },
+        {
+          "id": "islamic-2022-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
           "count": 8
         }
       ]
@@ -810,6 +873,42 @@
       ],
       "exams": [
         {
+          "id": "christian-2025-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 14
+        },
+        {
+          "id": "christian-2025-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 12
+        },
+        {
+          "id": "christian-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 20,
+          "count": 16
+        },
+        {
+          "id": "christian-2024-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 20,
+          "count": 9
+        },
+        {
           "id": "christian-2023-final-1",
           "title": "الامتحان الوزاري - الدورة الأولى 2023",
           "year": 2023,
@@ -817,6 +916,24 @@
           "type": "final",
           "duration": 25,
           "count": 8
+        },
+        {
+          "id": "christian-2022-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 20,
+          "count": 12
+        },
+        {
+          "id": "christian-2022-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 20,
+          "count": 11
         }
       ]
     },
