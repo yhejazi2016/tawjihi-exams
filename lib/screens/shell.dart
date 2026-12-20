@@ -6,6 +6,7 @@ import '../ui.dart';
 import 'branch_screen.dart';
 import 'exam_detail_screen.dart';
 import 'exams_screen.dart';
+import 'mindmap_screen.dart';
 import 'books_screen.dart';
 import 'result_screen.dart';
 import 'tutor_screen.dart';
@@ -144,6 +145,17 @@ class _Tutor extends StatelessWidget {
             trailing: const Icon(Icons.chevron_left),
             onTap: () => Navigator.push(context,
                 MaterialPageRoute(builder: (_) => BooksScreen(catalog: catalog, subjects: subjects))),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.account_tree_outlined),
+            title: const Text('الخرائط المفاهيمية'),
+            subtitle: const Text('حوّل صورة درس أو ملف شرح إلى خارطة ذهنية للمراجعة'),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => MindMapsScreen(catalog: catalog, subjects: subjects))),
           ),
         ),
         const SizedBox(height: 16),

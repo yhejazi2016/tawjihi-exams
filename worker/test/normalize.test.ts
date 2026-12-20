@@ -16,7 +16,7 @@ import json, sys
 sys.path.insert(0, "../tool")
 from ingest_book import normalize
 print(json.dumps([normalize(s) for s in json.load(sys.stdin)], ensure_ascii=False))
-`], { input: JSON.stringify(samples), cwd: import.meta.dirname + '/..' }).toString();
+`], { input: JSON.stringify(samples), cwd: new URL('..', import.meta.url).pathname }).toString();
   assert.deepEqual(samples.map(normalizeAr), JSON.parse(py));
 });
 
