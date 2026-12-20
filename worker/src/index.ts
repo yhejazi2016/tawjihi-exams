@@ -5,6 +5,7 @@
 //
 //   POST /chat   {device, subject?, question?, messages}  ->  {reply, sources}
 //   GET  /books[?subject=physics]                          ->  {books}
+//   POST /mindmap {device, subject?, text?, file?}         ->  {title, root}   (see mindmap.ts)
 
 import Anthropic from '@anthropic-ai/sdk';
 import type {
@@ -15,6 +16,7 @@ import type {
   BetaToolResultBlockParam,
 } from '@anthropic-ai/sdk/resources/beta/messages/messages';
 
+import { buildTree, InputError, MINDMAP_INSTRUCTIONS, MINDMAP_SCHEMA, mindmapContent } from './mindmap';
 import { normalizeAr } from './normalize';
 import { INSTRUCTIONS } from './prompt';
 
@@ -49,6 +51,9 @@ export default {
       if (url.pathname === '/chat' && req.method === 'POST') {
         return json(await chat(await req.json(), env), 200, cors);
       }
+      if (url.pathname === '/mindmap' && req.method === 'POST') {
+        return json(await mindmap(await req.json(), env), 200, cors);
+      }
       if (url.pathname === '/books' && req.method === 'GET') {
         return json(await books(url.searchParams.get('subject'), env), 200, {
           ...cors,
@@ -57,7 +62,7 @@ export default {
       }
       throw new HttpError(404, 'Not found');
     } catch (e) {
-      if (e instanceof HttpError) return json({ error: e.message }, e.status, cors);
+      if (e instanceof HttpError || e instanceof InputError) return json({ error: e.message }, e.status, cors);
       console.error('tutor', e);
       return json({ error: 'تعذّر الوصول إلى المعلم الآن. حاول بعد قليل' }, 502, cors);
     }
@@ -153,6 +158,54 @@ async function recordUsage(env: Env, device: string, inTokens: number, outTokens
     .run();
 }
 
+// ---------------------------------------------------------------- mind map
+
+function checkDevice(body: any): string {
+  const device = String(body?.device ?? '');
+  if (!/^[A-Za-z0-9-]{8,64}$/.test(device)) throw new HttpError(400, 'معرّف الجهاز غير صالح');
+  return device;
+}
+
+async function mindmap(body: any, env: Env) {
+  const device = checkDevice(body);
+  const content = mindmapContent(body);
+  const subjectName = str(body?.subject?.name, 60);
+  await checkQuota(env, device);
+
+  const system: BetaTextBlockParam[] = [
+    { type: 'text', text: MINDMAP_INSTRUCTIONS, cache_control: { type: 'ephemeral' } },
+  ];
+  if (subjectName) system.push({ type: 'text', text: `المادة: ${subjectName}` });
+
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined });
+  const response = await client.beta.messages.create({
+    model: env.MODEL,
+    max_tokens: 16000,
+    system,
+    messages: [{ role: 'user', content }],
+    output_config: { effort: env.EFFORT, format: { type: 'json_schema', schema: MINDMAP_SCHEMA } },
+    fallbacks: 'default',
+    betas: ['server-side-fallback-2026-07-01'],
+  });
+  const u = response.usage;
+  await recordUsage(
+    env,
+    device,
+    u.input_tokens + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0),
+    u.output_tokens,
+  );
+
+  if (response.stop_reason === 'refusal') throw new HttpError(422, 'عذراً، لا أستطيع تحويل هذه المادة');
+  if (response.stop_reason === 'max_tokens') throw new HttpError(422, 'المادة طويلة جداً. جرّب درساً واحداً أو صفحات أقل');
+  const text = response.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('');
+  let map = null;
+  try {
+    map = buildTree(JSON.parse(text));
+  } catch {}
+  if (!map) throw new HttpError(422, 'لم أجد مادة دراسية واضحة. جرّب صورة أوضح أو نصاً أطول');
+  return map;
+}
+
 // ---------------------------------------------------------------- chat
 
 const TOOLS: BetaTool[] = [
@@ -175,8 +228,7 @@ const TOOLS: BetaTool[] = [
 async function chat(body: any, env: Env) {
   if (!body || typeof body !== 'object') throw new HttpError(400, 'طلب غير صالح');
 
-  const device = String(body.device ?? '');
-  if (!/^[A-Za-z0-9-]{8,64}$/.test(device)) throw new HttpError(400, 'معرّف الجهاز غير صالح');
+  const device = checkDevice(body);
 
   // Plain-text turns only, trimmed to the last few, starting and ending with the student.
   const messages: BetaMessageParam[] = [];

@@ -8,7 +8,10 @@ import '../ui.dart';
 class TutorScreen extends StatefulWidget {
   final Subject? subject;
   final TutorQuestion? question;
-  const TutorScreen({super.key, this.subject, this.question});
+
+  /// Sent as the student's first message, e.g. from a concept map.
+  final String? initialMessage;
+  const TutorScreen({super.key, this.subject, this.question, this.initialMessage});
 
   @override
   State<TutorScreen> createState() => _TutorScreenState();
@@ -29,6 +32,8 @@ class _TutorScreenState extends State<TutorScreen> {
       _send(q.chosen == null || q.chosen == q.question.answer
           ? 'اشرح لي حل هذا السؤال'
           : 'لماذا إجابتي خاطئة؟ اشرح لي الحل الصحيح');
+    } else if (widget.initialMessage case final text?) {
+      _send(text);
     }
   }
 
