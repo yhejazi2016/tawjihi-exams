@@ -17,7 +17,7 @@ class TawjihiApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = ColorScheme.fromSeed(seedColor: const Color(0xFF0D47A1));
     return MaterialApp(
-      title: 'نماذج التوجيهي',
+      title: 'مُرشِد',
       debugShowCheckedModeBanner: false,
       locale: const Locale('ar'),
       supportedLocales: const [Locale('ar')],
