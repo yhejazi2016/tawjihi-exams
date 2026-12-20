@@ -1,0 +1,269 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../models.dart';
+import '../tutor_service.dart';
+import '../ui.dart';
+
+/// Chat with the AI tutor, optionally about one subject or one exam question.
+class TutorScreen extends StatefulWidget {
+  final Subject? subject;
+  final TutorQuestion? question;
+
+  /// Sent as the student's first message, e.g. from a concept map.
+  final String? initialMessage;
+  const TutorScreen({super.key, this.subject, this.question, this.initialMessage});
+
+  @override
+  State<TutorScreen> createState() => _TutorScreenState();
+}
+
+class _TutorScreenState extends State<TutorScreen> {
+  final _messages = <ChatMessage>[];
+  final _input = TextEditingController();
+  final _scroll = ScrollController();
+  bool _waiting = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    final q = widget.question;
+    if (q != null) {
+      _send(q.chosen == null || q.chosen == q.question.answer
+          ? 'اشرح لي حل هذا السؤال'
+          : 'لماذا إجابتي خاطئة؟ اشرح لي الحل الصحيح');
+    } else if (widget.initialMessage case final text?) {
+      _send(text);
+    }
+  }
+
+  @override
+  void dispose() {
+    _input.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send([String? text]) async {
+    text = (text ?? _input.text).trim();
+    if (text.isEmpty || _waiting) return;
+    _input.clear();
+    setState(() {
+      _messages.add(ChatMessage(true, text!));
+      _waiting = true;
+      _error = null;
+    });
+    _scrollToEnd();
+    await _ask();
+  }
+
+  Future<void> _ask() async {
+    try {
+      final reply = await TutorService.ask(
+        messages: _messages,
+        subject: widget.subject,
+        question: widget.question,
+      );
+      if (!mounted) return;
+      setState(() => _messages.add(ChatMessage(false, reply.text, reply.sources)));
+    } on TutorError catch (e) {
+      if (!mounted) return;
+      setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _waiting = false);
+      _scrollToEnd();
+    }
+  }
+
+  void _retry() {
+    setState(() {
+      _error = null;
+      _waiting = true;
+    });
+    _ask();
+  }
+
+  void _scrollToEnd() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scroll.hasClients) {
+          _scroll.animateTo(_scroll.position.maxScrollExtent,
+              duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+        }
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final subject = widget.subject;
+    final suggestions = [
+      'لخّص لي أهم أفكار الوحدة الأولى',
+      'ما الفرق بين مفهومين يختلطان عليّ؟',
+      'أعطني سؤالاً تدريبياً وصحّح إجابتي',
+      'كيف أنظّم دراستي لهذه المادة؟',
+    ];
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(subject == null ? 'المعلم الذكي' : 'المعلم الذكي · ${subject.name}'),
+      ),
+      body: Column(children: [
+        Expanded(
+          child: ListView(
+            controller: _scroll,
+            padding: const EdgeInsets.all(16),
+            children: [
+              if (widget.question case final q?) _QuestionCard(q),
+              if (_messages.isEmpty && widget.question == null) ...[
+                const SizedBox(height: 24),
+                Icon(Icons.school_outlined, size: 56, color: theme.colorScheme.primary),
+                const SizedBox(height: 12),
+                Text(
+                  'اسألني عن أي درس في المنهاج الفلسطيني، وسأشرحه لك خطوة بخطوة اعتماداً على الكتب المدرسية.',
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyLarge,
+                ),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    for (final s in suggestions) ActionChip(label: Text(s), onPressed: () => _send(s)),
+                  ],
+                ),
+              ],
+              for (final m in _messages) _Bubble(m),
+              if (_waiting) const _Typing(),
+              if (_error != null)
+                Card(
+                  color: theme.colorScheme.errorContainer,
+                  child: ListTile(
+                    leading: const Icon(Icons.error_outline),
+                    title: Text(_error!),
+                    trailing: TextButton(onPressed: _retry, child: const Text('إعادة')),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const Divider(height: 1),
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+            child: Row(children: [
+              Expanded(
+                child: TextField(
+                  controller: _input,
+                  minLines: 1,
+                  maxLines: 5,
+                  maxLength: 2000,
+                  textInputAction: TextInputAction.send,
+                  onSubmitted: (_) => _send(),
+                  decoration: const InputDecoration(
+                    hintText: 'اكتب سؤالك…',
+                    counterText: '',
+                    border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(24))),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              IconButton.filled(
+                onPressed: _waiting || _error != null ? null : () => _send(),
+                icon: const Icon(Icons.send),
+                tooltip: 'إرسال',
+              ),
+            ]),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+class _QuestionCard extends StatelessWidget {
+  final TutorQuestion q;
+  const _QuestionCard(this.q);
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    const letters = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
+    return Card(
+      color: theme.colorScheme.surfaceContainerHighest,
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(q.exam, style: theme.textTheme.labelMedium),
+          const SizedBox(height: 4),
+          Text(bidi(q.question.text), style: theme.textTheme.bodyLarge?.copyWith(height: 1.5)),
+          const SizedBox(height: 6),
+          for (var i = 0; i < q.question.options.length && i < letters.length; i++)
+            Text(
+              '${letters[i]}) ${bidi(q.question.options[i])}',
+              style: TextStyle(
+                color: i == q.question.answer ? Colors.green.shade800 : i == q.chosen ? Colors.red.shade700 : null,
+                fontWeight: i == q.question.answer ? FontWeight.bold : null,
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _Bubble extends StatelessWidget {
+  final ChatMessage m;
+  const _Bubble(this.m);
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    // In RTL, start is the right side: the student's messages sit there.
+    return Align(
+      alignment: m.fromStudent ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd,
+      child: Container(
+        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * .85),
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: m.fromStudent ? scheme.primary : scheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SelectableText(
+            bidiProse(m.text.replaceAll('**', '')),
+            style: TextStyle(color: m.fromStudent ? scheme.onPrimary : null, height: 1.6),
+          ),
+          if (m.sources.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Row(children: [
+              Icon(Icons.menu_book, size: 14, color: scheme.primary),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(m.sources.join(' · '),
+                    style: TextStyle(fontSize: 12, color: scheme.primary)),
+              ),
+            ]),
+          ],
+        ]),
+      ),
+    );
+  }
+}
+
+class _Typing extends StatelessWidget {
+  const _Typing();
+  @override
+  Widget build(BuildContext context) => Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+            const SizedBox(width: 8),
+            Text('المعلم يفكّر…', style: Theme.of(context).textTheme.bodySmall),
+          ]),
+        ),
+      );
+}

@@ -1,0 +1,20 @@
+# Cloudflare Worker for the Tawjihi AI tutor.
+# Deployed by .github/workflows/tutor.yml; the database id is filled in there.
+name = "tawjihi-tutor"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tawjihi-tutor"
+database_id = "__D1_DATABASE_ID__"
+migrations_dir = "migrations"
+
+[vars]
+# claude-opus-5-5 is the most accurate; claude-haiku-5-5 is much cheaper.
+MODEL = "claude-opus-5-5"
+EFFORT = "medium"
+MAX_PER_DEVICE_PER_DAY = "30"
+MAX_PER_DAY_TOTAL = "2000"
+ALLOWED_ORIGINS = "https://yhejazi2016.github.io"

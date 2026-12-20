@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -23,10 +24,19 @@ class Store extends ChangeNotifier {
   /// True until attempts made before [stats] existed have been replayed.
   bool needsBackfill = false;
 
+  /// Random id that lets the tutor server count daily questions per device.
+  late String deviceId;
+
   Future<void> init() async {
     _p = await SharedPreferences.getInstance();
     branch = _p.getString('branch');
     favorites = _p.getStringList('favorites') ?? [];
+    deviceId = _p.getString('deviceId') ?? '';
+    if (deviceId.isEmpty) {
+      final r = Random.secure();
+      deviceId = List.generate(24, (_) => 'abcdefghijklmnopqrstuvwxyz0123456789'[r.nextInt(36)]).join();
+      await _p.setString('deviceId', deviceId);
+    }
     attempts = [
       for (final s in _p.getStringList('attempts') ?? const <String>[])
         Attempt.fromJson(jsonDecode(s)),

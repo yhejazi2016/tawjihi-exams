@@ -211,3 +211,27 @@ String questionsCount(int n) => switch (n) {
       >= 3 && <= 10 => '$n أسئلة',
       _ => '$n سؤالاً',
     };
+
+final _proseRun = RegExp(r'[^\u0600-\u06FF\s][^\u0600-\u06FF\n]*[^\u0600-\u06FF\s]|[^\u0600-\u06FF\s]');
+final _hasLetterOrDigit = RegExp(r'[\p{L}\p{N}]', unicode: true);
+const _edgePunct = ' ().,،؛:!?؟«»"\'-';
+
+/// Like [bidi], for longer prose such as the tutor's replies: punctuation
+/// and brackets at the edges of a formula stay with the Arabic sentence, so
+/// "(أ)." and "(ص 12)" keep their right-to-left shape.
+String bidiProse(String text) => text.replaceAllMapped(_proseRun, (m) {
+      var s = m[0]!;
+      var start = 0, end = s.length;
+      int count(String c, int a, int b) => s.substring(a, b).split(c).length - 1;
+      while (start < end && _edgePunct.contains(s[start]) &&
+          !(s[start] == '(' && count('(', start, end) <= count(')', start, end))) {
+        start++;
+      }
+      while (end > start && _edgePunct.contains(s[end - 1]) &&
+          !(s[end - 1] == ')' && count(')', start, end) <= count('(', start, end))) {
+        end--;
+      }
+      final core = s.substring(start, end);
+      if (!_hasLetterOrDigit.hasMatch(core)) return s;
+      return '${s.substring(0, start)}\u202A$core\u202C${s.substring(end)}';
+    });
