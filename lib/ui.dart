@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data_service.dart';
 import 'models.dart';
+import 'store.dart';
 
 final data = DataService();
 
@@ -128,3 +129,85 @@ final _ltrRun = RegExp(r'[^\u0600-\u06FF\s][^\u0600-\u06FF]*[^\u0600-\u06FF\s]|[
 /// as left-to-right text (Unicode LRE … PDF).
 String bidi(String text) =>
     text.replaceAllMapped(_ltrRun, (m) => '\u202A${m[0]}\u202C');
+
+/// Exams already fetched in this session, shared by practice screens.
+final _exams = <String, Future<Exam>>{};
+Future<Exam> loadExam(String id) => _exams.putIfAbsent(
+    id,
+    () => data.exam(id).catchError((Object e, StackTrace st) {
+          _exams.remove(id); // try again next time
+          Error.throwWithStackTrace(e, st);
+        }));
+
+/// Builds the question record from attempts made before it existed,
+/// so the notebook and mastery map start with the student's history.
+Future<void> backfillStats(Catalog catalog) async {
+  final store = Store.instance;
+  if (!store.needsBackfill) return;
+  store.needsBackfill = false;
+  for (final a in store.attempts.reversed.toList()) {
+    if (catalog.exam(a.examId) == null) continue;
+    try {
+      await store.recordExam(await loadExam(a.examId), a.answers);
+    } catch (_) {
+      // Offline or removed: that attempt is simply not counted.
+    }
+  }
+}
+
+/// Every question of a subject, from all its exams, newest exam first.
+Future<List<PracticeItem>> loadSubjectItems(Subject subject) async {
+  final summaries = [...subject.exams]..sort((a, b) => b.year.compareTo(a.year));
+  final exams = await Future.wait([for (final s in summaries) loadExam(s.id)]);
+  return [
+    for (var k = 0; k < exams.length; k++)
+      for (var i = 0; i < exams[k].questions.length; i++)
+        PracticeItem(summaries[k], i, exams[k].questions[i]),
+  ];
+}
+
+/// The questions behind a list of [questionKey]s, in the same order.
+/// Keys whose exam is no longer published are skipped.
+Future<List<PracticeItem>> loadItems(Catalog catalog, List<String> keys) async {
+  final ids = {for (final k in keys) k.split('#').first};
+  final exams = <String, Exam>{};
+  await Future.wait([
+    for (final id in ids)
+      if (catalog.exam(id) != null) loadExam(id).then((e) => exams[id] = e),
+  ]);
+  final items = <PracticeItem>[];
+  for (final k in keys) {
+    final parts = k.split('#');
+    final exam = exams[parts.first];
+    final i = int.tryParse(parts.last) ?? -1;
+    if (exam == null || i < 0 || i >= exam.questions.length) continue;
+    items.add(PracticeItem(catalog.exam(exam.id)!, i, exam.questions[i]));
+  }
+  return items;
+}
+
+/// A question's text and figure, shared by the exam and practice screens.
+class QuestionBody extends StatelessWidget {
+  final Question question;
+  const QuestionBody(this.question, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(bidi(question.text), style: Theme.of(context).textTheme.titleLarge?.copyWith(height: 1.6)),
+          if (question.image != null) ...[
+            const SizedBox(height: 12),
+            Image.network(question.image!, errorBuilder: (_, _, _) => const SizedBox.shrink()),
+          ],
+        ],
+      );
+}
+
+/// "3 أسئلة", "15 سؤالاً": Arabic counts take a different noun form.
+String questionsCount(int n) => switch (n) {
+      1 => 'سؤال واحد',
+      2 => 'سؤالان',
+      >= 3 && <= 10 => '$n أسئلة',
+      _ => '$n سؤالاً',
+    };

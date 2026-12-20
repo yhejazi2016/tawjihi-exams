@@ -16,6 +16,13 @@ class Store extends ChangeNotifier {
   List<String> favorites = [];
   List<Attempt> attempts = [];
 
+  /// Per-question record keyed by [questionKey]; feeds the mistakes
+  /// notebook and the mastery map.
+  Map<String, QuestionStat> stats = {};
+
+  /// True until attempts made before [stats] existed have been replayed.
+  bool needsBackfill = false;
+
   Future<void> init() async {
     _p = await SharedPreferences.getInstance();
     branch = _p.getString('branch');
@@ -24,6 +31,66 @@ class Store extends ChangeNotifier {
       for (final s in _p.getStringList('attempts') ?? const <String>[])
         Attempt.fromJson(jsonDecode(s)),
     ];
+    final raw = _p.getString('stats');
+    needsBackfill = raw == null && attempts.isNotEmpty;
+    if (raw != null) {
+      stats = (jsonDecode(raw) as Map<String, dynamic>)
+          .map((k, v) => MapEntry(k, QuestionStat.fromJson(v as Map<String, dynamic>)));
+    }
+  }
+
+  void _record(String key, String subjectId, String? unit, bool correct) {
+    final s = stats.putIfAbsent(key, () => QuestionStat(subjectId: subjectId, unit: unit, last: DateTime.now()));
+    if (correct) {
+      s.correct++;
+      s.streak++;
+    } else {
+      s.wrong++;
+      s.streak = 0;
+    }
+    s.lastCorrect = correct;
+    s.last = DateTime.now();
+  }
+
+  Future<void> _saveStats() =>
+      _p.setString('stats', jsonEncode(stats.map((k, v) => MapEntry(k, v.toJson()))));
+
+  /// Records one answer given in practice mode.
+  Future<void> recordAnswer(PracticeItem item, bool correct) async {
+    _record(item.key, item.exam.subjectId, item.question.unit, correct);
+    await _saveStats();
+    notifyListeners();
+  }
+
+  /// Records every answered question of a submitted exam. Skipped questions
+  /// are left out: the student may simply have run out of time.
+  Future<void> recordExam(Exam exam, Map<int, int> answers) async {
+    answers.forEach((i, chosen) {
+      if (i >= exam.questions.length) return;
+      final q = exam.questions[i];
+      _record(questionKey(exam.id, i), exam.subjectId, q.unit, chosen == q.answer);
+    });
+    await _saveStats();
+    notifyListeners();
+  }
+
+  /// Keys of the questions still in the mistakes notebook, newest mistake first.
+  List<String> notebook({String? subjectId}) {
+    final keys = [
+      for (final e in stats.entries)
+        if (e.value.inNotebook && (subjectId == null || e.value.subjectId == subjectId)) e.key,
+    ];
+    keys.sort((a, b) => stats[b]!.last.compareTo(stats[a]!.last));
+    return keys;
+  }
+
+  /// Removes a question from the notebook by hand ("I've got it now").
+  Future<void> dismissMistake(String key) async {
+    final s = stats[key];
+    if (s == null) return;
+    s.streak = QuestionStat.masteredStreak;
+    await _saveStats();
+    notifyListeners();
   }
 
   Future<void> setBranch(String id) async {
@@ -40,8 +107,9 @@ class Store extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> addAttempt(Attempt a) async {
+  Future<void> addAttempt(Attempt a, {Exam? exam}) async {
     attempts.insert(0, a);
+    if (exam != null) await recordExam(exam, a.answers);
     await _p.setStringList('attempts', [for (final x in attempts) jsonEncode(x.toJson())]);
     notifyListeners();
   }

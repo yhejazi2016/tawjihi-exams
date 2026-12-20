@@ -4,6 +4,7 @@ import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
 import 'quiz_screen.dart';
+import 'units_screen.dart';
 
 class ExamDetailScreen extends StatefulWidget {
   final ExamSummary summary;
@@ -90,6 +91,15 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
                   icon: const Icon(Icons.play_arrow),
                   label: const Text('ابدأ الامتحان', style: TextStyle(fontSize: 18)),
                 ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(padding: const EdgeInsets.all(14)),
+                onPressed: () => startPractice(context, exam.title, [
+                  for (var i = 0; i < exam.questions.length; i++) PracticeItem(s, i, exam.questions[i]),
+                ]),
+                icon: const Icon(Icons.school_outlined),
+                label: const Text('وضع التدريب: الحل بعد كل سؤال، دون مؤقت'),
+              ),
             ],
           );
         },

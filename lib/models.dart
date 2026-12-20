@@ -199,3 +199,64 @@ class Attempt {
         total: j['total'],
       );
 }
+
+/// One question as it appears in practice: where it came from and its index
+/// in that exam, so answers can be remembered across exams.
+class PracticeItem {
+  final ExamSummary exam;
+  final int index;
+  final Question question;
+  PracticeItem(this.exam, this.index, this.question);
+
+  String get key => questionKey(exam.id, index);
+  String get unit => question.unit ?? 'أخرى';
+}
+
+String questionKey(String examId, int index) => '$examId#$index';
+
+/// What the student has done with one question, from exams and practice.
+class QuestionStat {
+  final String subjectId;
+  final String? unit;
+  int correct;
+  int wrong;
+
+  /// Correct answers in a row since the last mistake.
+  int streak;
+  bool lastCorrect;
+  DateTime last;
+
+  QuestionStat({
+    required this.subjectId,
+    this.unit,
+    this.correct = 0,
+    this.wrong = 0,
+    this.streak = 0,
+    this.lastCorrect = false,
+    required this.last,
+  });
+
+  /// A mistake stays in the notebook until answered right twice in a row.
+  static const masteredStreak = 2;
+  bool get inNotebook => wrong > 0 && streak < masteredStreak;
+
+  Map<String, dynamic> toJson() => {
+        's': subjectId,
+        if (unit != null) 'u': unit,
+        'c': correct,
+        'w': wrong,
+        'k': streak,
+        'l': lastCorrect,
+        't': last.millisecondsSinceEpoch,
+      };
+
+  factory QuestionStat.fromJson(Map<String, dynamic> j) => QuestionStat(
+        subjectId: j['s'],
+        unit: j['u'],
+        correct: j['c'] ?? 0,
+        wrong: j['w'] ?? 0,
+        streak: j['k'] ?? 0,
+        lastCorrect: j['l'] ?? false,
+        last: DateTime.fromMillisecondsSinceEpoch(j['t'] ?? 0),
+      );
+}

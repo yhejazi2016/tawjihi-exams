@@ -6,6 +6,7 @@ import '../ui.dart';
 import 'branch_screen.dart';
 import 'exam_detail_screen.dart';
 import 'exams_screen.dart';
+import 'notebook_screen.dart';
 import 'result_screen.dart';
 
 void openExam(BuildContext context, ExamSummary exam) => Navigator.push(
@@ -22,7 +23,14 @@ class _ShellState extends State<Shell> {
 
   @override
   Widget build(BuildContext context) {
-    const titles = ['مُرشِد', 'المفضلة', 'سجل محاولاتي'];
+    const titles = ['مُرشِد', 'دفتر الأخطاء', 'المفضلة', 'سجل محاولاتي'];
+    return ListenableBuilder(
+      listenable: Store.instance,
+      builder: (context, _) => _scaffold(titles, Store.instance.notebook().length),
+    );
+  }
+
+  Widget _scaffold(List<String> titles, int mistakes) {
     return Scaffold(
       appBar: AppBar(title: Text(titles[_tab])),
       body: ListenableBuilder(
@@ -30,22 +38,34 @@ class _ShellState extends State<Shell> {
         builder: (context, _) => Loader<Catalog>(
           future: loadCatalog(),
           onRetry: () => setState(() => loadCatalog(refresh: true)),
-          builder: (catalog) => RefreshIndicator(
+          builder: (catalog) {
+            backfillStats(catalog);
+            return RefreshIndicator(
             onRefresh: () async {
               setState(() => loadCatalog(refresh: true));
               await loadCatalog();
             },
-            child: [_Home(catalog), _Favorites(catalog), _History(catalog)][_tab],
-          ),
+            child: [_Home(catalog), NotebookView(catalog), _Favorites(catalog), _History(catalog)][_tab],
+          );
+          },
         ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'الرئيسية'),
-          NavigationDestination(icon: Icon(Icons.star_border), selectedIcon: Icon(Icons.star), label: 'المفضلة'),
-          NavigationDestination(icon: Icon(Icons.history), label: 'سجلي'),
+        destinations: [
+          const NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'الرئيسية'),
+          NavigationDestination(
+            icon: Badge(
+              isLabelVisible: mistakes > 0,
+              label: Text('$mistakes'),
+              child: const Icon(Icons.error_outline),
+            ),
+            selectedIcon: const Icon(Icons.error),
+            label: 'أخطائي',
+          ),
+          const NavigationDestination(icon: Icon(Icons.star_border), selectedIcon: Icon(Icons.star), label: 'المفضلة'),
+          const NavigationDestination(icon: Icon(Icons.history), label: 'سجلي'),
         ],
       ),
     );
