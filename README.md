@@ -4,7 +4,7 @@
 
 - **الموقع:** https://yhejazi2016.github.io/tawjihi-exams/
 - **نسخة الويب:** https://yhejazi2016.github.io/tawjihi-exams/app/
-- **تطبيق أندرويد:** https://yhejazi2016.github.io/tawjihi-exams/tawjihi-exams.apk
+- **تطبيق أندرويد:** https://yhejazi2016.github.io/tawjihi-exams/murshid.apk
 
 ## كيف يعمل
 

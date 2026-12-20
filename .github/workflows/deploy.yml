@@ -52,6 +52,19 @@ jobs:
       - name: Build Android APK
         run: flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols
 
+      - name: Verify APK name and icon
+        run: |
+          apk=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          aapt2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
+          "$aapt2" dump badging "$apk" > badging.txt
+          grep -E "^(package|application-label|application-icon-640|application):" badging.txt
+          label=$(sed -n "s/^application-label:'\(.*\)'$/\1/p" badging.txt)
+          echo "::notice title=APK label::$label"
+          echo "::notice title=APK icons::$(grep -o "application-icon-[0-9]*:'[^']*'" badging.txt | tr '\n' ' ')"
+          test "$label" = "مُرشِد" || { echo "::error::APK label is '$label', expected مُرشِد"; exit 1; }
+          "$aapt2" dump resources "$apk" | grep -q "ic_launcher_foreground" || { echo "::error::adaptive icon foreground missing from APK"; exit 1; }
+          echo "::notice title=APK icon::adaptive ic_launcher with ic_launcher_foreground found"
+
       - name: Assemble site
         run: |
           mkdir -p _site
@@ -59,15 +72,18 @@ jobs:
           cp -r build/web _site/app
           cp -r data _site/data
           cp -r admin/dist _site/admin
-          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk _site/tawjihi-exams.apk
-          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk _site/tawjihi-exams-armv7.apk
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk _site/murshid.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk _site/murshid-armv7.apk
+          # الأسماء القديمة تبقى كي لا تتعطل الروابط التي شاركها الطلاب
+          cp _site/murshid.apk _site/tawjihi-exams.apk
+          cp _site/murshid-armv7.apk _site/tawjihi-exams-armv7.apk
           ls -la _site/*.apk
-          size=$(awk "BEGIN {printf \"%.1f\", $(stat -c%s _site/tawjihi-exams.apk)/1048576}")
+          size=$(awk "BEGIN {printf \"%.1f\", $(stat -c%s _site/murshid.apk)/1048576}")
           sed -i "s/__APK_SIZE__/$size/; s/__BUILD_DATE__/$(date -u +%Y-%m-%d)/" _site/index.html
 
       - uses: actions/upload-artifact@v4
         with:
-          name: tawjihi-exams-apk
+          name: murshid-apk
           path: build/app/outputs/flutter-apk/*-release.apk
 
       - uses: actions/upload-pages-artifact@v3
