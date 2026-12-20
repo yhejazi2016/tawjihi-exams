@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>لوحة رفع النماذج</title>
+  <title>لوحة النماذج</title>
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
   <header>
-    <h1>لوحة رفع النماذج</h1>
+    <h1>لوحة النماذج</h1>
     <nav>
+      <button data-step="stats" class="tab">الإحصائيات</button>
       <button data-step="upload" class="tab active">١. الرفع</button>
       <button data-step="review" class="tab">٢. المراجعة</button>
       <button data-step="settings" class="tab">الإعدادات</button>
@@ -19,6 +20,9 @@
 
   <main>
     <div id="toast" hidden></div>
+
+    <!-- Stats -->
+    <section id="step-stats" hidden></section>
 
     <!-- Settings -->
     <section id="step-settings" hidden>
