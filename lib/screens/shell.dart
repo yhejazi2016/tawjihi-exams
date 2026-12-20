@@ -24,7 +24,7 @@ class _ShellState extends State<Shell> {
 
   @override
   Widget build(BuildContext context) {
-    const titles = ['نماذج التوجيهي', 'المعلم الذكي', 'المفضلة', 'سجل محاولاتي'];
+    const titles = ['مُرشِد', 'المعلم الذكي', 'المفضلة', 'سجل محاولاتي'];
     return Scaffold(
       appBar: AppBar(title: Text(titles[_tab])),
       body: ListenableBuilder(
