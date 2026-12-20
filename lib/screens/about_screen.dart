@@ -1,0 +1,79 @@
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+/// Developer contact details, shown in «عن التطبيق».
+const developerName = 'Yamen Hejazi';
+const developerEmail = 'yhejazi2013@gmail.com';
+const developerWhatsApp = '+972599306797';
+
+class AboutScreen extends StatelessWidget {
+  const AboutScreen({super.key});
+
+  Future<void> _open(BuildContext context, Uri uri, String copyText) async {
+    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication)
+        .catchError((_) => false);
+    if (ok || !context.mounted) return;
+    await Clipboard.setData(ClipboardData(text: copyText));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('نُسخ: $copyText')));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: const Text('عن التطبيق')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          const SizedBox(height: 8),
+          Center(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(22),
+              child: Image.asset('assets/logo.png', width: 96, height: 96,
+                  errorBuilder: (_, _, _) => const Icon(Icons.school, size: 96)),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Center(child: Text('مُرشِد', style: theme.textTheme.headlineSmall)),
+          Center(
+            child: Text('نماذج امتحانات التوجيهي الفلسطيني السابقة',
+                style: theme.textTheme.bodyMedium),
+          ),
+          const SizedBox(height: 24),
+          Text('مطوّر التطبيق', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Card(
+            child: Column(children: [
+              const ListTile(
+                leading: Icon(Icons.person_outline),
+                title: Text(developerName, textDirection: TextDirection.ltr),
+                subtitle: Text('Developer', textDirection: TextDirection.ltr),
+              ),
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.email_outlined),
+                title: const Text(developerEmail, textDirection: TextDirection.ltr),
+                subtitle: const Text('البريد الإلكتروني'),
+                onTap: () => _open(context,
+                    Uri(scheme: 'mailto', path: developerEmail), developerEmail),
+              ),
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.chat_outlined),
+                title: const Text(developerWhatsApp, textDirection: TextDirection.ltr),
+                subtitle: const Text('واتساب'),
+                onTap: () => _open(
+                    context,
+                    Uri.parse('https://wa.me/${developerWhatsApp.substring(1)}'),
+                    developerWhatsApp),
+              ),
+            ]),
+          ),
+        ],
+      ),
+    );
+  }
+}
