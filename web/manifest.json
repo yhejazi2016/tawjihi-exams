@@ -1,6 +1,6 @@
 {
-  "name": "نماذج التوجيهي",
-  "short_name": "نماذج التوجيهي",
+  "name": "مُرشِد: نماذج التوجيهي",
+  "short_name": "مُرشِد",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#FFFFFF",
