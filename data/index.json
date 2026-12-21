@@ -1205,8 +1205,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 30
         },
         {
           "id": "history-2024-s2",
@@ -1214,8 +1214,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 8
+          "duration": 150,
+          "count": 28
         },
         {
           "id": "history-2024-s3",
@@ -1223,8 +1223,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 120,
+          "count": 30
         },
         {
           "id": "history-2022-s1",
