@@ -5,8 +5,8 @@
   "year": 2024,
   "session": "الدورة الأولى",
   "type": "final",
-  "duration": 15,
-  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع العلمي والورقة الأولى للأدبي، اللغة الإنجليزية، الدورة الأولى 2024 - فقرات الاختيار (Circle / Choose). حُذفت فقرة (might / might well) لأن الخيارين محتملان. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "duration": 165,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع العلمي والورقة الأولى للأدبي، اللغة الإنجليزية، الدورة الأولى 2024 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). حُذفت فقرة (Both Sarah's and Jane's products are now sold internationally) وفقرة (might / might well) لأن الخيارين محتملان. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
   "questions": [
     {
       "id": 1,
@@ -161,6 +161,305 @@
       ],
       "answer": 0,
       "explanation": "Heavy traffic makes being late likely: will probably."
+    },
+    {
+      "id": 15,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (friendship):\n\nIt used to be thought friendship was something just happened' between people.\nHowever, many studies by social scientists have shown that becoming friends with another person is a complex process, but one that can be learnt. Making (and keeping) friends isn’t easy – it takes eﬀort. Here are the top five tips for turning someone you know into a lasting friend.\n1: Be interested:\nEveryone has acquaintances – people we know, but who aren’t (yet) friends. To take your relationship further than just discussing the weather, you need to show an interest in their lives. Ask them questions (but don’t get too personal at ﬁrst). Even more importantly, listen to their answers and remember the information for the next time you meet.\n2: Don't let one mistake get in the way:\nMaybe you made a joke that annoyed your new friend, or forgot to call when you promised to . It’s almost inevitable that something will go wrong at some point, but it’s how you react to the situation that may be more important than the initial error.\nAn honest apology and making the eﬀort not to let it happen again are usually all that’s needed.\n3: Be clear, but not too demanding:\nWhen making arrangements, there are two opposite ways of behaving that can harm a friendship. The ﬁrst is forcing the other person to make all the decisions by saying things like ‘I don’t mind, you choose’ or ‘Whatever you want’. The other is being too particular and inﬂexible about what you want to happen, or where, or when. Try to ﬁnd a middle way between the two extremes.\n4: Don't try too hard:\nIt’s understandable that you want to impress a new friend and make them aware of your good points, but don’t go too far. Research shows that most of us tend to like people who don’t boast about their achievements or take themselves too seriously.\n5: Keep secrets to yourself:\nIf someone tells you something ‘in conﬁdence’, it means just that – they are conﬁdent that you won’t tell anyone else. In other words, they trust you. If you then pass on this information to another person, that trust is broken. Even if your friend doesn’t ﬁnd out what you’ve done, this kind of behaviour can easily destroy a friendship over time.\n\nDecide which tip (1–5) is best for each friend:\n1. My friend complains because I always oblige her to decide our lessons time.\n2. I know lots of people but I don't know how to turn them into friends.\n3. My friends became very angry when I talked about the expensive decoration of my house.\n4. I informed my teacher what my friend Laila had told me.\n5. Your friend got upset because you didn't call him as you promised.",
+      "model_answer": "1. Tip 3\n2. Tip 1\n3. Tip 4\n4. Tip 5\n5. Tip 2"
+    },
+    {
+      "id": 16,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (friendship):\n\nIt used to be thought friendship was something just happened' between people.\nHowever, many studies by social scientists have shown that becoming friends with another person is a complex process, but one that can be learnt. Making (and keeping) friends isn’t easy – it takes eﬀort. Here are the top five tips for turning someone you know into a lasting friend.\n1: Be interested:\nEveryone has acquaintances – people we know, but who aren’t (yet) friends. To take your relationship further than just discussing the weather, you need to show an interest in their lives. Ask them questions (but don’t get too personal at ﬁrst). Even more importantly, listen to their answers and remember the information for the next time you meet.\n2: Don't let one mistake get in the way:\nMaybe you made a joke that annoyed your new friend, or forgot to call when you promised to . It’s almost inevitable that something will go wrong at some point, but it’s how you react to the situation that may be more important than the initial error.\nAn honest apology and making the eﬀort not to let it happen again are usually all that’s needed.\n3: Be clear, but not too demanding:\nWhen making arrangements, there are two opposite ways of behaving that can harm a friendship. The ﬁrst is forcing the other person to make all the decisions by saying things like ‘I don’t mind, you choose’ or ‘Whatever you want’. The other is being too particular and inﬂexible about what you want to happen, or where, or when. Try to ﬁnd a middle way between the two extremes.\n4: Don't try too hard:\nIt’s understandable that you want to impress a new friend and make them aware of your good points, but don’t go too far. Research shows that most of us tend to like people who don’t boast about their achievements or take themselves too seriously.\n5: Keep secrets to yourself:\nIf someone tells you something ‘in conﬁdence’, it means just that – they are conﬁdent that you won’t tell anyone else. In other words, they trust you. If you then pass on this information to another person, that trust is broken. Even if your friend doesn’t ﬁnd out what you’ve done, this kind of behaviour can easily destroy a friendship over time.\n\n1. What have social scientists discovered about making a lasting friendship?\n2. According to tip one, how should we turn an acquaintance into a lasting friend? (three)",
+      "model_answer": "1. Becoming friends is a complex process, but one that can be learnt; it takes effort.\n2. a. Show an interest in their lives.\n   b. Ask them questions (but not too personal at first).\n   c. Listen to their answers and remember the information for next time."
+    },
+    {
+      "id": 17,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (friendship):\n\nIt used to be thought friendship was something just happened' between people.\nHowever, many studies by social scientists have shown that becoming friends with another person is a complex process, but one that can be learnt. Making (and keeping) friends isn’t easy – it takes eﬀort. Here are the top five tips for turning someone you know into a lasting friend.\n1: Be interested:\nEveryone has acquaintances – people we know, but who aren’t (yet) friends. To take your relationship further than just discussing the weather, you need to show an interest in their lives. Ask them questions (but don’t get too personal at ﬁrst). Even more importantly, listen to their answers and remember the information for the next time you meet.\n2: Don't let one mistake get in the way:\nMaybe you made a joke that annoyed your new friend, or forgot to call when you promised to . It’s almost inevitable that something will go wrong at some point, but it’s how you react to the situation that may be more important than the initial error.\nAn honest apology and making the eﬀort not to let it happen again are usually all that’s needed.\n3: Be clear, but not too demanding:\nWhen making arrangements, there are two opposite ways of behaving that can harm a friendship. The ﬁrst is forcing the other person to make all the decisions by saying things like ‘I don’t mind, you choose’ or ‘Whatever you want’. The other is being too particular and inﬂexible about what you want to happen, or where, or when. Try to ﬁnd a middle way between the two extremes.\n4: Don't try too hard:\nIt’s understandable that you want to impress a new friend and make them aware of your good points, but don’t go too far. Research shows that most of us tend to like people who don’t boast about their achievements or take themselves too seriously.\n5: Keep secrets to yourself:\nIf someone tells you something ‘in conﬁdence’, it means just that – they are conﬁdent that you won’t tell anyone else. In other words, they trust you. If you then pass on this information to another person, that trust is broken. Even if your friend doesn’t ﬁnd out what you’ve done, this kind of behaviour can easily destroy a friendship over time.\n\n3. What are the two opposite ways of behaving that can damage a friendship?\n4. Why is it advised not to show off about achievements when trying to impress a new friend? (two)\n5. When can a friend reveal a secret told to him in confidence?",
+      "model_answer": "3. a. Forcing the other person to make all the decisions ('I don't mind, you choose').\n   b. Being too particular and inflexible about what, where or when.\n4. a. Most of us like people who don't boast about their achievements.\n   b. ...and who don't take themselves too seriously.\n5. Never: a secret told in confidence must not be passed on, or the trust is broken."
+    },
+    {
+      "id": 18,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (friendship):\n\nIt used to be thought friendship was something just happened' between people.\nHowever, many studies by social scientists have shown that becoming friends with another person is a complex process, but one that can be learnt. Making (and keeping) friends isn’t easy – it takes eﬀort. Here are the top five tips for turning someone you know into a lasting friend.\n1: Be interested:\nEveryone has acquaintances – people we know, but who aren’t (yet) friends. To take your relationship further than just discussing the weather, you need to show an interest in their lives. Ask them questions (but don’t get too personal at ﬁrst). Even more importantly, listen to their answers and remember the information for the next time you meet.\n2: Don't let one mistake get in the way:\nMaybe you made a joke that annoyed your new friend, or forgot to call when you promised to . It’s almost inevitable that something will go wrong at some point, but it’s how you react to the situation that may be more important than the initial error.\nAn honest apology and making the eﬀort not to let it happen again are usually all that’s needed.\n3: Be clear, but not too demanding:\nWhen making arrangements, there are two opposite ways of behaving that can harm a friendship. The ﬁrst is forcing the other person to make all the decisions by saying things like ‘I don’t mind, you choose’ or ‘Whatever you want’. The other is being too particular and inﬂexible about what you want to happen, or where, or when. Try to ﬁnd a middle way between the two extremes.\n4: Don't try too hard:\nIt’s understandable that you want to impress a new friend and make them aware of your good points, but don’t go too far. Research shows that most of us tend to like people who don’t boast about their achievements or take themselves too seriously.\n5: Keep secrets to yourself:\nIf someone tells you something ‘in conﬁdence’, it means just that – they are conﬁdent that you won’t tell anyone else. In other words, they trust you. If you then pass on this information to another person, that trust is broken. Even if your friend doesn’t ﬁnd out what you’ve done, this kind of behaviour can easily destroy a friendship over time.\n\nComplete the table with suitable tips:\n1. I made a tough remark and my friend misunderstood it. He felt insulted and hurt. (two tips)\n2. My friend likes outdoor activities while I prefer quiet evenings at home, so it is hard to spend time together.",
+      "model_answer": "1. Tip 2 (Don't let one mistake get in the way): a. make an honest apology  b. make the effort not to let it happen again.\n2. Tip 3 (Be clear, but not too demanding): find a middle way between the two extremes."
+    },
+    {
+      "id": 19,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (friendship):\n\nIt used to be thought friendship was something just happened' between people.\nHowever, many studies by social scientists have shown that becoming friends with another person is a complex process, but one that can be learnt. Making (and keeping) friends isn’t easy – it takes eﬀort. Here are the top five tips for turning someone you know into a lasting friend.\n1: Be interested:\nEveryone has acquaintances – people we know, but who aren’t (yet) friends. To take your relationship further than just discussing the weather, you need to show an interest in their lives. Ask them questions (but don’t get too personal at ﬁrst). Even more importantly, listen to their answers and remember the information for the next time you meet.\n2: Don't let one mistake get in the way:\nMaybe you made a joke that annoyed your new friend, or forgot to call when you promised to . It’s almost inevitable that something will go wrong at some point, but it’s how you react to the situation that may be more important than the initial error.\nAn honest apology and making the eﬀort not to let it happen again are usually all that’s needed.\n3: Be clear, but not too demanding:\nWhen making arrangements, there are two opposite ways of behaving that can harm a friendship. The ﬁrst is forcing the other person to make all the decisions by saying things like ‘I don’t mind, you choose’ or ‘Whatever you want’. The other is being too particular and inﬂexible about what you want to happen, or where, or when. Try to ﬁnd a middle way between the two extremes.\n4: Don't try too hard:\nIt’s understandable that you want to impress a new friend and make them aware of your good points, but don’t go too far. Research shows that most of us tend to like people who don’t boast about their achievements or take themselves too seriously.\n5: Keep secrets to yourself:\nIf someone tells you something ‘in conﬁdence’, it means just that – they are conﬁdent that you won’t tell anyone else. In other words, they trust you. If you then pass on this information to another person, that trust is broken. Even if your friend doesn’t ﬁnd out what you’ve done, this kind of behaviour can easily destroy a friendship over time.\n\nWhat do these refer to?\n1. it ('Making (and keeping) friends isn't easy – it takes effort')\n2. The first (tip 3)\n3. this kind of behaviour (tip 5)",
+      "model_answer": "1. making and keeping friends\n2. forcing the other person to make all the decisions\n3. passing on a secret to another person"
+    },
+    {
+      "id": 20,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (students starting their own businesses):\n\nIn recent years, there has been a noticeable trend among university students who are not only focused on their studies but also on developing their own small businesses. These ambitious undergraduates are finding innovative ways to start and manage companies while still pursuing their education. Let's take a closer look at a few enterprising students and their successful journey One inspiring example is Sarah, a business major who developed her own mobile app. She saw a need in the market for an efficient task management tool and decided to create an app that would help people stay organized. Sarah spent countless hours coding and testing her app, ensuring it was user-friendly and packed with useful features. With her technical skills and determination, she was able to successfully develop and launch her app on various app stores. Sarah said balancing work and studies was challenging, but she didn’t forget to pay attention in class. “I was learning important business concepts while I was using them in my own business,” she said.\nJane has always been creative, and she enjoys making things in her spare time. While in secondary school, she sold handmade embroidery to people in her neighborhood. When Jane visited Palestine, she fell in love with the handmade embroidery she saw there. It inspired her to start her own embroidery business. Instead of partying with friends or traveling, Jane spent most of her weekends for the next two years selling her high-quality embroidery at small shows and private sales. As a result, Jane's Collection is now produced and sold direct to the public around the world. As a competitive runner, Jack became very familiar with energy drinks. However, Jack found problems with most energy drinks. They either tasted bad, used chemicals that weren’t healthy, or made the user feel tired again when their sugary energy was used up. This encouraged Jack to use an old family recipe for fruit punch, he developed an energy drink with natural ingredients, and found a partner to produce it. His energy drink, called \"Refreshing\", which he sold directly to his fellow students. As his business grows, Jack says he’s learning on the job. “People would think it would be difficult to balance class and a business,” he said, “but I’m learning more now than I ever have in the classroom.”\n\nWhich person (Sarah, Jane or Jack):\n1. learnt more by practice?\n2. started business earlier than others?\n3. worked hard for long hours to test the product?\n4. got the idea for the product while visiting another country?\n5. developed a product as an athlete?\n6. benefited greatly from lessons to run a business?",
+      "model_answer": "1. Jack\n2. Jane (in secondary school)\n3. Sarah\n4. Jane\n5. Jack\n6. Sarah"
+    },
+    {
+      "id": 21,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (students starting their own businesses):\n\nIn recent years, there has been a noticeable trend among university students who are not only focused on their studies but also on developing their own small businesses. These ambitious undergraduates are finding innovative ways to start and manage companies while still pursuing their education. Let's take a closer look at a few enterprising students and their successful journey One inspiring example is Sarah, a business major who developed her own mobile app. She saw a need in the market for an efficient task management tool and decided to create an app that would help people stay organized. Sarah spent countless hours coding and testing her app, ensuring it was user-friendly and packed with useful features. With her technical skills and determination, she was able to successfully develop and launch her app on various app stores. Sarah said balancing work and studies was challenging, but she didn’t forget to pay attention in class. “I was learning important business concepts while I was using them in my own business,” she said.\nJane has always been creative, and she enjoys making things in her spare time. While in secondary school, she sold handmade embroidery to people in her neighborhood. When Jane visited Palestine, she fell in love with the handmade embroidery she saw there. It inspired her to start her own embroidery business. Instead of partying with friends or traveling, Jane spent most of her weekends for the next two years selling her high-quality embroidery at small shows and private sales. As a result, Jane's Collection is now produced and sold direct to the public around the world. As a competitive runner, Jack became very familiar with energy drinks. However, Jack found problems with most energy drinks. They either tasted bad, used chemicals that weren’t healthy, or made the user feel tired again when their sugary energy was used up. This encouraged Jack to use an old family recipe for fruit punch, he developed an energy drink with natural ingredients, and found a partner to produce it. His energy drink, called \"Refreshing\", which he sold directly to his fellow students. As his business grows, Jack says he’s learning on the job. “People would think it would be difficult to balance class and a business,” he said, “but I’m learning more now than I ever have in the classroom.”\n\nComplete the table (product / way of marketing) for Sarah, Jane and Jack.",
+      "model_answer": "Sarah: a task-management mobile app / launched on various app stores.\nJane: handmade embroidery (Jane's Collection) / at small shows and private sales; now sold direct to the public around the world.\nJack: a natural energy drink ('Refreshing') / sold directly to his fellow students."
+    },
+    {
+      "id": 22,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (students starting their own businesses):\n\nIn recent years, there has been a noticeable trend among university students who are not only focused on their studies but also on developing their own small businesses. These ambitious undergraduates are finding innovative ways to start and manage companies while still pursuing their education. Let's take a closer look at a few enterprising students and their successful journey One inspiring example is Sarah, a business major who developed her own mobile app. She saw a need in the market for an efficient task management tool and decided to create an app that would help people stay organized. Sarah spent countless hours coding and testing her app, ensuring it was user-friendly and packed with useful features. With her technical skills and determination, she was able to successfully develop and launch her app on various app stores. Sarah said balancing work and studies was challenging, but she didn’t forget to pay attention in class. “I was learning important business concepts while I was using them in my own business,” she said.\nJane has always been creative, and she enjoys making things in her spare time. While in secondary school, she sold handmade embroidery to people in her neighborhood. When Jane visited Palestine, she fell in love with the handmade embroidery she saw there. It inspired her to start her own embroidery business. Instead of partying with friends or traveling, Jane spent most of her weekends for the next two years selling her high-quality embroidery at small shows and private sales. As a result, Jane's Collection is now produced and sold direct to the public around the world. As a competitive runner, Jack became very familiar with energy drinks. However, Jack found problems with most energy drinks. They either tasted bad, used chemicals that weren’t healthy, or made the user feel tired again when their sugary energy was used up. This encouraged Jack to use an old family recipe for fruit punch, he developed an energy drink with natural ingredients, and found a partner to produce it. His energy drink, called \"Refreshing\", which he sold directly to his fellow students. As his business grows, Jack says he’s learning on the job. “People would think it would be difficult to balance class and a business,” he said, “but I’m learning more now than I ever have in the classroom.”\n\nComplete:\n1. University students nowadays demonstrate their ambitions by ______.\n2. Jane was inspired to start her own business after ______ and ______.\n3. Sarah made great efforts on her application by ______.\n4. Sarah made sure that her product was ______.",
+      "model_answer": "1. developing their own small businesses while still studying\n2. visiting Palestine / falling in love with the handmade embroidery she saw there\n3. spending countless hours coding and testing it\n4. user-friendly and packed with useful features"
+    },
+    {
+      "id": 23,
+      "unit": "Reading",
+      "text": "Read the text (students starting their own businesses):\n\nIn recent years, there has been a noticeable trend among university students who are not only focused on their studies but also on developing their own small businesses. These ambitious undergraduates are finding innovative ways to start and manage companies while still pursuing their education. Let's take a closer look at a few enterprising students and their successful journey One inspiring example is Sarah, a business major who developed her own mobile app. She saw a need in the market for an efficient task management tool and decided to create an app that would help people stay organized. Sarah spent countless hours coding and testing her app, ensuring it was user-friendly and packed with useful features. With her technical skills and determination, she was able to successfully develop and launch her app on various app stores. Sarah said balancing work and studies was challenging, but she didn’t forget to pay attention in class. “I was learning important business concepts while I was using them in my own business,” she said.\nJane has always been creative, and she enjoys making things in her spare time. While in secondary school, she sold handmade embroidery to people in her neighborhood. When Jane visited Palestine, she fell in love with the handmade embroidery she saw there. It inspired her to start her own embroidery business. Instead of partying with friends or traveling, Jane spent most of her weekends for the next two years selling her high-quality embroidery at small shows and private sales. As a result, Jane's Collection is now produced and sold direct to the public around the world. As a competitive runner, Jack became very familiar with energy drinks. However, Jack found problems with most energy drinks. They either tasted bad, used chemicals that weren’t healthy, or made the user feel tired again when their sugary energy was used up. This encouraged Jack to use an old family recipe for fruit punch, he developed an energy drink with natural ingredients, and found a partner to produce it. His energy drink, called \"Refreshing\", which he sold directly to his fellow students. As his business grows, Jack says he’s learning on the job. “People would think it would be difficult to balance class and a business,” he said, “but I’m learning more now than I ever have in the classroom.”\n\nTrue or False: The energy drink 'Refreshing' contains artificial chemicals that are healthy.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'he developed an energy drink with natural ingredients.'"
+    },
+    {
+      "id": 24,
+      "unit": "Reading",
+      "text": "Read the text (students starting their own businesses):\n\nIn recent years, there has been a noticeable trend among university students who are not only focused on their studies but also on developing their own small businesses. These ambitious undergraduates are finding innovative ways to start and manage companies while still pursuing their education. Let's take a closer look at a few enterprising students and their successful journey One inspiring example is Sarah, a business major who developed her own mobile app. She saw a need in the market for an efficient task management tool and decided to create an app that would help people stay organized. Sarah spent countless hours coding and testing her app, ensuring it was user-friendly and packed with useful features. With her technical skills and determination, she was able to successfully develop and launch her app on various app stores. Sarah said balancing work and studies was challenging, but she didn’t forget to pay attention in class. “I was learning important business concepts while I was using them in my own business,” she said.\nJane has always been creative, and she enjoys making things in her spare time. While in secondary school, she sold handmade embroidery to people in her neighborhood. When Jane visited Palestine, she fell in love with the handmade embroidery she saw there. It inspired her to start her own embroidery business. Instead of partying with friends or traveling, Jane spent most of her weekends for the next two years selling her high-quality embroidery at small shows and private sales. As a result, Jane's Collection is now produced and sold direct to the public around the world. As a competitive runner, Jack became very familiar with energy drinks. However, Jack found problems with most energy drinks. They either tasted bad, used chemicals that weren’t healthy, or made the user feel tired again when their sugary energy was used up. This encouraged Jack to use an old family recipe for fruit punch, he developed an energy drink with natural ingredients, and found a partner to produce it. His energy drink, called \"Refreshing\", which he sold directly to his fellow students. As his business grows, Jack says he’s learning on the job. “People would think it would be difficult to balance class and a business,” he said, “but I’m learning more now than I ever have in the classroom.”\n\nTrue or False: Jane spent most of her weekends partying with friends rather than selling her embroidery.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'Instead of partying with friends or traveling, Jane spent most of her weekends... selling.'"
+    },
+    {
+      "id": 25,
+      "unit": "Reading",
+      "text": "Read the text (students starting their own businesses):\n\nIn recent years, there has been a noticeable trend among university students who are not only focused on their studies but also on developing their own small businesses. These ambitious undergraduates are finding innovative ways to start and manage companies while still pursuing their education. Let's take a closer look at a few enterprising students and their successful journey One inspiring example is Sarah, a business major who developed her own mobile app. She saw a need in the market for an efficient task management tool and decided to create an app that would help people stay organized. Sarah spent countless hours coding and testing her app, ensuring it was user-friendly and packed with useful features. With her technical skills and determination, she was able to successfully develop and launch her app on various app stores. Sarah said balancing work and studies was challenging, but she didn’t forget to pay attention in class. “I was learning important business concepts while I was using them in my own business,” she said.\nJane has always been creative, and she enjoys making things in her spare time. While in secondary school, she sold handmade embroidery to people in her neighborhood. When Jane visited Palestine, she fell in love with the handmade embroidery she saw there. It inspired her to start her own embroidery business. Instead of partying with friends or traveling, Jane spent most of her weekends for the next two years selling her high-quality embroidery at small shows and private sales. As a result, Jane's Collection is now produced and sold direct to the public around the world. As a competitive runner, Jack became very familiar with energy drinks. However, Jack found problems with most energy drinks. They either tasted bad, used chemicals that weren’t healthy, or made the user feel tired again when their sugary energy was used up. This encouraged Jack to use an old family recipe for fruit punch, he developed an energy drink with natural ingredients, and found a partner to produce it. His energy drink, called \"Refreshing\", which he sold directly to his fellow students. As his business grows, Jack says he’s learning on the job. “People would think it would be difficult to balance class and a business,” he said, “but I’m learning more now than I ever have in the classroom.”\n\nTrue or False: Sarah found it easy to balance her studies and her business.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'balancing work and studies was challenging.'"
+    },
+    {
+      "id": 26,
+      "unit": "Vocabulary",
+      "text": "Choose the word that replaces the underlined part: (The sad stories) of war leave behind deep scars that can take generations to heal.",
+      "options": [
+        "priority",
+        "citizens",
+        "genuine",
+        "tragedies",
+        "attempts"
+      ],
+      "answer": 3,
+      "explanation": "Answer: tragedies."
+    },
+    {
+      "id": 27,
+      "unit": "Vocabulary",
+      "text": "Choose the word that replaces the underlined part: They were frustrated in their (tries) to get an explanation.",
+      "options": [
+        "priority",
+        "citizens",
+        "genuine",
+        "tragedies",
+        "attempts"
+      ],
+      "answer": 4,
+      "explanation": "Answer: attempts."
+    },
+    {
+      "id": 28,
+      "unit": "Vocabulary",
+      "text": "Choose the word that replaces the underlined part: (The most important thing) right now is to get food, shelter and medical supplies to the people.",
+      "options": [
+        "priority",
+        "citizens",
+        "genuine",
+        "tragedies",
+        "attempts"
+      ],
+      "answer": 0,
+      "explanation": "Answer: priority."
+    },
+    {
+      "id": 29,
+      "unit": "Vocabulary",
+      "text": "Choose the word that replaces the underlined part: The government worked towards providing its (people) with better healthcare and education services.",
+      "options": [
+        "priority",
+        "citizens",
+        "genuine",
+        "tragedies",
+        "attempts"
+      ],
+      "answer": 1,
+      "explanation": "Answer: citizens."
+    },
+    {
+      "id": 30,
+      "unit": "Vocabulary",
+      "text": "Choose the word that replaces the underlined part: On further examination it was found that the signature was not (real).",
+      "options": [
+        "priority",
+        "citizens",
+        "genuine",
+        "tragedies",
+        "attempts"
+      ],
+      "answer": 2,
+      "explanation": "Answer: genuine."
+    },
+    {
+      "id": 31,
+      "unit": "Vocabulary",
+      "text": "In the decision-making process, the potential benefits of the proposal ______ the associated risks.",
+      "options": [
+        "currently",
+        "astonished",
+        "outweighed",
+        "bald",
+        "foundation course"
+      ],
+      "answer": 2,
+      "explanation": "Answer: outweighed."
+    },
+    {
+      "id": 32,
+      "unit": "Vocabulary",
+      "text": "The project is ______ in its final stages, and we expect to launch it next week.",
+      "options": [
+        "currently",
+        "astonished",
+        "outweighed",
+        "bald",
+        "foundation course"
+      ],
+      "answer": 0,
+      "explanation": "Answer: currently."
+    },
+    {
+      "id": 33,
+      "unit": "Vocabulary",
+      "text": "The University offers a ______ to help students develop essential skills before more advanced subjects.",
+      "options": [
+        "currently",
+        "astonished",
+        "outweighed",
+        "bald",
+        "foundation course"
+      ],
+      "answer": 4,
+      "explanation": "Answer: foundation course."
+    },
+    {
+      "id": 34,
+      "unit": "Vocabulary",
+      "text": "The audience were ______ by the magician's amazing performance.",
+      "options": [
+        "currently",
+        "astonished",
+        "outweighed",
+        "bald",
+        "foundation course"
+      ],
+      "answer": 1,
+      "explanation": "Answer: astonished."
+    },
+    {
+      "id": 35,
+      "unit": "Vocabulary",
+      "text": "When he got ______, he wore a cap to hide his head.",
+      "options": [
+        "currently",
+        "astonished",
+        "outweighed",
+        "bald",
+        "foundation course"
+      ],
+      "answer": 3,
+      "explanation": "Answer: bald."
+    },
+    {
+      "id": 36,
+      "type": "written",
+      "unit": "Vocabulary",
+      "text": "Rewrite using the phrasal verbs (rule out, turned out, broke down, put up, cut back):\n1. They let me stay in the spare room for a few days.\n2. To save costs, the company had to reduce spending on non-essential expenses.\n3. Our dishwasher stopped working just a month after the guarantee had expired.\n4. ...but I wouldn't say it's impossible to include the young player.\n5. I got talking to her and I discovered that we'd been to the same school.",
+      "model_answer": "1. They put me up in the spare room for a few days.\n2. ...the company had to cut back on non-essential expenses.\n3. Our dishwasher broke down just a month after...\n4. ...but I wouldn't rule out the young player.\n5. I got talking to her and it turned out that we'd been to the same school."
+    },
+    {
+      "id": 37,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense:\n1. Why ______ you ______ my coat? – Oh, I'm sorry. It ______ like mine. (wear / look)\n2. Unfortunately, just as I ______ the house, the phone ______. (leave / ring)\n3. All the footballers are so wet; they ______ in the rain since the match started. (play)\n4. Mr. Ali says he is 85 years old, but I ______ him. (not believe)\n5. When I opened the fridge, I ______ that someone ______ the last piece of cake. (discover / eat)",
+      "model_answer": "1. are ... wearing / looks\n2. was leaving / rang\n3. have been playing\n4. don't believe\n5. discovered / had eaten"
+    },
+    {
+      "id": 38,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the infinitive or -ing form:\n1. I get so frustrated that sometimes I feel like ______ things. (smash)\n2. Did you remember ______ the tickets? Yes, I remember ______ them in my pocket before we left. (bring / put)\n3. On cold mornings, the car always refuses ______. (start)",
+      "model_answer": "1. smashing\n2. to bring / putting\n3. to start"
+    },
+    {
+      "id": 39,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using reduced relative clauses:\n1. Who is that woman who sat next to your sister?\n2. Be sure to follow the instructions that are given at the top of the page.",
+      "model_answer": "1. Who is that woman sitting next to your sister?\n2. Be sure to follow the instructions given at the top of the page."
+    },
+    {
+      "id": 40,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Report:\n1. \"Why didn't you clean your room?\" My mother asked me ...\n2. \"Can your students communicate with foreigners?\" The supervisor asked the teacher ...\n3. \"How much of your time do you spend on reading the story?\" I asked him ...",
+      "model_answer": "1. My mother asked me why I hadn't cleaned my room.\n2. The supervisor asked the teacher if (whether) his/her students could communicate with foreigners.\n3. I asked him how much of his time he spent on reading the story."
+    },
+    {
+      "id": 41,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite keeping the same meaning:\n1. \"Don't touch the wires with wet hands.\" The electrician warned me ...\n2. She got married at the age of 16. She regrets ...",
+      "model_answer": "1. The electrician warned me not to touch (against touching) the wires with wet hands.\n2. She regrets getting (having got) married at the age of 16."
+    },
+    {
+      "id": 42,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with going to, present continuous or will:\n1. We ______ the new Superman film tonight. We have tickets for 19:30. (watch)\n2. We are so excited about our trip to Istanbul next month. We ______ the Blue Mosque, Aya Sophia and Topkapi Palace. (visit)\n3. \"Dad, can I go out now? I promise I ______ my homework tonight.\" (do)",
+      "model_answer": "1. are watching\n2. are going to visit\n3. will do"
+    },
+    {
+      "id": 43,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Add question tags:\n1. You haven't sent those letters I gave you, ...?\n2. The baby boy cut his finger with a knife, ...?\n3. He'd never met her before, ...?\n4. My sister and I wake up late every Friday, ...?",
+      "model_answer": "1. have you?\n2. didn't he?\n3. had he?\n4. don't we?"
+    },
+    {
+      "id": 44,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Correct the mistake in each sentence:\n1. You can borrow my umbrella. I'm not needing it right now.\n2. We should skip the meeting, important information was discussed.\n3. It's colder than I expected. I wish we bring our coats.\n4. You'd better have your tooth examine before it starts hurting.\n5. I had my hair cutting in a completely different style.",
+      "model_answer": "1. I'm not needing → I don't need\n2. should skip → shouldn't have skipped\n3. bring → had brought\n4. examine → examined\n5. cutting → cut"
+    },
+    {
+      "id": 45,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Write ONE of the following:\n1. You are Huda, owner of a casual teenagers' shop. You read an advertisement about cotton shirts supplied by Evergreen company. Write an enquiry letter to Mr. Khaled, the Export Marketing Manager, requesting information about delivery periods, methods of payment, guarantee, colours and sizes, price lists and a catalogue.\n2. Write a short story about a strange coincidence or a strange misunderstanding.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing.\nEnquiry letter: Dear Mr. Khaled; where you saw the advert; your shop; polite questions on each point; request the catalogue and price list; Yours sincerely, Huda.\nStory: a title; setting and characters; the events in past tenses leading to the coincidence/misunderstanding; how it was discovered; an ending or lesson."
     }
   ]
 }

@@ -5,8 +5,8 @@
   "year": 2024,
   "session": "الدورة الأولى",
   "type": "final",
-  "duration": 15,
-  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع الأدبي (الورقة الثانية)، اللغة الإنجليزية، الدورة الأولى 2024 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "duration": 135,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع الأدبي (الورقة الثانية)، اللغة الإنجليزية، الدورة الأولى 2024 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). في الأدب يختار الطالب قصة واحدة. حُذف سؤالا (سبب رفض لير العودة مع غلوستر) و(Cornwall told Gloucester the truth) لعدم التأكد. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
   "questions": [
     {
       "id": 1,
@@ -231,6 +231,201 @@
       ],
       "answer": 1,
       "explanation": "Both are taken prisoner."
+    },
+    {
+      "id": 19,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (New Year customs):\n\nThere are many different customs connected with the New Year, varying from country to country, or from culture to culture.\nFor Chinese people all over the world, New Year is the most important event in the calendar. It begins on the darkest day of the month and continues till the full moon fifteen days later. There are many traditions, most of them involving the colour red. During the celebrations, people wear red clothes and children are given red envelopes containing ‘lucky money’. Red is the symbol of fire, which is believed to drive away bad luck. This also explains the popularity of fireworks, which are supposed to frighten away bad spirits with their combination of noise, fire and brightness. People often travel long distances to be with their families. Food also plays an important part, especially the big family meal on the evening before the New Year begins (New Year’s Eve).\nLike other Muslim countries, Egypt uses the Islamic calendar and the New Year marks the migration (Hijra) of Prophet Mohammad (  ) from Mecca to Medina. The New Hejra Year can’t begin until the appearance of the new moon of Muharram is officially announced, although modern technology now makes it possible to find this out well in advance.\nNew Year is widely celebrated with visits to family and friends. In many different parts of the country, special religious chanting troupes organize performances in praise of Prophet Mohammad and in commemoration of his Hejra. For many, though, this period is a time for prayer and quiet thought, concentrating on what you have done wrong in the past year and how you need to change in the next.\nWhatever culture you look at, there seems to be one idea that underlies many of the New Year customs: the idea of a new beginning, of leaving one period behind and looking forward to the coming one.\n\nComplete the table about the New Hijra Year in Egypt: It marks... / It begins... / It is celebrated (two ways)... / It signifies...",
+      "model_answer": "It marks: the migration (Hijra) of Prophet Mohammad (peace be upon him) from Mecca to Medina.\nIt begins: when the appearance of the new moon of Muharram is officially announced.\nIt is celebrated: a. with visits to family and friends  b. with religious chanting troupes performing in praise of the Prophet.\nIt signifies: a time for prayer and quiet thought about the past year and how to change; a new beginning."
+    },
+    {
+      "id": 20,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (New Year customs):\n\nThere are many different customs connected with the New Year, varying from country to country, or from culture to culture.\nFor Chinese people all over the world, New Year is the most important event in the calendar. It begins on the darkest day of the month and continues till the full moon fifteen days later. There are many traditions, most of them involving the colour red. During the celebrations, people wear red clothes and children are given red envelopes containing ‘lucky money’. Red is the symbol of fire, which is believed to drive away bad luck. This also explains the popularity of fireworks, which are supposed to frighten away bad spirits with their combination of noise, fire and brightness. People often travel long distances to be with their families. Food also plays an important part, especially the big family meal on the evening before the New Year begins (New Year’s Eve).\nLike other Muslim countries, Egypt uses the Islamic calendar and the New Year marks the migration (Hijra) of Prophet Mohammad (  ) from Mecca to Medina. The New Hejra Year can’t begin until the appearance of the new moon of Muharram is officially announced, although modern technology now makes it possible to find this out well in advance.\nNew Year is widely celebrated with visits to family and friends. In many different parts of the country, special religious chanting troupes organize performances in praise of Prophet Mohammad and in commemoration of his Hejra. For many, though, this period is a time for prayer and quiet thought, concentrating on what you have done wrong in the past year and how you need to change in the next.\nWhatever culture you look at, there seems to be one idea that underlies many of the New Year customs: the idea of a new beginning, of leaving one period behind and looking forward to the coming one.\n\nWhat do these refer to?\n1. them ('There are many traditions, most of them involving the colour red')\n2. this period ('For many, though, this period is a time for prayer')",
+      "model_answer": "1. traditions (Chinese New Year traditions)\n2. the New Hijra Year"
+    },
+    {
+      "id": 21,
+      "unit": "Reading",
+      "text": "Read the text (the history of money):\n\nMoney has played a crucial role in human civilization, allowing us to trade goods and services and establish a system of value. From the early days of bartering to the modern digital age, the concept of money has evolved significantly.\nIn ancient times, people used bartering as a means of exchange. They would offer goods or services in exchange for other items they needed. However, this system had its limitations. For example, someone who had cows couldn't easily trade them for a bag of rice if the person with the rice didn't need cows. There was no common unit of value that both parties could agree upon.\nRecognizing the need for a more standardized system, various societies began using objects with an accepted value as a base for trade. One such example is the use of cowrie shells. These shells were small and easily transportable, making them suitable for trade. They represented equal value and were widely recognized as a form of money.\nOne of the earliest known civilizations to introduce coins as a form of money were the Lydians in Turkey. Around the 7th century BCE, the first coins were made of precious metals like gold and silver. These objects were valued for their rareness, ability to last, and ability to be divided, making them ideal for use as currency The introduction of coins revolutionized trade by providing a standardized unit of value that was widely accepted and portable.\nIn addition to coins, paper money also emerged as a form of currency in China during the Tang Dynasty (618-907 CE). The Chinese government issued paper notes as a way to reduce the need for carrying large quantities of heavy coins. This change revolutionized the way money was used and paved the way for the development of modern paper currency.\nAs technology progressed further, other forms of money emerged, such as cheques, plastic credits, debit cards, and even contactless bracelets. These innovations made it easier for people to pass money from one person to another without physically exchanging cash.\nToday, the internet has facilitated the rise of digital currencies, transforming the way we think about money. People can now make transactions online using various digital payment methods, allowing money to pass from one person to another seamlessly.\n\nTrue or False: In ancient times, people mainly relied on bartering as a means of exchange.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Stated in paragraph 2."
+    },
+    {
+      "id": 22,
+      "unit": "Reading",
+      "text": "Read the text (the history of money):\n\nMoney has played a crucial role in human civilization, allowing us to trade goods and services and establish a system of value. From the early days of bartering to the modern digital age, the concept of money has evolved significantly.\nIn ancient times, people used bartering as a means of exchange. They would offer goods or services in exchange for other items they needed. However, this system had its limitations. For example, someone who had cows couldn't easily trade them for a bag of rice if the person with the rice didn't need cows. There was no common unit of value that both parties could agree upon.\nRecognizing the need for a more standardized system, various societies began using objects with an accepted value as a base for trade. One such example is the use of cowrie shells. These shells were small and easily transportable, making them suitable for trade. They represented equal value and were widely recognized as a form of money.\nOne of the earliest known civilizations to introduce coins as a form of money were the Lydians in Turkey. Around the 7th century BCE, the first coins were made of precious metals like gold and silver. These objects were valued for their rareness, ability to last, and ability to be divided, making them ideal for use as currency The introduction of coins revolutionized trade by providing a standardized unit of value that was widely accepted and portable.\nIn addition to coins, paper money also emerged as a form of currency in China during the Tang Dynasty (618-907 CE). The Chinese government issued paper notes as a way to reduce the need for carrying large quantities of heavy coins. This change revolutionized the way money was used and paved the way for the development of modern paper currency.\nAs technology progressed further, other forms of money emerged, such as cheques, plastic credits, debit cards, and even contactless bracelets. These innovations made it easier for people to pass money from one person to another without physically exchanging cash.\nToday, the internet has facilitated the rise of digital currencies, transforming the way we think about money. People can now make transactions online using various digital payment methods, allowing money to pass from one person to another seamlessly.\n\nTrue or False: Paper money emerged as a form of currency in China during the Roman Empire.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "It was during the Tang Dynasty."
+    },
+    {
+      "id": 23,
+      "unit": "Reading",
+      "text": "Read the text (the history of money):\n\nMoney has played a crucial role in human civilization, allowing us to trade goods and services and establish a system of value. From the early days of bartering to the modern digital age, the concept of money has evolved significantly.\nIn ancient times, people used bartering as a means of exchange. They would offer goods or services in exchange for other items they needed. However, this system had its limitations. For example, someone who had cows couldn't easily trade them for a bag of rice if the person with the rice didn't need cows. There was no common unit of value that both parties could agree upon.\nRecognizing the need for a more standardized system, various societies began using objects with an accepted value as a base for trade. One such example is the use of cowrie shells. These shells were small and easily transportable, making them suitable for trade. They represented equal value and were widely recognized as a form of money.\nOne of the earliest known civilizations to introduce coins as a form of money were the Lydians in Turkey. Around the 7th century BCE, the first coins were made of precious metals like gold and silver. These objects were valued for their rareness, ability to last, and ability to be divided, making them ideal for use as currency The introduction of coins revolutionized trade by providing a standardized unit of value that was widely accepted and portable.\nIn addition to coins, paper money also emerged as a form of currency in China during the Tang Dynasty (618-907 CE). The Chinese government issued paper notes as a way to reduce the need for carrying large quantities of heavy coins. This change revolutionized the way money was used and paved the way for the development of modern paper currency.\nAs technology progressed further, other forms of money emerged, such as cheques, plastic credits, debit cards, and even contactless bracelets. These innovations made it easier for people to pass money from one person to another without physically exchanging cash.\nToday, the internet has facilitated the rise of digital currencies, transforming the way we think about money. People can now make transactions online using various digital payment methods, allowing money to pass from one person to another seamlessly.\n\nTrue or False: The internet hasn't impacted the way we think about money in modern times.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "It has transformed the way we think about money."
+    },
+    {
+      "id": 24,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (the history of money):\n\nMoney has played a crucial role in human civilization, allowing us to trade goods and services and establish a system of value. From the early days of bartering to the modern digital age, the concept of money has evolved significantly.\nIn ancient times, people used bartering as a means of exchange. They would offer goods or services in exchange for other items they needed. However, this system had its limitations. For example, someone who had cows couldn't easily trade them for a bag of rice if the person with the rice didn't need cows. There was no common unit of value that both parties could agree upon.\nRecognizing the need for a more standardized system, various societies began using objects with an accepted value as a base for trade. One such example is the use of cowrie shells. These shells were small and easily transportable, making them suitable for trade. They represented equal value and were widely recognized as a form of money.\nOne of the earliest known civilizations to introduce coins as a form of money were the Lydians in Turkey. Around the 7th century BCE, the first coins were made of precious metals like gold and silver. These objects were valued for their rareness, ability to last, and ability to be divided, making them ideal for use as currency The introduction of coins revolutionized trade by providing a standardized unit of value that was widely accepted and portable.\nIn addition to coins, paper money also emerged as a form of currency in China during the Tang Dynasty (618-907 CE). The Chinese government issued paper notes as a way to reduce the need for carrying large quantities of heavy coins. This change revolutionized the way money was used and paved the way for the development of modern paper currency.\nAs technology progressed further, other forms of money emerged, such as cheques, plastic credits, debit cards, and even contactless bracelets. These innovations made it easier for people to pass money from one person to another without physically exchanging cash.\nToday, the internet has facilitated the rise of digital currencies, transforming the way we think about money. People can now make transactions online using various digital payment methods, allowing money to pass from one person to another seamlessly.\n\nComplete the mind map: forms of money before technology, and the reason each was used.",
+      "model_answer": "Cowrie shells: small and easily transportable; represented equal value.\nCoins: made of precious metals valued for their rareness, ability to last and ability to be divided.\nPaper money: reduced the need to carry large quantities of heavy coins."
+    },
+    {
+      "id": 25,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (the history of money):\n\nMoney has played a crucial role in human civilization, allowing us to trade goods and services and establish a system of value. From the early days of bartering to the modern digital age, the concept of money has evolved significantly.\nIn ancient times, people used bartering as a means of exchange. They would offer goods or services in exchange for other items they needed. However, this system had its limitations. For example, someone who had cows couldn't easily trade them for a bag of rice if the person with the rice didn't need cows. There was no common unit of value that both parties could agree upon.\nRecognizing the need for a more standardized system, various societies began using objects with an accepted value as a base for trade. One such example is the use of cowrie shells. These shells were small and easily transportable, making them suitable for trade. They represented equal value and were widely recognized as a form of money.\nOne of the earliest known civilizations to introduce coins as a form of money were the Lydians in Turkey. Around the 7th century BCE, the first coins were made of precious metals like gold and silver. These objects were valued for their rareness, ability to last, and ability to be divided, making them ideal for use as currency The introduction of coins revolutionized trade by providing a standardized unit of value that was widely accepted and portable.\nIn addition to coins, paper money also emerged as a form of currency in China during the Tang Dynasty (618-907 CE). The Chinese government issued paper notes as a way to reduce the need for carrying large quantities of heavy coins. This change revolutionized the way money was used and paved the way for the development of modern paper currency.\nAs technology progressed further, other forms of money emerged, such as cheques, plastic credits, debit cards, and even contactless bracelets. These innovations made it easier for people to pass money from one person to another without physically exchanging cash.\nToday, the internet has facilitated the rise of digital currencies, transforming the way we think about money. People can now make transactions online using various digital payment methods, allowing money to pass from one person to another seamlessly.\n\n1. What is the main role money has played in human civilization?\n2. Name three modern forms of money mentioned in the text.",
+      "model_answer": "1. It allows us to trade goods and services and establish a system of value.\n2. Cheques, plastic credit/debit cards, contactless bracelets, digital currencies (any three)."
+    },
+    {
+      "id": 26,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: The wives of Montague and Capulet encourage their husbands to join the fight.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "They try to stop them."
+    },
+    {
+      "id": 27,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: When Juliet first stands on her balcony and begins to talk, she is aware that Romeo is watching her.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "She doesn't know he is there."
+    },
+    {
+      "id": 28,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: The only people who know about Romeo and Juliet's marriage are the Nurse and Friar Laurence.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "The marriage is secret."
+    },
+    {
+      "id": 29,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: Women could perform onstage during Shakespeare's time.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Female roles were played by boys."
+    },
+    {
+      "id": 30,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: Friar Laurence advises Juliet to pretend to be willing to marry Paris.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Part of his plan before she drinks the liquid."
+    },
+    {
+      "id": 31,
+      "type": "written",
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) Arrange the events in order (1–5):\n- Friar Laurence marries Romeo and Juliet.\n- Juliet stabs herself with a knife while Romeo drinks poison.\n- Romeo kills Tybalt and is banished to Mantua.\n- The Capulets host a party where Romeo and Juliet meet.\n- The servants from both houses fight, and the Prince threatens the two families.",
+      "model_answer": "1. The servants fight; the Prince threatens the families.\n2. The Capulets' party where Romeo and Juliet meet.\n3. Friar Laurence marries them.\n4. Romeo kills Tybalt and is banished to Mantua.\n5. Romeo drinks poison and Juliet stabs herself."
+    },
+    {
+      "id": 32,
+      "type": "written",
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) Who said it? (Tybalt, Prince Escalus, Juliet, Mercutio, Romeo)\n1. \"I am neither, fair lady, if you dislike either of them.\"\n2. \"You joined our hands in marriage. And I would rather kill my hand and my heart than give them to another man.\"\n3. \"Listen to me, you enemies of the peace.\"\n4. \"Damn both your families! They have made me into worm meat.\"\n5. \"Peace! I hate that word. I hate it as much as I hate all the Montagues and you.\"",
+      "model_answer": "1. Romeo\n2. Juliet\n3. Prince Escalus\n4. Mercutio\n5. Tybalt"
+    },
+    {
+      "id": 33,
+      "unit": "King Lear",
+      "text": "(King Lear) True or False: Cordelia said she loved her father more than her sisters did.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "She said she loved him as a daughter should, no more and no less."
+    },
+    {
+      "id": 34,
+      "unit": "King Lear",
+      "text": "(King Lear) True or False: Kent hit Goneril's messenger Oswald.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "For his rudeness to Lear."
+    },
+    {
+      "id": 35,
+      "unit": "King Lear",
+      "text": "(King Lear) True or False: Both Regan and Goneril blamed their father for his suffering.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "They said he brought it on himself."
+    },
+    {
+      "id": 36,
+      "unit": "King Lear",
+      "text": "(King Lear) True or False: The Duke of Albany arrested Edmund because he didn't win the battle.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "He arrested him for treason."
+    },
+    {
+      "id": 37,
+      "type": "written",
+      "unit": "King Lear",
+      "text": "(King Lear) Read the quotation: \"You're not worth the dust which the rude wind blows in your face.\"\n1. Who said these words?\n2. To whom?\n3. Why did the speaker say that?",
+      "model_answer": "1. The Duke of Albany.\n2. Goneril (his wife).\n3. Because of her cruel and ungrateful treatment of her father, King Lear."
+    },
+    {
+      "id": 38,
+      "type": "written",
+      "unit": "King Lear",
+      "text": "(King Lear) Complete:\n1. When Lear asked Cordelia, he expected that she would say that ______.\n2. Edgar planned his escape by pretending to ______.\n3. Gloucester decided to jump off the cliff because ______.\n4. Edgar left the castle as fast as possible in order to ______.",
+      "model_answer": "1. she loved him more than anything (more than her sisters did)\n2. be a poor mad beggar (Poor Tom)\n3. he was blind and in despair and wanted to end his suffering\n4. escape his father's anger (Edmund had told him his father wanted to punish him)"
+    },
+    {
+      "id": 39,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Write ONE three-paragraph essay:\n1. Many young people make resolutions related to the future: the goal of making resolutions; the problems they may face; useful tips to stick to them.\n2. A proposal to raise money for poor families in your hometown: the event (name, date, idea); the activities; the benefits to the community and who benefits.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing.\nProposal: title; introduction of the event; planned activities (bazaar, sports day, food stalls); how the money will be used and who benefits; a call to action."
     }
   ]
 }

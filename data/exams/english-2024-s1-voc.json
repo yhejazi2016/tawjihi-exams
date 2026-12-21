@@ -5,8 +5,8 @@
   "year": 2024,
   "session": "الدورة الأولى",
   "type": "final",
-  "duration": 15,
-  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية والشرعي، اللغة الإنجليزية، الدورة الأولى 2024 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "duration": 150,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية والشرعي، اللغة الإنجليزية، الدورة الأولى 2024 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي).  في الكتابة يختار الطالب أحد الموضوعين. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
   "questions": [
     {
       "id": 1,
@@ -224,6 +224,381 @@
       ],
       "answer": 1,
       "explanation": "'last year' needs past simple."
+    },
+    {
+      "id": 20,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nFill in the table:\n1. Comfort zone can be defined as ... (two)\n2. Improving ourselves can be done by ... (three)\n3. Reasons why people may get stuck in their comfort zones are ... (three)",
+      "model_answer": "1. a. the area where you feel comfortable  b. the set of routines and known abilities that make us feel safe.\n2. a. learning something new  b. becoming more creative  c. getting fit.\n3. a. being afraid of failing  b. being unsure how to begin  c. thinking 'This is the way I am and I'll never change'."
+    },
+    {
+      "id": 21,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nComplete:\n1. Staying in our comfort zones makes us feel safe because ______ and ______.\n2. 'Self-help' books often recommend doing things ______ our comfort zone.\n3. ______ and ______ is an important factor that helps people feel positive about themselves.\n4. You may have to ______ yourself to do something new, but you won't be sorry.",
+      "model_answer": "1. we're confident that we can manage / we are unlikely to be challenged by anything unexpected or worrying\n2. outside\n3. developing / making progress in their lives\n4. force"
+    },
+    {
+      "id": 22,
+      "unit": "Reading",
+      "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nTrue or False: Even if we don't recognize it, we all have our own comfort zones.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'We all have one, whether we know it or not.'"
+    },
+    {
+      "id": 23,
+      "unit": "Reading",
+      "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nTrue or False: According to the text, staying inside your comfort zone increases the feeling of stress.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "It has benefits when you're under stress."
+    },
+    {
+      "id": 24,
+      "unit": "Reading",
+      "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nTrue or False: If you only do what you can do, you'll get all your future possibilities.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'You won't reach your full potential if you only do what you know you are able to do.'"
+    },
+    {
+      "id": 25,
+      "unit": "Reading",
+      "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nTrue or False: Doing things out of your comfort zone gives you chances for new experiences.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'the door to new experiences will be open'."
+    },
+    {
+      "id": 26,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nWhat do these refer to?\n1. it (line 2: 'it's the set of routines...')\n2. this (line 13: 'using this as an excuse')",
+      "model_answer": "1. your comfort zone\n2. the thought 'This is the way I am and I'll never change'"
+    },
+    {
+      "id": 27,
+      "unit": "Reading",
+      "text": "Read the text (footballers' salaries):\n\nThe astonishing incomes earned by football players often surprise many, leading to feelings of frustration among some individuals and motivating questions about the justification of such earnings. While these athletes typically start their careers as amateurs, their great talents move them through trials to eventual success in the professional field. Actually, the big salary-difference between those athletes and other jobs in the society can point to social inequality and disorder in priorities.\nThe reason behind the high salaries of football players can be explained by various factors. Firstly, their outstanding talent and strong loyalty to their craft distinguish them from the average athlete. Many of these players have dedicated years to refining their skills, investing huge hours in training and making sacrifices to do very well in their profession.\nSecondly, the entertainment industry generates large income from television advertisements and goods sales. Consequently, football clubs must compete for top talent by offering competitive payments, leading to an increase in players’ salaries. Thirdly, these athletes often serve as role models and sources of inspiration for millions of fans worldwide, increasing their value to clubs and sponsors. Fourthly, we should recognize the risks athletes have in their careers. Tragic events such as accidents, injuries, and mental health struggles are examples of challenges athletes often face. Therefore, it's reasonable to argue that some athletes deserve high salaries as make up for these injuries.\nIn conclusion, the issue of high salaries for football players is controversial, raising concerns about social problems. So it’s necessary to engage in helpful dialogue and look for a fairer distribution of resources.\n\nTrue or False: Football players often start their careers as professionals.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'these athletes typically start their careers as amateurs'."
+    },
+    {
+      "id": 28,
+      "unit": "Reading",
+      "text": "Read the text (footballers' salaries):\n\nThe astonishing incomes earned by football players often surprise many, leading to feelings of frustration among some individuals and motivating questions about the justification of such earnings. While these athletes typically start their careers as amateurs, their great talents move them through trials to eventual success in the professional field. Actually, the big salary-difference between those athletes and other jobs in the society can point to social inequality and disorder in priorities.\nThe reason behind the high salaries of football players can be explained by various factors. Firstly, their outstanding talent and strong loyalty to their craft distinguish them from the average athlete. Many of these players have dedicated years to refining their skills, investing huge hours in training and making sacrifices to do very well in their profession.\nSecondly, the entertainment industry generates large income from television advertisements and goods sales. Consequently, football clubs must compete for top talent by offering competitive payments, leading to an increase in players’ salaries. Thirdly, these athletes often serve as role models and sources of inspiration for millions of fans worldwide, increasing their value to clubs and sponsors. Fourthly, we should recognize the risks athletes have in their careers. Tragic events such as accidents, injuries, and mental health struggles are examples of challenges athletes often face. Therefore, it's reasonable to argue that some athletes deserve high salaries as make up for these injuries.\nIn conclusion, the issue of high salaries for football players is controversial, raising concerns about social problems. So it’s necessary to engage in helpful dialogue and look for a fairer distribution of resources.\n\nTrue or False: The pronoun (them, line 3) refers to the word athletes.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'their great talents move them' = the athletes."
+    },
+    {
+      "id": 29,
+      "unit": "Reading",
+      "text": "Read the text (footballers' salaries):\n\nThe astonishing incomes earned by football players often surprise many, leading to feelings of frustration among some individuals and motivating questions about the justification of such earnings. While these athletes typically start their careers as amateurs, their great talents move them through trials to eventual success in the professional field. Actually, the big salary-difference between those athletes and other jobs in the society can point to social inequality and disorder in priorities.\nThe reason behind the high salaries of football players can be explained by various factors. Firstly, their outstanding talent and strong loyalty to their craft distinguish them from the average athlete. Many of these players have dedicated years to refining their skills, investing huge hours in training and making sacrifices to do very well in their profession.\nSecondly, the entertainment industry generates large income from television advertisements and goods sales. Consequently, football clubs must compete for top talent by offering competitive payments, leading to an increase in players’ salaries. Thirdly, these athletes often serve as role models and sources of inspiration for millions of fans worldwide, increasing their value to clubs and sponsors. Fourthly, we should recognize the risks athletes have in their careers. Tragic events such as accidents, injuries, and mental health struggles are examples of challenges athletes often face. Therefore, it's reasonable to argue that some athletes deserve high salaries as make up for these injuries.\nIn conclusion, the issue of high salaries for football players is controversial, raising concerns about social problems. So it’s necessary to engage in helpful dialogue and look for a fairer distribution of resources.\n\nTrue or False: Tragic events that athletes face are examples of their career's difficulties.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'examples of challenges athletes often face'."
+    },
+    {
+      "id": 30,
+      "unit": "Reading",
+      "text": "Read the text (footballers' salaries):\n\nThe astonishing incomes earned by football players often surprise many, leading to feelings of frustration among some individuals and motivating questions about the justification of such earnings. While these athletes typically start their careers as amateurs, their great talents move them through trials to eventual success in the professional field. Actually, the big salary-difference between those athletes and other jobs in the society can point to social inequality and disorder in priorities.\nThe reason behind the high salaries of football players can be explained by various factors. Firstly, their outstanding talent and strong loyalty to their craft distinguish them from the average athlete. Many of these players have dedicated years to refining their skills, investing huge hours in training and making sacrifices to do very well in their profession.\nSecondly, the entertainment industry generates large income from television advertisements and goods sales. Consequently, football clubs must compete for top talent by offering competitive payments, leading to an increase in players’ salaries. Thirdly, these athletes often serve as role models and sources of inspiration for millions of fans worldwide, increasing their value to clubs and sponsors. Fourthly, we should recognize the risks athletes have in their careers. Tragic events such as accidents, injuries, and mental health struggles are examples of challenges athletes often face. Therefore, it's reasonable to argue that some athletes deserve high salaries as make up for these injuries.\nIn conclusion, the issue of high salaries for football players is controversial, raising concerns about social problems. So it’s necessary to engage in helpful dialogue and look for a fairer distribution of resources.\n\nTrue or False: There is a general agreement about the issue of footballers' high salaries.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'the issue ... is controversial'."
+    },
+    {
+      "id": 31,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (footballers' salaries):\n\nThe astonishing incomes earned by football players often surprise many, leading to feelings of frustration among some individuals and motivating questions about the justification of such earnings. While these athletes typically start their careers as amateurs, their great talents move them through trials to eventual success in the professional field. Actually, the big salary-difference between those athletes and other jobs in the society can point to social inequality and disorder in priorities.\nThe reason behind the high salaries of football players can be explained by various factors. Firstly, their outstanding talent and strong loyalty to their craft distinguish them from the average athlete. Many of these players have dedicated years to refining their skills, investing huge hours in training and making sacrifices to do very well in their profession.\nSecondly, the entertainment industry generates large income from television advertisements and goods sales. Consequently, football clubs must compete for top talent by offering competitive payments, leading to an increase in players’ salaries. Thirdly, these athletes often serve as role models and sources of inspiration for millions of fans worldwide, increasing their value to clubs and sponsors. Fourthly, we should recognize the risks athletes have in their careers. Tragic events such as accidents, injuries, and mental health struggles are examples of challenges athletes often face. Therefore, it's reasonable to argue that some athletes deserve high salaries as make up for these injuries.\nIn conclusion, the issue of high salaries for football players is controversial, raising concerns about social problems. So it’s necessary to engage in helpful dialogue and look for a fairer distribution of resources.\n\nComplete the mind map:\n1. The effects of the surprising incomes of football players: on people / on society.\n2. Factors behind footballers' high salaries (four).",
+      "model_answer": "1. On people: they feel surprised and frustrated and question whether such earnings are justified. On society: they point to social inequality and disorder in priorities.\n2. a. their outstanding talent and loyalty to their craft  b. the large income of the entertainment industry (TV advertisements, goods sales)  c. their role as role models and sources of inspiration  d. the risks of their careers (accidents, injuries, mental health struggles)."
+    },
+    {
+      "id": 32,
+      "unit": "Vocabulary",
+      "text": "They include the opportunity to share and compare experiences with ______ people. (similar attitudes)",
+      "options": [
+        "disappointed",
+        "like-minded",
+        "panic",
+        "combination",
+        "outweigh"
+      ],
+      "answer": 1,
+      "explanation": "Answer: like-minded."
+    },
+    {
+      "id": 33,
+      "unit": "Vocabulary",
+      "text": "An earthquake hit the capital, causing ______ among the population. (stop thinking properly because of great fear)",
+      "options": [
+        "disappointed",
+        "like-minded",
+        "panic",
+        "combination",
+        "outweigh"
+      ],
+      "answer": 2,
+      "explanation": "Answer: panic."
+    },
+    {
+      "id": 34,
+      "unit": "Vocabulary",
+      "text": "A ______ of factors may be responsible for the increase in cancer. (mixture)",
+      "options": [
+        "disappointed",
+        "like-minded",
+        "panic",
+        "combination",
+        "outweigh"
+      ],
+      "answer": 3,
+      "explanation": "Answer: combination."
+    },
+    {
+      "id": 35,
+      "unit": "Vocabulary",
+      "text": "The health benefits of playing rugby continue to ______ the risks. (be more important than)",
+      "options": [
+        "disappointed",
+        "like-minded",
+        "panic",
+        "combination",
+        "outweigh"
+      ],
+      "answer": 4,
+      "explanation": "Answer: outweigh."
+    },
+    {
+      "id": 36,
+      "unit": "Vocabulary",
+      "text": "The mission for seeking perfection in life often leaves one ______ and even frustrated. (sad because of an unexpected result)",
+      "options": [
+        "disappointed",
+        "like-minded",
+        "panic",
+        "combination",
+        "outweigh"
+      ],
+      "answer": 0,
+      "explanation": "Answer: disappointed."
+    },
+    {
+      "id": 37,
+      "unit": "Vocabulary",
+      "text": "The gap between secondary schooling and university can't be solved by a ______.",
+      "options": [
+        "fantasy",
+        "justified",
+        "unintended",
+        "currently",
+        "foundation course"
+      ],
+      "answer": 4,
+      "explanation": "Answer: foundation course."
+    },
+    {
+      "id": 38,
+      "unit": "Vocabulary",
+      "text": "Our volunteers are ______ working to organize a weekend meeting for members.",
+      "options": [
+        "fantasy",
+        "justified",
+        "unintended",
+        "currently",
+        "foundation course"
+      ],
+      "answer": 3,
+      "explanation": "Answer: currently."
+    },
+    {
+      "id": 39,
+      "unit": "Vocabulary",
+      "text": "In law you are considered responsible for the ______ consequences of your actions.",
+      "options": [
+        "fantasy",
+        "justified",
+        "unintended",
+        "currently",
+        "foundation course"
+      ],
+      "answer": 2,
+      "explanation": "Answer: unintended."
+    },
+    {
+      "id": 40,
+      "unit": "Vocabulary",
+      "text": "He ______ his actions and tried to make you believe your anger was wrong.",
+      "options": [
+        "fantasy",
+        "justified",
+        "unintended",
+        "currently",
+        "foundation course"
+      ],
+      "answer": 1,
+      "explanation": "Answer: justified."
+    },
+    {
+      "id": 41,
+      "unit": "Vocabulary",
+      "text": "Some kids love ______ novels, while others stick with comic books.",
+      "options": [
+        "fantasy",
+        "justified",
+        "unintended",
+        "currently",
+        "foundation course"
+      ],
+      "answer": 0,
+      "explanation": "Answer: fantasy."
+    },
+    {
+      "id": 42,
+      "unit": "Vocabulary",
+      "text": "I didn't realise who she was at first, but it ______ that we'd been at school together.",
+      "options": [
+        "aware of",
+        "stands out",
+        "put up",
+        "turned out",
+        "kept in touch"
+      ],
+      "answer": 3,
+      "explanation": "Answer: turned out."
+    },
+    {
+      "id": 43,
+      "unit": "Vocabulary",
+      "text": "My boss ______ me ______ in a hotel while I was attending the conference.",
+      "options": [
+        "aware of",
+        "stands out",
+        "put up",
+        "turned out",
+        "kept in touch"
+      ],
+      "answer": 2,
+      "explanation": "Answer: put up."
+    },
+    {
+      "id": 44,
+      "unit": "Vocabulary",
+      "text": "I was talking to an old friend that I'd ______ with for over ten years.",
+      "options": [
+        "aware of",
+        "stands out",
+        "put up",
+        "turned out",
+        "kept in touch"
+      ],
+      "answer": 4,
+      "explanation": "Answer: kept in touch."
+    },
+    {
+      "id": 45,
+      "unit": "Vocabulary",
+      "text": "A lot of sports are included in the competition, but the one which ______ is squash.",
+      "options": [
+        "aware of",
+        "stands out",
+        "put up",
+        "turned out",
+        "kept in touch"
+      ],
+      "answer": 1,
+      "explanation": "Answer: stands out."
+    },
+    {
+      "id": 46,
+      "unit": "Vocabulary",
+      "text": "Be ______ how your employees respond to various existing channels of communication.",
+      "options": [
+        "aware of",
+        "stands out",
+        "put up",
+        "turned out",
+        "kept in touch"
+      ],
+      "answer": 0,
+      "explanation": "Answer: aware of."
+    },
+    {
+      "id": 47,
+      "type": "written",
+      "unit": "Vocabulary",
+      "text": "Complete using the words heard / rated / work / operation / confident with co-, mis-, over- or under-:\n1. I was ______ and didn't try hard enough to get on with the manager.\n2. When people ______, they may get very tired.\n3. ______ often gets better results than everyone working alone to solve a problem.\n4. I have to admit that I ______ the difficulty of the task. In contrast, it is really very hard.\n5. I thought he said he was from Australia, but I think I ______ because he's actually Austrian.",
+      "model_answer": "1. overconfident\n2. overwork\n3. Co-operation\n4. underrated\n5. misheard"
+    },
+    {
+      "id": 48,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense:\n1. Look! He ______ (try) to see over the top of the wall.\n2. She ______ (do) the housework since 7.30 and she hasn't finished yet.\n3. While Jamal ______ (travel) home, he realized that he ______ (lose) the keys.\n4. What hobbies ______ you ______ in regularly? (engage)\n5. Before they joined the match, the players ______ (train) very well.",
+      "model_answer": "1. is trying\n2. has been doing\n3. was travelling / had lost\n4. do ... engage\n5. had trained"
+    },
+    {
+      "id": 49,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using the words in brackets:\n1. Do scientists do research on renewable energy? (Ahmad asked his teacher)\n2. Don't spend your money buying expensive clothes. (My mother warned me against)\n3. You'd better use a dictionary for correct pronunciation. (The teacher advised us)\n4. They didn't tell me the truth about the accident. (I wish)\n5. Alia went home alone and it was frightening. (She regrets)",
+      "model_answer": "1. Ahmad asked his teacher if/whether scientists did research on renewable energy.\n2. My mother warned me against spending my money buying expensive clothes.\n3. The teacher advised us to use a dictionary for correct pronunciation.\n4. I wish they had told me the truth about the accident.\n5. She regrets going (having gone) home alone."
+    },
+    {
+      "id": 50,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Add question tags:\n1. He's seen that movie, ______?\n2. Amal never goes out at night, ______?\n3. You and your friend bought the same mobile phones, ______?",
+      "model_answer": "1. hasn't he?\n2. does she?\n3. didn't you?"
+    },
+    {
+      "id": 51,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using a causative (have/get + object + p.p.):\n1. Ali didn't fix his laptop himself; he asked someone at the company to fix it.\n2. These spots aren't easy to clean; you should find a good laundry to clean them.",
+      "model_answer": "1. Ali had/got his laptop fixed (at the company).\n2. You should have/get them (the spots) cleaned at a good laundry."
+    },
+    {
+      "id": 52,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Correct the mistake (one in each sentence):\n1. I'm thinking she's a very selfish person.\n2. I'm sure we are getting our freedom very soon.\n3. I questioned if was Ali working in Jerusalem.\n4. The Ministry promised us to not postpone the payment of our salaries.\n5. They'll decide staying when they see how enjoyable the place is.",
+      "model_answer": "1. I'm thinking → I think (state verb)\n2. are getting → will get (prediction)\n3. if was Ali working → if Ali was working\n4. to not postpone → not to postpone\n5. staying → to stay"
+    },
+    {
+      "id": 53,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Choose one:\n1. You are Dina Salem, 18, and you want to join a Graphic Design course at a training centre. Write a personal statement: why you are applying, what you have done (extra reading about the subject), and why you are suitable for the course.\n2. Write an enquiry letter to the HR department of Palestine Bank asking for a 4-week training period in the Coding and Programming section. Your name is Jihad: mention your reasons, the start and end dates, your field of study, and offer more details if necessary.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing."
     }
   ]
 }

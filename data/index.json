@@ -746,8 +746,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 14
+          "duration": 165,
+          "count": 45
         },
         {
           "id": "english-2024-s1-p2",
@@ -755,8 +755,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 18
+          "duration": 135,
+          "count": 39
         },
         {
           "id": "english-2024-s1-voc",
@@ -764,8 +764,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 19
+          "duration": 150,
+          "count": 53
         },
         {
           "id": "english-2024-s2-p1",
@@ -773,8 +773,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 18
+          "duration": 165,
+          "count": 54
         },
         {
           "id": "english-2024-s2-p2",
@@ -782,8 +782,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 14
+          "duration": 135,
+          "count": 30
         },
         {
           "id": "english-2024-s2-voc",
@@ -791,17 +791,26 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 19
+          "duration": 150,
+          "count": 52
         },
         {
           "id": "english-2024-s3",
-          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024 - الأدبي",
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 15,
-          "count": 34
+          "duration": 180,
+          "count": 67
+        },
+        {
+          "id": "english-2024-s3-sci",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024 - العلمي",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 150,
+          "count": 51
         },
         {
           "id": "english-2024-s3-voc",
@@ -809,8 +818,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 15,
-          "count": 14
+          "duration": 120,
+          "count": 38
         },
         {
           "id": "english-2023-final-1",

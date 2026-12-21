@@ -1,0 +1,576 @@
+{
+  "id": "english-2024-s3-sci",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الاستكمالية 2024 - العلمي",
+  "year": 2024,
+  "session": "الدورة الاستكمالية",
+  "type": "final",
+  "duration": 150,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع العلمي، اللغة الإنجليزية، الدورة الاستكمالية 2024 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). حُذفت فقرة (عرفت سوزان جان فوراً) وجملة الشاطئ في تصحيح الأخطاء لعدم وضوح المطلوب. في الكتابة يختار الطالب أحد الموضوعين. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Reading",
+      "text": "(Reading: Coincidence) How long had it been since Susan last thought about Jan before talking to her old school friend?",
+      "options": [
+        "A few months",
+        "Over five years",
+        "Over ten years",
+        "A couple of weeks"
+      ],
+      "answer": 2,
+      "explanation": "\"for over ten years\"."
+    },
+    {
+      "id": 2,
+      "unit": "Reading",
+      "text": "(Reading: Coincidence) How did the speaker and Jan recognize each other?",
+      "options": [
+        "their eyes met",
+        "they heard each other's voices",
+        "they recognized each other's names",
+        "they recognized each other's clothing"
+      ],
+      "answer": 0,
+      "explanation": "\"Our eyes met\"."
+    },
+    {
+      "id": 3,
+      "unit": "Reading",
+      "text": "(Reading: Misunderstanding) How often does the company organize a day of meeting for those who work from home?",
+      "options": [
+        "Once a month",
+        "About three or four times a year",
+        "Every week",
+        "Once a year"
+      ],
+      "answer": 1,
+      "explanation": "\"About three or four times a year\"."
+    },
+    {
+      "id": 4,
+      "unit": "Reading",
+      "text": "(Reading: Misunderstanding) What was the purpose of the meetings organised by the company?",
+      "options": [
+        "To review performance",
+        "To offer training",
+        "To allow colleagues who work from home to catch up",
+        "To discuss new projects"
+      ],
+      "answer": 2,
+      "explanation": "A chance for colleagues to catch up."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "He posted the invitations to the party ______ to ensure everyone could come.",
+      "options": [
+        "in advance",
+        "in business"
+      ],
+      "answer": 0,
+      "explanation": "in advance = beforehand."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "The contract needs to be signed ______.",
+      "options": [
+        "on writing",
+        "in writing"
+      ],
+      "answer": 1,
+      "explanation": "in writing."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "The ______ reviewed the checklist before landing.",
+      "options": [
+        "co-author",
+        "co-pilot"
+      ],
+      "answer": 1,
+      "explanation": "Landing: co-pilot."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "She realized she had been ______ by incorrect information.",
+      "options": [
+        "misled",
+        "misheard"
+      ],
+      "answer": 0,
+      "explanation": "mislead = give wrong ideas."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "______ can reduce stress and anxiety at work.",
+      "options": [
+        "Job application",
+        "Job security"
+      ],
+      "answer": 1,
+      "explanation": "Job security reduces worry."
+    },
+    {
+      "id": 10,
+      "unit": "Vocabulary",
+      "text": "She was worried about the long-term effects of ______ on her health.",
+      "options": [
+        "overwork",
+        "underwork"
+      ],
+      "answer": 0,
+      "explanation": "overwork harms health."
+    },
+    {
+      "id": 11,
+      "unit": "Vocabulary",
+      "text": "The ______ of the project to the new team was completed smoothly.",
+      "options": [
+        "handover",
+        "hand over"
+      ],
+      "answer": 0,
+      "explanation": "Noun: handover."
+    },
+    {
+      "id": 12,
+      "unit": "Vocabulary",
+      "text": "The tickets for the concert are ______ now.",
+      "options": [
+        "on receipt",
+        "on sale"
+      ],
+      "answer": 1,
+      "explanation": "on sale = available to buy."
+    },
+    {
+      "id": 13,
+      "unit": "Vocabulary",
+      "text": "The company invested in ______ before launching the new product.",
+      "options": [
+        "market research",
+        "upmarket"
+      ],
+      "answer": 0,
+      "explanation": "market research."
+    },
+    {
+      "id": 14,
+      "unit": "Vocabulary",
+      "text": "I'm glad that it was an accident and that you didn't do it ______.",
+      "options": [
+        "on market",
+        "on purpose"
+      ],
+      "answer": 1,
+      "explanation": "on purpose = deliberately."
+    },
+    {
+      "id": 15,
+      "unit": "Grammar",
+      "text": "The ______ news arrived just as we were preparing for the party.",
+      "options": [
+        "disappointed",
+        "disappointing"
+      ],
+      "answer": 1,
+      "explanation": "-ing adjective for the news."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "The ______ lake looked beautiful under the winter sun.",
+      "options": [
+        "frozen",
+        "freezing"
+      ],
+      "answer": 0,
+      "explanation": "frozen = turned into ice."
+    },
+    {
+      "id": 17,
+      "unit": "Grammar",
+      "text": "They ______ arrive later than expected due to traffic.",
+      "options": [
+        "may",
+        "won't"
+      ],
+      "answer": 0,
+      "explanation": "Possibility: may."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "We ______ need to buy more supplies if the current ones last.",
+      "options": [
+        "will probably",
+        "probably won't"
+      ],
+      "answer": 1,
+      "explanation": "If supplies last, we probably won't need more."
+    },
+    {
+      "id": 19,
+      "unit": "Grammar",
+      "text": "He ______ apologized for the misunderstanding instead of ignoring it.",
+      "options": [
+        "should",
+        "should have"
+      ],
+      "answer": 1,
+      "explanation": "should have + p.p. for past criticism."
+    },
+    {
+      "id": 20,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the two stories:\n\nCoincidence: A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\nMisunderstanding: About three or four times a year, a company that I do some work for organizes a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\nComplete the table for the two stories: characters, place and kind of story.",
+      "model_answer": "First story: characters: Susan (the narrator), Jan, an old school friend / place: on a train in London / kind: a coincidence.\nSecond story: characters: the narrator, a stranger (mistaken for her colleague Dan) / place: the breakfast room of a hotel / kind: a misunderstanding."
+    },
+    {
+      "id": 21,
+      "unit": "Reading",
+      "text": "Read the two stories:\n\nCoincidence: A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\nMisunderstanding: About three or four times a year, a company that I do some work for organizes a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\nTrue or False: Jan had been living in Italy for over five years.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'Italy, where she had lived for over five years.'"
+    },
+    {
+      "id": 22,
+      "unit": "Reading",
+      "text": "Read the two stories:\n\nCoincidence: A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\nMisunderstanding: About three or four times a year, a company that I do some work for organizes a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\nTrue or False: The narrator arrived at the hotel early in the morning and went straight to bed.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'I arrived at the hotel quite late and went straight to bed.'"
+    },
+    {
+      "id": 23,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\n1. What are the three main reasons for including a sport in the Olympics?\n2. Why is global popularity important for a sport to be part of the Olympic Games?",
+      "model_answer": "1. a. Global popularity  b. Its competitive nature  c. The potential for audience engagement.\n2. It ensures that athletes from various parts of the world have the opportunity to compete, which makes the Olympics a truly international event."
+    },
+    {
+      "id": 24,
+      "unit": "Reading",
+      "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\nTrue or False: A sport must have a narrow following across different countries to be included in the Olympics.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "It must have a broad following."
+    },
+    {
+      "id": 25,
+      "unit": "Reading",
+      "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\nTrue or False: Audience engagement is a key factor in selecting sports for the Olympics.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'the potential for audience engagement plays a key role'."
+    },
+    {
+      "id": 26,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\nComplete:\n1. A sport must demonstrate ______, ______ and ______ to ensure it is competitive for the Olympics.\n2. The Olympics aim to fascinate viewers by showcasing sports that are ______ to watch.",
+      "model_answer": "1. skill, strength and strategy\n2. exciting"
+    },
+    {
+      "id": 27,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\nWhat do these refer to?\n1. reason ('Another important reason', paragraph 2)\n2. This ('This is because the Olympics aim to fascinate...', paragraph 3)",
+      "model_answer": "1. a reason for including a game in the Olympics\n2. the fact that sports which are exciting to watch are more likely to be chosen"
+    },
+    {
+      "id": 28,
+      "unit": "Vocabulary",
+      "text": "She enjoys her evening ______ of reading before bed. (everyday things we do regularly)",
+      "options": [
+        "impatient",
+        "neglect",
+        "panic",
+        "infuriated",
+        "routine"
+      ],
+      "answer": 4,
+      "explanation": "Answer: routine."
+    },
+    {
+      "id": 29,
+      "unit": "Vocabulary",
+      "text": "Don't be ______, you'll get your turn. (not wanting to wait)",
+      "options": [
+        "impatient",
+        "neglect",
+        "panic",
+        "infuriated",
+        "routine"
+      ],
+      "answer": 0,
+      "explanation": "Answer: impatient."
+    },
+    {
+      "id": 30,
+      "unit": "Vocabulary",
+      "text": "There was no need to ______, everything is under control. (frightened)",
+      "options": [
+        "impatient",
+        "neglect",
+        "panic",
+        "infuriated",
+        "routine"
+      ],
+      "answer": 2,
+      "explanation": "Answer: panic."
+    },
+    {
+      "id": 31,
+      "unit": "Vocabulary",
+      "text": "Don't ______ your health; it's important to eat well. (ignore)",
+      "options": [
+        "impatient",
+        "neglect",
+        "panic",
+        "infuriated",
+        "routine"
+      ],
+      "answer": 1,
+      "explanation": "Answer: neglect."
+    },
+    {
+      "id": 32,
+      "unit": "Vocabulary",
+      "text": "The customer was ______ by the poor service at the restaurant. (made very angry)",
+      "options": [
+        "impatient",
+        "neglect",
+        "panic",
+        "infuriated",
+        "routine"
+      ],
+      "answer": 3,
+      "explanation": "Answer: infuriated."
+    },
+    {
+      "id": 33,
+      "unit": "Vocabulary",
+      "text": "There's no ______ in worrying about things you can't control.",
+      "options": [
+        "claims",
+        "vary",
+        "distribute",
+        "mentioned",
+        "point"
+      ],
+      "answer": 4,
+      "explanation": "Answer: point."
+    },
+    {
+      "id": 34,
+      "unit": "Vocabulary",
+      "text": "They plan to ______ food to the homeless.",
+      "options": [
+        "claims",
+        "vary",
+        "distribute",
+        "mentioned",
+        "point"
+      ],
+      "answer": 2,
+      "explanation": "Answer: distribute."
+    },
+    {
+      "id": 35,
+      "unit": "Vocabulary",
+      "text": "The company ______ that its product is the best on the market.",
+      "options": [
+        "claims",
+        "vary",
+        "distribute",
+        "mentioned",
+        "point"
+      ],
+      "answer": 0,
+      "explanation": "Answer: claims."
+    },
+    {
+      "id": 36,
+      "unit": "Vocabulary",
+      "text": "The email ______ the deadline for the project.",
+      "options": [
+        "claims",
+        "vary",
+        "distribute",
+        "mentioned",
+        "point"
+      ],
+      "answer": 3,
+      "explanation": "Answer: mentioned."
+    },
+    {
+      "id": 37,
+      "unit": "Vocabulary",
+      "text": "The sizes of the shirts ______ from small to extra-large.",
+      "options": [
+        "claims",
+        "vary",
+        "distribute",
+        "mentioned",
+        "point"
+      ],
+      "answer": 1,
+      "explanation": "Answer: vary."
+    },
+    {
+      "id": 38,
+      "unit": "Vocabulary",
+      "text": "They ______ a neighbour, who needed a place to stay after a house fire, in their flat.",
+      "options": [
+        "catch up",
+        "handed on",
+        "find out",
+        "suitable for",
+        "put up"
+      ],
+      "answer": 4,
+      "explanation": "Answer: put up."
+    },
+    {
+      "id": 39,
+      "unit": "Vocabulary",
+      "text": "She ______ the book to the next reader in the club.",
+      "options": [
+        "catch up",
+        "handed on",
+        "find out",
+        "suitable for",
+        "put up"
+      ],
+      "answer": 1,
+      "explanation": "Answer: handed on."
+    },
+    {
+      "id": 40,
+      "unit": "Vocabulary",
+      "text": "He sent an email to ______ on updates from his team.",
+      "options": [
+        "catch up",
+        "handed on",
+        "find out",
+        "suitable for",
+        "put up"
+      ],
+      "answer": 0,
+      "explanation": "Answer: catch up."
+    },
+    {
+      "id": 41,
+      "unit": "Vocabulary",
+      "text": "It's a surprise birthday party, so I don't want her to ______ about it.",
+      "options": [
+        "catch up",
+        "handed on",
+        "find out",
+        "suitable for",
+        "put up"
+      ],
+      "answer": 2,
+      "explanation": "Answer: find out."
+    },
+    {
+      "id": 42,
+      "unit": "Vocabulary",
+      "text": "This book is ______ readers of all ages.",
+      "options": [
+        "catch up",
+        "handed on",
+        "find out",
+        "suitable for",
+        "put up"
+      ],
+      "answer": 3,
+      "explanation": "Answer: suitable for."
+    },
+    {
+      "id": 43,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense:\n1. ______ she usually ______ a taxi to work? (take) No, she ______ today because of a strike. (drive)\n2. My mum ______ dinner when the doorbell ______, and her friend arrived with a surprise. (cook / ring)\n3. They ______ iPhone 15 yet. It's very expensive. (not, buy)\n4. My grandmother ______ my name. She's 90 years old. (not / remember)\n5. She ______ just ______ her homework when her friend called her; she didn't answer the phone as she ______ a movie. (finish / watch)",
+      "model_answer": "1. Does ... take / is driving\n2. was cooking / rang\n3. haven't bought\n4. doesn't remember\n5. had ... finished / was watching"
+    },
+    {
+      "id": 44,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the infinitive or -ing form:\n1. Although he studied hard for the exam, he failed ______ the score he wanted. (achieve)\n2. She stopped ______ photos when she saw him, but he stopped ______ his shoelace. (take / tie)\n3. They didn't mind ______ the noise from the construction next door. (hear)",
+      "model_answer": "1. to achieve\n2. taking / to tie\n3. hearing",
+      "explanation": "stop + -ing = no longer do; stop + to = stop in order to do."
+    },
+    {
+      "id": 45,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using reduced relative clauses:\n1. The book that was written by a famous author became a bestseller.\n2. The player who ran the fastest during the game was awarded the MVP prize.",
+      "model_answer": "1. The book written by a famous author became a bestseller.\n2. The player running the fastest during the game was awarded the MVP prize."
+    },
+    {
+      "id": 46,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Report the following:\n1. 'Who is your favourite author?' My teacher asked me ...\n2. 'Will you be attending the workshop?' The doctor asked the nurses ...\n3. 'What time does the meeting start?' The participants asked the organizer ...",
+      "model_answer": "1. My teacher asked me who my favourite author was.\n2. The doctor asked the nurses if/whether they would be attending the workshop.\n3. The participants asked the organizer what time the meeting started."
+    },
+    {
+      "id": 47,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite keeping the same meaning:\n1. 'Don't talk to strangers.' Parents often warn their children ...\n2. 'I didn't take the opportunity to study abroad when I had the chance.' She regrets ...",
+      "model_answer": "1. Parents often warn their children not to talk to strangers.\n2. She regrets not taking (not having taken) the opportunity to study abroad when she had the chance."
+    },
+    {
+      "id": 48,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with going to, present continuous or will:\n1. I ______ a day off work tomorrow, but I ______ still ______ my emails in the morning. (take / check)\n2. My neighbour says that he ______ to a new house by the end of the month. (move)\n3. The school announced that they ______ a special assembly to celebrate the students' achievements next month. (hold)",
+      "model_answer": "1. am taking / will (still) check\n2. is moving (is going to move)\n3. are holding (are going to hold)",
+      "explanation": "Present continuous / going to for arrangements and plans; will for a decision or prediction."
+    },
+    {
+      "id": 49,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Add question tags:\n1. I'd never reveal the secret, no matter what, ______?\n2. She put the keys on the kitchen counter before leaving for work yesterday, ______?\n3. We're struggling to live, ______?\n4. My friend looks worried about her result, ______?",
+      "model_answer": "1. would I?\n2. didn't she?\n3. aren't we?\n4. doesn't she?"
+    },
+    {
+      "id": 50,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Correct the mistake (one in each sentence):\n1. My sister would hate feeling left out during a conversation.\n2. They need to get the documents sign before the deadline.\n3. I had my laptop repair by a professional.\n4. We should saved money for emergencies and also invest wisely for the future.",
+      "model_answer": "1. feeling → to feel (would hate + to)\n2. sign → signed\n3. repair → repaired\n4. saved → save"
+    },
+    {
+      "id": 51,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Write a three-paragraph essay (choose one):\n1. How a Tawjihi student can manage his time effectively: (1) the reasons that force a Tawjihi student to be more organised, (2) things he should do to be more organised, (3) things he shouldn't do.\n2. ICT businesses could be the best hope for the economic future of Palestine: (1) difficulties that new investments and businesses face in Palestine, (2) benefits of internet-based businesses for Palestine, (3) suggestions and recommendations.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing."
+    }
+  ]
+}
