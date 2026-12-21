@@ -1253,8 +1253,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 16
+          "duration": 150,
+          "count": 36
         },
         {
           "id": "geography-2025-s2",
@@ -1262,8 +1262,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 15
+          "duration": 150,
+          "count": 33
         },
         {
           "id": "geography-2025-s3",
@@ -1271,8 +1271,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 15
+          "duration": 120,
+          "count": 30
         },
         {
           "id": "geography-2024-s1",
