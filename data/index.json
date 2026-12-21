@@ -43,6 +43,24 @@
       ],
       "exams": [
         {
+          "id": "math-2026-trial-2",
+          "title": "النموذج التجريبي",
+          "year": 2026,
+          "session": "الدورة الأولى",
+          "type": "trial",
+          "duration": 30,
+          "count": 10
+        },
+        {
+          "id": "math-2026-trial-3",
+          "title": "النموذج التجريبي",
+          "year": 2026,
+          "session": "الدورة الأولى",
+          "type": "trial",
+          "duration": 30,
+          "count": 10
+        },
+        {
           "id": "math-2025-s1-p1",
           "title": "الامتحان الوزاري - الدورة الأولى 2025 - الورقة الأولى",
           "year": 2025,
@@ -198,6 +216,15 @@
         "technology"
       ],
       "exams": [
+        {
+          "id": "physics-2026-s1",
+          "title": "الامتحان الوزاري",
+          "year": 2026,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 30,
+          "count": 43
+        },
         {
           "id": "physics-2025-s1",
           "title": "الامتحان الوزاري - الدورة الأولى 2025",

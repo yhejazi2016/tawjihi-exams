@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>نماذج التوجيهي الفلسطيني</title>
+  <title>مُرشِد: نماذج التوجيهي الفلسطيني</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icon.png">
   <meta name="description" content="امتحانات التوجيهي الفلسطيني التجريبية والوزارية السابقة بمؤقت، وراجع إجاباتك مع الحلول">
   <style>
     :root { --blue: #0D47A1; --ink: #1b1f2a; --muted: #5b6475; }
@@ -25,6 +27,10 @@
     footer { text-align: center; color: var(--muted); padding: 24px; font-size: .9rem; }
     .topbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
     .topbar strong { color: var(--blue); }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand img { border-radius: 8px; }
+    header .logo { border-radius: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.25); margin-bottom: 12px; }
+    header .tagline { font-weight: 700; font-size: 1.25rem; margin-bottom: 10px; color: #FFD966; opacity: 1; }
     .topbar a { background: #2E7D32; color: #fff; padding: 8px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; white-space: nowrap; }
     .download { background: #fff; border: 3px solid #2E7D32; border-radius: 20px; padding: 24px; text-align: center; box-shadow: 0 6px 24px rgba(46,125,50,.18); margin-bottom: 18px; }
     .download h2 { margin: 0 0 6px; color: #2E7D32; }
@@ -40,11 +46,13 @@
 </head>
 <body>
   <div class="topbar">
-    <strong>نماذج التوجيهي</strong>
+    <strong class="brand"><img src="icon.png" alt="" width="32" height="32">مُرشِد</strong>
     <a href="tawjihi-exams.apk" download>⬇ تحميل APK</a>
   </div>
   <header>
-    <h1>نماذج التوجيهي</h1>
+    <img class="logo" src="icon.png" alt="شعار مُرشِد" width="96" height="96">
+    <h1>مُرشِد</h1>
+    <p class="tagline">رفيقك نحو التوجيهي</p>
     <p>امتحانات التوجيهي الفلسطيني التجريبية والوزارية السابقة، وفق المنهاج الفلسطيني. حلّها بمؤقت كما في قاعة الامتحان، ثم راجع إجاباتك مع الحل الصحيح.</p>
     <div class="actions">
       <a class="btn primary" href="#download">تحميل تطبيق أندرويد</a>
