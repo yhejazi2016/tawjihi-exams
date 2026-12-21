@@ -812,15 +812,6 @@
       ],
       "exams": [
         {
-          "id": "islamic-2025-s1",
-          "title": "الامتحان الوزاري - الدورة الأولى 2025",
-          "year": 2025,
-          "session": "الدورة الأولى",
-          "type": "final",
-          "duration": 20,
-          "count": 15
-        },
-        {
           "id": "islamic-2025-s2",
           "title": "الامتحان الوزاري - الدورة الثانية 2025",
           "year": 2025,
@@ -837,6 +828,15 @@
           "type": "final",
           "duration": 20,
           "count": 15
+        },
+        {
+          "id": "islamic-2025-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2025",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 150,
+          "count": 58
         },
         {
           "id": "islamic-2024-s1",

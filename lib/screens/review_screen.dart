@@ -104,6 +104,23 @@ class _ReviewCard extends StatelessWidget {
                 if (o == chosen && o != q.answer) const Text('إجابتك', style: TextStyle(color: Colors.red)),
               ]),
             ),
+          if (q.isWritten) ...[
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.secondaryContainer,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text('الحل النموذجي:\n${bidiProse(q.modelAnswer ?? '')}', style: const TextStyle(height: 1.6)),
+            ),
+            if (chosen != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(right ? 'تقييمك: أصبت' : 'تقييمك: لم تُصب',
+                    style: TextStyle(color: right ? Colors.green : Colors.red)),
+              ),
+          ],
           if (q.explanation != null) ...[
             const SizedBox(height: 6),
             Container(
