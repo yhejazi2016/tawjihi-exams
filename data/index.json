@@ -923,8 +923,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 14
+          "duration": 150,
+          "count": 58
         },
         {
           "id": "christian-2025-s2",
@@ -932,8 +932,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 12
+          "duration": 150,
+          "count": 53
         },
         {
           "id": "christian-2025-s3",
@@ -941,8 +941,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 16
+          "duration": 150,
+          "count": 53
         },
         {
           "id": "christian-2024-s3",
@@ -950,8 +950,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 150,
+          "count": 53
         },
         {
           "id": "christian-2023-final-1",
@@ -968,8 +968,8 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 12
+          "duration": 150,
+          "count": 58
         },
         {
           "id": "christian-2022-s2",
@@ -977,8 +977,17 @@
           "year": 2022,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 11
+          "duration": 150,
+          "count": 59
+        },
+        {
+          "id": "christian-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 150,
+          "count": 50
         }
       ]
     },
