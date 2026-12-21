@@ -1504,8 +1504,26 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 14
+          "duration": 150,
+          "count": 27
+        },
+        {
+          "id": "mathlit-2022-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 150,
+          "count": 16
+        },
+        {
+          "id": "mathlit-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 120,
+          "count": 17
         }
       ]
     },
