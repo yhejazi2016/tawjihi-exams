@@ -406,8 +406,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 40,
-          "count": 17
+          "duration": 165,
+          "count": 34
         },
         {
           "id": "biology-2025-s2",
@@ -415,8 +415,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 35,
-          "count": 18
+          "duration": 165,
+          "count": 36
         },
         {
           "id": "biology-2025-s3",
@@ -424,8 +424,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 35,
-          "count": 16
+          "duration": 135,
+          "count": 34
         },
         {
           "id": "biology-2024-s1",
