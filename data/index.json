@@ -1756,8 +1756,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 30
         },
         {
           "id": "fiqh-2024-s2",
@@ -1765,8 +1765,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 120,
+          "count": 26
         },
         {
           "id": "fiqh-2024-s3",
@@ -1774,8 +1774,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 30
         },
         {
           "id": "fiqh-2022-s1",
@@ -1839,8 +1839,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 26
         },
         {
           "id": "hadith-2024-s2",
@@ -1848,8 +1848,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 150,
+          "count": 25
         },
         {
           "id": "hadith-2024-s3",
@@ -1857,8 +1857,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 28
         },
         {
           "id": "hadith-2022-s1",
@@ -1949,8 +1949,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 180,
+          "count": 31
         },
         {
           "id": "quran-2024-s1-p2",
@@ -1958,8 +1958,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 7
+          "duration": 120,
+          "count": 19
         },
         {
           "id": "quran-2024-s2-p1",
@@ -1967,8 +1967,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 180,
+          "count": 27
         },
         {
           "id": "quran-2024-s2-p2",
@@ -1976,8 +1976,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 120,
+          "count": 18
         },
         {
           "id": "quran-2024-s3-p1",
@@ -1985,8 +1985,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 150,
+          "count": 26
         },
         {
           "id": "quran-2024-s3-p2",
@@ -1994,8 +1994,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 120,
+          "count": 21
         },
         {
           "id": "quran-2022-s1-p1",
