@@ -1509,8 +1509,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 34
         },
         {
           "id": "itlit-2025-s2",
@@ -1518,8 +1518,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 35
         },
         {
           "id": "itlit-2025-s3",
@@ -1527,8 +1527,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 18
+          "duration": 120,
+          "count": 35
         },
         {
           "id": "itlit-2024-s1",
