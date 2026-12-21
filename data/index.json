@@ -1729,8 +1729,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 33
         },
         {
           "id": "fiqh-2025-s2",
@@ -1738,8 +1738,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 33
         },
         {
           "id": "fiqh-2025-s3",
@@ -1747,8 +1747,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 14
+          "duration": 120,
+          "count": 28
         },
         {
           "id": "fiqh-2024-s1",
@@ -1812,8 +1812,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 16
+          "duration": 150,
+          "count": 32
         },
         {
           "id": "hadith-2025-s2",
@@ -1821,8 +1821,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 32
         },
         {
           "id": "hadith-2025-s3",
@@ -1830,8 +1830,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 18
+          "duration": 120,
+          "count": 33
         },
         {
           "id": "hadith-2024-s1",
@@ -1895,8 +1895,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 16
+          "duration": 150,
+          "count": 33
         },
         {
           "id": "quran-2025-s1-p2",
@@ -1904,8 +1904,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 16
+          "duration": 150,
+          "count": 27
         },
         {
           "id": "quran-2025-s2-p1",
@@ -1913,8 +1913,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 30
         },
         {
           "id": "quran-2025-s2-p2",
@@ -1922,8 +1922,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 29
         },
         {
           "id": "quran-2025-s3-p1",
@@ -1931,8 +1931,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 13
+          "duration": 120,
+          "count": 27
         },
         {
           "id": "quran-2025-s3-p2",
@@ -1940,8 +1940,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 120,
+          "count": 27
         },
         {
           "id": "quran-2024-s1-p1",
