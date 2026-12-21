@@ -258,8 +258,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 165,
+          "count": 22
         },
         {
           "id": "physics-2024-s2",
@@ -267,8 +267,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 8
+          "duration": 165,
+          "count": 22
         },
         {
           "id": "physics-2024-s3",
@@ -276,8 +276,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 15,
-          "count": 7
+          "duration": 135,
+          "count": 20
         },
         {
           "id": "physics-2023-final-1",
