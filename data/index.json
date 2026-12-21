@@ -323,8 +323,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 40,
-          "count": 18
+          "duration": 165,
+          "count": 30
         },
         {
           "id": "chemistry-2025-s2",
@@ -332,8 +332,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 35,
-          "count": 17
+          "duration": 165,
+          "count": 29
         },
         {
           "id": "chemistry-2025-s3",
@@ -341,8 +341,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 35,
-          "count": 17
+          "duration": 135,
+          "count": 29
         },
         {
           "id": "chemistry-2024-s1",
