@@ -1691,8 +1691,26 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 13
+          "duration": 150,
+          "count": 31
+        },
+        {
+          "id": "sciculture-2022-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 150,
+          "count": 21
+        },
+        {
+          "id": "sciculture-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 120,
+          "count": 21
         }
       ]
     },
