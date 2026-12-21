@@ -1,0 +1,231 @@
+{
+  "id": "english-2024-s2-voc",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الثانية 2024 - الفروع المهنية والشرعي",
+  "year": 2024,
+  "session": "الدورة الثانية",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية والشرعي، اللغة الإنجليزية، الدورة الثانية 2024 - فقرات الاختيار (Circle / Choose). حُذفت فقرة (hates to cook / cooking) لأن الخيارين صحيحان، وفقرة الرحلات المخفّضة لعدم وضوحها في النص. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Reading",
+      "text": "(Reading: a smaller world) According to the text, how has technology affected communication?",
+      "options": [
+        "The world has become more connected",
+        "It's harder to communicate than before",
+        "It has had no impact on communication",
+        "It's more expensive to communicate with others"
+      ],
+      "answer": 0,
+      "explanation": "\"more connected than ever before\"."
+    },
+    {
+      "id": 2,
+      "unit": "Reading",
+      "text": "(Reading: a smaller world) How do young people use the internet according to the text?",
+      "options": [
+        "Primarily for entertainment purposes",
+        "To keep in touch with friends and make new contacts",
+        "For medical purposes",
+        "To do assignments"
+      ],
+      "answer": 1,
+      "explanation": "\"to keep in touch with existing friends and make new contacts\"."
+    },
+    {
+      "id": 3,
+      "unit": "Reading",
+      "text": "(Reading: a smaller world) Agreements between countries provide individuals who want to work overseas with ______.",
+      "options": [
+        "financial support",
+        "working holiday visas",
+        "free flights",
+        "discounted flights"
+      ],
+      "answer": 1,
+      "explanation": "\"working holiday visas\"."
+    },
+    {
+      "id": 4,
+      "unit": "Reading",
+      "text": "(Reading: a smaller world) Technology has made the world smaller by ______.",
+      "options": [
+        "decreasing the time people spend working",
+        "increasing the number of small translation businesses",
+        "enabling global communication and business operations",
+        "reducing the need for learning a second language"
+      ],
+      "answer": 2,
+      "explanation": "Businesses operate on a global scale."
+    },
+    {
+      "id": 5,
+      "unit": "Reading",
+      "text": "(Reading: a smaller world) Students preparing themselves for a more connected world are advised to study ______.",
+      "options": [
+        "international business or a second language",
+        "medicine and engineering",
+        "international law and human rights",
+        "humanities"
+      ],
+      "answer": 0,
+      "explanation": "A second language is highly desirable."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "He stopped to buy a newspaper ______ home.",
+      "options": [
+        "on the way",
+        "on duty"
+      ],
+      "answer": 0,
+      "explanation": "on the way home."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "The ______ period between the old manager and the new one was a difficult time.",
+      "options": [
+        "hand over",
+        "handover"
+      ],
+      "answer": 1,
+      "explanation": "Noun: handover."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "It's important to do lots of ______ to see who might buy the new product.",
+      "options": [
+        "marketing",
+        "market research"
+      ],
+      "answer": 1,
+      "explanation": "market research."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "The ship had to ______ thick ice to reach the remote station.",
+      "options": [
+        "break through",
+        "breakthrough"
+      ],
+      "answer": 0,
+      "explanation": "Verb: break through."
+    },
+    {
+      "id": 10,
+      "unit": "Vocabulary",
+      "text": "Your job ______ will be better if you choose technical subjects.",
+      "options": [
+        "application",
+        "prospects"
+      ],
+      "answer": 1,
+      "explanation": "job prospects = chances of jobs."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "I ______ come to the party if I finish my work on time, I'm not sure!",
+      "options": [
+        "may",
+        "will"
+      ],
+      "answer": 0,
+      "explanation": "'not sure': may."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "I am ______ the conference this evening. The ticket is already booked.",
+      "options": [
+        "going to attend",
+        "attending"
+      ],
+      "answer": 1,
+      "explanation": "Fixed arrangement."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "She wishes ______ the job offer in another city.",
+      "options": [
+        "she had taken",
+        "had she taken"
+      ],
+      "answer": 0,
+      "explanation": "wish + past perfect, normal word order."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "She agreed ______ her friend for coffee next Saturday.",
+      "options": [
+        "meeting",
+        "to meet"
+      ],
+      "answer": 1,
+      "explanation": "agree + to-infinitive."
+    },
+    {
+      "id": 15,
+      "unit": "Grammar",
+      "text": "Try this way. That ______ solve the problem.",
+      "options": [
+        "will",
+        "might"
+      ],
+      "answer": 1,
+      "explanation": "Uncertain suggestion: might."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "What ______ on Sundays?",
+      "options": [
+        "do you do",
+        "have you done"
+      ],
+      "answer": 0,
+      "explanation": "Routine: present simple."
+    },
+    {
+      "id": 17,
+      "unit": "Grammar",
+      "text": "I ______ snow before I moved to Canada.",
+      "options": [
+        "wasn't seeing",
+        "hadn't seen"
+      ],
+      "answer": 1,
+      "explanation": "Past perfect before a past event."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "Please don't stop ______; we're almost at the destination.",
+      "options": [
+        "walking",
+        "to walk"
+      ],
+      "answer": 0,
+      "explanation": "stop + -ing = stop the activity."
+    },
+    {
+      "id": 19,
+      "unit": "Grammar",
+      "text": "I'm sorry. I should ______ you before, but I forgot.",
+      "options": [
+        "contact",
+        "have contacted"
+      ],
+      "answer": 1,
+      "explanation": "should have + p.p."
+    }
+  ]
+}

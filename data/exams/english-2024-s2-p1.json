@@ -1,0 +1,220 @@
+{
+  "id": "english-2024-s2-p1",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الثانية 2024 - الورقة الأولى",
+  "year": 2024,
+  "session": "الدورة الثانية",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع العلمي والورقة الأولى للأدبي، اللغة الإنجليزية، الدورة الثانية 2024 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Reading",
+      "text": "(Reading: comfort zone) What is a comfort zone according to the text?",
+      "options": [
+        "A psychological state where people feel discomfort and not in control of their environment",
+        "A place with high levels of anxiety and stress",
+        "A familiar and safe space where we feel in control and at ease",
+        "A state that limits our growth and development"
+      ],
+      "answer": 2,
+      "explanation": "Defined as a safe, familiar space."
+    },
+    {
+      "id": 2,
+      "unit": "Reading",
+      "text": "(Reading: comfort zone) Some examples of things people believe they have enough of when they are in their comfort zone are ______.",
+      "options": [
+        "love, food, talent, and time",
+        "money, power, and fame",
+        "challenges, risks, and uncertainties",
+        "None of the above"
+      ],
+      "answer": 0,
+      "explanation": "\"enough of everything we need, like love, food, talent...\""
+    },
+    {
+      "id": 3,
+      "unit": "Reading",
+      "text": "(Reading: comfort zone) One advantage of staying in our comfort zone is that it ______.",
+      "options": [
+        "leads to new experiences",
+        "increases our confidence",
+        "expands our boundaries",
+        "encourages personal growth"
+      ],
+      "answer": 1,
+      "explanation": "\"can increase our confidence and limit anxiety\"."
+    },
+    {
+      "id": 4,
+      "unit": "Reading",
+      "text": "(Reading: comfort zone) What can happen when we return to our comfort zone after pushing ourselves outside of it?",
+      "options": [
+        "We experience constant anxiety",
+        "We become pleased and lifeless",
+        "We face more challenging situations",
+        "We recharge and recover"
+      ],
+      "answer": 3,
+      "explanation": "It helps us recharge and recover."
+    },
+    {
+      "id": 5,
+      "unit": "Reading",
+      "text": "(Reading: comfort zone) Why is stepping outside of our comfort zone important?",
+      "options": [
+        "It limits our growth and development",
+        "It helps us overcome fears",
+        "It keeps us in a familiar space",
+        "It reduces anxiety and stress"
+      ],
+      "answer": 1,
+      "explanation": "Stepping outside helps us grow and face fears."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "The firefighter rushed to the scene immediately upon being called while ______.",
+      "options": [
+        "on duty",
+        "on purpose"
+      ],
+      "answer": 0,
+      "explanation": "on duty = working."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "The babysitter had to call the parents when their children started to ______ and refused to listen.",
+      "options": [
+        "mislead",
+        "misbehave"
+      ],
+      "answer": 1,
+      "explanation": "misbehave = behave badly."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "She received an invitation for an interview after submitting her ______ form.",
+      "options": [
+        "job application",
+        "job satisfaction"
+      ],
+      "answer": 0,
+      "explanation": "job application form."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "He developed a ______ strategy to target new customers in the digital age.",
+      "options": [
+        "marketing",
+        "upmarket"
+      ],
+      "answer": 0,
+      "explanation": "marketing strategy."
+    },
+    {
+      "id": 10,
+      "unit": "Vocabulary",
+      "text": "The medical team is on ______, ready to respond to emergencies.",
+      "options": [
+        "stand by",
+        "standby"
+      ],
+      "answer": 1,
+      "explanation": "Noun: on standby."
+    },
+    {
+      "id": 11,
+      "unit": "Vocabulary",
+      "text": "The driver's careless behavior put everyone in the car ______.",
+      "options": [
+        "in danger",
+        "on danger"
+      ],
+      "answer": 0,
+      "explanation": "in danger."
+    },
+    {
+      "id": 12,
+      "unit": "Vocabulary",
+      "text": "Please inspect the goods ______ to ensure they are in good condition.",
+      "options": [
+        "on receipt",
+        "in debt"
+      ],
+      "answer": 0,
+      "explanation": "on receipt = when you receive them."
+    },
+    {
+      "id": 13,
+      "unit": "Vocabulary",
+      "text": "Your health should be a ______; make time for exercise and proper nutrition.",
+      "options": [
+        "low priority",
+        "high priority"
+      ],
+      "answer": 1,
+      "explanation": "high priority = very important."
+    },
+    {
+      "id": 14,
+      "unit": "Vocabulary",
+      "text": "The mechanic was accused of ______ customers for unnecessary repairs.",
+      "options": [
+        "overcharging",
+        "undercharging"
+      ],
+      "answer": 0,
+      "explanation": "overcharge = ask too much money."
+    },
+    {
+      "id": 15,
+      "unit": "Vocabulary",
+      "text": "She often doubts her abilities and appears ______ in social situations.",
+      "options": [
+        "underconfident",
+        "overconfident"
+      ],
+      "answer": 0,
+      "explanation": "Doubting yourself = underconfident."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "After hours of negotiation, they finally reached a ______ compromise that satisfied both parties.",
+      "options": [
+        "convincing",
+        "convinced"
+      ],
+      "answer": 0,
+      "explanation": "-ing adjective describes the compromise."
+    },
+    {
+      "id": 17,
+      "unit": "Grammar",
+      "text": "The museum displayed a collection of rare and ______ artifacts from ancient civilizations.",
+      "options": [
+        "importing",
+        "imported"
+      ],
+      "answer": 1,
+      "explanation": "Passive meaning: imported."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "The current economic situation is difficult; it ______ be a good idea to invest in new projects.",
+      "options": [
+        "may not",
+        "may well"
+      ],
+      "answer": 0,
+      "explanation": "A difficult situation makes investing a doubtful idea."
+    }
+  ]
+}

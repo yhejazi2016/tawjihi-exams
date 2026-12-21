@@ -1,0 +1,181 @@
+{
+  "id": "english-2025-s2-p2",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الثانية 2025 - الورقة الثانية",
+  "year": 2025,
+  "session": "الدورة الثانية",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع الأدبي (الورقة الثانية)، اللغة الإنجليزية، 18/08/2025 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Reading",
+      "text": "(Reading: Arafat's speech) The impact of the 1948 disaster on Palestinians was that they ______.",
+      "options": [
+        "gained more land",
+        "lost everything and were obliged to leave",
+        "formed a new country",
+        "received international attention immediately"
+      ],
+      "answer": 1,
+      "explanation": "The Nakba forced Palestinians from their homes."
+    },
+    {
+      "id": 2,
+      "unit": "Reading",
+      "text": "(Reading: Arafat's speech) The olive branch in Arafat's speech symbolizes ______.",
+      "options": [
+        "peace",
+        "war",
+        "wealth",
+        "knowledge"
+      ],
+      "answer": 0,
+      "explanation": "The olive branch is a symbol of peace."
+    },
+    {
+      "id": 3,
+      "unit": "Reading",
+      "text": "(Reading: Arafat's speech) After Arafat's speech many Palestinians realized that ______.",
+      "options": [
+        "violence was the only option",
+        "the UN had no role in their struggle",
+        "independence was impossible",
+        "building bridges with the West was essential"
+      ],
+      "answer": 3,
+      "explanation": "The speech opened a diplomatic path."
+    },
+    {
+      "id": 4,
+      "unit": "Romeo and Juliet",
+      "text": "Romeo and Benvolio decide to go to the Capulet party to ______.",
+      "options": [
+        "attend in disguise and have fun",
+        "find food",
+        "fight with Tybalt",
+        "meet Lord Capulet"
+      ],
+      "answer": 0,
+      "explanation": "They go wearing masks."
+    },
+    {
+      "id": 5,
+      "unit": "Romeo and Juliet",
+      "text": "Capulet describes Romeo as ______.",
+      "options": [
+        "a rude troublemaker",
+        "a polite and well-behaved young man",
+        "someone unworthy of respect",
+        "a brave warrior"
+      ],
+      "answer": 1,
+      "explanation": "Capulet tells Tybalt that Verona praises Romeo."
+    },
+    {
+      "id": 6,
+      "unit": "Romeo and Juliet",
+      "text": "Juliet asks the Nurse to find out ______.",
+      "options": [
+        "the name of Tybalt",
+        "if Romeo is interested in her",
+        "the name of the man who wouldn't dance",
+        "if the party is over"
+      ],
+      "answer": 2,
+      "explanation": "She asks who the young man is who would not dance."
+    },
+    {
+      "id": 7,
+      "unit": "Romeo and Juliet",
+      "text": "Tybalt ______ after stabbing Mercutio.",
+      "options": [
+        "apologizes and runs away",
+        "tries to fight Romeo again",
+        "quickly leaves the scene",
+        "stands over Mercutio and mocks him"
+      ],
+      "answer": 2,
+      "explanation": "Tybalt runs off with his men."
+    },
+    {
+      "id": 8,
+      "unit": "Romeo and Juliet",
+      "text": "What is Friar Laurence's plan to help Juliet avoid marrying Paris?",
+      "options": [
+        "Send her away to Verona",
+        "Ask her to tell her father about her love for Romeo",
+        "Arrange for Romeo to kill Paris",
+        "Give her liquid that will make her appear dead"
+      ],
+      "answer": 3,
+      "explanation": "The sleeping potion."
+    },
+    {
+      "id": 9,
+      "unit": "King Lear",
+      "text": "King Lear divides his kingdom because he ______.",
+      "options": [
+        "is tired and wants to rest",
+        "doesn't like ruling anymore",
+        "wants to make his daughters happy",
+        "wants to go on a long trip"
+      ],
+      "answer": 0,
+      "explanation": "He wants to free himself from the cares of ruling in old age."
+    },
+    {
+      "id": 10,
+      "unit": "King Lear",
+      "text": "To make it look like Edgar attacks him, Edmund ______.",
+      "options": [
+        "breaks a window",
+        "shouts for help",
+        "cuts his arm with a sword",
+        "tears his clothes"
+      ],
+      "answer": 2,
+      "explanation": "Edmund wounds his own arm."
+    },
+    {
+      "id": 11,
+      "unit": "King Lear",
+      "text": "Lear goes mad because ______.",
+      "options": [
+        "he is tired of being a king",
+        "his sorrow and anger become too great",
+        "he is angry at the King of France",
+        "he is lost in the storm"
+      ],
+      "answer": 1,
+      "explanation": "His daughters' cruelty breaks his mind."
+    },
+    {
+      "id": 12,
+      "unit": "King Lear",
+      "text": "The Earl of Kent tells Lear that Cordelia is ______.",
+      "options": [
+        "boasting about her love with her sisters",
+        "lying to him",
+        "his favourite daughter and she loves him very much",
+        "making a joke"
+      ],
+      "answer": 2,
+      "explanation": "Kent defends Cordelia's honest love."
+    },
+    {
+      "id": 13,
+      "unit": "King Lear",
+      "text": "______ defeats Edmund in the trial by combat.",
+      "options": [
+        "Lear",
+        "Albany",
+        "Gloucester",
+        "Edgar"
+      ],
+      "answer": 3,
+      "explanation": "Edgar fights and defeats Edmund."
+    }
+  ]
+}

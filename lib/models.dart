@@ -98,8 +98,13 @@ class Catalog {
   }
 }
 
+/// A question is multiple choice by default. A "written" question has no
+/// options: the student solves it on paper, opens the model answer and marks
+/// it right (1) or wrong (0) themselves, so [answer] is 1 for it.
 class Question {
   final int id;
+  final String type;
+  final String? modelAnswer;
   final String text;
   final String? image;
   final String? unit;
@@ -109,6 +114,8 @@ class Question {
 
   Question({
     required this.id,
+    this.type = 'mcq',
+    this.modelAnswer,
     required this.text,
     this.image,
     this.unit,
@@ -117,13 +124,17 @@ class Question {
     this.explanation,
   });
 
+  bool get isWritten => type == 'written';
+
   factory Question.fromJson(Map<String, dynamic> j) => Question(
         id: j['id'],
+        type: j['type'] ?? 'mcq',
+        modelAnswer: j['model_answer'],
         text: j['text'],
         image: j['image'],
         unit: j['unit'],
-        options: List<String>.from(j['options']),
-        answer: j['answer'],
+        options: List<String>.from(j['options'] ?? const []),
+        answer: j['answer'] ?? 1,
         explanation: j['explanation'],
       );
 }

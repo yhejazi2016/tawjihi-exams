@@ -1,0 +1,166 @@
+{
+  "id": "english-2022-s3",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+  "year": 2022,
+  "session": "الدورة الاستكمالية",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، ورقتا الفرع العلمي والفرع الشرعي، اللغة الإنجليزية، الدورة الاستكمالية 2022 - فقرات الاختيار (Circle / Choose). حُذفت فقرتا (on time / in time) و(going to do / doing) لأن الخيارين محتملان. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Vocabulary",
+      "text": "Ambulances always ______ in case anyone gets seriously injured.",
+      "options": [
+        "standby",
+        "stand by"
+      ],
+      "answer": 1,
+      "explanation": "Verb: stand by."
+    },
+    {
+      "id": 2,
+      "unit": "Vocabulary",
+      "text": "These products' advertisements are clear examples of their ______.",
+      "options": [
+        "market share",
+        "marketing"
+      ],
+      "answer": 1,
+      "explanation": "Advertising is part of marketing."
+    },
+    {
+      "id": 3,
+      "unit": "Vocabulary",
+      "text": "They have to wear special clothes to ______ them ______ radiation.",
+      "options": [
+        "protect … from",
+        "worry … about"
+      ],
+      "answer": 0,
+      "explanation": "protect somebody from something."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "Working for the public sector gives a person a sense of ______.",
+      "options": [
+        "job opportunities",
+        "job security"
+      ],
+      "answer": 1,
+      "explanation": "job security."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "There was no mention of typing reports in my ______.",
+      "options": [
+        "job description",
+        "job security"
+      ],
+      "answer": 0,
+      "explanation": "job description lists duties."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "He moved away after the ______ of his marriage.",
+      "options": [
+        "break down",
+        "breakdown"
+      ],
+      "answer": 1,
+      "explanation": "Noun: breakdown."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "There are many ______ advertisements on the internet.",
+      "options": [
+        "misbehaving",
+        "misleading"
+      ],
+      "answer": 1,
+      "explanation": "misleading = giving a wrong idea."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "The machine parts are still ______; they will probably be here next week.",
+      "options": [
+        "on order",
+        "on purpose"
+      ],
+      "answer": 0,
+      "explanation": "on order."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "He is really ______; he can do more than that.",
+      "options": [
+        "underconfident",
+        "overconfident"
+      ],
+      "answer": 0,
+      "explanation": "He doubts his ability: underconfident."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "Waiter: \"What would you like to drink?\" Customer: \"I ______ an orange juice, please.\"",
+      "options": [
+        "will have",
+        "am going to have"
+      ],
+      "answer": 0,
+      "explanation": "Decision at the moment: will."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "I'm sorry, Peter. I can't go out with you tonight. Jim and I ______ at the cafe.",
+      "options": [
+        "are meeting",
+        "will meet"
+      ],
+      "answer": 0,
+      "explanation": "Arrangement: present continuous."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "Be careful! That car ______ hit us.",
+      "options": [
+        "will",
+        "is going to"
+      ],
+      "answer": 1,
+      "explanation": "Present evidence: going to."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "Rana ______ go out tonight. She is not feeling well.",
+      "options": [
+        "may",
+        "may not"
+      ],
+      "answer": 1,
+      "explanation": "Not feeling well: may not."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "The cook uses different ______ for different purposes.",
+      "options": [
+        "oil",
+        "oils"
+      ],
+      "answer": 1,
+      "explanation": "Different kinds: oils."
+    }
+  ]
+}
