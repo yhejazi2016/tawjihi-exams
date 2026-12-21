@@ -495,8 +495,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 13
+          "duration": 180,
+          "count": 44
         },
         {
           "id": "arabic-2025-s1-p2",
@@ -504,8 +504,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 9
+          "duration": 120,
+          "count": 32
         },
         {
           "id": "arabic-2025-s2-p1",
@@ -513,8 +513,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 9
+          "duration": 180,
+          "count": 39
         },
         {
           "id": "arabic-2025-s2-p2",
@@ -522,8 +522,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 10
+          "duration": 120,
+          "count": 30
         },
         {
           "id": "arabic-2025-s3",
@@ -531,8 +531,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 21
+          "duration": 180,
+          "count": 57
         },
         {
           "id": "arabic-2024-s1-p1",
