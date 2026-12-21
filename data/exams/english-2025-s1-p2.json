@@ -5,8 +5,8 @@
   "year": 2025,
   "session": "الدورة الأولى",
   "type": "final",
-  "duration": 15,
-  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع الأدبي (الورقة الثانية)، اللغة الإنجليزية، الدورة الأولى 2025 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "duration": 135,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع الأدبي (الورقة الثانية)، اللغة الإنجليزية، الدورة الأولى 2025 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). في الأدب يختار الطالب قصة واحدة: Romeo and Juliet أو King Lear. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
   "questions": [
     {
       "id": 1,
@@ -163,6 +163,277 @@
       ],
       "answer": 0,
       "explanation": "Goneril poisons Regan."
+    },
+    {
+      "id": 13,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text:\n\nFrom cowries to contactless: a short history of money On its own, money has little or no meaning. It only gains meaning when a group of people all accept that it has a certain value when used for the exchange of goods or services. To understand this, we need to look at what happened before money was invented.\nIn early societies, trade was carried out by bartering: the exchange of one thing or service for another. If one person had a bag of salt and another was good at making shoes, they could agree to exchange the salt for a pair of shoes. But this only worked on two conditions. Firstly, they each had to want what the other person was offering, and secondly they had to agree that the two things were of equal value.\nTo solve this problem, people started to base their trade on items that nearly everyone wanted, like salt, chocolate or cows. It didn’t have to be something that they needed, just something desirable. Cowrie shells are a well-known example of this, and a step towards what we recognise as money, because they are easier to carry around than cows or bags of salt.\nThe Lydians, who lived in what is now Turkey, are thought to be the first people to use coins, over 2,500 years ago, although pieces of metal had been used for centuries before. Other countries soon followed, making their own coins with agreed values. The earliest paper money was probably in common use in China around the year 960.\nIn this form, money itself doesn’t need to be made of something valuable; it is only important because of what it represents, or stands for. This is why it is known as representative money Until quite recently, for example, the British pound (£) was based on a promise that the bank would exchange it for one pound in weight (lb) of silver.\nNowadays, methods of exchange are moving away from real coins and notes that need to be carried around. First, there were cheques, which have now been more or less replaced by plastic credit or debit cards. More recent developments have moved even further in this direction. One example is ‘contactless’ bracelets that you wear on your wrist and pass in front of a machine. Another is the growing popularity of ‘bitcoins’, a digital currency that can only be used on the Internet.\n\nWhen is money considered to have meaning?",
+      "model_answer": "When a group of people all accept that it has a certain value when used for the exchange of goods or services."
+    },
+    {
+      "id": 14,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text:\n\nFrom cowries to contactless: a short history of money On its own, money has little or no meaning. It only gains meaning when a group of people all accept that it has a certain value when used for the exchange of goods or services. To understand this, we need to look at what happened before money was invented.\nIn early societies, trade was carried out by bartering: the exchange of one thing or service for another. If one person had a bag of salt and another was good at making shoes, they could agree to exchange the salt for a pair of shoes. But this only worked on two conditions. Firstly, they each had to want what the other person was offering, and secondly they had to agree that the two things were of equal value.\nTo solve this problem, people started to base their trade on items that nearly everyone wanted, like salt, chocolate or cows. It didn’t have to be something that they needed, just something desirable. Cowrie shells are a well-known example of this, and a step towards what we recognise as money, because they are easier to carry around than cows or bags of salt.\nThe Lydians, who lived in what is now Turkey, are thought to be the first people to use coins, over 2,500 years ago, although pieces of metal had been used for centuries before. Other countries soon followed, making their own coins with agreed values. The earliest paper money was probably in common use in China around the year 960.\nIn this form, money itself doesn’t need to be made of something valuable; it is only important because of what it represents, or stands for. This is why it is known as representative money Until quite recently, for example, the British pound (£) was based on a promise that the bank would exchange it for one pound in weight (lb) of silver.\nNowadays, methods of exchange are moving away from real coins and notes that need to be carried around. First, there were cheques, which have now been more or less replaced by plastic credit or debit cards. More recent developments have moved even further in this direction. One example is ‘contactless’ bracelets that you wear on your wrist and pass in front of a machine. Another is the growing popularity of ‘bitcoins’, a digital currency that can only be used on the Internet.\n\nWhat were the conditions that had to be met for bartering to work? (two)",
+      "model_answer": "a. Each person had to want what the other person was offering.\nb. They had to agree that the two things were of equal value."
+    },
+    {
+      "id": 15,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text:\n\nFrom cowries to contactless: a short history of money On its own, money has little or no meaning. It only gains meaning when a group of people all accept that it has a certain value when used for the exchange of goods or services. To understand this, we need to look at what happened before money was invented.\nIn early societies, trade was carried out by bartering: the exchange of one thing or service for another. If one person had a bag of salt and another was good at making shoes, they could agree to exchange the salt for a pair of shoes. But this only worked on two conditions. Firstly, they each had to want what the other person was offering, and secondly they had to agree that the two things were of equal value.\nTo solve this problem, people started to base their trade on items that nearly everyone wanted, like salt, chocolate or cows. It didn’t have to be something that they needed, just something desirable. Cowrie shells are a well-known example of this, and a step towards what we recognise as money, because they are easier to carry around than cows or bags of salt.\nThe Lydians, who lived in what is now Turkey, are thought to be the first people to use coins, over 2,500 years ago, although pieces of metal had been used for centuries before. Other countries soon followed, making their own coins with agreed values. The earliest paper money was probably in common use in China around the year 960.\nIn this form, money itself doesn’t need to be made of something valuable; it is only important because of what it represents, or stands for. This is why it is known as representative money Until quite recently, for example, the British pound (£) was based on a promise that the bank would exchange it for one pound in weight (lb) of silver.\nNowadays, methods of exchange are moving away from real coins and notes that need to be carried around. First, there were cheques, which have now been more or less replaced by plastic credit or debit cards. More recent developments have moved even further in this direction. One example is ‘contactless’ bracelets that you wear on your wrist and pass in front of a machine. Another is the growing popularity of ‘bitcoins’, a digital currency that can only be used on the Internet.\n\nWhy are cowrie shells considered a step towards money?",
+      "model_answer": "Because they are easier to carry around than cows or bags of salt (and nearly everyone wanted them)."
+    },
+    {
+      "id": 16,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text:\n\nFrom cowries to contactless: a short history of money On its own, money has little or no meaning. It only gains meaning when a group of people all accept that it has a certain value when used for the exchange of goods or services. To understand this, we need to look at what happened before money was invented.\nIn early societies, trade was carried out by bartering: the exchange of one thing or service for another. If one person had a bag of salt and another was good at making shoes, they could agree to exchange the salt for a pair of shoes. But this only worked on two conditions. Firstly, they each had to want what the other person was offering, and secondly they had to agree that the two things were of equal value.\nTo solve this problem, people started to base their trade on items that nearly everyone wanted, like salt, chocolate or cows. It didn’t have to be something that they needed, just something desirable. Cowrie shells are a well-known example of this, and a step towards what we recognise as money, because they are easier to carry around than cows or bags of salt.\nThe Lydians, who lived in what is now Turkey, are thought to be the first people to use coins, over 2,500 years ago, although pieces of metal had been used for centuries before. Other countries soon followed, making their own coins with agreed values. The earliest paper money was probably in common use in China around the year 960.\nIn this form, money itself doesn’t need to be made of something valuable; it is only important because of what it represents, or stands for. This is why it is known as representative money Until quite recently, for example, the British pound (£) was based on a promise that the bank would exchange it for one pound in weight (lb) of silver.\nNowadays, methods of exchange are moving away from real coins and notes that need to be carried around. First, there were cheques, which have now been more or less replaced by plastic credit or debit cards. More recent developments have moved even further in this direction. One example is ‘contactless’ bracelets that you wear on your wrist and pass in front of a machine. Another is the growing popularity of ‘bitcoins’, a digital currency that can only be used on the Internet.\n\nWhat are the recent developments in methods of exchange that followed plastic cards? (two)",
+      "model_answer": "a. 'Contactless' bracelets worn on the wrist.\nb. Bitcoins, a digital currency used only on the Internet."
+    },
+    {
+      "id": 17,
+      "unit": "Reading",
+      "text": "Read the text:\n\nFrom cowries to contactless: a short history of money On its own, money has little or no meaning. It only gains meaning when a group of people all accept that it has a certain value when used for the exchange of goods or services. To understand this, we need to look at what happened before money was invented.\nIn early societies, trade was carried out by bartering: the exchange of one thing or service for another. If one person had a bag of salt and another was good at making shoes, they could agree to exchange the salt for a pair of shoes. But this only worked on two conditions. Firstly, they each had to want what the other person was offering, and secondly they had to agree that the two things were of equal value.\nTo solve this problem, people started to base their trade on items that nearly everyone wanted, like salt, chocolate or cows. It didn’t have to be something that they needed, just something desirable. Cowrie shells are a well-known example of this, and a step towards what we recognise as money, because they are easier to carry around than cows or bags of salt.\nThe Lydians, who lived in what is now Turkey, are thought to be the first people to use coins, over 2,500 years ago, although pieces of metal had been used for centuries before. Other countries soon followed, making their own coins with agreed values. The earliest paper money was probably in common use in China around the year 960.\nIn this form, money itself doesn’t need to be made of something valuable; it is only important because of what it represents, or stands for. This is why it is known as representative money Until quite recently, for example, the British pound (£) was based on a promise that the bank would exchange it for one pound in weight (lb) of silver.\nNowadays, methods of exchange are moving away from real coins and notes that need to be carried around. First, there were cheques, which have now been more or less replaced by plastic credit or debit cards. More recent developments have moved even further in this direction. One example is ‘contactless’ bracelets that you wear on your wrist and pass in front of a machine. Another is the growing popularity of ‘bitcoins’, a digital currency that can only be used on the Internet.\n\nTrue or False: Money has real meaning on its own.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'On its own, money has little or no meaning.'"
+    },
+    {
+      "id": 18,
+      "unit": "Reading",
+      "text": "Read the text:\n\nFrom cowries to contactless: a short history of money On its own, money has little or no meaning. It only gains meaning when a group of people all accept that it has a certain value when used for the exchange of goods or services. To understand this, we need to look at what happened before money was invented.\nIn early societies, trade was carried out by bartering: the exchange of one thing or service for another. If one person had a bag of salt and another was good at making shoes, they could agree to exchange the salt for a pair of shoes. But this only worked on two conditions. Firstly, they each had to want what the other person was offering, and secondly they had to agree that the two things were of equal value.\nTo solve this problem, people started to base their trade on items that nearly everyone wanted, like salt, chocolate or cows. It didn’t have to be something that they needed, just something desirable. Cowrie shells are a well-known example of this, and a step towards what we recognise as money, because they are easier to carry around than cows or bags of salt.\nThe Lydians, who lived in what is now Turkey, are thought to be the first people to use coins, over 2,500 years ago, although pieces of metal had been used for centuries before. Other countries soon followed, making their own coins with agreed values. The earliest paper money was probably in common use in China around the year 960.\nIn this form, money itself doesn’t need to be made of something valuable; it is only important because of what it represents, or stands for. This is why it is known as representative money Until quite recently, for example, the British pound (£) was based on a promise that the bank would exchange it for one pound in weight (lb) of silver.\nNowadays, methods of exchange are moving away from real coins and notes that need to be carried around. First, there were cheques, which have now been more or less replaced by plastic credit or debit cards. More recent developments have moved even further in this direction. One example is ‘contactless’ bracelets that you wear on your wrist and pass in front of a machine. Another is the growing popularity of ‘bitcoins’, a digital currency that can only be used on the Internet.\n\nTrue or False: People began to base their trade on undesired items such as salt, chocolate or cows.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "They used items that nearly everyone wanted."
+    },
+    {
+      "id": 19,
+      "unit": "Reading",
+      "text": "Read the text:\n\nFrom cowries to contactless: a short history of money On its own, money has little or no meaning. It only gains meaning when a group of people all accept that it has a certain value when used for the exchange of goods or services. To understand this, we need to look at what happened before money was invented.\nIn early societies, trade was carried out by bartering: the exchange of one thing or service for another. If one person had a bag of salt and another was good at making shoes, they could agree to exchange the salt for a pair of shoes. But this only worked on two conditions. Firstly, they each had to want what the other person was offering, and secondly they had to agree that the two things were of equal value.\nTo solve this problem, people started to base their trade on items that nearly everyone wanted, like salt, chocolate or cows. It didn’t have to be something that they needed, just something desirable. Cowrie shells are a well-known example of this, and a step towards what we recognise as money, because they are easier to carry around than cows or bags of salt.\nThe Lydians, who lived in what is now Turkey, are thought to be the first people to use coins, over 2,500 years ago, although pieces of metal had been used for centuries before. Other countries soon followed, making their own coins with agreed values. The earliest paper money was probably in common use in China around the year 960.\nIn this form, money itself doesn’t need to be made of something valuable; it is only important because of what it represents, or stands for. This is why it is known as representative money Until quite recently, for example, the British pound (£) was based on a promise that the bank would exchange it for one pound in weight (lb) of silver.\nNowadays, methods of exchange are moving away from real coins and notes that need to be carried around. First, there were cheques, which have now been more or less replaced by plastic credit or debit cards. More recent developments have moved even further in this direction. One example is ‘contactless’ bracelets that you wear on your wrist and pass in front of a machine. Another is the growing popularity of ‘bitcoins’, a digital currency that can only be used on the Internet.\n\nTrue or False: Coins were first used in China around the year 960.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "The Lydians first used coins; paper money appeared in China around 960."
+    },
+    {
+      "id": 20,
+      "unit": "Reading",
+      "text": "Read the text:\n\nFrom cowries to contactless: a short history of money On its own, money has little or no meaning. It only gains meaning when a group of people all accept that it has a certain value when used for the exchange of goods or services. To understand this, we need to look at what happened before money was invented.\nIn early societies, trade was carried out by bartering: the exchange of one thing or service for another. If one person had a bag of salt and another was good at making shoes, they could agree to exchange the salt for a pair of shoes. But this only worked on two conditions. Firstly, they each had to want what the other person was offering, and secondly they had to agree that the two things were of equal value.\nTo solve this problem, people started to base their trade on items that nearly everyone wanted, like salt, chocolate or cows. It didn’t have to be something that they needed, just something desirable. Cowrie shells are a well-known example of this, and a step towards what we recognise as money, because they are easier to carry around than cows or bags of salt.\nThe Lydians, who lived in what is now Turkey, are thought to be the first people to use coins, over 2,500 years ago, although pieces of metal had been used for centuries before. Other countries soon followed, making their own coins with agreed values. The earliest paper money was probably in common use in China around the year 960.\nIn this form, money itself doesn’t need to be made of something valuable; it is only important because of what it represents, or stands for. This is why it is known as representative money Until quite recently, for example, the British pound (£) was based on a promise that the bank would exchange it for one pound in weight (lb) of silver.\nNowadays, methods of exchange are moving away from real coins and notes that need to be carried around. First, there were cheques, which have now been more or less replaced by plastic credit or debit cards. More recent developments have moved even further in this direction. One example is ‘contactless’ bracelets that you wear on your wrist and pass in front of a machine. Another is the growing popularity of ‘bitcoins’, a digital currency that can only be used on the Internet.\n\nTrue or False: Credit cards replaced cheques as a common method of payment.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Cheques 'have now been more or less replaced by plastic credit or debit cards'."
+    },
+    {
+      "id": 21,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text:\n\nFrom cowries to contactless: a short history of money On its own, money has little or no meaning. It only gains meaning when a group of people all accept that it has a certain value when used for the exchange of goods or services. To understand this, we need to look at what happened before money was invented.\nIn early societies, trade was carried out by bartering: the exchange of one thing or service for another. If one person had a bag of salt and another was good at making shoes, they could agree to exchange the salt for a pair of shoes. But this only worked on two conditions. Firstly, they each had to want what the other person was offering, and secondly they had to agree that the two things were of equal value.\nTo solve this problem, people started to base their trade on items that nearly everyone wanted, like salt, chocolate or cows. It didn’t have to be something that they needed, just something desirable. Cowrie shells are a well-known example of this, and a step towards what we recognise as money, because they are easier to carry around than cows or bags of salt.\nThe Lydians, who lived in what is now Turkey, are thought to be the first people to use coins, over 2,500 years ago, although pieces of metal had been used for centuries before. Other countries soon followed, making their own coins with agreed values. The earliest paper money was probably in common use in China around the year 960.\nIn this form, money itself doesn’t need to be made of something valuable; it is only important because of what it represents, or stands for. This is why it is known as representative money Until quite recently, for example, the British pound (£) was based on a promise that the bank would exchange it for one pound in weight (lb) of silver.\nNowadays, methods of exchange are moving away from real coins and notes that need to be carried around. First, there were cheques, which have now been more or less replaced by plastic credit or debit cards. More recent developments have moved even further in this direction. One example is ‘contactless’ bracelets that you wear on your wrist and pass in front of a machine. Another is the growing popularity of ‘bitcoins’, a digital currency that can only be used on the Internet.\n\nWhat do these words refer to?\n1. another (paragraph 2: 'another was good at making shoes')\n2. it (paragraph 5: 'it is only important because of what it represents')",
+      "model_answer": "1. another person.\n2. money (representative money)."
+    },
+    {
+      "id": 22,
+      "unit": "Reading",
+      "text": "Read the text (New Year's resolutions):\n\nAs the New Year approaches, many people reflect on the past year and set resolutions to improve their lives. Popular resolutions often include goals such as losing weight, saving money, quitting smoking, or spending more time with family. While the intention behind these resolutions is often real, studies show that a significant number of resolutions fail by the end of January. Understanding the reasons behind this can help individuals create more effective resolutions that can lead to meaningful changes in their lives.\nTo make a successful New Year’s resolution, it’s essential to set specific, measurable, achievable, relevant, and time-limited (SMART) goals. For instance, instead of saying \"I want to be healthier,\" a SMART goal would be \"I will exercise for 30 minutes at least three times a week.\" Additionally, breaking down larger goals into smaller, manageable steps can make them feel less confusing.\nAnother essential aspect of successfully achieving resolutions is maintaining motivation. This can be done by finding a support system to provide encouragement and responsibility. Celebrating small victories can also keep motivation high and strengthen positive behavior changes.\nFinally, staying flexible and determined to resolutions increase and improve the chances of success. The New Year offers a unique opportunity for change if individuals move toward their resolutions with realistic expectations.\n\nTrue or False: Knowing why certain resolutions didn't work helps in creating more effective ones.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'Understanding the reasons behind this can help individuals create more effective resolutions.'"
+    },
+    {
+      "id": 23,
+      "unit": "Reading",
+      "text": "Read the text (New Year's resolutions):\n\nAs the New Year approaches, many people reflect on the past year and set resolutions to improve their lives. Popular resolutions often include goals such as losing weight, saving money, quitting smoking, or spending more time with family. While the intention behind these resolutions is often real, studies show that a significant number of resolutions fail by the end of January. Understanding the reasons behind this can help individuals create more effective resolutions that can lead to meaningful changes in their lives.\nTo make a successful New Year’s resolution, it’s essential to set specific, measurable, achievable, relevant, and time-limited (SMART) goals. For instance, instead of saying \"I want to be healthier,\" a SMART goal would be \"I will exercise for 30 minutes at least three times a week.\" Additionally, breaking down larger goals into smaller, manageable steps can make them feel less confusing.\nAnother essential aspect of successfully achieving resolutions is maintaining motivation. This can be done by finding a support system to provide encouragement and responsibility. Celebrating small victories can also keep motivation high and strengthen positive behavior changes.\nFinally, staying flexible and determined to resolutions increase and improve the chances of success. The New Year offers a unique opportunity for change if individuals move toward their resolutions with realistic expectations.\n\nTrue or False: Resolutions are more likely to succeed with the SMART approach.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "It is 'essential' to set SMART goals."
+    },
+    {
+      "id": 24,
+      "unit": "Reading",
+      "text": "Read the text (New Year's resolutions):\n\nAs the New Year approaches, many people reflect on the past year and set resolutions to improve their lives. Popular resolutions often include goals such as losing weight, saving money, quitting smoking, or spending more time with family. While the intention behind these resolutions is often real, studies show that a significant number of resolutions fail by the end of January. Understanding the reasons behind this can help individuals create more effective resolutions that can lead to meaningful changes in their lives.\nTo make a successful New Year’s resolution, it’s essential to set specific, measurable, achievable, relevant, and time-limited (SMART) goals. For instance, instead of saying \"I want to be healthier,\" a SMART goal would be \"I will exercise for 30 minutes at least three times a week.\" Additionally, breaking down larger goals into smaller, manageable steps can make them feel less confusing.\nAnother essential aspect of successfully achieving resolutions is maintaining motivation. This can be done by finding a support system to provide encouragement and responsibility. Celebrating small victories can also keep motivation high and strengthen positive behavior changes.\nFinally, staying flexible and determined to resolutions increase and improve the chances of success. The New Year offers a unique opportunity for change if individuals move toward their resolutions with realistic expectations.\n\nTrue or False: Breaking larger goals into smaller steps makes them more complex.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "It makes them feel less confusing."
+    },
+    {
+      "id": 25,
+      "unit": "Reading",
+      "text": "Read the text (New Year's resolutions):\n\nAs the New Year approaches, many people reflect on the past year and set resolutions to improve their lives. Popular resolutions often include goals such as losing weight, saving money, quitting smoking, or spending more time with family. While the intention behind these resolutions is often real, studies show that a significant number of resolutions fail by the end of January. Understanding the reasons behind this can help individuals create more effective resolutions that can lead to meaningful changes in their lives.\nTo make a successful New Year’s resolution, it’s essential to set specific, measurable, achievable, relevant, and time-limited (SMART) goals. For instance, instead of saying \"I want to be healthier,\" a SMART goal would be \"I will exercise for 30 minutes at least three times a week.\" Additionally, breaking down larger goals into smaller, manageable steps can make them feel less confusing.\nAnother essential aspect of successfully achieving resolutions is maintaining motivation. This can be done by finding a support system to provide encouragement and responsibility. Celebrating small victories can also keep motivation high and strengthen positive behavior changes.\nFinally, staying flexible and determined to resolutions increase and improve the chances of success. The New Year offers a unique opportunity for change if individuals move toward their resolutions with realistic expectations.\n\nTrue or False: The New Year is described as a chance for change.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'a unique opportunity for change'."
+    },
+    {
+      "id": 26,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (New Year's resolutions):\n\nAs the New Year approaches, many people reflect on the past year and set resolutions to improve their lives. Popular resolutions often include goals such as losing weight, saving money, quitting smoking, or spending more time with family. While the intention behind these resolutions is often real, studies show that a significant number of resolutions fail by the end of January. Understanding the reasons behind this can help individuals create more effective resolutions that can lead to meaningful changes in their lives.\nTo make a successful New Year’s resolution, it’s essential to set specific, measurable, achievable, relevant, and time-limited (SMART) goals. For instance, instead of saying \"I want to be healthier,\" a SMART goal would be \"I will exercise for 30 minutes at least three times a week.\" Additionally, breaking down larger goals into smaller, manageable steps can make them feel less confusing.\nAnother essential aspect of successfully achieving resolutions is maintaining motivation. This can be done by finding a support system to provide encouragement and responsibility. Celebrating small victories can also keep motivation high and strengthen positive behavior changes.\nFinally, staying flexible and determined to resolutions increase and improve the chances of success. The New Year offers a unique opportunity for change if individuals move toward their resolutions with realistic expectations.\n\nComplete:\n1. Many New Year's resolutions fail by the end of ______.\n2. ______ stands for specific, measurable, achievable, relevant, and time-limited goals.\n3. To increase the chances of success you should stay ______ and ______ to these resolutions.",
+      "model_answer": "1. January\n2. SMART\n3. flexible / determined"
+    },
+    {
+      "id": 27,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (New Year's resolutions):\n\nAs the New Year approaches, many people reflect on the past year and set resolutions to improve their lives. Popular resolutions often include goals such as losing weight, saving money, quitting smoking, or spending more time with family. While the intention behind these resolutions is often real, studies show that a significant number of resolutions fail by the end of January. Understanding the reasons behind this can help individuals create more effective resolutions that can lead to meaningful changes in their lives.\nTo make a successful New Year’s resolution, it’s essential to set specific, measurable, achievable, relevant, and time-limited (SMART) goals. For instance, instead of saying \"I want to be healthier,\" a SMART goal would be \"I will exercise for 30 minutes at least three times a week.\" Additionally, breaking down larger goals into smaller, manageable steps can make them feel less confusing.\nAnother essential aspect of successfully achieving resolutions is maintaining motivation. This can be done by finding a support system to provide encouragement and responsibility. Celebrating small victories can also keep motivation high and strengthen positive behavior changes.\nFinally, staying flexible and determined to resolutions increase and improve the chances of success. The New Year offers a unique opportunity for change if individuals move toward their resolutions with realistic expectations.\n\nComplete the diagram:\n- Examples of common resolutions: ...\n- Maintaining motivation while practising resolutions requires: ...",
+      "model_answer": "Examples: losing weight, saving money, quitting smoking, spending more time with family.\nMaintaining motivation requires: finding a support system (for encouragement and responsibility) and celebrating small victories."
+    },
+    {
+      "id": 28,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: The first edition of Romeo and Juliet is more important than the second.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "The second edition (1599) is the better and more important one."
+    },
+    {
+      "id": 29,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: Lord Capulet thinks Paris is not a good match for Juliet.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "He thinks Paris is a good match and arranges the marriage."
+    },
+    {
+      "id": 30,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: Juliet drinks the liquid because she believes it will stop her marriage to Paris.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Friar Laurence's plan was to make her seem dead so she would not marry Paris."
+    },
+    {
+      "id": 31,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: Romeo believes Juliet is truly dead when he sees her in the tomb.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "He did not get the Friar's message, so he thinks she is really dead."
+    },
+    {
+      "id": 32,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: Mercutio curses both the Montagues and Capulets as he dies.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'A plague on both your houses!'"
+    },
+    {
+      "id": 33,
+      "type": "written",
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) Read the quotation: \"Capulet, Montague, see how your hate for each other has been punished. Love has killed your own children.\"\n1. Who says these words?\n2. To whom?\n3. When?\n4. What does 'own children' mean?\n5. How has the speaker been punished too?\n6. True or False: The two families are responsible for their children's deaths because of their hatred.",
+      "model_answer": "1. The Prince (of Verona).\n2. To Lord Capulet and Lord Montague.\n3. At the end, in the Capulets' tomb, after the deaths of Romeo and Juliet.\n4. Romeo and Juliet.\n5. He lost two of his relatives, Mercutio and Paris.\n6. True."
+    },
+    {
+      "id": 34,
+      "type": "written",
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) Complete:\n1. Benvolio is trying to ______ the fight between the servants.\n2. Lady Capulet says that Capulet is too ______ to fight.\n3. Mercutio becomes angry with Romeo when he refuses to fight Tybalt because he thinks that Romeo ______.\n4. Romeo does not receive the message from Friar Laurence because ______.\n5. It was a common custom for people at parties to wear ______.",
+      "model_answer": "1. stop\n2. old\n3. is a coward (afraid of Tybalt)\n4. Friar John could not deliver it (he was kept in a house because of the plague)\n5. masks"
+    },
+    {
+      "id": 35,
+      "unit": "King Lear",
+      "text": "(King Lear) True or False: The Fool jokes that King Lear has become a fool himself.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "The Fool teases Lear for giving away his kingdom."
+    },
+    {
+      "id": 36,
+      "unit": "King Lear",
+      "text": "(King Lear) True or False: Kent hits Goneril's messenger Oswald.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Kent trips and hits Oswald for his rudeness to Lear."
+    },
+    {
+      "id": 37,
+      "unit": "King Lear",
+      "text": "(King Lear) True or False: Edmund tells Cornwall about Gloucester's plan to help Lear.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Edmund betrays his father to Cornwall."
+    },
+    {
+      "id": 38,
+      "unit": "King Lear",
+      "text": "(King Lear) True or False: Cordelia refuses to forgive Lear for his past behavior.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "She forgives him and cares for him."
+    },
+    {
+      "id": 39,
+      "type": "written",
+      "unit": "King Lear",
+      "text": "(King Lear) Read the quotation: 'What? I don't believe this! It means that that terrible woman is trying to get my brother to kill her husband. This is really, really bad!'\n1. Who might have said this?\n2. Who is the terrible woman?\n3. Why does the speaker call her 'terrible woman'?\n4. How does the speaker know about the plan?\n5. 'My brother' refers to ______ and 'her husband' refers to ______.",
+      "model_answer": "1. Edgar.\n2. Goneril.\n3. Because she is plotting to have her own husband killed so that she can marry Edmund.\n4. He read Goneril's letter, which he found on Oswald's body after killing him.\n5. Edmund / Albany."
+    },
+    {
+      "id": 40,
+      "type": "written",
+      "unit": "King Lear",
+      "text": "(King Lear) Complete:\n1. The King of France admires Cordelia for her ______ and marries her.\n2. Edgar plans to hide by pretending to be a ______.\n3. Kent wants to take Lear to ______ where he will be safe with Cordelia.\n4. Albany decides to punish ______ for betraying his father Gloucester.\n5. Lear dies of a ______ after carrying Cordelia's dead body.",
+      "model_answer": "1. honesty\n2. poor mad beggar (Poor Tom)\n3. Dover\n4. Edmund\n5. broken heart"
+    },
+    {
+      "id": 41,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Write ONE of the following:\n1. \"Happiness is influenced by many factors beyond wealth...\" Write a three-paragraph essay explaining who might be happier: poor or rich people? Then state your own opinion. (Poor: stronger social bonds, lower expectations, simple joys / Rich: financial security, opportunities, freedom and comfort / Conclusion: money increases happiness up to meeting basic needs.)\n2. Write a short first-person autobiography including details of life before the Nakba, the leaving and where the family went, the effect of the Nakba on you and your family, and how people kept the memory alive and their hope for the Right of Return.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing.\nEssay: paragraph 1 on the poor (social bonds, low expectations, simple joys); paragraph 2 on the rich (security, opportunities, comfort); paragraph 3 your opinion (money helps up to basic needs and some comfort; relationships, health and purpose matter more).\nAutobiography: first person, past tenses in time order; the village and daily life before 1948; leaving, the journey and the camp/new place; the effect on the family; the keys, documents and stories that keep the memory and the hope of return alive."
     }
   ]
 }

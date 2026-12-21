@@ -665,8 +665,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 14
+          "duration": 165,
+          "count": 56
         },
         {
           "id": "english-2025-s1-p2",
@@ -674,8 +674,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 12
+          "duration": 135,
+          "count": 41
         },
         {
           "id": "english-2025-s1-voc",
@@ -683,8 +683,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 18
+          "duration": 150,
+          "count": 52
         },
         {
           "id": "english-2025-s2-p1",
@@ -692,8 +692,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 18
+          "duration": 165,
+          "count": 55
         },
         {
           "id": "english-2025-s2-p2",
@@ -701,8 +701,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 13
+          "duration": 135,
+          "count": 36
         },
         {
           "id": "english-2025-s2-voc",
@@ -710,17 +710,26 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 16
+          "duration": 150,
+          "count": 54
         },
         {
           "id": "english-2025-s3",
-          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025 - الأدبي",
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 15,
-          "count": 19
+          "duration": 180,
+          "count": 68
+        },
+        {
+          "id": "english-2025-s3-sci",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025 - العلمي والريادة والأعمال",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 135,
+          "count": 40
         },
         {
           "id": "english-2025-s3-voc",
@@ -728,8 +737,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 15,
-          "count": 10
+          "duration": 120,
+          "count": 37
         },
         {
           "id": "english-2024-s1-p1",
