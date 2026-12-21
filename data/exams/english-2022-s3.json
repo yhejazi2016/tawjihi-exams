@@ -1,12 +1,12 @@
 {
   "id": "english-2022-s3",
   "subject": "english",
-  "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+  "title": "الامتحان الوزاري - الدورة الاستكمالية 2022 - العلمي",
   "year": 2022,
   "session": "الدورة الاستكمالية",
   "type": "final",
-  "duration": 15,
-  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، ورقتا الفرع العلمي والفرع الشرعي، اللغة الإنجليزية، الدورة الاستكمالية 2022 - فقرات الاختيار (Circle / Choose). حُذفت فقرتا (on time / in time) و(going to do / doing) لأن الخيارين محتملان. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "duration": 120,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع العلمي، اللغة الإنجليزية، الدورة الاستكمالية 2022 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). حُذفت فقرتا (on time / in time) و(going to do / doing) لأن الخيارين محتملان، والجملة الثانية في الجمل الموصولة المختصرة. في الكتابة يختار الطالب أحد الموضوعين. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
   "questions": [
     {
       "id": 1,
@@ -54,61 +54,6 @@
     },
     {
       "id": 5,
-      "unit": "Vocabulary",
-      "text": "There was no mention of typing reports in my ______.",
-      "options": [
-        "job description",
-        "job security"
-      ],
-      "answer": 0,
-      "explanation": "job description lists duties."
-    },
-    {
-      "id": 6,
-      "unit": "Vocabulary",
-      "text": "He moved away after the ______ of his marriage.",
-      "options": [
-        "break down",
-        "breakdown"
-      ],
-      "answer": 1,
-      "explanation": "Noun: breakdown."
-    },
-    {
-      "id": 7,
-      "unit": "Vocabulary",
-      "text": "There are many ______ advertisements on the internet.",
-      "options": [
-        "misbehaving",
-        "misleading"
-      ],
-      "answer": 1,
-      "explanation": "misleading = giving a wrong idea."
-    },
-    {
-      "id": 8,
-      "unit": "Vocabulary",
-      "text": "The machine parts are still ______; they will probably be here next week.",
-      "options": [
-        "on order",
-        "on purpose"
-      ],
-      "answer": 0,
-      "explanation": "on order."
-    },
-    {
-      "id": 9,
-      "unit": "Vocabulary",
-      "text": "He is really ______; he can do more than that.",
-      "options": [
-        "underconfident",
-        "overconfident"
-      ],
-      "answer": 0,
-      "explanation": "He doubts his ability: underconfident."
-    },
-    {
-      "id": 10,
       "unit": "Grammar",
       "text": "Waiter: \"What would you like to drink?\" Customer: \"I ______ an orange juice, please.\"",
       "options": [
@@ -119,7 +64,7 @@
       "explanation": "Decision at the moment: will."
     },
     {
-      "id": 11,
+      "id": 6,
       "unit": "Grammar",
       "text": "I'm sorry, Peter. I can't go out with you tonight. Jim and I ______ at the cafe.",
       "options": [
@@ -130,37 +75,367 @@
       "explanation": "Arrangement: present continuous."
     },
     {
-      "id": 12,
-      "unit": "Grammar",
-      "text": "Be careful! That car ______ hit us.",
+      "id": 7,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\n1. What are the two definitions of comfort zone?\n2. Mention the advantages of leaving your comfort zone. (four)",
+      "model_answer": "1. a. The area where you feel comfortable.  b. The set of routines and known abilities that make us feel safe.\n2. a. You feel positive about yourself because you are developing and making progress.  b. You can reach your full potential.  c. You improve yourself (learning something new, becoming more creative, getting fit).  d. The door to new experiences will be open."
+    },
+    {
+      "id": 8,
+      "unit": "Reading",
+      "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nTrue or False: The writer supports the idea of going outside one's comfort zone.",
       "options": [
-        "will",
-        "is going to"
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'it's sometimes necessary to force yourself to do something you'd rather not do.'"
+    },
+    {
+      "id": 9,
+      "unit": "Reading",
+      "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nTrue or False: According to the text, you shouldn't try new ideas if you are unsure about success.",
+      "options": [
+        "True",
+        "False"
       ],
       "answer": 1,
-      "explanation": "Present evidence: going to."
+      "explanation": "Fear of failing is described as a reason people wrongly get stuck."
+    },
+    {
+      "id": 10,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nComplete:\n1. People often prefer to stay in their comfort zone because ______ and ______.\n2. You may have to ______ to do something new.\n3. ______ often recommend leaving your comfort zone.\nWhat do these refer to? 4. this ('various possible reasons for this')  5. this ('using this as an excuse')  6. it ('why you thought it was a problem')",
+      "model_answer": "1. they're confident that they can manage / they are unlikely to be challenged by anything unexpected or worrying\n2. force yourself\n3. 'Self-help' books\n4. people getting stuck in their comfort zones\n5. the thought 'This is the way I am and I'll never change'\n6. doing something new outside your comfort zone"
+    },
+    {
+      "id": 11,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (dream job):\n\nAre you passionate about your work?\nHow important is to love your work? Some people say it's the key to happiness. You spend so much time at your job that it has to be something you're passionate about. Other people say you have to at least feel valued in your workplace. Your dream job may still be a hobby, but the work you do must make a difference to people's lives. Is it possible to adore your job no matter what you do? Your attitude towards your job can go a long way. A supportive pest control worker or plumber improves the quality of life of his customers. Feeling challenged on the job is important. A job that requires very little effort is hard to do for a long time. This is why some positions have a high turnover. Your night job, may be a stepping stone to your future career. The people we work with have a lot to do with job satisfaction. You may be passionate about the work, but hate your boss or co-worker. On the other hand, you may work from home, but miss interaction with colleagues. The money you earn on the job is also important. Do you earn enough money to meet your basic needs? Is there a little left over for your savings and reaction account? If you think you deserve more than you earn, you may be miserable at work. Asking for a raise may be your solution. Some people get stuck in a boring work. They don't leave a dead end job because they get too comfortable. Think back to when you were a small child. What was your answer when people asked what you wanted to be when you grew up? Some experts say that our childhood dreams are the jobs we are meant to do.\n\n1. What might affect one's job satisfaction? (three)\n2. According to the text, what may be a stepping stone to a future career?\n3. What do self-employed workers (who work from home) miss?\n4. What advice is offered at the end of the reading?",
+      "model_answer": "1. a. the people we work with (boss and co-workers)  b. the money you earn  c. feeling challenged (and your attitude towards the job)\n2. Your night job.\n3. Interaction with colleagues.\n4. Think back to what you wanted to be as a child, because some experts say our childhood dreams are the jobs we are meant to do."
+    },
+    {
+      "id": 12,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (dream job):\n\nAre you passionate about your work?\nHow important is to love your work? Some people say it's the key to happiness. You spend so much time at your job that it has to be something you're passionate about. Other people say you have to at least feel valued in your workplace. Your dream job may still be a hobby, but the work you do must make a difference to people's lives. Is it possible to adore your job no matter what you do? Your attitude towards your job can go a long way. A supportive pest control worker or plumber improves the quality of life of his customers. Feeling challenged on the job is important. A job that requires very little effort is hard to do for a long time. This is why some positions have a high turnover. Your night job, may be a stepping stone to your future career. The people we work with have a lot to do with job satisfaction. You may be passionate about the work, but hate your boss or co-worker. On the other hand, you may work from home, but miss interaction with colleagues. The money you earn on the job is also important. Do you earn enough money to meet your basic needs? Is there a little left over for your savings and reaction account? If you think you deserve more than you earn, you may be miserable at work. Asking for a raise may be your solution. Some people get stuck in a boring work. They don't leave a dead end job because they get too comfortable. Think back to when you were a small child. What was your answer when people asked what you wanted to be when you grew up? Some experts say that our childhood dreams are the jobs we are meant to do.\n\nComplete:\n1. According to some people, the key to happiness is ______, whereas others think it is ______.\n2. When you feel you get less money than you deserve, this problem can be solved by ______.\n3. Some people get stuck in their job because ______.",
+      "model_answer": "1. loving your work (being passionate about it) / feeling valued in your workplace\n2. asking for a raise\n3. they get too comfortable"
     },
     {
       "id": 13,
-      "unit": "Grammar",
-      "text": "Rana ______ go out tonight. She is not feeling well.",
+      "unit": "Reading",
+      "text": "Read the text (dream job):\n\nAre you passionate about your work?\nHow important is to love your work? Some people say it's the key to happiness. You spend so much time at your job that it has to be something you're passionate about. Other people say you have to at least feel valued in your workplace. Your dream job may still be a hobby, but the work you do must make a difference to people's lives. Is it possible to adore your job no matter what you do? Your attitude towards your job can go a long way. A supportive pest control worker or plumber improves the quality of life of his customers. Feeling challenged on the job is important. A job that requires very little effort is hard to do for a long time. This is why some positions have a high turnover. Your night job, may be a stepping stone to your future career. The people we work with have a lot to do with job satisfaction. You may be passionate about the work, but hate your boss or co-worker. On the other hand, you may work from home, but miss interaction with colleagues. The money you earn on the job is also important. Do you earn enough money to meet your basic needs? Is there a little left over for your savings and reaction account? If you think you deserve more than you earn, you may be miserable at work. Asking for a raise may be your solution. Some people get stuck in a boring work. They don't leave a dead end job because they get too comfortable. Think back to when you were a small child. What was your answer when people asked what you wanted to be when you grew up? Some experts say that our childhood dreams are the jobs we are meant to do.\n\nTrue or False: Night jobs may help people towards good future careers.",
       "options": [
-        "may",
-        "may not"
+        "True",
+        "False"
       ],
-      "answer": 1,
-      "explanation": "Not feeling well: may not."
+      "answer": 0,
+      "explanation": "'Your night job may be a stepping stone to your future career.'"
     },
     {
       "id": 14,
-      "unit": "Grammar",
-      "text": "The cook uses different ______ for different purposes.",
+      "unit": "Reading",
+      "text": "Read the text (dream job):\n\nAre you passionate about your work?\nHow important is to love your work? Some people say it's the key to happiness. You spend so much time at your job that it has to be something you're passionate about. Other people say you have to at least feel valued in your workplace. Your dream job may still be a hobby, but the work you do must make a difference to people's lives. Is it possible to adore your job no matter what you do? Your attitude towards your job can go a long way. A supportive pest control worker or plumber improves the quality of life of his customers. Feeling challenged on the job is important. A job that requires very little effort is hard to do for a long time. This is why some positions have a high turnover. Your night job, may be a stepping stone to your future career. The people we work with have a lot to do with job satisfaction. You may be passionate about the work, but hate your boss or co-worker. On the other hand, you may work from home, but miss interaction with colleagues. The money you earn on the job is also important. Do you earn enough money to meet your basic needs? Is there a little left over for your savings and reaction account? If you think you deserve more than you earn, you may be miserable at work. Asking for a raise may be your solution. Some people get stuck in a boring work. They don't leave a dead end job because they get too comfortable. Think back to when you were a small child. What was your answer when people asked what you wanted to be when you grew up? Some experts say that our childhood dreams are the jobs we are meant to do.\n\nTrue or False: Whether a job needs much effort or little, you can enjoy doing it for a long time.",
       "options": [
-        "oil",
-        "oils"
+        "True",
+        "False"
       ],
       "answer": 1,
-      "explanation": "Different kinds: oils."
+      "explanation": "'A job that requires very little effort is hard to do for a long time.'"
+    },
+    {
+      "id": 15,
+      "unit": "Reading",
+      "text": "Read the text (dream job):\n\nAre you passionate about your work?\nHow important is to love your work? Some people say it's the key to happiness. You spend so much time at your job that it has to be something you're passionate about. Other people say you have to at least feel valued in your workplace. Your dream job may still be a hobby, but the work you do must make a difference to people's lives. Is it possible to adore your job no matter what you do? Your attitude towards your job can go a long way. A supportive pest control worker or plumber improves the quality of life of his customers. Feeling challenged on the job is important. A job that requires very little effort is hard to do for a long time. This is why some positions have a high turnover. Your night job, may be a stepping stone to your future career. The people we work with have a lot to do with job satisfaction. You may be passionate about the work, but hate your boss or co-worker. On the other hand, you may work from home, but miss interaction with colleagues. The money you earn on the job is also important. Do you earn enough money to meet your basic needs? Is there a little left over for your savings and reaction account? If you think you deserve more than you earn, you may be miserable at work. Asking for a raise may be your solution. Some people get stuck in a boring work. They don't leave a dead end job because they get too comfortable. Think back to when you were a small child. What was your answer when people asked what you wanted to be when you grew up? Some experts say that our childhood dreams are the jobs we are meant to do.\n\nTrue or False: In order to enjoy his or her job, a person needs to have a positive attitude about it.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'Your attitude towards your job can go a long way.'"
+    },
+    {
+      "id": 16,
+      "unit": "Vocabulary",
+      "text": "Match with the meaning: try",
+      "options": [
+        "reluctant",
+        "restriction",
+        "an attempt",
+        "terror",
+        "convinced"
+      ],
+      "answer": 2,
+      "explanation": "Answer: an attempt."
+    },
+    {
+      "id": 17,
+      "unit": "Vocabulary",
+      "text": "Match with the meaning: great fear",
+      "options": [
+        "reluctant",
+        "restriction",
+        "an attempt",
+        "terror",
+        "convinced"
+      ],
+      "answer": 3,
+      "explanation": "Answer: terror."
+    },
+    {
+      "id": 18,
+      "unit": "Vocabulary",
+      "text": "Match with the meaning: limit",
+      "options": [
+        "reluctant",
+        "restriction",
+        "an attempt",
+        "terror",
+        "convinced"
+      ],
+      "answer": 1,
+      "explanation": "Answer: restriction."
+    },
+    {
+      "id": 19,
+      "unit": "Vocabulary",
+      "text": "Match with the meaning: not willing",
+      "options": [
+        "reluctant",
+        "restriction",
+        "an attempt",
+        "terror",
+        "convinced"
+      ],
+      "answer": 0,
+      "explanation": "Answer: reluctant."
+    },
+    {
+      "id": 20,
+      "unit": "Vocabulary",
+      "text": "Match with the meaning: sure",
+      "options": [
+        "reluctant",
+        "restriction",
+        "an attempt",
+        "terror",
+        "convinced"
+      ],
+      "answer": 4,
+      "explanation": "Answer: convinced."
+    },
+    {
+      "id": 21,
+      "unit": "Vocabulary",
+      "text": "The police are ______ that this new line of enquiry will lead them to the murderer.",
+      "options": [
+        "claims",
+        "neglected",
+        "disappointed",
+        "currently",
+        "confident"
+      ],
+      "answer": 4,
+      "explanation": "Answer: confident."
+    },
+    {
+      "id": 22,
+      "unit": "Vocabulary",
+      "text": "The sailors ______ the warnings, so they ran into trouble.",
+      "options": [
+        "claims",
+        "neglected",
+        "disappointed",
+        "currently",
+        "confident"
+      ],
+      "answer": 1,
+      "explanation": "Answer: neglected."
+    },
+    {
+      "id": 23,
+      "unit": "Vocabulary",
+      "text": "Vaccination is ______ recommended for infants aged from 6 to 23 months.",
+      "options": [
+        "claims",
+        "neglected",
+        "disappointed",
+        "currently",
+        "confident"
+      ],
+      "answer": 3,
+      "explanation": "Answer: currently."
+    },
+    {
+      "id": 24,
+      "unit": "Vocabulary",
+      "text": "The children were very ______ that we couldn't go to the zoo.",
+      "options": [
+        "claims",
+        "neglected",
+        "disappointed",
+        "currently",
+        "confident"
+      ],
+      "answer": 2,
+      "explanation": "Answer: disappointed."
+    },
+    {
+      "id": 25,
+      "unit": "Vocabulary",
+      "text": "The company ______ that it is not responsible for the pollution in the river.",
+      "options": [
+        "claims",
+        "neglected",
+        "disappointed",
+        "currently",
+        "confident"
+      ],
+      "answer": 0,
+      "explanation": "Answer: claims."
+    },
+    {
+      "id": 26,
+      "unit": "Vocabulary",
+      "text": "When you visit our country, please tell me; I am ready to ______ you ______ in my apartment.",
+      "options": [
+        "turned out",
+        "satisfied with",
+        "put up",
+        "broke through",
+        "takeoff"
+      ],
+      "answer": 2,
+      "explanation": "Answer: put up."
+    },
+    {
+      "id": 27,
+      "unit": "Vocabulary",
+      "text": "The prisoners ______ the fence and escaped.",
+      "options": [
+        "turned out",
+        "satisfied with",
+        "put up",
+        "broke through",
+        "takeoff"
+      ],
+      "answer": 3,
+      "explanation": "Answer: broke through."
+    },
+    {
+      "id": 28,
+      "unit": "Vocabulary",
+      "text": "I don't really want a bigger house. I'm ______ what I've got.",
+      "options": [
+        "turned out",
+        "satisfied with",
+        "put up",
+        "broke through",
+        "takeoff"
+      ],
+      "answer": 1,
+      "explanation": "Answer: satisfied with."
+    },
+    {
+      "id": 29,
+      "unit": "Vocabulary",
+      "text": "Seat belts must remain fastened until after ______.",
+      "options": [
+        "turned out",
+        "satisfied with",
+        "put up",
+        "broke through",
+        "takeoff"
+      ],
+      "answer": 4,
+      "explanation": "Answer: takeoff."
+    },
+    {
+      "id": 30,
+      "unit": "Vocabulary",
+      "text": "It ______ that the house they had offered us was a tiny flat.",
+      "options": [
+        "turned out",
+        "satisfied with",
+        "put up",
+        "broke through",
+        "takeoff"
+      ],
+      "answer": 0,
+      "explanation": "Answer: turned out."
+    },
+    {
+      "id": 31,
+      "type": "written",
+      "unit": "Vocabulary",
+      "text": "Complete using use / confident / led / pilot / paid with co-, mis-, over- or under-:\n1. Fortunately, there was enough oxygen for the ______ to make a safe landing.\n2. They shouldn't be too proud and ______ about their success.\n3. The children sometimes ______ their toys and end up losing them.\n4. A nurse's work is hard and useful, but their salaries are low. I think they're ______.\n5. Don't be ______ by appearances; he's a good worker.",
+      "model_answer": "1. co-pilot\n2. overconfident\n3. misuse\n4. underpaid\n5. misled"
+    },
+    {
+      "id": 32,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense:\n1. The hotel was full, so I was glad that we ______ a room in advance. (book)\n2. My father ______ his lunch for more than an hour. (have)\n3. I ______ you for half an hour. Where ______ you ______? (call / be)\n4. I ______ this kind of music you are listening to particularly. (not enjoy)\n5. ______ you ______ about changing your current job? (think)",
+      "model_answer": "1. had booked\n2. has been having\n3. have been calling / have ... been\n4. don't enjoy\n5. Are ... thinking (Have ... been thinking)"
+    },
+    {
+      "id": 33,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Report the following:\n1. 'Who is that girl in the red dress?' Laila asked ...\n2. 'Turn the music down.' My father told me ...\n3. 'Have you ever seen the Lord of the Rings?' My friend asked me ...",
+      "model_answer": "1. Laila asked who that girl in the red dress was.\n2. My father told me to turn the music down.\n3. My friend asked me if/whether I had ever seen the Lord of the Rings."
+    },
+    {
+      "id": 34,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using the words in brackets:\n1. It's not a good idea to wait too long before deciding. (She warned ... against)\n2. He had the chance to buy a new jacket, but he didn't. (He wishes)",
+      "model_answer": "1. She warned me against waiting too long before deciding.\n2. He wishes he had bought the new jacket."
+    },
+    {
+      "id": 35,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the infinitive or -ing form:\n1. While walking along the street, I saw him stop ______ in a shop window. (look)\n2. Would you mind ______ five minutes more? (wait)\n3. How did you manage ______ such a great job? (get)",
+      "model_answer": "1. to look\n2. waiting\n3. to get"
+    },
+    {
+      "id": 36,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using a causative structure:\n1. He paid a painter to redecorate the room before the wedding.\n2. I have an idea for a product, but I'm not sure how to arrange for someone to make it.",
+      "model_answer": "1. He had the room redecorated before the wedding.\n2. I have an idea for a product, but I'm not sure how to have/get it made."
+    },
+    {
+      "id": 37,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "1. Rewrite using a reduced relative clause: All cars which have been parked in the wrong place must be fined.\n2. Add question tags: a. You should apologize for what you have done, ______?  b. He'd never been there before, ______?",
+      "model_answer": "1. All cars parked in the wrong place must be fined.\n2. a. shouldn't you?  b. had he?"
+    },
+    {
+      "id": 38,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with a, an, the or – (no article):\n1. I have ___ awesome recipe for chocolate cake. My grandfather gave me ___ recipe.\n2. His mistake was just ___ slip of the tongue.",
+      "model_answer": "1. an / the\n2. a"
+    },
+    {
+      "id": 39,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Correct the mistake (one in each sentence):\n1. Don't worry. I'm sure the economic situation might improve soon.\n2. Freezing vegetables are not as good as fresh ones.\n3. Some houses in Japan used to be made of papers.\n4. He is known for his cared work with disadvantaged children.\n5. We are having three bedrooms in our house.",
+      "model_answer": "1. might → will (I'm sure)\n2. Freezing → Frozen\n3. papers → paper\n4. cared → caring\n5. are having → have (state verb)"
+    },
+    {
+      "id": 40,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Choose one:\n1. Write a three-paragraph essay giving your opinion about online friendship: (1) the importance of friends in life, (2) the advantages of making friends online, (3) the dangers and disadvantages of online friends.\n2. 'Information and Communication Technology business could be the best hope for the economic future of Palestine.' Discuss.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing."
     }
   ]
 }

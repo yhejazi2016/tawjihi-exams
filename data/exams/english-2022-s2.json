@@ -1,12 +1,12 @@
 {
   "id": "english-2022-s2",
   "subject": "english",
-  "title": "الامتحان الوزاري - الدورة الثانية 2022",
+  "title": "الامتحان الوزاري - الدورة الثانية 2022 - العلمي",
   "year": 2022,
   "session": "الدورة الثانية",
   "type": "final",
-  "duration": 15,
-  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، ورقتا الفرع العلمي والفرع الشرعي، اللغة الإنجليزية، الدورة الثانية 2022 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "duration": 165,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع العلمي، اللغة الإنجليزية، الدورة الثانية 2022 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). حُذفت الإشارة (50%) لأنها لا تطابق النص، وتصحيح جملتي (overnight luggage) و(The largest lived thing) لعدم وضوح المطلوب. في الكتابة يختار الطالب أحد الموضوعين. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
   "questions": [
     {
       "id": 1,
@@ -120,113 +120,398 @@
     },
     {
       "id": 11,
-      "unit": "Vocabulary",
-      "text": "Maram was aware ______ a tall dark figure watching her last night.",
-      "options": [
-        "for",
-        "of"
-      ],
-      "answer": 1,
-      "explanation": "aware of."
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (coincidences):\n\nWe often hear people say, ‘It’s a small world, isn’t it?’ It’s usually when they’ve just experienced one of those strange coincidences that seem to happen in nearly everyone’s lives. You know the kind of thing: you’re on holiday in another country and you run into a person you know from home, even though neither of you knew that the other was going there too.\nPeople often think experiences like this are evidence of something mysterious happening, some kind of hidden plan outside our knowledge. The scientific explanation is less exciting, and perhaps that’s why some people are reluctant to accept it. Coincidences are events that unexpectedly happen at the same time for no clear reason, or finding an unexpected connection between seemingly random things or people. A very common example of the latter is talking to a complete stranger and finding that you have the same birthday. What are the chances of that happening?\nActually, the chances are better than you might think, and there’s a mathematical way to prove it. It has been calculated that the number of people you need to have a 55% chance of two of them sharing a birthday is 23. And when there are 48 people in a room, the probability goes up to 95%. To put it another way, if there are only 50 people reading these words (and I hope there are more!), one of them will almost certainly have the same birthday as me.\nThe other part of the scientific explanation for coincidences is simply that there are so many events in people’s lives. Just think of the number of people that you have had any kind of connection with during your life. There are probably over 10,000, and the older you get, the more there will be. If you are the kind of person who talks to strangers, you will definitely come across coincidences. Basically, when you think about how complex our lives are, especially nowadays with the Internet, the only surprising thing is that coincidences don’t happen more often.\n\nComplete the diagram: the general definition of coincidences + an example, and the scientific definition + an example.",
+      "model_answer": "General definition: experiences that people think are evidence of something mysterious happening, some kind of hidden plan outside our knowledge. Example: you're on holiday in another country and you run into a person you know from home.\nScientific definition: events that unexpectedly happen at the same time for no clear reason, or finding an unexpected connection between seemingly random things or people. Example: talking to a complete stranger and finding that you have the same birthday."
     },
     {
       "id": 12,
-      "unit": "Vocabulary",
-      "text": "My university teacher wrote a letter of recommendation to support my ______.",
+      "unit": "Reading",
+      "text": "Read the text (coincidences):\n\nWe often hear people say, ‘It’s a small world, isn’t it?’ It’s usually when they’ve just experienced one of those strange coincidences that seem to happen in nearly everyone’s lives. You know the kind of thing: you’re on holiday in another country and you run into a person you know from home, even though neither of you knew that the other was going there too.\nPeople often think experiences like this are evidence of something mysterious happening, some kind of hidden plan outside our knowledge. The scientific explanation is less exciting, and perhaps that’s why some people are reluctant to accept it. Coincidences are events that unexpectedly happen at the same time for no clear reason, or finding an unexpected connection between seemingly random things or people. A very common example of the latter is talking to a complete stranger and finding that you have the same birthday. What are the chances of that happening?\nActually, the chances are better than you might think, and there’s a mathematical way to prove it. It has been calculated that the number of people you need to have a 55% chance of two of them sharing a birthday is 23. And when there are 48 people in a room, the probability goes up to 95%. To put it another way, if there are only 50 people reading these words (and I hope there are more!), one of them will almost certainly have the same birthday as me.\nThe other part of the scientific explanation for coincidences is simply that there are so many events in people’s lives. Just think of the number of people that you have had any kind of connection with during your life. There are probably over 10,000, and the older you get, the more there will be. If you are the kind of person who talks to strangers, you will definitely come across coincidences. Basically, when you think about how complex our lives are, especially nowadays with the Internet, the only surprising thing is that coincidences don’t happen more often.\n\nTrue or False: The phrase 'the latter' refers to events that happen unexpectedly.",
       "options": [
-        "job application",
-        "job prospect"
+        "True",
+        "False"
       ],
-      "answer": 0,
-      "explanation": "job application."
+      "answer": 1,
+      "explanation": "It refers to finding an unexpected connection between seemingly random things or people."
     },
     {
       "id": 13,
-      "unit": "Vocabulary",
-      "text": "The meeting will start at 3:00, please be ______.",
+      "unit": "Reading",
+      "text": "Read the text (coincidences):\n\nWe often hear people say, ‘It’s a small world, isn’t it?’ It’s usually when they’ve just experienced one of those strange coincidences that seem to happen in nearly everyone’s lives. You know the kind of thing: you’re on holiday in another country and you run into a person you know from home, even though neither of you knew that the other was going there too.\nPeople often think experiences like this are evidence of something mysterious happening, some kind of hidden plan outside our knowledge. The scientific explanation is less exciting, and perhaps that’s why some people are reluctant to accept it. Coincidences are events that unexpectedly happen at the same time for no clear reason, or finding an unexpected connection between seemingly random things or people. A very common example of the latter is talking to a complete stranger and finding that you have the same birthday. What are the chances of that happening?\nActually, the chances are better than you might think, and there’s a mathematical way to prove it. It has been calculated that the number of people you need to have a 55% chance of two of them sharing a birthday is 23. And when there are 48 people in a room, the probability goes up to 95%. To put it another way, if there are only 50 people reading these words (and I hope there are more!), one of them will almost certainly have the same birthday as me.\nThe other part of the scientific explanation for coincidences is simply that there are so many events in people’s lives. Just think of the number of people that you have had any kind of connection with during your life. There are probably over 10,000, and the older you get, the more there will be. If you are the kind of person who talks to strangers, you will definitely come across coincidences. Basically, when you think about how complex our lives are, especially nowadays with the Internet, the only surprising thing is that coincidences don’t happen more often.\n\nTrue or False: The more people you know, the more coincidences you may have.",
       "options": [
-        "on time",
-        "in time"
+        "True",
+        "False"
       ],
       "answer": 0,
-      "explanation": "on time = at the planned time."
+      "explanation": "'If you are the kind of person who talks to strangers, you will definitely come across coincidences.'"
     },
     {
       "id": 14,
-      "unit": "Vocabulary",
-      "text": "I arrived at the airport half an hour before the ______.",
+      "unit": "Reading",
+      "text": "Read the text (coincidences):\n\nWe often hear people say, ‘It’s a small world, isn’t it?’ It’s usually when they’ve just experienced one of those strange coincidences that seem to happen in nearly everyone’s lives. You know the kind of thing: you’re on holiday in another country and you run into a person you know from home, even though neither of you knew that the other was going there too.\nPeople often think experiences like this are evidence of something mysterious happening, some kind of hidden plan outside our knowledge. The scientific explanation is less exciting, and perhaps that’s why some people are reluctant to accept it. Coincidences are events that unexpectedly happen at the same time for no clear reason, or finding an unexpected connection between seemingly random things or people. A very common example of the latter is talking to a complete stranger and finding that you have the same birthday. What are the chances of that happening?\nActually, the chances are better than you might think, and there’s a mathematical way to prove it. It has been calculated that the number of people you need to have a 55% chance of two of them sharing a birthday is 23. And when there are 48 people in a room, the probability goes up to 95%. To put it another way, if there are only 50 people reading these words (and I hope there are more!), one of them will almost certainly have the same birthday as me.\nThe other part of the scientific explanation for coincidences is simply that there are so many events in people’s lives. Just think of the number of people that you have had any kind of connection with during your life. There are probably over 10,000, and the older you get, the more there will be. If you are the kind of person who talks to strangers, you will definitely come across coincidences. Basically, when you think about how complex our lives are, especially nowadays with the Internet, the only surprising thing is that coincidences don’t happen more often.\n\nTrue or False: The writer considers that coincidences don't happen as often as you think.",
       "options": [
-        "takeoff",
-        "take off"
+        "True",
+        "False"
       ],
-      "answer": 0,
-      "explanation": "Noun: takeoff."
+      "answer": 1,
+      "explanation": "'the only surprising thing is that coincidences don't happen more often.'"
     },
     {
       "id": 15,
-      "unit": "Vocabulary",
-      "text": "If you are not satisfied ______ the life you are living, do not just complain. Do something about it.",
+      "unit": "Reading",
+      "text": "Read the text (coincidences):\n\nWe often hear people say, ‘It’s a small world, isn’t it?’ It’s usually when they’ve just experienced one of those strange coincidences that seem to happen in nearly everyone’s lives. You know the kind of thing: you’re on holiday in another country and you run into a person you know from home, even though neither of you knew that the other was going there too.\nPeople often think experiences like this are evidence of something mysterious happening, some kind of hidden plan outside our knowledge. The scientific explanation is less exciting, and perhaps that’s why some people are reluctant to accept it. Coincidences are events that unexpectedly happen at the same time for no clear reason, or finding an unexpected connection between seemingly random things or people. A very common example of the latter is talking to a complete stranger and finding that you have the same birthday. What are the chances of that happening?\nActually, the chances are better than you might think, and there’s a mathematical way to prove it. It has been calculated that the number of people you need to have a 55% chance of two of them sharing a birthday is 23. And when there are 48 people in a room, the probability goes up to 95%. To put it another way, if there are only 50 people reading these words (and I hope there are more!), one of them will almost certainly have the same birthday as me.\nThe other part of the scientific explanation for coincidences is simply that there are so many events in people’s lives. Just think of the number of people that you have had any kind of connection with during your life. There are probably over 10,000, and the older you get, the more there will be. If you are the kind of person who talks to strangers, you will definitely come across coincidences. Basically, when you think about how complex our lives are, especially nowadays with the Internet, the only surprising thing is that coincidences don’t happen more often.\n\nTrue or False: People accept how science explains these coincidences easily.",
       "options": [
-        "from",
-        "with"
+        "True",
+        "False"
       ],
       "answer": 1,
-      "explanation": "satisfied with."
+      "explanation": "'some people are reluctant to accept it.'"
     },
     {
       "id": 16,
-      "unit": "Grammar",
-      "text": "Our school has announced that the exams ______ start next month.",
-      "options": [
-        "will",
-        "might"
-      ],
-      "answer": 0,
-      "explanation": "An official announcement: will."
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (coincidences):\n\nWe often hear people say, ‘It’s a small world, isn’t it?’ It’s usually when they’ve just experienced one of those strange coincidences that seem to happen in nearly everyone’s lives. You know the kind of thing: you’re on holiday in another country and you run into a person you know from home, even though neither of you knew that the other was going there too.\nPeople often think experiences like this are evidence of something mysterious happening, some kind of hidden plan outside our knowledge. The scientific explanation is less exciting, and perhaps that’s why some people are reluctant to accept it. Coincidences are events that unexpectedly happen at the same time for no clear reason, or finding an unexpected connection between seemingly random things or people. A very common example of the latter is talking to a complete stranger and finding that you have the same birthday. What are the chances of that happening?\nActually, the chances are better than you might think, and there’s a mathematical way to prove it. It has been calculated that the number of people you need to have a 55% chance of two of them sharing a birthday is 23. And when there are 48 people in a room, the probability goes up to 95%. To put it another way, if there are only 50 people reading these words (and I hope there are more!), one of them will almost certainly have the same birthday as me.\nThe other part of the scientific explanation for coincidences is simply that there are so many events in people’s lives. Just think of the number of people that you have had any kind of connection with during your life. There are probably over 10,000, and the older you get, the more there will be. If you are the kind of person who talks to strangers, you will definitely come across coincidences. Basically, when you think about how complex our lives are, especially nowadays with the Internet, the only surprising thing is that coincidences don’t happen more often.\n\nComplete:\n1. The ______ way and ______ show that coincidences are not as surprising or strange as people believe.\n2. The statement 'It's a small world' in paragraph one means ______.",
+      "model_answer": "1. mathematical / the great number of events and people in our lives\n2. that we unexpectedly meet people we know in places where we don't expect them (coincidences happen)"
     },
     {
       "id": 17,
-      "unit": "Grammar",
-      "text": "I can't be sure, but this idea ______ solve the problem.",
-      "options": [
-        "will",
-        "will probably"
-      ],
-      "answer": 1,
-      "explanation": "'can't be sure': will probably."
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (coincidences):\n\nWe often hear people say, ‘It’s a small world, isn’t it?’ It’s usually when they’ve just experienced one of those strange coincidences that seem to happen in nearly everyone’s lives. You know the kind of thing: you’re on holiday in another country and you run into a person you know from home, even though neither of you knew that the other was going there too.\nPeople often think experiences like this are evidence of something mysterious happening, some kind of hidden plan outside our knowledge. The scientific explanation is less exciting, and perhaps that’s why some people are reluctant to accept it. Coincidences are events that unexpectedly happen at the same time for no clear reason, or finding an unexpected connection between seemingly random things or people. A very common example of the latter is talking to a complete stranger and finding that you have the same birthday. What are the chances of that happening?\nActually, the chances are better than you might think, and there’s a mathematical way to prove it. It has been calculated that the number of people you need to have a 55% chance of two of them sharing a birthday is 23. And when there are 48 people in a room, the probability goes up to 95%. To put it another way, if there are only 50 people reading these words (and I hope there are more!), one of them will almost certainly have the same birthday as me.\nThe other part of the scientific explanation for coincidences is simply that there are so many events in people’s lives. Just think of the number of people that you have had any kind of connection with during your life. There are probably over 10,000, and the older you get, the more there will be. If you are the kind of person who talks to strangers, you will definitely come across coincidences. Basically, when you think about how complex our lives are, especially nowadays with the Internet, the only surprising thing is that coincidences don’t happen more often.\n\nWhat do these refer to?\n1. it ('there's a mathematical way to prove it')\n2. 48 ('when there are 48 people in a room')\n3. me ('the same birthday as me')\n4. the more there will be ('the older you get, the more there will be')",
+      "model_answer": "1. that the chances of two people sharing a birthday are better than you might think\n2. the number of people needed for a 95% chance that two of them share a birthday\n3. the writer\n4. the more people you have had a connection with"
     },
     {
       "id": 18,
-      "unit": "Grammar",
-      "text": "Watch out! You ______ fall down the stairs.",
-      "options": [
-        "are going to",
-        "will"
-      ],
-      "answer": 0,
-      "explanation": "Present evidence: going to."
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (footballers' salaries):\n\n1. They’re not saving lives, they’re not bettering the world and most of them are probably not even paying tax, so why are footballers paid the huge salaries that they are? Many think that footballers are overpaid for what they do, and that there should be more justice between the salaries of those who kick a piece of leather around a field for a living and those who are saving lives on a daily basis. Join us as we look at one of the oldest conflicts of all; football vs money: why are footballers paid so much?\n2. At the root of the big pay packets that players enjoy is our love of the game. In simple terms – the more we watch, the more they get paid. But when you consider that a club’s income streams are ticket sales, trading and broadcasting deals, you can see that the money in football – and that used to play the salaries of the players – is generated by the fans themselves.\n3. It can seem that players are paid large amount of money to turn up and kick a ball around for 90 minutes once a week, but the truth is that being a footballer in the very best championships in the world requires dedication, hard work and sacrifice. The training schedule is exhausting and as well as match days, there are also workouts and training each week. To be a Premier League footballer, you really have to be the best and that means training harder and longer and with more determination than anyone else.\n4. Think about when you like watching football – at the weekend, You may find yourself siting on the sofa with your family waiting with excitement for the games. There is no such option for the players who we love to watch. They will have spent a very tiring day – likely away from their family if they are playing an away game – training, preparing and doing everything but enjoying the festivities. For us, Christmas is a time of cheer and celebration and football. For footballers is a time of work and focus. There are great sacrifices to be made too.\n5. When it comes to being a footballer, a long career is something that even the top players dream of. And when we are talking about ‘long’ we’re talking about a decade at most. The working life of top footballers is pretty short compared to the rest of us. ‘And? So there seems some fairness in paying footballers a lot to entertain us over what is, in reality, a short period of work.\n\nMatch the titles with the paragraphs:\n1. Short career time\n2. The beautiful game\n3. Friends and family\n4. More than just a game",
+      "model_answer": "1. Paragraph 5\n2. Paragraph 2\n3. Paragraph 4\n4. Paragraph 3"
     },
     {
       "id": 19,
-      "unit": "Grammar",
-      "text": "Sami has already made his plans. He ______ tomorrow.",
-      "options": [
-        "is leaving",
-        "is going to leave"
-      ],
-      "answer": 0,
-      "explanation": "Fixed arrangement: present continuous."
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (footballers' salaries):\n\n1. They’re not saving lives, they’re not bettering the world and most of them are probably not even paying tax, so why are footballers paid the huge salaries that they are? Many think that footballers are overpaid for what they do, and that there should be more justice between the salaries of those who kick a piece of leather around a field for a living and those who are saving lives on a daily basis. Join us as we look at one of the oldest conflicts of all; football vs money: why are footballers paid so much?\n2. At the root of the big pay packets that players enjoy is our love of the game. In simple terms – the more we watch, the more they get paid. But when you consider that a club’s income streams are ticket sales, trading and broadcasting deals, you can see that the money in football – and that used to play the salaries of the players – is generated by the fans themselves.\n3. It can seem that players are paid large amount of money to turn up and kick a ball around for 90 minutes once a week, but the truth is that being a footballer in the very best championships in the world requires dedication, hard work and sacrifice. The training schedule is exhausting and as well as match days, there are also workouts and training each week. To be a Premier League footballer, you really have to be the best and that means training harder and longer and with more determination than anyone else.\n4. Think about when you like watching football – at the weekend, You may find yourself siting on the sofa with your family waiting with excitement for the games. There is no such option for the players who we love to watch. They will have spent a very tiring day – likely away from their family if they are playing an away game – training, preparing and doing everything but enjoying the festivities. For us, Christmas is a time of cheer and celebration and football. For footballers is a time of work and focus. There are great sacrifices to be made too.\n5. When it comes to being a footballer, a long career is something that even the top players dream of. And when we are talking about ‘long’ we’re talking about a decade at most. The working life of top footballers is pretty short compared to the rest of us. ‘And? So there seems some fairness in paying footballers a lot to entertain us over what is, in reality, a short period of work.\n\n1. What is the main idea of the passage?\n2. Why does the writer criticise the footballers?\n3. What are the three basic requirements of being the best footballer in the world?",
+      "model_answer": "1. Why footballers are paid so much, and whether their huge salaries are fair.\n2. They're not saving lives, they're not bettering the world and most of them are probably not even paying tax.\n3. a. dedication  b. hard work  c. sacrifice"
     },
     {
       "id": 20,
-      "unit": "Grammar",
-      "text": "Muna is very clever, so she ______ win the competition.",
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (footballers' salaries):\n\n1. They’re not saving lives, they’re not bettering the world and most of them are probably not even paying tax, so why are footballers paid the huge salaries that they are? Many think that footballers are overpaid for what they do, and that there should be more justice between the salaries of those who kick a piece of leather around a field for a living and those who are saving lives on a daily basis. Join us as we look at one of the oldest conflicts of all; football vs money: why are footballers paid so much?\n2. At the root of the big pay packets that players enjoy is our love of the game. In simple terms – the more we watch, the more they get paid. But when you consider that a club’s income streams are ticket sales, trading and broadcasting deals, you can see that the money in football – and that used to play the salaries of the players – is generated by the fans themselves.\n3. It can seem that players are paid large amount of money to turn up and kick a ball around for 90 minutes once a week, but the truth is that being a footballer in the very best championships in the world requires dedication, hard work and sacrifice. The training schedule is exhausting and as well as match days, there are also workouts and training each week. To be a Premier League footballer, you really have to be the best and that means training harder and longer and with more determination than anyone else.\n4. Think about when you like watching football – at the weekend, You may find yourself siting on the sofa with your family waiting with excitement for the games. There is no such option for the players who we love to watch. They will have spent a very tiring day – likely away from their family if they are playing an away game – training, preparing and doing everything but enjoying the festivities. For us, Christmas is a time of cheer and celebration and football. For footballers is a time of work and focus. There are great sacrifices to be made too.\n5. When it comes to being a footballer, a long career is something that even the top players dream of. And when we are talking about ‘long’ we’re talking about a decade at most. The working life of top footballers is pretty short compared to the rest of us. ‘And? So there seems some fairness in paying footballers a lot to entertain us over what is, in reality, a short period of work.\n\nComplete:\n1. According to paragraph one, many people suggest that there should be ______ between ______.\n2. If very few people watched football games, the players' ______ would be affected and become ______.\n3. Christmas for ordinary people is ______ while it is ______ for players.",
+      "model_answer": "1. more justice / the salaries of footballers and those who save lives every day\n2. salaries / lower\n3. a time of cheer, celebration and football / a time of work and focus"
+    },
+    {
+      "id": 21,
+      "unit": "Reading",
+      "text": "Read the text (footballers' salaries):\n\n1. They’re not saving lives, they’re not bettering the world and most of them are probably not even paying tax, so why are footballers paid the huge salaries that they are? Many think that footballers are overpaid for what they do, and that there should be more justice between the salaries of those who kick a piece of leather around a field for a living and those who are saving lives on a daily basis. Join us as we look at one of the oldest conflicts of all; football vs money: why are footballers paid so much?\n2. At the root of the big pay packets that players enjoy is our love of the game. In simple terms – the more we watch, the more they get paid. But when you consider that a club’s income streams are ticket sales, trading and broadcasting deals, you can see that the money in football – and that used to play the salaries of the players – is generated by the fans themselves.\n3. It can seem that players are paid large amount of money to turn up and kick a ball around for 90 minutes once a week, but the truth is that being a footballer in the very best championships in the world requires dedication, hard work and sacrifice. The training schedule is exhausting and as well as match days, there are also workouts and training each week. To be a Premier League footballer, you really have to be the best and that means training harder and longer and with more determination than anyone else.\n4. Think about when you like watching football – at the weekend, You may find yourself siting on the sofa with your family waiting with excitement for the games. There is no such option for the players who we love to watch. They will have spent a very tiring day – likely away from their family if they are playing an away game – training, preparing and doing everything but enjoying the festivities. For us, Christmas is a time of cheer and celebration and football. For footballers is a time of work and focus. There are great sacrifices to be made too.\n5. When it comes to being a footballer, a long career is something that even the top players dream of. And when we are talking about ‘long’ we’re talking about a decade at most. The working life of top footballers is pretty short compared to the rest of us. ‘And? So there seems some fairness in paying footballers a lot to entertain us over what is, in reality, a short period of work.\n\nTrue or False: The working life of top footballers does not exceed 10 years.",
       "options": [
-        "may",
-        "may well"
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'a decade at most'."
+    },
+    {
+      "id": 22,
+      "unit": "Reading",
+      "text": "Read the text (footballers' salaries):\n\n1. They’re not saving lives, they’re not bettering the world and most of them are probably not even paying tax, so why are footballers paid the huge salaries that they are? Many think that footballers are overpaid for what they do, and that there should be more justice between the salaries of those who kick a piece of leather around a field for a living and those who are saving lives on a daily basis. Join us as we look at one of the oldest conflicts of all; football vs money: why are footballers paid so much?\n2. At the root of the big pay packets that players enjoy is our love of the game. In simple terms – the more we watch, the more they get paid. But when you consider that a club’s income streams are ticket sales, trading and broadcasting deals, you can see that the money in football – and that used to play the salaries of the players – is generated by the fans themselves.\n3. It can seem that players are paid large amount of money to turn up and kick a ball around for 90 minutes once a week, but the truth is that being a footballer in the very best championships in the world requires dedication, hard work and sacrifice. The training schedule is exhausting and as well as match days, there are also workouts and training each week. To be a Premier League footballer, you really have to be the best and that means training harder and longer and with more determination than anyone else.\n4. Think about when you like watching football – at the weekend, You may find yourself siting on the sofa with your family waiting with excitement for the games. There is no such option for the players who we love to watch. They will have spent a very tiring day – likely away from their family if they are playing an away game – training, preparing and doing everything but enjoying the festivities. For us, Christmas is a time of cheer and celebration and football. For footballers is a time of work and focus. There are great sacrifices to be made too.\n5. When it comes to being a footballer, a long career is something that even the top players dream of. And when we are talking about ‘long’ we’re talking about a decade at most. The working life of top footballers is pretty short compared to the rest of us. ‘And? So there seems some fairness in paying footballers a lot to entertain us over what is, in reality, a short period of work.\n\nTrue or False: At the end, the writer justifies paying footballers a lot.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'there seems some fairness in paying footballers a lot'."
+    },
+    {
+      "id": 23,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (footballers' salaries):\n\n1. They’re not saving lives, they’re not bettering the world and most of them are probably not even paying tax, so why are footballers paid the huge salaries that they are? Many think that footballers are overpaid for what they do, and that there should be more justice between the salaries of those who kick a piece of leather around a field for a living and those who are saving lives on a daily basis. Join us as we look at one of the oldest conflicts of all; football vs money: why are footballers paid so much?\n2. At the root of the big pay packets that players enjoy is our love of the game. In simple terms – the more we watch, the more they get paid. But when you consider that a club’s income streams are ticket sales, trading and broadcasting deals, you can see that the money in football – and that used to play the salaries of the players – is generated by the fans themselves.\n3. It can seem that players are paid large amount of money to turn up and kick a ball around for 90 minutes once a week, but the truth is that being a footballer in the very best championships in the world requires dedication, hard work and sacrifice. The training schedule is exhausting and as well as match days, there are also workouts and training each week. To be a Premier League footballer, you really have to be the best and that means training harder and longer and with more determination than anyone else.\n4. Think about when you like watching football – at the weekend, You may find yourself siting on the sofa with your family waiting with excitement for the games. There is no such option for the players who we love to watch. They will have spent a very tiring day – likely away from their family if they are playing an away game – training, preparing and doing everything but enjoying the festivities. For us, Christmas is a time of cheer and celebration and football. For footballers is a time of work and focus. There are great sacrifices to be made too.\n5. When it comes to being a footballer, a long career is something that even the top players dream of. And when we are talking about ‘long’ we’re talking about a decade at most. The working life of top footballers is pretty short compared to the rest of us. ‘And? So there seems some fairness in paying footballers a lot to entertain us over what is, in reality, a short period of work.\n\nWhat do these refer to?\n1. they ('They're not saving lives', line 1)\n2. you ('To be a Premier League footballer, you really have to be the best')",
+      "model_answer": "1. footballers\n2. anyone who wants to be a Premier League footballer"
+    },
+    {
+      "id": 24,
+      "unit": "Vocabulary",
+      "text": "Replace the underlined part: I have been (unable to wait) that we should make more rapid progress towards stable prices.",
+      "options": [
+        "creative",
+        "impatient",
+        "straight",
+        "addicted",
+        "astonishing"
       ],
       "answer": 1,
-      "explanation": "may well = quite likely."
+      "explanation": "Answer: impatient."
+    },
+    {
+      "id": 25,
+      "unit": "Vocabulary",
+      "text": "Replace the underlined part: Sami is trying to convince himself that he was too angry to think (immediately).",
+      "options": [
+        "creative",
+        "impatient",
+        "straight",
+        "addicted",
+        "astonishing"
+      ],
+      "answer": 2,
+      "explanation": "Answer: straight."
+    },
+    {
+      "id": 26,
+      "unit": "Vocabulary",
+      "text": "Replace the underlined part: The new charity tries to offer a helping hand to young people who have become (strongly unable to stop) drugs.",
+      "options": [
+        "creative",
+        "impatient",
+        "straight",
+        "addicted",
+        "astonishing"
+      ],
+      "answer": 3,
+      "explanation": "Answer: addicted."
+    },
+    {
+      "id": 27,
+      "unit": "Vocabulary",
+      "text": "Replace the underlined part: I find it absolutely (very surprising) that you didn't like it.",
+      "options": [
+        "creative",
+        "impatient",
+        "straight",
+        "addicted",
+        "astonishing"
+      ],
+      "answer": 4,
+      "explanation": "Answer: astonishing."
+    },
+    {
+      "id": 28,
+      "unit": "Vocabulary",
+      "text": "Replace the underlined part: Within certain limits, his imagination and invention are as active as those of the most (imaginative) poets.",
+      "options": [
+        "creative",
+        "impatient",
+        "straight",
+        "addicted",
+        "astonishing"
+      ],
+      "answer": 0,
+      "explanation": "Answer: creative."
+    },
+    {
+      "id": 29,
+      "unit": "Vocabulary",
+      "text": "You will need to keep up-to-date with current ______ in the business world.",
+      "options": [
+        "like-minded",
+        "roughly",
+        "outweigh",
+        "sector",
+        "trends"
+      ],
+      "answer": 4,
+      "explanation": "Answer: trends."
+    },
+    {
+      "id": 30,
+      "unit": "Vocabulary",
+      "text": "They quickly find that they are spending time with ______ people and they learn a lot from each other.",
+      "options": [
+        "like-minded",
+        "roughly",
+        "outweigh",
+        "sector",
+        "trends"
+      ],
+      "answer": 0,
+      "explanation": "Answer: like-minded."
+    },
+    {
+      "id": 31,
+      "unit": "Vocabulary",
+      "text": "Salwa spends ______ four hours a day working on her book.",
+      "options": [
+        "like-minded",
+        "roughly",
+        "outweigh",
+        "sector",
+        "trends"
+      ],
+      "answer": 1,
+      "explanation": "Answer: roughly."
+    },
+    {
+      "id": 32,
+      "unit": "Vocabulary",
+      "text": "The country has a new policy of transferring state industries from the public ______ to the private one.",
+      "options": [
+        "like-minded",
+        "roughly",
+        "outweigh",
+        "sector",
+        "trends"
+      ],
+      "answer": 3,
+      "explanation": "Answer: sector."
+    },
+    {
+      "id": 33,
+      "unit": "Vocabulary",
+      "text": "Medical experts maintain that the benefits of the new drug ______ the costs involved.",
+      "options": [
+        "like-minded",
+        "roughly",
+        "outweigh",
+        "sector",
+        "trends"
+      ],
+      "answer": 2,
+      "explanation": "Answer: outweigh."
+    },
+    {
+      "id": 34,
+      "unit": "Vocabulary",
+      "text": "While he was away, he ______ his family by email.",
+      "options": [
+        "come across",
+        "kept in touch with",
+        "get on with",
+        "worked out",
+        "rule out"
+      ],
+      "answer": 1,
+      "explanation": "Answer: kept in touch with."
+    },
+    {
+      "id": 35,
+      "unit": "Vocabulary",
+      "text": "I'll certainly go back to my job once I've ______ who's going to look after the kids during the day.",
+      "options": [
+        "come across",
+        "kept in touch with",
+        "get on with",
+        "worked out",
+        "rule out"
+      ],
+      "answer": 3,
+      "explanation": "Answer: worked out."
+    },
+    {
+      "id": 36,
+      "unit": "Vocabulary",
+      "text": "If students ______ unfamiliar words, they can use the dictionary to check their meanings.",
+      "options": [
+        "come across",
+        "kept in touch with",
+        "get on with",
+        "worked out",
+        "rule out"
+      ],
+      "answer": 0,
+      "explanation": "Answer: come across."
+    },
+    {
+      "id": 37,
+      "unit": "Vocabulary",
+      "text": "She found it difficult to ______ her friends, possibly because of the difference in their ages.",
+      "options": [
+        "come across",
+        "kept in touch with",
+        "get on with",
+        "worked out",
+        "rule out"
+      ],
+      "answer": 2,
+      "explanation": "Answer: get on with."
+    },
+    {
+      "id": 38,
+      "unit": "Vocabulary",
+      "text": "We cannot ______ the possibility that some infants may suffer from anaemia if meat is introduced too late.",
+      "options": [
+        "come across",
+        "kept in touch with",
+        "get on with",
+        "worked out",
+        "rule out"
+      ],
+      "answer": 4,
+      "explanation": "Answer: rule out."
+    },
+    {
+      "id": 39,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense:\n1. When the boys ______ at the cinema, the film ______ already ______. (arrive / start)\n2. ______ you ______ when Mr Kareem is coming back? He isn't in his office. (know)\n3. Mr Ali ______ (mark) the exams all morning, but he ______ them all. (not read)\n4. Ahmad can't come to our meeting. He ______ the car to the garage at 5 p.m. (take)\n5. A: 'Sami, I can't go out because I haven't got any money.' B: 'Don't worry, I ______ you some.' (lend)\n6. Muna ______ to turn on her tablet PC, but it ______. I think she needs a charger. (try / not work)",
+      "model_answer": "1. arrived / had ... started\n2. Do ... know\n3. has been marking / hasn't read\n4. is taking\n5. will lend ('ll lend)\n6. has tried (tried) / isn't working (didn't work)"
+    },
+    {
+      "id": 40,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Report the following questions:\n1. 'Have you done secretarial work before?' The manager asked me ...\n2. 'When will I know the results of the examination?' Muna asked her teacher ...\n3. 'Is there anything I can do for you?' Alia asked her friend ...",
+      "model_answer": "1. The manager asked me if/whether I had done secretarial work before.\n2. Muna asked her teacher when she would know the results of the examination.\n3. Alia asked her friend if/whether there was anything she could do for her."
+    },
+    {
+      "id": 41,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite keeping the same meaning:\n1. 'Don't talk when others are talking.' The teacher warned the students against ...\n2. 'Switch off your mobile phones during takeoff.' The flight attendant told us ...\n3. Ahmad bought a car. It breaks down so often and causes him trouble. Ahmad wishes ...",
+      "model_answer": "1. The teacher warned the students against talking when others are talking.\n2. The flight attendant told us to switch off our mobile phones during takeoff.\n3. Ahmad wishes he hadn't bought that car."
+    },
+    {
+      "id": 42,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using a causative structure:\n1. I have asked someone to check our electric wires before leaving.\n2. Someone has cut the grass in our garden once a month.",
+      "model_answer": "1. I have had our electric wires checked before leaving.\n2. We have had the grass in our garden cut once a month."
+    },
+    {
+      "id": 43,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the infinitive or -ing form:\n1. I would advise you ______ the night because the roads are dangerous. (stay)\n2. She kept ______ during the film. (talk)\n3. I must remember ______ the electricity bill. (pay)",
+      "model_answer": "1. to stay\n2. talking\n3. to pay"
+    },
+    {
+      "id": 44,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with a, an, the or – (no article):\n1. He agreed to give ___ presentation at ___ meeting.\n2. Sophie always spends ___ Christmas with her parents.\n3. This is ___ excellent chance to get a good job.",
+      "model_answer": "1. a / the\n2. – (no article)\n3. an"
+    },
+    {
+      "id": 45,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using reduced relative clauses:\n1. The boy who was waiting in the hall expected a phone call.\n2. The whale which was rescued by the volunteers can eventually be released back into the sea.",
+      "model_answer": "1. The boy waiting in the hall expected a phone call.\n2. The whale rescued by the volunteers can eventually be released back into the sea."
+    },
+    {
+      "id": 46,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Add question tags:\n1. They always look happy together, ______?\n2. The monster of Loch Ness has never existed, ______?\n3. The butcher cut the meat in small pieces, ______?",
+      "model_answer": "1. don't they?\n2. has it?\n3. didn't he?"
+    },
+    {
+      "id": 47,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Correct the mistake (one in each sentence):\n1. Here are two glasses of juices.\n2. Why did you borrow the money from the bank? You should ask me for that.\n3. Murad will win the final competition. Who knows?",
+      "model_answer": "1. juices → juice\n2. should ask → should have asked\n3. will win → may/might win (uncertain)"
+    },
+    {
+      "id": 48,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Choose one (three paragraphs):\n1. How to manage your time effectively: (1) choose the right time to make yourself a 'to do' list, (2) organise your time and look after yourself, (3) your opinion.\n2. Interviews are important because they can change your life. Write an essay about how to succeed in an interview (prepare well, be clean and tidy, practise asking and answering questions in advance, research successful interviews).",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing."
     }
   ]
 }
