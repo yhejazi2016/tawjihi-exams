@@ -1432,8 +1432,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 35,
-          "count": 18
+          "duration": 165,
+          "count": 30
         },
         {
           "id": "mathlit-2025-s2",
@@ -1441,8 +1441,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 35,
-          "count": 15
+          "duration": 165,
+          "count": 26
         },
         {
           "id": "mathlit-2025-s3",
@@ -1450,8 +1450,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 13
+          "duration": 135,
+          "count": 25
         },
         {
           "id": "mathlit-2024-s1",
