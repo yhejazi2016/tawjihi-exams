@@ -120,8 +120,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 8
+          "duration": 165,
+          "count": 23
         },
         {
           "id": "math-2024-s1-p2",
@@ -129,8 +129,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 165,
+          "count": 25
         },
         {
           "id": "math-2024-s2-p1",
@@ -138,8 +138,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 165,
+          "count": 25
         },
         {
           "id": "math-2024-s2-p2",
@@ -147,8 +147,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 165,
+          "count": 22
         },
         {
           "id": "math-2024-s3",
@@ -156,8 +156,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 180,
+          "count": 25
         },
         {
           "id": "math-2023-final-1",
