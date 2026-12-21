@@ -1783,8 +1783,8 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 13
+          "duration": 150,
+          "count": 37
         },
         {
           "id": "fiqh-2022-s2",
@@ -1792,8 +1792,8 @@
           "year": 2022,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 25,
-          "count": 12
+          "duration": 150,
+          "count": 36
         }
       ]
     },
@@ -1866,8 +1866,8 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 14
+          "duration": 150,
+          "count": 30
         },
         {
           "id": "hadith-2022-s2",
@@ -1875,8 +1875,8 @@
           "year": 2022,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 25,
-          "count": 15
+          "duration": 150,
+          "count": 30
         }
       ]
     },
@@ -2003,8 +2003,8 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 14
+          "duration": 180,
+          "count": 32
         },
         {
           "id": "quran-2022-s1-p2",
@@ -2012,8 +2012,8 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 7
+          "duration": 120,
+          "count": 24
         },
         {
           "id": "quran-2022-s2-p1",
@@ -2021,8 +2021,8 @@
           "year": 2022,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 25,
-          "count": 13
+          "duration": 150,
+          "count": 30
         },
         {
           "id": "quran-2022-s2-p2",
@@ -2030,8 +2030,8 @@
           "year": 2022,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 7
+          "duration": 150,
+          "count": 24
         }
       ]
     }
