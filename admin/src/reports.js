@@ -28,6 +28,8 @@ export function groupReports(reports) {
   );
 }
 
+const AI_KINDS = { offensive: 'رد مسيء أو غير لائق', wrong: 'معلومة خاطئة', other: 'سبب آخر' };
+
 export class ReportsView extends ServerView {
   closed = false;
 
@@ -35,7 +37,9 @@ export class ReportsView extends ServerView {
     if (!this.ready('البلاغات')) return;
     this.root.innerHTML = '<p class="muted">جارٍ تحميل البلاغات...</p>';
     try {
-      const { reports } = await this.call(`reports?status=${this.closed ? 'closed' : 'open'}`);
+      const status = this.closed ? 'closed' : 'open';
+      const [{ reports }, ai] = await Promise.all([this.call(`reports?status=${status}`), this.call(`ai-reports?status=${status}`)]);
+      this.ai = ai.reports;
       this.groups = groupReports(reports);
       this.total = reports.length;
       await this.loadExams(this.groups.map((g) => g.exam));
@@ -56,7 +60,7 @@ export class ReportsView extends ServerView {
         </div>
         <button class="reload">تحديث</button>
       </div>
-      ${n ? '' : `<div class="card muted">${this.closed ? 'لا توجد بلاغات مغلقة.' : 'لا توجد بلاغات مفتوحة.'}</div>`}`;
+      ${n || this.ai.length ? '' : `<div class="card muted">${this.closed ? 'لا توجد بلاغات مغلقة.' : 'لا توجد بلاغات مفتوحة.'}</div>`}`;
     const pick = (closed) => () => {
       this.closed = closed;
       this.load();
@@ -64,7 +68,37 @@ export class ReportsView extends ServerView {
     this.root.querySelector('.f-open').onclick = pick(false);
     this.root.querySelector('.f-closed').onclick = pick(true);
     this.root.querySelector('.reload').onclick = () => this.load();
+    for (const r of this.ai) this.root.append(this.aiCard(r));
     for (const g of this.groups) this.root.append(this.card(g));
+  }
+
+  /** A reply of the AI tutor that a student flagged. */
+  aiCard(r) {
+    const el = document.createElement('article');
+    el.className = 'card report';
+    el.innerHTML = `
+      <div class="row between">
+        <b>رد من المعلم الذكي</b>
+        <span class="badge low">${esc(AI_KINDS[r.kind] || r.kind)}</span>
+      </div>
+      <small class="muted">${esc(when(r.created))}</small>
+      ${r.note ? `<p>${esc(r.note)}</p>` : ''}
+      ${r.question ? `<details><summary>سؤال الطالب</summary><p class="q-text">${esc(r.question)}</p></details>` : ''}
+      <details open><summary>الرد</summary><p class="q-text">${esc(r.reply)}</p></details>
+      <div class="row"><button>${this.closed ? 'إعادة فتح' : 'إغلاق'}</button></div>`;
+    const b = el.querySelector('button');
+    b.onclick = async () => {
+      b.disabled = true;
+      try {
+        await this.call('ai-reports/status', { method: 'POST', body: JSON.stringify({ id: r.id, status: this.closed ? 'open' : 'closed' }) });
+        this.ai = this.ai.filter((x) => x !== r);
+        this.render();
+      } catch (e) {
+        b.disabled = false;
+        this.toast(e.message, 'error');
+      }
+    };
+    return el;
   }
 
   card(g) {

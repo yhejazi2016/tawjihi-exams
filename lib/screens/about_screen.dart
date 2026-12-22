@@ -2,12 +2,15 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../store.dart';
 import 'reviewers_screen.dart';
 
 /// Developer contact details, shown in «عن التطبيق».
 const developerName = 'Yamen Hejazi';
 const developerEmail = 'yhejazi2013@gmail.com';
 const developerWhatsApp = '+972599306797';
+const privacyUrl = 'https://yhejazi2016.github.io/tawjihi-exams/privacy.html';
+const ministryUrl = 'https://www.moe.edu.ps/';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -55,6 +58,22 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
+          Text('مصدر الامتحانات', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Text(
+            'مُرشِد تطبيق مستقل، لا يمثل وزارة التربية والتعليم الفلسطينية ولا أي جهة حكومية، وليس معتمداً منها. '
+            'أسئلة الامتحانات الوزارية من أوراق الوزارة المنشورة، أما الإجابات والشروح فمن إعداد الذكاء الاصطناعي وليست مفتاح الإجابات الرسمي.',
+            style: theme.textTheme.bodyMedium,
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: () => _open(context, Uri.parse(ministryUrl), ministryUrl),
+              icon: const Icon(Icons.open_in_new, size: 18),
+              label: const Text('الموقع الرسمي للوزارة'),
+            ),
+          ),
+          const SizedBox(height: 24),
           Text('مطوّر التطبيق', style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
           Card(
@@ -89,8 +108,29 @@ class AboutScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             'يرسل التطبيق نتيجة أول إجابة لك عن كل سؤال (صحيحة أو خاطئة)، دون اسمك أو أي معرّف لجهازك، '
-            'لنعرف الأسئلة والوحدات التي يصعب فهمها على الطلاب.',
+            'لنعرف الأسئلة والوحدات التي يصعب فهمها على الطلاب. '
+            'وما تكتبه للمعلم الذكي أو ترفعه للخرائط المفاهيمية يُرسل إلى خدمة ذكاء اصطناعي لتجيبك.',
             style: theme.textTheme.bodyMedium,
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              onPressed: () => _open(context, Uri.parse(privacyUrl), privacyUrl),
+              icon: const Icon(Icons.privacy_tip_outlined, size: 18),
+              label: const Text('سياسة الخصوصية'),
+            ),
+          ),
+          // Lets a student ask for the deletion of what this device sent.
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('معرّف هذا الجهاز'),
+            subtitle: Text('${Store.instance.deviceId}\nأرسله إلينا إذا أردت حذف بلاغاتك وسجل استخدامك.'),
+            trailing: const Icon(Icons.copy),
+            onTap: () async {
+              await Clipboard.setData(ClipboardData(text: Store.instance.deviceId));
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('نُسخ المعرّف')));
+            },
           ),
         ],
       ),

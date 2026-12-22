@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models.dart';
 import '../tutor_service.dart';
 import '../ui.dart';
+import 'ai_report_sheet.dart';
 
 /// Chat with the AI tutor, optionally about one subject or one exam question.
 class TutorScreen extends StatefulWidget {
@@ -130,7 +131,7 @@ class _TutorScreenState extends State<TutorScreen> {
                   ],
                 ),
               ],
-              for (final m in _messages) _Bubble(m),
+              for (final (i, m) in _messages.indexed) _Bubble(m, askedBefore: i == 0 ? '' : _messages[i - 1].text),
               if (_waiting) const _Typing(),
               if (_error != null)
                 Card(
@@ -145,6 +146,13 @@ class _TutorScreenState extends State<TutorScreen> {
           ),
         ),
         const Divider(height: 1),
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Text(
+            'ردود بالذكاء الاصطناعي وقد تخطئ. لا تكتب معلومات شخصية.',
+            style: theme.textTheme.bodySmall,
+          ),
+        ),
         SafeArea(
           top: false,
           child: Padding(
@@ -214,7 +222,10 @@ class _QuestionCard extends StatelessWidget {
 
 class _Bubble extends StatelessWidget {
   final ChatMessage m;
-  const _Bubble(this.m);
+
+  /// The student's message this one answers.
+  final String askedBefore;
+  const _Bubble(this.m, {this.askedBefore = ''});
 
   @override
   Widget build(BuildContext context) {
@@ -246,6 +257,20 @@ class _Bubble extends StatelessWidget {
               ),
             ]),
           ],
+          if (!m.fromStudent)
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton.icon(
+                style: TextButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  foregroundColor: scheme.onSurfaceVariant,
+                  textStyle: const TextStyle(fontSize: 12),
+                ),
+                onPressed: () => reportAiReply(context, reply: m.text, question: askedBefore),
+                icon: const Icon(Icons.flag_outlined, size: 16),
+                label: const Text('أبلغ عن الرد'),
+              ),
+            ),
         ]),
       ),
     );

@@ -1,5 +1,6 @@
 // Telegram alerts to the admin: a teacher asks to join, a student reports a
-// mistake, or a teacher asks for a change in a question.
+// mistake or flags a reply of the AI tutor, or a teacher asks for a change in a
+// question.
 //
 //   GET  /admin/telegram                  ->  {configured, bot?, linked?}
 //   POST /admin/telegram/link {code}      ->  {ok}   (after the admin sent the code to the bot)
@@ -22,19 +23,26 @@ export interface TelegramEnv extends ReportEnv {
 
 export type Alert =
   | { type: 'report'; exam: string; question: number; kind: string; note: string }
+  | { type: 'ai'; kind: string; note: string }
   | { type: 'join'; name: string; school: string; subjects: string }
   | { type: 'review'; name: string; exam: string; question: number; note: string };
 
 export type Notify = (alert: Alert) => void;
 
 export const MAX_ALERTS_PER_DAY = 50; // of each type
-const TABS = { report: 'reports', join: 'reviewers', review: 'reviewers' } as const;
+const TABS = { report: 'reports', ai: 'reports', join: 'reviewers', review: 'reviewers' } as const;
 const KINDS: Record<string, string> = {
   answer: 'الإجابة المعتمدة خاطئة',
   solution: 'خطأ في الحل أو الشرح',
   text: 'خطأ في نص السؤال أو الخيارات',
   image: 'الصورة ناقصة أو غير واضحة',
   other: 'خطأ آخر',
+};
+
+const AI_KINDS: Record<string, string> = {
+  offensive: 'رد مسيء أو غير لائق',
+  wrong: 'معلومة خاطئة',
+  other: 'سبب آخر',
 };
 
 interface Index {
@@ -49,6 +57,9 @@ export function alertText(a: Alert, index: Index | null, last = false): string {
     lines.push('👤 طلب انضمام معلم', `الاسم: ${a.name}`);
     if (a.school) lines.push(`المدرسة: ${a.school}`);
     lines.push(`المبحث: ${[...new Set(names)].join('، ')}`);
+  } else if (a.type === 'ai') {
+    lines.push('🚩 بلاغ عن رد من المعلم الذكي', `النوع: ${AI_KINDS[a.kind] ?? a.kind}`);
+    if (a.note) lines.push('', a.note);
   } else {
     lines.push(a.type === 'report' ? '⚠️ بلاغ عن خطأ في سؤال' : `✏️ تعديل يطلبه المعلم ${a.name}`);
     const subject = index?.subjects.find((s) => s.exams.some((e) => e.id === a.exam));
