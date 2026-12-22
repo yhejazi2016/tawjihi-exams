@@ -5,6 +5,7 @@ import '../store.dart';
 import '../ui.dart';
 import 'about_screen.dart';
 import 'branch_screen.dart';
+import 'daily_goal_card.dart';
 import 'exam_detail_screen.dart';
 import 'exams_screen.dart';
 import 'notebook_screen.dart';
@@ -102,6 +103,8 @@ class _Home extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        const DailyGoalCard(),
+        const SizedBox(height: 16),
         Row(children: [
           Expanded(child: Text('موادّ الفرع ${branch?.name ?? ''}', style: theme.textTheme.titleLarge)),
           TextButton.icon(

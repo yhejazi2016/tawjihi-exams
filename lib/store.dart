@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'daily_goal.dart';
 import 'models.dart';
 
 /// Everything the app keeps on the device: the student's branch,
@@ -21,6 +22,9 @@ class Store extends ChangeNotifier {
   /// notebook and the mastery map.
   Map<String, QuestionStat> stats = {};
 
+  /// Questions to answer each day, and the days-in-a-row counter.
+  DailyGoal dailyGoal = DailyGoal();
+
   /// True until attempts made before [stats] existed have been replayed.
   bool needsBackfill = false;
 
@@ -37,6 +41,8 @@ class Store extends ChangeNotifier {
       deviceId = List.generate(24, (_) => 'abcdefghijklmnopqrstuvwxyz0123456789'[r.nextInt(36)]).join();
       await _p.setString('deviceId', deviceId);
     }
+    final goal = _p.getString('dailyGoal');
+    dailyGoal = goal == null ? DailyGoal() : DailyGoal.fromJson(jsonDecode(goal));
     attempts = [
       for (final s in _p.getStringList('attempts') ?? const <String>[])
         Attempt.fromJson(jsonDecode(s)),
@@ -65,9 +71,19 @@ class Store extends ChangeNotifier {
   Future<void> _saveStats() =>
       _p.setString('stats', jsonEncode(stats.map((k, v) => MapEntry(k, v.toJson()))));
 
+  Future<void> _saveDailyGoal() => _p.setString('dailyGoal', jsonEncode(dailyGoal.toJson()));
+
+  Future<void> setDailyTarget(int questions) async {
+    dailyGoal.setTarget(questions, DateTime.now());
+    await _saveDailyGoal();
+    notifyListeners();
+  }
+
   /// Records one answer given in practice mode.
   Future<void> recordAnswer(PracticeItem item, bool correct) async {
     _record(item.key, item.exam.subjectId, item.question.unit, correct);
+    dailyGoal.add(1, DateTime.now());
+    await _saveDailyGoal();
     await _saveStats();
     notifyListeners();
   }
@@ -145,15 +161,27 @@ class Store extends ChangeNotifier {
     return s == null ? null : jsonDecode(s) as Map<String, dynamic>;
   }
 
-  Future<void> saveProgress(String examId, Map<int, int> answers, Set<int> flagged, int remaining) =>
-      _p.setString(
-        'progress:$examId',
-        jsonEncode({
-          'answers': answers.map((k, v) => MapEntry('$k', v)),
-          'flagged': flagged.toList(),
-          'remaining': remaining,
-        }),
-      );
+  /// Exam answers count towards the daily goal here, as they are given, so
+  /// that a long exam solved over several days counts on each of them.
+  /// Changing an answer does not count again.
+  Future<void> saveProgress(String examId, Map<int, int> answers, Set<int> flagged, int remaining) async {
+    final before = progress(examId)?['answers'] as Map? ?? const {};
+    final added = answers.keys.where((k) => !before.containsKey('$k')).length;
+    final saved = _p.setString(
+      'progress:$examId',
+      jsonEncode({
+        'answers': answers.map((k, v) => MapEntry('$k', v)),
+        'flagged': flagged.toList(),
+        'remaining': remaining,
+      }),
+    );
+    if (added > 0) {
+      dailyGoal.add(added, DateTime.now());
+      await _saveDailyGoal();
+      notifyListeners();
+    }
+    await saved;
+  }
 
   Future<void> clearProgress(String examId) => _p.remove('progress:$examId');
 }
