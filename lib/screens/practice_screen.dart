@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
+import 'report_sheet.dart';
 
 /// Practice mode: no timer, and the answer and its explanation show as
 /// soon as the student picks an option. Every answer feeds the mistakes
@@ -156,6 +157,11 @@ class _PracticeScreenState extends State<PracticeScreen> {
             ),
           ),
         ],
+        const SizedBox(height: 8),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ReportButton(examId: item.exam.id, examTitle: item.exam.title, question: q),
+        ),
       ],
     );
   }

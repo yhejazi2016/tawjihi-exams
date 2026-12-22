@@ -6,7 +6,7 @@ const SESSIONS = ['الدورة الأولى', 'الدورة الثانية', '�
 const TYPES = { final: 'وزاري', trial: 'تجريبي' };
 const nf = new Intl.NumberFormat('ar-EG');
 
-const esc = (s) =>
+export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export function rawUrl(repo, path) {

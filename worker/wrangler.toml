@@ -18,3 +18,5 @@ EFFORT = "medium"
 MAX_PER_DEVICE_PER_DAY = "30"
 MAX_PER_DAY_TOTAL = "2000"
 ALLOWED_ORIGINS = "https://yhejazi2016.github.io"
+# Whoever can write to this repository can read the error reports in the admin panel.
+GITHUB_REPO = "yhejazi2016/tawjihi-exams"
