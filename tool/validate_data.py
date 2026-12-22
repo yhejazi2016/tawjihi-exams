@@ -27,6 +27,16 @@ for subject in index["subjects"]:
         if summary.get("count") != len(qs):
             errors.append(f"{summary['id']}: index says {summary.get('count')} questions, file has {len(qs)}")
         for n, q in enumerate(qs, 1):
+            kind = q.get("type", "mcq")
+            if kind == "written":
+                if not str(q.get("model_answer", "")).strip():
+                    errors.append(f"{summary['id']} Q{n}: written question needs model_answer")
+                if q.get("options"):
+                    errors.append(f"{summary['id']} Q{n}: written question must not have options")
+                continue
+            if kind != "mcq":
+                errors.append(f"{summary['id']} Q{n}: unknown type {kind}")
+                continue
             if len(q["options"]) < 2:
                 errors.append(f"{summary['id']} Q{n}: needs at least 2 options")
             if not 0 <= q["answer"] < len(q["options"]):

@@ -1,0 +1,166 @@
+{
+  "id": "english-2024-s1-p1",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الأولى 2024 - الورقة الأولى",
+  "year": 2024,
+  "session": "الدورة الأولى",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع العلمي والورقة الأولى للأدبي، اللغة الإنجليزية، الدورة الأولى 2024 - فقرات الاختيار (Circle / Choose). حُذفت فقرة (might / might well) لأن الخيارين محتملان. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Vocabulary",
+      "text": "Marah found comfort in being surrounded by ______ individuals who share her passion for environmental concerns.",
+      "options": [
+        "like-minded",
+        "like mind"
+      ],
+      "answer": 0,
+      "explanation": "like-minded = having similar opinions and interests."
+    },
+    {
+      "id": 2,
+      "unit": "Vocabulary",
+      "text": "Mark Zuckerberg is one of the ______ of Facebook, along with his Harvard roommates.",
+      "options": [
+        "co-authors",
+        "co-founders"
+      ],
+      "answer": 1,
+      "explanation": "co-founders = people who start a company together."
+    },
+    {
+      "id": 3,
+      "unit": "Vocabulary",
+      "text": "______ at the conference, attendees will receive a welcome package containing the schedule and relevant materials.",
+      "options": [
+        "On business",
+        "On arrival"
+      ],
+      "answer": 1,
+      "explanation": "on arrival = when they arrive."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "The employee was punished for ______ the company funds for personal affairs.",
+      "options": [
+        "misusing",
+        "misbehaving"
+      ],
+      "answer": 0,
+      "explanation": "misuse = use something wrongly; misbehave takes no object."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "She reached home ______ to hug and kiss her children before they went to sleep.",
+      "options": [
+        "in time",
+        "on time"
+      ],
+      "answer": 0,
+      "explanation": "in time = early enough to do something."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "Make sure you get a ______ which clearly defines your role and responsibility at the company.",
+      "options": [
+        "job prospect",
+        "job description"
+      ],
+      "answer": 1,
+      "explanation": "A job description defines duties."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "The ______ of a product is influenced by factors such as supply and demand.",
+      "options": [
+        "market value",
+        "market share"
+      ],
+      "answer": 0,
+      "explanation": "Supply and demand affect a product's market value (price)."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "I've put the latest model of the smartphone ______ and it should be delivered within the next few days.",
+      "options": [
+        "on order",
+        "on request"
+      ],
+      "answer": 0,
+      "explanation": "on order = ordered but not yet delivered."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "The company has been ______ its employees to try to keep up with demand.",
+      "options": [
+        "underrating",
+        "overworking"
+      ],
+      "answer": 1,
+      "explanation": "overwork = make someone work too much."
+    },
+    {
+      "id": 10,
+      "unit": "Vocabulary",
+      "text": "The development of digital imagery was a ______ in computer technology.",
+      "options": [
+        "break through",
+        "breakthrough"
+      ],
+      "answer": 1,
+      "explanation": "Noun form: breakthrough."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "I hate roller coasters. I think they are ______.",
+      "options": [
+        "terrified",
+        "terrifying"
+      ],
+      "answer": 1,
+      "explanation": "-ing adjective describes the thing that causes the feeling."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "His parents were ______ when he didn't come home on time after school.",
+      "options": [
+        "worried",
+        "worrying"
+      ],
+      "answer": 0,
+      "explanation": "-ed adjective describes how people feel."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "I can say for sure that if you don't work hard you ______.",
+      "options": [
+        "may succeed",
+        "won't succeed"
+      ],
+      "answer": 1,
+      "explanation": "'for sure' shows certainty: won't."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "She ______ arrive late to the meeting because of heavy traffic.",
+      "options": [
+        "will probably",
+        "probably won't"
+      ],
+      "answer": 0,
+      "explanation": "Heavy traffic makes being late likely: will probably."
+    }
+  ]
+}

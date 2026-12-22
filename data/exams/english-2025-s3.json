@@ -1,0 +1,239 @@
+{
+  "id": "english-2025-s3",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+  "year": 2025,
+  "session": "الدورة الاستكمالية",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع الأدبي (أسئلة المفردات والقواعد مشتركة مع العلمي)، اللغة الإنجليزية، الدورة الاستكمالية 2025 - فقرات الاختيار (Circle / Choose). حُذفت أسئلة الفهم المرتبطة بالنصوص، وفقرة (من قاد الجيش الإنجليزي) لعدم التأكد. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Vocabulary",
+      "text": "The ______ of a product is how much you can sell it for.",
+      "options": [
+        "marketing",
+        "market value"
+      ],
+      "answer": 1,
+      "explanation": "market value = selling price."
+    },
+    {
+      "id": 2,
+      "unit": "Vocabulary",
+      "text": "The hikers were ______ after getting lost in the forest.",
+      "options": [
+        "on danger",
+        "in danger"
+      ],
+      "answer": 1,
+      "explanation": "The phrase is 'in danger'."
+    },
+    {
+      "id": 3,
+      "unit": "Vocabulary",
+      "text": "The pilot announced that the ______ would happen in five minutes.",
+      "options": [
+        "take off",
+        "takeoff"
+      ],
+      "answer": 1,
+      "explanation": "Noun form: takeoff."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "Children started to ______ after the teacher left the room.",
+      "options": [
+        "misbehave",
+        "misuse"
+      ],
+      "answer": 0,
+      "explanation": "misbehave = behave badly."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "Parents are responsible ______ their children's education.",
+      "options": [
+        "for",
+        "of"
+      ],
+      "answer": 0,
+      "explanation": "responsible for."
+    },
+    {
+      "id": 6,
+      "unit": "Grammar",
+      "text": "I don't mind ______ if he is busy right now.",
+      "options": [
+        "to wait",
+        "waiting"
+      ],
+      "answer": 1,
+      "explanation": "mind + -ing."
+    },
+    {
+      "id": 7,
+      "unit": "Grammar",
+      "text": "Ahmad regrets ______ his friend's feelings.",
+      "options": [
+        "hurting",
+        "he had hurt"
+      ],
+      "answer": 0,
+      "explanation": "regret + -ing."
+    },
+    {
+      "id": 8,
+      "unit": "Grammar",
+      "text": "I'm not feeling well, so I ______ go to the party tonight.",
+      "options": [
+        "probably won't",
+        "will probably"
+      ],
+      "answer": 0,
+      "explanation": "probably comes before won't in negatives."
+    },
+    {
+      "id": 9,
+      "unit": "Grammar",
+      "text": "Ali asked his friend how often ______ to the cinema.",
+      "options": [
+        "he went",
+        "went he"
+      ],
+      "answer": 0,
+      "explanation": "Reported questions use statement word order."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "They are accustomed to ______ under pressure.",
+      "options": [
+        "work",
+        "working"
+      ],
+      "answer": 1,
+      "explanation": "be accustomed to + -ing."
+    },
+    {
+      "id": 11,
+      "unit": "Romeo and Juliet",
+      "text": "How do Romeo and Juliet react when they are told who they have been talking to?",
+      "options": [
+        "Juliet is more shocked than Romeo",
+        "Romeo doesn't care but Juliet is sad",
+        "They both realise there will be problems",
+        "Juliet doesn't care but Romeo is sad"
+      ],
+      "answer": 2,
+      "explanation": "Each learns the other is from the enemy family."
+    },
+    {
+      "id": 12,
+      "unit": "Romeo and Juliet",
+      "text": "What punishment does Prince Escalus threaten for anyone who fights again?",
+      "options": [
+        "Imprisonment",
+        "Death",
+        "A fine",
+        "Exile"
+      ],
+      "answer": 1,
+      "explanation": "Anyone who disturbs the peace again will pay with his life."
+    },
+    {
+      "id": 13,
+      "unit": "Romeo and Juliet",
+      "text": "What does Capulet say about his own youth?",
+      "options": [
+        "He used to wear masks and whisper to ladies",
+        "He hates attending parties",
+        "He is not interested in dancing",
+        "He never attends parties"
+      ],
+      "answer": 0,
+      "explanation": "He remembers wearing a mask and whispering in ladies' ears."
+    },
+    {
+      "id": 14,
+      "unit": "Romeo and Juliet",
+      "text": "How does Mercutio react when Romeo refuses to fight Tybalt?",
+      "options": [
+        "He tries to stop Romeo from fighting",
+        "He becomes angry and decides to fight Tybalt",
+        "He challenges Romeo to a duel",
+        "He tries to make peace with Tybalt"
+      ],
+      "answer": 1,
+      "explanation": "He fights Tybalt himself."
+    },
+    {
+      "id": 15,
+      "unit": "Romeo and Juliet",
+      "text": "What does Montague promise to do in honor of Juliet?",
+      "options": [
+        "He will pay for a great funeral",
+        "He will build a church in her name",
+        "He will write a poem about her life",
+        "He will place a golden statue of Juliet in Verona"
+      ],
+      "answer": 3,
+      "explanation": "A statue of pure gold."
+    },
+    {
+      "id": 16,
+      "unit": "King Lear",
+      "text": "Edmund tells Edgar that his father is looking for him so he advises him to ______.",
+      "options": [
+        "hide from their father",
+        "meet him immediately",
+        "send him an apology letter",
+        "kill himself"
+      ],
+      "answer": 0,
+      "explanation": "Edmund tells Edgar to hide."
+    },
+    {
+      "id": 17,
+      "unit": "King Lear",
+      "text": "Lear feels that he cannot stay with either daughter so he ______.",
+      "options": [
+        "stays in his palace",
+        "goes out into the storm",
+        "asks Gloucester to help him",
+        "travels again with his men"
+      ],
+      "answer": 1,
+      "explanation": "He rushes out into the storm."
+    },
+    {
+      "id": 18,
+      "unit": "King Lear",
+      "text": "Regan and her husband decide to blind the Earl of Gloucester because he ______.",
+      "options": [
+        "takes the Duke of Cornwall's side",
+        "doesn't love Albany",
+        "tries to help Lear against their order",
+        "loves Cordelia more than her"
+      ],
+      "answer": 2,
+      "explanation": "He helped Lear."
+    },
+    {
+      "id": 19,
+      "unit": "King Lear",
+      "text": "______ is ordered to find Gloucester and kill him.",
+      "options": [
+        "Poor Tom",
+        "Oswald",
+        "Edgar",
+        "Lear"
+      ],
+      "answer": 1,
+      "explanation": "Oswald is sent to kill Gloucester."
+    }
+  ]
+}

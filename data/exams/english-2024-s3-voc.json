@@ -1,0 +1,174 @@
+{
+  "id": "english-2024-s3-voc",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الاستكمالية 2024 - الفروع المهنية والشرعي",
+  "year": 2024,
+  "session": "الدورة الاستكمالية",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية والشرعي، اللغة الإنجليزية، الدورة الاستكمالية 2024 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Reading",
+      "text": "(Reading: my dream job) What was the writer's childhood dream?",
+      "options": [
+        "Performing on stage",
+        "Becoming a doctor",
+        "Becoming a scientist",
+        "Writing a book"
+      ],
+      "answer": 0,
+      "explanation": "\"being on stage, performing\"."
+    },
+    {
+      "id": 2,
+      "unit": "Reading",
+      "text": "(Reading: my dream job) The writer plans to reveal his talents in his dream job by ______.",
+      "options": [
+        "starting a business",
+        "working in a non-profit organization",
+        "becoming a teacher",
+        "joining a sports team"
+      ],
+      "answer": 1,
+      "explanation": "A non-profit organization."
+    },
+    {
+      "id": 3,
+      "unit": "Reading",
+      "text": "(Reading: my dream job) The main focus of the organization the writer wishes to work for is ______.",
+      "options": [
+        "environmental problems",
+        "technology development",
+        "medical research",
+        "theater and performance for social change"
+      ],
+      "answer": 3,
+      "explanation": "Theater for social change."
+    },
+    {
+      "id": 4,
+      "unit": "Reading",
+      "text": "(Reading: my dream job) Working in a charitable organization allows the writer to ______.",
+      "options": [
+        "earn a high salary",
+        "travel around the world",
+        "make a difference in his community",
+        "gain fame and recognition"
+      ],
+      "answer": 2,
+      "explanation": "\"make a difference in my community\"."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "Researchers suggest an association between personality and job ______.",
+      "options": [
+        "applications",
+        "satisfaction"
+      ],
+      "answer": 1,
+      "explanation": "job satisfaction."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "A bank's local market ______ tends to be divided equally between the local branch and branches located elsewhere.",
+      "options": [
+        "share",
+        "value"
+      ],
+      "answer": 0,
+      "explanation": "market share is divided."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "Meetings will be held with all the staff to ensure a smooth ______.",
+      "options": [
+        "hand over",
+        "handover"
+      ],
+      "answer": 1,
+      "explanation": "Noun: handover."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "English textbooks and dictionaries are ______ everywhere.",
+      "options": [
+        "on sale",
+        "on duty"
+      ],
+      "answer": 0,
+      "explanation": "on sale = available to buy."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "I may be away ______ next week, but I'll be back by Friday.",
+      "options": [
+        "on business",
+        "in business"
+      ],
+      "answer": 0,
+      "explanation": "away on business."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "He learnt a lot about how to have ______.",
+      "options": [
+        "his products noticed",
+        "noticed his products"
+      ],
+      "answer": 0,
+      "explanation": "Causative: have + object + p.p."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "You must remember ______ your friend on her birthday.",
+      "options": [
+        "to call",
+        "calling"
+      ],
+      "answer": 0,
+      "explanation": "remember + to for a future duty."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "I feel exhausted, so I think ______ go to bed early tonight.",
+      "options": [
+        "I'm going to",
+        "I'll"
+      ],
+      "answer": 1,
+      "explanation": "I think + will for a decision now."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "They're disappointed, but they ______ complain.",
+      "options": [
+        "probably won't",
+        "might"
+      ],
+      "answer": 0,
+      "explanation": "'but' contrasts: probably won't."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "He regrets ______ harder.",
+      "options": [
+        "hadn't worked",
+        "not working"
+      ],
+      "answer": 1,
+      "explanation": "regret + not + -ing."
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "id": "english-2022-s2",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الثانية 2022",
+  "year": 2022,
+  "session": "الدورة الثانية",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، ورقتا الفرع العلمي والفرع الشرعي، اللغة الإنجليزية، الدورة الثانية 2022 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Vocabulary",
+      "text": "There are lots of varied but expensive technological items ______.",
+      "options": [
+        "on the market",
+        "on purpose"
+      ],
+      "answer": 0,
+      "explanation": "on the market = available to buy."
+    },
+    {
+      "id": 2,
+      "unit": "Vocabulary",
+      "text": "A friendship founded ______ is better than a business founded on friendship.",
+      "options": [
+        "in business",
+        "on business"
+      ],
+      "answer": 1,
+      "explanation": "founded on."
+    },
+    {
+      "id": 3,
+      "unit": "Vocabulary",
+      "text": "Our spring collection is ______ and is due to be in our stores next week.",
+      "options": [
+        "on order",
+        "on demand"
+      ],
+      "answer": 0,
+      "explanation": "on order = ordered, not yet arrived."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "Some children never seem to find their place in the social order, and they try to ______ in order to draw attention to themselves.",
+      "options": [
+        "misbehave",
+        "misuse"
+      ],
+      "answer": 0,
+      "explanation": "misbehave = behave badly."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "The idea of international ______ between people must succeed.",
+      "options": [
+        "coincidence",
+        "cooperation"
+      ],
+      "answer": 1,
+      "explanation": "cooperation = working together."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "She is the ______ and former editor of a well-known magazine and has worked as an author since 1992.",
+      "options": [
+        "co-writer",
+        "co-worker"
+      ],
+      "answer": 0,
+      "explanation": "An author: co-writer."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "______ is the pleasure that you get from doing your job.",
+      "options": [
+        "Job satisfaction",
+        "Job security"
+      ],
+      "answer": 0,
+      "explanation": "job satisfaction = pleasure from your job."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "The Japanese are known to be ______ manufacturing goods at low cost.",
+      "options": [
+        "experts in",
+        "protected from"
+      ],
+      "answer": 0,
+      "explanation": "experts in."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "It may also reflect the attempts of smaller companies to gain ______ through aggressive price strategies.",
+      "options": [
+        "marketing",
+        "market share"
+      ],
+      "answer": 1,
+      "explanation": "gain market share."
+    },
+    {
+      "id": 10,
+      "unit": "Vocabulary",
+      "text": "Meetings will be held with all the staff to inform them of the changes and ensure a smooth ______.",
+      "options": [
+        "handover",
+        "hand over"
+      ],
+      "answer": 0,
+      "explanation": "Noun: handover."
+    },
+    {
+      "id": 11,
+      "unit": "Vocabulary",
+      "text": "Maram was aware ______ a tall dark figure watching her last night.",
+      "options": [
+        "for",
+        "of"
+      ],
+      "answer": 1,
+      "explanation": "aware of."
+    },
+    {
+      "id": 12,
+      "unit": "Vocabulary",
+      "text": "My university teacher wrote a letter of recommendation to support my ______.",
+      "options": [
+        "job application",
+        "job prospect"
+      ],
+      "answer": 0,
+      "explanation": "job application."
+    },
+    {
+      "id": 13,
+      "unit": "Vocabulary",
+      "text": "The meeting will start at 3:00, please be ______.",
+      "options": [
+        "on time",
+        "in time"
+      ],
+      "answer": 0,
+      "explanation": "on time = at the planned time."
+    },
+    {
+      "id": 14,
+      "unit": "Vocabulary",
+      "text": "I arrived at the airport half an hour before the ______.",
+      "options": [
+        "takeoff",
+        "take off"
+      ],
+      "answer": 0,
+      "explanation": "Noun: takeoff."
+    },
+    {
+      "id": 15,
+      "unit": "Vocabulary",
+      "text": "If you are not satisfied ______ the life you are living, do not just complain. Do something about it.",
+      "options": [
+        "from",
+        "with"
+      ],
+      "answer": 1,
+      "explanation": "satisfied with."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "Our school has announced that the exams ______ start next month.",
+      "options": [
+        "will",
+        "might"
+      ],
+      "answer": 0,
+      "explanation": "An official announcement: will."
+    },
+    {
+      "id": 17,
+      "unit": "Grammar",
+      "text": "I can't be sure, but this idea ______ solve the problem.",
+      "options": [
+        "will",
+        "will probably"
+      ],
+      "answer": 1,
+      "explanation": "'can't be sure': will probably."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "Watch out! You ______ fall down the stairs.",
+      "options": [
+        "are going to",
+        "will"
+      ],
+      "answer": 0,
+      "explanation": "Present evidence: going to."
+    },
+    {
+      "id": 19,
+      "unit": "Grammar",
+      "text": "Sami has already made his plans. He ______ tomorrow.",
+      "options": [
+        "is leaving",
+        "is going to leave"
+      ],
+      "answer": 0,
+      "explanation": "Fixed arrangement: present continuous."
+    },
+    {
+      "id": 20,
+      "unit": "Grammar",
+      "text": "Muna is very clever, so she ______ win the competition.",
+      "options": [
+        "may",
+        "may well"
+      ],
+      "answer": 1,
+      "explanation": "may well = quite likely."
+    }
+  ]
+}

@@ -29,6 +29,14 @@ android {
         versionName = flutter.versionName
     }
 
+    // Lint crashes inside image_picker_android during release builds
+    // (NoSuchMethodError in lint's Java parser), which fails the APK build.
+    // Release lint is only a safety net; flutter analyze still runs in CI.
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

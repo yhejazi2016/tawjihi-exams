@@ -1,0 +1,122 @@
+{
+  "id": "english-2025-s3-voc",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الاستكمالية 2025 - الفروع المهنية",
+  "year": 2025,
+  "session": "الدورة الاستكمالية",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية، اللغة الإنجليزية، الدورة الاستكمالية 2025 - فقرات الاختيار (Circle / Choose). حُذفت أسئلة الفهم التي تحتاج إلى نص القراءة كاملاً. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Vocabulary",
+      "text": "The bus arrived ______, exactly at 2:00 PM.",
+      "options": [
+        "in time",
+        "on time"
+      ],
+      "answer": 1,
+      "explanation": "on time = at the scheduled time."
+    },
+    {
+      "id": 2,
+      "unit": "Vocabulary",
+      "text": "The old car always seems to ______ when we are in a hurry.",
+      "options": [
+        "break down",
+        "breakdown"
+      ],
+      "answer": 0,
+      "explanation": "Verb form: break down."
+    },
+    {
+      "id": 3,
+      "unit": "Vocabulary",
+      "text": "Rania and I still keep in touch ______ each other, even though we live in different cities.",
+      "options": [
+        "with",
+        "for"
+      ],
+      "answer": 0,
+      "explanation": "keep in touch with."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "You should go to the front desk ______ at the hotel to get your room key.",
+      "options": [
+        "on demand",
+        "on arrival"
+      ],
+      "answer": 1,
+      "explanation": "on arrival = when you arrive."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "My friend and I are the ______ of the new tech startup in Ramallah.",
+      "options": [
+        "co-founders",
+        "mislead"
+      ],
+      "answer": 0,
+      "explanation": "co-founders = people who start a company together."
+    },
+    {
+      "id": 6,
+      "unit": "Grammar",
+      "text": "She explained how to have ______.",
+      "options": [
+        "her car cleaned",
+        "cleaned her car"
+      ],
+      "answer": 0,
+      "explanation": "Causative: have + object + past participle."
+    },
+    {
+      "id": 7,
+      "unit": "Grammar",
+      "text": "You should remember ______ your ID to the interview.",
+      "options": [
+        "to bring",
+        "bringing"
+      ],
+      "answer": 0,
+      "explanation": "remember + to-infinitive for something you must do."
+    },
+    {
+      "id": 8,
+      "unit": "Grammar",
+      "text": "I feel exhausted, so I think I ______ go to bed soon.",
+      "options": [
+        "will",
+        "may"
+      ],
+      "answer": 0,
+      "explanation": "I think + will for a decision/prediction."
+    },
+    {
+      "id": 9,
+      "unit": "Grammar",
+      "text": "He regrets ______ enough money earlier.",
+      "options": [
+        "hadn't saved",
+        "not saving"
+      ],
+      "answer": 1,
+      "explanation": "regret + (not) -ing."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "He's quite unpopular, so he ______ win the election.",
+      "options": [
+        "will",
+        "probably won't"
+      ],
+      "answer": 1,
+      "explanation": "Unpopular, so he probably won't win."
+    }
+  ]
+}

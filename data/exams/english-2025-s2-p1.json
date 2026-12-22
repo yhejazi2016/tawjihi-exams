@@ -1,0 +1,218 @@
+{
+  "id": "english-2025-s2-p1",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الثانية 2025 - الورقة الأولى",
+  "year": 2025,
+  "session": "الدورة الثانية",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الورقة الأولى للأدبي، وجلسة العلمي والريادة والأعمال، اللغة الإنجليزية، 16/08/2025 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Reading",
+      "text": "(Reading: comfort zone) Self-help books encourage stepping outside the comfort zone because this helps with ______.",
+      "options": [
+        "staying in familiar routines",
+        "avoiding personal growth",
+        "self-improvement and progress",
+        "ignoring new experiences"
+      ],
+      "answer": 2,
+      "explanation": "Leaving the comfort zone leads to self-improvement."
+    },
+    {
+      "id": 2,
+      "unit": "Reading",
+      "text": "(Reading: comfort zone) ______ are some examples of self-improvement mentioned in the text.",
+      "options": [
+        "Learning something new, becoming more creative, and getting fit",
+        "Avoiding all forms of learning and making progress",
+        "Staying in one place and refusing to try new things",
+        "Ignoring personal development and reading self-help books"
+      ],
+      "answer": 0,
+      "explanation": "The other options are the opposite of self-improvement."
+    },
+    {
+      "id": 3,
+      "unit": "Reading",
+      "text": "(Reading: comfort zone) When people try something new, they will most likely ______.",
+      "options": [
+        "never do it again",
+        "feel lost",
+        "stay inside their comfort zone forever",
+        "open the door to new experiences"
+      ],
+      "answer": 3,
+      "explanation": "Trying something new opens the door to more experiences."
+    },
+    {
+      "id": 4,
+      "unit": "Reading",
+      "text": "(Reading: comfort zone) After doing something different, people may feel it wasn't a problem because ______.",
+      "options": [
+        "it wasn't as hard as they expected",
+        "trying new things is always fun",
+        "they should avoid new experiences",
+        "it's better to stay in their comfort zone"
+      ],
+      "answer": 0,
+      "explanation": "It turned out easier than expected."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "The train was delayed but luckily, we arrived ______ to catch our trip.",
+      "options": [
+        "on time",
+        "in time"
+      ],
+      "answer": 1,
+      "explanation": "in time = early enough to do something."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "______ is the key factor for many employees when deciding whether to stay with a company or seek new opportunities.",
+      "options": [
+        "Job application",
+        "Job security"
+      ],
+      "answer": 1,
+      "explanation": "Job security = not being at risk of losing your job."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "Did you leave the door open ______ or was it a mistake?",
+      "options": [
+        "on purpose",
+        "on demand"
+      ],
+      "answer": 0,
+      "explanation": "on purpose = intentionally."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "The ______ in technology allowed the team to create a distinct new app.",
+      "options": [
+        "breakthrough",
+        "break through"
+      ],
+      "answer": 0,
+      "explanation": "The noun is 'breakthrough'."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "The hotel is ______. It provides five-star exclusive services.",
+      "options": [
+        "marketing",
+        "upmarket"
+      ],
+      "answer": 1,
+      "explanation": "upmarket = expensive, high quality."
+    },
+    {
+      "id": 10,
+      "unit": "Vocabulary",
+      "text": "______ request, the restaurant will prepare vegetarian options for customers with dietary restrictions.",
+      "options": [
+        "In",
+        "On"
+      ],
+      "answer": 1,
+      "explanation": "on request = when asked."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "You can go. I don't mind ______ alone.",
+      "options": [
+        "to be",
+        "being"
+      ],
+      "answer": 1,
+      "explanation": "mind + -ing."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "The hikers were exhausted, yet they stopped ______ some pictures.",
+      "options": [
+        "to take",
+        "taking"
+      ],
+      "answer": 0,
+      "explanation": "stop + to-infinitive = stop in order to do something."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "When she got home yesterday, she found some flowers. Her husband ______ them.",
+      "options": [
+        "must buy",
+        "must have bought"
+      ],
+      "answer": 1,
+      "explanation": "must have + p.p. for a deduction about the past."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "You certainly ______ like that film. It's very frightening. Let's choose another one.",
+      "options": [
+        "won't",
+        "may not"
+      ],
+      "answer": 0,
+      "explanation": "'certainly' shows a strong prediction: won't."
+    },
+    {
+      "id": 15,
+      "unit": "Grammar",
+      "text": "We are ______ a barbecue tomorrow. It's all planned, so I hope it won't rain.",
+      "options": [
+        "going to have",
+        "having"
+      ],
+      "answer": 1,
+      "explanation": "Present continuous for a fixed arrangement."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "Will you lend me some money? I promise I ______ give it back to you tomorrow.",
+      "options": [
+        "will",
+        "am going to"
+      ],
+      "answer": 0,
+      "explanation": "'will' for promises."
+    },
+    {
+      "id": 17,
+      "unit": "Grammar",
+      "text": "As soon as he started his speech, everyone ______ silent.",
+      "options": [
+        "keep",
+        "kept"
+      ],
+      "answer": 1,
+      "explanation": "Past simple for a past event."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "He ______ happy, yet I know he's struggling inside.",
+      "options": [
+        "looks",
+        "is looking"
+      ],
+      "answer": 0,
+      "explanation": "'look' meaning 'seem' is stative."
+    }
+  ]
+}

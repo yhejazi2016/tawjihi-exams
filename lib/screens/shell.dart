@@ -6,7 +6,10 @@ import '../ui.dart';
 import 'branch_screen.dart';
 import 'exam_detail_screen.dart';
 import 'exams_screen.dart';
+import 'mindmap_screen.dart';
+import 'books_screen.dart';
 import 'result_screen.dart';
+import 'tutor_screen.dart';
 
 void openExam(BuildContext context, ExamSummary exam) => Navigator.push(
     context, MaterialPageRoute(builder: (_) => ExamDetailScreen(summary: exam)));
@@ -22,7 +25,7 @@ class _ShellState extends State<Shell> {
 
   @override
   Widget build(BuildContext context) {
-    const titles = ['مُرشِد', 'المفضلة', 'سجل محاولاتي'];
+    const titles = ['مُرشِد', 'المعلم الذكي', 'المفضلة', 'سجل محاولاتي'];
     return Scaffold(
       appBar: AppBar(title: Text(titles[_tab])),
       body: ListenableBuilder(
@@ -35,7 +38,7 @@ class _ShellState extends State<Shell> {
               setState(() => loadCatalog(refresh: true));
               await loadCatalog();
             },
-            child: [_Home(catalog), _Favorites(catalog), _History(catalog)][_tab],
+            child: [_Home(catalog), _Tutor(catalog), _Favorites(catalog), _History(catalog)][_tab],
           ),
         ),
       ),
@@ -44,6 +47,7 @@ class _ShellState extends State<Shell> {
         onDestinationSelected: (i) => setState(() => _tab = i),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'الرئيسية'),
+          NavigationDestination(icon: Icon(Icons.school_outlined), selectedIcon: Icon(Icons.school), label: 'المعلم'),
           NavigationDestination(icon: Icon(Icons.star_border), selectedIcon: Icon(Icons.star), label: 'المفضلة'),
           NavigationDestination(icon: Icon(Icons.history), label: 'سجلي'),
         ],
@@ -104,6 +108,74 @@ class _Home extends StatelessWidget {
               ),
             ),
         ],
+      ],
+    );
+  }
+}
+
+/// Tutor tab: pick a subject to chat about, or open the textbooks.
+class _Tutor extends StatelessWidget {
+  final Catalog catalog;
+  const _Tutor(this.catalog);
+
+  @override
+  Widget build(BuildContext context) {
+    final subjects = catalog.subjects.where((s) => s.branches.contains(Store.instance.branch)).toList();
+    final theme = Theme.of(context);
+    void chat([Subject? s]) =>
+        Navigator.push(context, MaterialPageRoute(builder: (_) => TutorScreen(subject: s)));
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Card(
+          color: theme.colorScheme.primaryContainer,
+          child: ListTile(
+            leading: const Icon(Icons.school, size: 36),
+            title: const Text('اسأل المعلم الذكي'),
+            subtitle: const Text('يشرح لك دروس المنهاج الفلسطيني ويجيب من الكتب المدرسية'),
+            onTap: chat,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.menu_book),
+            title: const Text('الكتب المدرسية'),
+            subtitle: const Text('حمّل كتب موادّك'),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => BooksScreen(catalog: catalog, subjects: subjects))),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.account_tree_outlined),
+            title: const Text('الخرائط المفاهيمية'),
+            subtitle: const Text('حوّل صورة درس أو ملف شرح إلى خارطة ذهنية للمراجعة'),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => MindMapsScreen(catalog: catalog, subjects: subjects))),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Text('اختر المادة', style: theme.textTheme.titleLarge),
+        const SizedBox(height: 8),
+        for (final s in subjects)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Card(
+              child: ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: Color(s.color),
+                  child: Icon(subjectIcon(s.icon), color: Colors.white),
+                ),
+                title: Text(s.name),
+                trailing: const Icon(Icons.chevron_left),
+                onTap: () => chat(s),
+              ),
+            ),
+          ),
       ],
     );
   }
