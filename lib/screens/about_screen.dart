@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'reviewers_screen.dart';
+
 /// Developer contact details, shown in «عن التطبيق».
 const developerName = 'Yamen Hejazi';
 const developerEmail = 'yhejazi2013@gmail.com';
@@ -41,6 +43,16 @@ class AboutScreen extends StatelessWidget {
           Center(
             child: Text('نماذج امتحانات التوجيهي الفلسطيني السابقة',
                 style: theme.textTheme.bodyMedium),
+          ),
+          const SizedBox(height: 24),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.verified_outlined),
+              title: const Text('المعلمون المراجعون'),
+              subtitle: const Text('من يراجع أسئلة التطبيق وحلولها'),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => openReviewers(context),
+            ),
           ),
           const SizedBox(height: 24),
           Text('مطوّر التطبيق', style: theme.textTheme.titleMedium),

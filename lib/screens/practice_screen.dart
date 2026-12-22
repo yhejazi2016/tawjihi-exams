@@ -5,6 +5,7 @@ import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
 import 'report_sheet.dart';
+import 'reviewers_screen.dart';
 
 /// Practice mode: no timer, and the answer and its explanation show as
 /// soon as the student picks an option. Every answer feeds the mistakes
@@ -192,6 +193,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
               ],
             ),
           ),
+          ReviewedBy(examId: item.exam.id, question: q),
         ],
         const SizedBox(height: 8),
         Align(

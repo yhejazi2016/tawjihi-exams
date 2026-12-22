@@ -4,6 +4,7 @@ import '../models.dart';
 import '../tutor_service.dart';
 import '../ui.dart';
 import 'report_sheet.dart';
+import 'reviewers_screen.dart';
 import 'tutor_screen.dart';
 
 /// Every question with the student's answer and the correct one.
@@ -39,7 +40,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             itemCount: indices.length,
             separatorBuilder: (_, _) => const SizedBox(height: 12),
-            itemBuilder: (context, k) => _ReviewCard(exam: widget.exam, index: indices[k], q: qs[indices[k]], chosen: answers[indices[k]]),
+            itemBuilder: (context, k) => _ReviewCard(key: ValueKey(indices[k]), exam: widget.exam, index: indices[k], q: qs[indices[k]], chosen: answers[indices[k]]),
           ),
         ),
       ]),
@@ -52,7 +53,7 @@ class _ReviewCard extends StatelessWidget {
   final int index;
   final Question q;
   final int? chosen;
-  const _ReviewCard({required this.exam, required this.index, required this.q, required this.chosen});
+  const _ReviewCard({super.key, required this.exam, required this.index, required this.q, required this.chosen});
 
   Future<void> _explain(BuildContext context) async {
     final catalog = await loadCatalog();
@@ -134,6 +135,7 @@ class _ReviewCard extends StatelessWidget {
               child: Text('الحل: ${bidi(q.explanation!)}'),
             ),
           ],
+          ReviewedBy(examId: exam.id, question: q),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             ReportButton(examId: exam.id, examTitle: exam.title, question: q),
             TextButton.icon(

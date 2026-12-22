@@ -1,0 +1,240 @@
+// Teachers who review the questions of their subject.
+//
+//   GET  /reviewers                                         ->  {reviewers}  (students)
+//   GET  /reviews?exam=physics-2025-s1                      ->  {reviews}    (students)
+//
+//   GET  /reviewer/me                                       ->  {reviewer, reviews, reports}  (teacher)
+//   POST /reviewer/consent {consent}                        ->  {ok}                          (teacher)
+//   POST /reviewer/reviews {exam, question, version, verdict, note?}  ->  {ok}                (teacher)
+//
+//   GET  /admin/reviewers                                   ->  {reviewers}      (admin)
+//   POST /admin/reviewers {id?, name, school?, subjects, active?}  ->  {id, code?}  (admin)
+//   POST /admin/reviewers/code {id}                         ->  {code}           (admin)
+//   POST /admin/reviewers/delete {id}                       ->  {ok}             (admin)
+//   GET  /admin/reviews?status=open|closed                  ->  {reviews}        (admin)
+//   POST /admin/reviews/status {reviewer, exam, question, status}  ->  {updated} (admin)
+//
+// A teacher signs in with a private code sent as a bearer token. The admin
+// routes use the same GitHub check as the error reports. A teacher's name
+// reaches students only after the teacher agrees to it in their own page.
+
+import { ReportError, requireAdmin, STATUSES, target, type ReportEnv } from './reports.ts';
+
+export const MAX_REVIEW_NOTE = 1000;
+const MAX_LISTED = 1000;
+// 32 characters without the look-alikes 0/O and 1/I; 10 of them are 50 random bits.
+const CODE_CHARS = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+const CODE_LENGTH = 10;
+
+const text = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '');
+
+export function newCode(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(CODE_LENGTH));
+  const code = Array.from(bytes, (b) => CODE_CHARS[b % 32]).join('');
+  return `${code.slice(0, 5)}-${code.slice(5)}`;
+}
+
+/** Case, spaces and the dash do not matter when a teacher types the code. */
+export async function hashCode(code: string): Promise<string | null> {
+  const clean = code.toUpperCase().replace(/[\s-]/g, '');
+  if (clean.length !== CODE_LENGTH || [...clean].some((c) => !CODE_CHARS.includes(c))) return null;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(clean));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** Exam ids start with their subject id: "mathlit-2025-s1" is not "math". */
+export function coversExam(subjects: string, exam: string): boolean {
+  return subjects.split(',').includes(exam.split('-')[0]);
+}
+
+export function parseReview(body: any) {
+  const t = target(body);
+  if (typeof body.version !== 'string' || !/^[0-9a-f]{16}$/.test(body.version)) throw new ReportError(400, 'نسخة السؤال غير صالحة');
+  if (body.verdict !== 'ok' && body.verdict !== 'change') throw new ReportError(400, 'التقييم غير صالح');
+  const note = typeof body.note === 'string' ? body.note.trim().slice(0, MAX_REVIEW_NOTE) : '';
+  if (body.verdict === 'change' && !note) throw new ReportError(400, 'اكتب التعديل المطلوب');
+  return { ...t, version: body.version as string, verdict: body.verdict as 'ok' | 'change', note };
+}
+
+export function parseReviewer(body: any) {
+  const name = text(body?.name, 60);
+  if (name.length < 3) throw new ReportError(400, 'اكتب اسم المعلم');
+  const subjects: unknown[] = Array.isArray(body.subjects) ? body.subjects : [];
+  if (!subjects.length || subjects.length > 20 || !subjects.every((s) => typeof s === 'string' && /^[a-z]{2,32}$/.test(s))) {
+    throw new ReportError(400, 'اختر مبحث المعلم');
+  }
+  return { name, school: text(body.school, 80), subjects: [...new Set(subjects)].join(','), active: body.active === false ? 0 : 1 };
+}
+
+function parseId(value: unknown): number {
+  if (!Number.isInteger(value) || (value as number) < 1) throw new ReportError(400, 'المعلم غير معروف');
+  return value as number;
+}
+
+interface Reviewer {
+  id: number;
+  name: string;
+  school: string;
+  subjects: string;
+  consent_at: string | null;
+}
+
+export async function requireReviewer(req: Request, env: ReportEnv): Promise<Reviewer> {
+  const code = (req.headers.get('Authorization') ?? '').replace(/^Bearer /, '');
+  const hash = await hashCode(code);
+  const row =
+    hash &&
+    (await env.DB.prepare('SELECT id, name, school, subjects, consent_at FROM reviewers WHERE code_hash = ?1 AND active = 1')
+      .bind(hash)
+      .first<Reviewer>());
+  if (!row) throw new ReportError(401, 'الرمز غير صحيح أو أُوقف. تأكد منه أو اطلب رمزاً جديداً');
+  return row;
+}
+
+/** The body to send, or null when the path belongs to another part of the worker. */
+export async function handleReviewers(req: Request, url: URL, env: ReportEnv): Promise<unknown> {
+  const db = env.DB;
+  const route = `${req.method} ${url.pathname}`;
+
+  // ------------------------------------------------------------ students
+  if (route === 'GET /reviewers') {
+    const { results } = await db
+      .prepare('SELECT name, school, subjects, reviewed FROM reviewers WHERE consent_at IS NOT NULL ORDER BY reviewed DESC, id')
+      .all<{ subjects: string }>();
+    return { reviewers: results.map((r) => ({ ...r, subjects: r.subjects.split(',') })) };
+  }
+  if (route === 'GET /reviews') {
+    const exam = url.searchParams.get('exam') ?? '';
+    if (!/^[a-z0-9-]{3,64}$/.test(exam)) throw new ReportError(400, 'النموذج غير صالح');
+    // A question another teacher is disputing is not shown as reviewed.
+    const { results } = await db
+      .prepare(
+        `SELECT v.question, v.version, r.name FROM reviews v JOIN reviewers r ON r.id = v.reviewer
+         WHERE v.exam = ?1 AND v.verdict = 'ok' AND r.consent_at IS NOT NULL
+           AND NOT EXISTS (SELECT 1 FROM reviews d WHERE d.exam = v.exam AND d.question = v.question
+                             AND d.version = v.version AND d.verdict = 'change' AND d.status = 'open')
+         ORDER BY v.question, v.created`,
+      )
+      .bind(exam)
+      .all();
+    return { reviews: results };
+  }
+
+  // ------------------------------------------------------------- teacher
+  if (url.pathname.startsWith('/reviewer/')) {
+    const me = await requireReviewer(req, env);
+    if (route === 'GET /reviewer/me') {
+      const subjects = me.subjects.split(',');
+      const [reviews, reports] = await Promise.all([
+        db.prepare('SELECT exam, question, version, verdict, note, status FROM reviews WHERE reviewer = ?1').bind(me.id).all(),
+        db
+          .prepare(
+            `SELECT exam, question, kind, note FROM reports WHERE status = 'open'
+             AND (${subjects.map((_, i) => `exam LIKE ?${i + 1}`).join(' OR ')}) ORDER BY created DESC LIMIT ${MAX_LISTED}`,
+          )
+          .bind(...subjects.map((s) => `${s}-%`))
+          .all(),
+      ]);
+      return {
+        reviewer: { name: me.name, school: me.school, subjects, consent: me.consent_at !== null },
+        reviews: reviews.results,
+        reports: reports.results,
+      };
+    }
+    if (route === 'POST /reviewer/consent') {
+      const body: any = await req.json();
+      if (typeof body?.consent !== 'boolean') throw new ReportError(400, 'طلب غير صالح');
+      await db
+        .prepare('UPDATE reviewers SET consent_at = ?1 WHERE id = ?2')
+        .bind(body.consent ? new Date().toISOString() : null, me.id)
+        .run();
+      return { ok: true };
+    }
+    if (route === 'POST /reviewer/reviews') {
+      const v = parseReview(await req.json());
+      if (!coversExam(me.subjects, v.exam)) throw new ReportError(403, 'هذا السؤال ليس من مبحثك');
+      await db.batch([
+        db
+          .prepare(
+            `INSERT INTO reviews (reviewer, exam, question, version, verdict, note, created) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+             ON CONFLICT (reviewer, exam, question) DO UPDATE SET version = excluded.version, verdict = excluded.verdict,
+               note = excluded.note, created = excluded.created, status = 'open'`,
+          )
+          .bind(me.id, v.exam, v.question, v.version, v.verdict, v.note, new Date().toISOString()),
+        db.prepare('UPDATE reviewers SET reviewed = (SELECT COUNT(*) FROM reviews WHERE reviewer = ?1) WHERE id = ?1').bind(me.id),
+      ]);
+      return { ok: true };
+    }
+    return null;
+  }
+
+  // --------------------------------------------------------------- admin
+  if (!url.pathname.startsWith('/admin/')) return null;
+  await requireAdmin(req, env);
+
+  if (route === 'GET /admin/reviewers') {
+    const { results } = await db
+      .prepare('SELECT id, name, school, subjects, active, consent_at, reviewed, created FROM reviewers ORDER BY id')
+      .all<{ subjects: string; active: number }>();
+    return { reviewers: results.map((r) => ({ ...r, subjects: r.subjects.split(','), active: Boolean(r.active) })) };
+  }
+  if (route === 'POST /admin/reviewers') {
+    const body: any = await req.json();
+    const r = parseReviewer(body);
+    if (body.id !== undefined) {
+      // The teacher agreed to show a certain name and school, so changing either asks again.
+      const res = await db
+        .prepare(
+          `UPDATE reviewers SET consent_at = CASE WHEN name = ?1 AND school = ?2 THEN consent_at END,
+             name = ?1, school = ?2, subjects = ?3, active = ?4 WHERE id = ?5`,
+        )
+        .bind(r.name, r.school, r.subjects, r.active, parseId(body.id))
+        .run();
+      if (!res.meta.changes) throw new ReportError(404, 'المعلم غير موجود');
+      return { id: body.id };
+    }
+    const code = newCode();
+    const row = await db
+      .prepare('INSERT INTO reviewers (name, school, subjects, code_hash, created) VALUES (?1, ?2, ?3, ?4, ?5) RETURNING id')
+      .bind(r.name, r.school, r.subjects, await hashCode(code), new Date().toISOString())
+      .first<{ id: number }>();
+    return { id: row!.id, code };
+  }
+  if (route === 'POST /admin/reviewers/code') {
+    const id = parseId(((await req.json()) as any)?.id);
+    const code = newCode();
+    const res = await db.prepare('UPDATE reviewers SET code_hash = ?1, active = 1 WHERE id = ?2').bind(await hashCode(code), id).run();
+    if (!res.meta.changes) throw new ReportError(404, 'المعلم غير موجود');
+    return { code };
+  }
+  if (route === 'POST /admin/reviewers/delete') {
+    const id = parseId(((await req.json()) as any)?.id);
+    await db.batch([
+      db.prepare('DELETE FROM reviews WHERE reviewer = ?1').bind(id),
+      db.prepare('DELETE FROM reviewers WHERE id = ?1').bind(id),
+    ]);
+    return { ok: true };
+  }
+  if (route === 'GET /admin/reviews') {
+    const { results } = await db
+      .prepare(
+        `SELECT v.reviewer, r.name, v.exam, v.question, v.version, v.note, v.status, v.created
+         FROM reviews v JOIN reviewers r ON r.id = v.reviewer
+         WHERE v.verdict = 'change' AND (v.status = 'open') = ?1 ORDER BY v.created DESC LIMIT ${MAX_LISTED}`,
+      )
+      .bind(url.searchParams.get('status') === 'closed' ? 0 : 1)
+      .all();
+    return { reviews: results };
+  }
+  if (route === 'POST /admin/reviews/status') {
+    const body: any = await req.json();
+    const t = target(body);
+    if (!STATUSES.includes(body.status)) throw new ReportError(400, 'الحالة غير صالحة');
+    const res = await db
+      .prepare(`UPDATE reviews SET status = ?1 WHERE reviewer = ?2 AND exam = ?3 AND question = ?4 AND verdict = 'change'`)
+      .bind(body.status, parseId(body.reviewer), t.exam, t.question)
+      .run();
+    return { updated: res.meta.changes };
+  }
+  return null;
+}

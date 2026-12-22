@@ -2,7 +2,7 @@
 // calls with the saved GitHub token, and the questions from the repository.
 import { esc, examRows, rawUrl } from './stats.js';
 
-const LETTERS = 'أبجدهو';
+export const LETTERS = 'أبجدهو';
 
 export class ServerView {
   exams = new Map(); // exam id -> exam file

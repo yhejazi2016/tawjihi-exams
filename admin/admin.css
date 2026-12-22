@@ -106,3 +106,13 @@ nav { overflow-x: auto; }
 .wide-labels .bar-row { grid-template-columns: minmax(120px, 18em) 1fr auto; }
 .wide-labels .bar-label { white-space: normal; }
 @media (max-width: 520px) { .wide-labels .bar-row { grid-template-columns: 1fr auto; } .wide-labels .bar-track { grid-row: 2; grid-column: 1 / -1; } }
+
+/* ---------- reviewing teachers ---------- */
+.teacher { border-top: 1px solid var(--line); padding: 12px 0; }
+.teacher p { margin: 4px 0 8px; }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 12px; margin-bottom: 10px; }
+.checks label { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: 0; padding: 4px 0; }
+.checks input { width: auto; margin: 0; }
+.code { direction: ltr; unicode-bidi: isolate; font: 700 1.5rem ui-monospace, monospace; letter-spacing: 2px; user-select: all; }
+.invite { border: 2px solid var(--ok); }
+.edit-question { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }

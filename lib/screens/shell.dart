@@ -12,6 +12,7 @@ import 'notebook_screen.dart';
 import 'mindmap_screen.dart';
 import 'books_screen.dart';
 import 'result_screen.dart';
+import 'reviewers_screen.dart';
 import 'tutor_screen.dart';
 
 void openExam(BuildContext context, ExamSummary exam) => Navigator.push(
@@ -38,6 +39,11 @@ class _ShellState extends State<Shell> {
   Widget _scaffold(List<String> titles, int mistakes) {
     return Scaffold(
       appBar: AppBar(title: Text(titles[_tab]), actions: [
+        IconButton(
+          tooltip: 'المعلمون المراجعون',
+          icon: const Icon(Icons.verified_outlined),
+          onPressed: () => openReviewers(context),
+        ),
         IconButton(
           tooltip: 'عن التطبيق',
           icon: const Icon(Icons.info_outline),

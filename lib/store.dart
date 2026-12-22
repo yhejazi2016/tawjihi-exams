@@ -36,11 +36,15 @@ class Store extends ChangeNotifier {
   /// Random id that lets the tutor server count daily questions per device.
   late String deviceId;
 
+  /// Private code of a reviewing teacher, or empty.
+  String reviewerCode = '';
+
   Future<void> init() async {
     _p = await SharedPreferences.getInstance();
     answerQueue = AnswerQueue(_p);
     branch = _p.getString('branch');
     favorites = _p.getStringList('favorites') ?? [];
+    reviewerCode = _p.getString('reviewerCode') ?? '';
     deviceId = _p.getString('deviceId') ?? '';
     if (deviceId.isEmpty) {
       final r = Random.secure();
@@ -130,6 +134,11 @@ class Store extends ChangeNotifier {
     branch = id;
     await _p.setString('branch', id);
     notifyListeners();
+  }
+
+  Future<void> setReviewerCode(String code) async {
+    reviewerCode = code;
+    await _p.setString('reviewerCode', code);
   }
 
   bool isFavorite(String examId) => favorites.contains(examId);

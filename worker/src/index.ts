@@ -8,6 +8,7 @@
 //   POST /mindmap {device, subject?, text?, file?}         ->  {title, root}   (see mindmap.ts)
 //   /reports  mistakes students report in questions        (see reports.ts)
 //   /answers  anonymous totals of right and wrong answers  (see answers.ts)
+//   /reviewers, /reviews, /reviewer/*, /admin/*  teachers who review questions  (see reviewers.ts)
 
 import Anthropic from '@anthropic-ai/sdk';
 import type {
@@ -23,6 +24,7 @@ import { buildTree, InputError, MINDMAP_INSTRUCTIONS, MINDMAP_SCHEMA, mindmapCon
 import { normalizeAr } from './normalize';
 import { INSTRUCTIONS } from './prompt';
 import { addReport, listReports, ReportError, requireAdmin, setStatus } from './reports';
+import { handleReviewers } from './reviewers';
 
 export interface Env {
   DB: D1Database;
@@ -85,6 +87,8 @@ export default {
         await requireAdmin(req, env);
         return json(await listAnswers(env), 200, cors);
       }
+      const reviewers = await handleReviewers(req, url, env);
+      if (reviewers) return json(reviewers, 200, cors);
       throw new HttpError(404, 'Not found');
     } catch (e) {
       if (e instanceof HttpError || e instanceof InputError || e instanceof ReportError) return json({ error: e.message }, e.status, cors);

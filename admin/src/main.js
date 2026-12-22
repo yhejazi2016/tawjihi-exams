@@ -5,6 +5,7 @@ import { validate, buildFiles } from './exam.js';
 import { StatsView } from './stats.js';
 import { MissedView } from './missed.js';
 import { ReportsView } from './reports.js';
+import { ReviewersView } from './reviewers.js';
 
 const $ = (id) => document.getElementById(id);
 const SETTINGS_KEY = 'tawjihi-admin-settings';
@@ -28,11 +29,12 @@ function toast(msg, kind = '') {
 }
 
 function show(step) {
-  for (const s of ['stats', 'missed', 'reports', 'upload', 'review', 'settings']) $(`step-${s}`).hidden = s !== step;
+  for (const s of ['stats', 'missed', 'reports', 'reviewers', 'upload', 'review', 'settings']) $(`step-${s}`).hidden = s !== step;
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.step === step));
   if (step === 'stats') openStats();
   if (step === 'missed') openServerView(MissedView, 'step-missed');
   if (step === 'reports') openServerView(ReportsView, 'step-reports');
+  if (step === 'reviewers') openServerView(ReviewersView, 'step-reviewers');
 }
 
 // ---------- stats ----------
@@ -56,6 +58,8 @@ function openServerView(View, id) {
     token: settings.githubToken,
     openSettings: () => show('settings'),
     toast,
+    github,
+    errorMessage,
   }).load();
 }
 
