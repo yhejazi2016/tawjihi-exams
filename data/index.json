@@ -165,8 +165,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 10
+          "duration": 165,
+          "count": 25
         },
         {
           "id": "math-2023-final-2",
@@ -174,8 +174,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 10
+          "duration": 165,
+          "count": 25
         },
         {
           "id": "math-2026-trial-1",
@@ -312,8 +312,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 10
+          "duration": 165,
+          "count": 27
         },
         {
           "id": "physics-2022-s1",
@@ -422,8 +422,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 10
+          "duration": 165,
+          "count": 28
         },
         {
           "id": "chemistry-2022-s1",
@@ -523,8 +523,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 10
+          "duration": 165,
+          "count": 34
         },
         {
           "id": "biology-2022-s1",
