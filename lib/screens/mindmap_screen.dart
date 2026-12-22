@@ -10,6 +10,7 @@ import '../mindmap.dart';
 import '../models.dart';
 import '../tutor_service.dart';
 import '../ui.dart';
+import 'ai_report_sheet.dart';
 import 'tutor_screen.dart';
 
 /// The student's saved concept maps, and the way to make a new one.
@@ -341,6 +342,8 @@ class _MindMapScreenState extends State<MindMapScreen> {
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('نُسخت الخارطة كنص')));
                 }
+              } else if (v == 'report') {
+                await reportAiReply(context, reply: map.toOutline(), question: 'خارطة مفاهيمية');
               } else if (v == 'quiz') {
                 _ask('اختبرني بثلاثة أسئلة قصيرة على درس «${map.title}» بأفكاره هذه:\n${map.toOutline()}');
               }
@@ -348,6 +351,7 @@ class _MindMapScreenState extends State<MindMapScreen> {
             itemBuilder: (_) => const [
               PopupMenuItem(value: 'copy', child: Text('نسخ كنص')),
               PopupMenuItem(value: 'quiz', child: Text('اختبرني على هذا الدرس')),
+              PopupMenuItem(value: 'report', child: Text('أبلغ عن الخارطة')),
             ],
           ),
         ],

@@ -178,7 +178,7 @@ class _Tutor extends StatelessWidget {
           child: ListTile(
             leading: const Icon(Icons.menu_book),
             title: const Text('الكتب المدرسية'),
-            subtitle: const Text('حمّل كتب موادّك'),
+            subtitle: const Text(bookDownloads ? 'حمّل كتب موادّك' : 'الكتب التي يجيب منها المعلم'),
             trailing: const Icon(Icons.chevron_left),
             onTap: () => Navigator.push(context,
                 MaterialPageRoute(builder: (_) => BooksScreen(catalog: catalog, subjects: subjects))),

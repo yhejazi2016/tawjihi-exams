@@ -7,6 +7,7 @@
 //   GET  /books[?subject=physics]                          ->  {books}
 //   POST /mindmap {device, subject?, text?, file?}         ->  {title, root}   (see mindmap.ts)
 //   /reports  mistakes students report in questions        (see reports.ts)
+//   /ai-reports  replies of the tutor students flag         (see ai_reports.ts)
 //   /answers  anonymous totals of right and wrong answers  (see answers.ts)
 //   /reviewers, /reviews, /reviewer/*, /admin/*  teachers who review questions  (see reviewers.ts)
 //   /admin/telegram  alerts to the admin's phone            (see telegram.ts)
@@ -20,11 +21,12 @@ import type {
   BetaToolResultBlockParam,
 } from '@anthropic-ai/sdk/resources/beta/messages/messages';
 
+import { addAiReport, listAiReports, setAiReportStatus } from './ai_reports';
 import { addAnswers, listAnswers } from './answers';
 import { buildTree, InputError, MINDMAP_INSTRUCTIONS, MINDMAP_SCHEMA, mindmapContent } from './mindmap';
 import { normalizeAr } from './normalize';
 import { INSTRUCTIONS } from './prompt';
-import { addReport, listReports, ReportError, requireAdmin, setStatus } from './reports';
+import { addReport, deleteDevice, listReports, ReportError, requireAdmin, setStatus } from './reports';
 import { handleReviewers } from './reviewers';
 import { handleTelegram, sendAlert, type Alert } from './telegram';
 
@@ -87,6 +89,21 @@ export default {
       if (url.pathname === '/reports/status' && req.method === 'POST') {
         await requireAdmin(req, env);
         return json(await setStatus(await req.json(), env), 200, cors);
+      }
+      if (url.pathname === '/admin/device/delete' && req.method === 'POST') {
+        await requireAdmin(req, env);
+        return json(await deleteDevice(await req.json(), env), 200, cors);
+      }
+      if (url.pathname === '/ai-reports' && req.method === 'POST') {
+        return json(await addAiReport(await req.json(), env, notify), 200, cors);
+      }
+      if (url.pathname === '/ai-reports' && req.method === 'GET') {
+        await requireAdmin(req, env);
+        return json(await listAiReports(url.searchParams.get('status'), env), 200, cors);
+      }
+      if (url.pathname === '/ai-reports/status' && req.method === 'POST') {
+        await requireAdmin(req, env);
+        return json(await setAiReportStatus(await req.json(), env), 200, cors);
       }
       if (url.pathname === '/answers' && req.method === 'POST') {
         return json(await addAnswers(await req.json(), env), 200, cors);

@@ -6,7 +6,8 @@
     "build": "rm -rf dist && mkdir -p dist && cp index.html admin.css dist/ && esbuild src/main.js --bundle --format=esm --minify --target=es2022 --define:__TUTOR_URL__=\"\\\"$TUTOR_URL\\\"\" --outfile=dist/admin.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.23.0"
+    "@anthropic-ai/sdk": "^1.23.0",
+    "node-forge": "^1.4.5"
   },
   "devDependencies": {
     "esbuild": "^0.25.0"

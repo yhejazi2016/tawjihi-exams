@@ -3,6 +3,7 @@
 //   POST /reports {device, exam, question, kind, note?}   ->  {ok}        (students)
 //   GET  /reports?status=open|closed                      ->  {reports}   (admin)
 //   POST /reports/status {exam, question, status}         ->  {updated}   (admin)
+//   POST /admin/device/delete {device}                    ->  {deleted}   (admin)
 //
 // The admin panel is a public page, so the admin routes ask for the GitHub
 // token the panel already uses and check with GitHub that its owner can write
@@ -107,4 +108,16 @@ export async function setStatus(body: any, env: ReportEnv) {
     .bind(s.status, s.exam, s.question)
     .run();
   return { updated: res.meta.changes };
+}
+
+/** Everything stored under one device id, deleted when its owner asks. */
+export async function deleteDevice(body: any, env: ReportEnv) {
+  const device = body?.device;
+  if (typeof device !== 'string' || !/^[A-Za-z0-9-]{8,64}$/.test(device)) throw new ReportError(400, 'معرّف الجهاز غير صالح');
+  const results = await env.DB.batch(
+    ['usage_daily', 'reports', 'ai_reports', 'reviewer_requests'].map((t) =>
+      env.DB.prepare(`DELETE FROM ${t} WHERE device = ?1`).bind(device),
+    ),
+  );
+  return { deleted: results.reduce((n, r) => n + r.meta.changes, 0) };
 }

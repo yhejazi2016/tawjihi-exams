@@ -26,20 +26,44 @@ Future<String?> sendReport({
   required ReportKind kind,
   required String note,
 }) async {
-  const failed = 'تعذّر إرسال البلاغ. تأكد من الإنترنت وحاول مجدداً، أو أرسله عبر واتساب.';
-  if (TutorService.base.isEmpty) return failed;
+  final error = await _post('reports', {
+    'exam': examId,
+    'question': questionId,
+    'kind': kind.name,
+    'note': note,
+  });
+  return error == _failed ? '$error، أو أرسله عبر واتساب.' : error;
+}
+
+/// Why a student flags something the AI wrote. The names are the `kind`
+/// values the server accepts (see worker/src/ai_reports.ts).
+enum AiReportKind {
+  offensive('رد مسيء أو غير لائق'),
+  wrong('معلومة خاطئة'),
+  other('سبب آخر');
+
+  const AiReportKind(this.label);
+  final String label;
+}
+
+/// Sends a flagged reply of the AI. Returns null on success, or a message.
+Future<String?> sendAiReport({
+  required AiReportKind kind,
+  required String question,
+  required String reply,
+  required String note,
+}) => _post('ai-reports', {'kind': kind.name, 'question': question, 'reply': reply, 'note': note});
+
+const _failed = 'تعذّر إرسال البلاغ. تأكد من الإنترنت وحاول مجدداً';
+
+Future<String?> _post(String path, Map<String, dynamic> body) async {
+  if (TutorService.base.isEmpty) return _failed;
   try {
     final res = await http
         .post(
-          Uri.parse('${TutorService.base}reports'),
+          Uri.parse('${TutorService.base}$path'),
           headers: {'Content-Type': 'application/json'},
-          body: jsonEncode({
-            'device': Store.instance.deviceId,
-            'exam': examId,
-            'question': questionId,
-            'kind': kind.name,
-            'note': note,
-          }),
+          body: jsonEncode({'device': Store.instance.deviceId, ...body}),
         )
         .timeout(const Duration(seconds: 20));
     if (res.statusCode == 200) return null;
@@ -47,5 +71,5 @@ Future<String?> sendReport({
       return (jsonDecode(utf8.decode(res.bodyBytes)) as Map)['error'] as String;
     }
   } catch (_) {}
-  return failed;
+  return _failed;
 }

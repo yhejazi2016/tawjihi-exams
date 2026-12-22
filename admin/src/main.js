@@ -6,6 +6,8 @@ import { StatsView } from './stats.js';
 import { MissedView } from './missed.js';
 import { ReportsView } from './reports.js';
 import { ReviewersView } from './reviewers.js';
+import { DeviceDataView } from './device_data.js';
+import { SigningView } from './signing.js';
 import { TelegramView } from './telegram.js';
 
 const $ = (id) => document.getElementById(id);
@@ -37,7 +39,11 @@ function show(step) {
   if (step === 'missed') openServerView(MissedView, 'step-missed');
   if (step === 'reports') openServerView(ReportsView, 'step-reports');
   if (step === 'reviewers') openServerView(ReviewersView, 'step-reviewers');
-  if (step === 'settings') openServerView(TelegramView, 'telegram');
+  if (step === 'settings') {
+    openServerView(TelegramView, 'telegram');
+    openServerView(DeviceDataView, 'deviceData');
+    new SigningView($('signing'), settings.repo || DEFAULT_REPO).load();
+  }
 }
 
 // ---------- stats ----------

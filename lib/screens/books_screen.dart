@@ -6,6 +6,11 @@ import '../tutor_service.dart';
 import '../ui.dart';
 import 'tutor_screen.dart';
 
+/// The Google Play build leaves out the download of the full ministry books
+/// until there is permission to distribute them. CI sets it with
+/// --dart-define=PLAY_STORE=true.
+const bookDownloads = !bool.fromEnvironment('PLAY_STORE');
+
 /// Official textbooks: download the PDF, or ask the tutor about the subject.
 class BooksScreen extends StatefulWidget {
   final Catalog catalog;
@@ -50,7 +55,7 @@ class _BooksScreenState extends State<BooksScreen> {
                     if (b.searchable) 'المعلم يجيب منه',
                   ].join(' · ')),
                   trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                    if (b.pdfUrl != null)
+                    if (bookDownloads && b.pdfUrl != null)
                       IconButton(
                         tooltip: 'تحميل',
                         icon: const Icon(Icons.download),
