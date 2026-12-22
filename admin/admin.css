@@ -116,3 +116,5 @@ nav { overflow-x: auto; }
 .code { direction: ltr; unicode-bidi: isolate; font: 700 1.5rem ui-monospace, monospace; letter-spacing: 2px; user-select: all; }
 .invite { border: 2px solid var(--ok); }
 .edit-question { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.count { background: #fff; color: var(--bad); border-radius: 999px; padding: 0 7px; margin-inline-start: 6px; font-size: .8rem; font-weight: 700; }
+a.file-btn { text-decoration: none; }

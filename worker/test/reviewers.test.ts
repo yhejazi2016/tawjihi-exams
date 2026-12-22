@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { coversExam, hashCode, MAX_REVIEW_NOTE, newCode, parseReview, parseReviewer } from '../src/reviewers.ts';
+import { connection, coversExam, hashCode, MAX_REVIEW_NOTE, newCode, parseRequest, parseReview, parseReviewer } from '../src/reviewers.ts';
 
 const good = { exam: 'physics-2025-s1', question: 3, version: '0123456789abcdef', verdict: 'change', note: ' الإجابة ب ' };
 
@@ -39,9 +39,23 @@ test('a change needs a note, an approval does not', () => {
 
 test('a teacher needs a name and a subject', () => {
   const r = { name: '  أحمد   محمد ', school: 'مدرسة', subjects: ['math', 'mathlit', 'math'] };
-  assert.deepEqual(parseReviewer(r), { name: 'أحمد محمد', school: 'مدرسة', subjects: 'math,mathlit', active: 1 });
+  assert.deepEqual(parseReviewer(r), { name: 'أحمد محمد', school: 'مدرسة', subjects: 'math,mathlit', phone: '', active: 1 });
   assert.equal(parseReviewer({ ...r, active: false }).active, 0);
   for (const bad of [null, { ...r, name: ' ' }, { ...r, subjects: [] }, { ...r, subjects: ["a'b"] }]) {
     assert.throws(() => parseReviewer(bad), { status: 400 });
   }
+});
+
+test('a request to join needs a WhatsApp number', () => {
+  const r = { device: 'abcdefgh1234', name: 'أحمد محمد', subjects: ['math'], phone: '970599123456' };
+  assert.equal(parseRequest(r).phone, '970599123456');
+  for (const bad of [null, { ...r, device: 'x' }, { ...r, phone: undefined }, { ...r, phone: '0599123456' }, { ...r, phone: '970"><b>' }]) {
+    assert.throws(() => parseRequest(bad), { status: 400 });
+  }
+});
+
+test('addresses of one connection count together', () => {
+  assert.equal(connection('1.2.3.4'), '1.2.3.4');
+  assert.equal(connection('2001:DB8:0:1:aaaa::1'), connection('2001:db8:0000:1:b:c:d:e'));
+  assert.notEqual(connection('2001:db8:0:1::1'), connection('2001:db8:0:2::1'));
 });

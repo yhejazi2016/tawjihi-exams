@@ -1,5 +1,5 @@
 // Teachers who review the questions of their subject (worker/src/reviewers.ts):
-// add a teacher and send them a private code, then approve or decline the
+// accept the teachers who ask to join, or add one, and send them a private code, then approve or decline the
 // changes they ask for. Approving edits the question in the repository.
 import { LETTERS, ServerView } from './server_view.js';
 import { esc } from './stats.js';
@@ -37,6 +37,7 @@ export class ReviewersView extends ServerView {
     super(root, options);
     this.github = options.github;
     this.errorMessage = options.errorMessage;
+    this.onRequests = options.onRequests;
     this.closed = false;
   }
 
@@ -48,11 +49,14 @@ export class ReviewersView extends ServerView {
     if (!this.ready('صفحة المعلمين')) return;
     this.root.innerHTML = '<p class="muted">جارٍ التحميل...</p>';
     try {
-      const [{ reviewers }, { reviews }] = await Promise.all([
+      const [{ reviewers }, { requests }, { reviews }] = await Promise.all([
         this.call('admin/reviewers'),
+        this.call('admin/reviewers/requests'),
         this.call(`admin/reviews?status=${this.closed ? 'closed' : 'open'}`),
       ]);
       this.reviewers = reviewers;
+      this.joining = requests;
+      this.onRequests(requests.length);
       this.requests = reviews;
       await this.loadExams(reviews.map((r) => r.exam));
       this.index ??= await this.readRepo('data/index.json');
@@ -86,6 +90,7 @@ export class ReviewersView extends ServerView {
 
   render() {
     this.root.innerHTML = `
+      ${this.joining.length ? '<div class="card joining"><h2>طلبات الانضمام</h2></div>' : ''}
       <div class="card">
         <div class="row between"><h2>المعلمون المراجعون</h2><button class="add primary">إضافة معلم</button></div>
         ${this.reviewers.length ? '' : '<p class="muted">لا يوجد معلمون بعد. أضف معلماً ثم أرسل له رمزه.</p>'}
@@ -113,8 +118,49 @@ export class ReviewersView extends ServerView {
     this.root.querySelector('.add').onclick = () => {
       if (!teachers.querySelector('.new-teacher')) teachers.prepend(this.teacherForm());
     };
+    for (const j of this.joining) this.root.querySelector('.joining').append(this.joinRow(j));
     for (const t of this.reviewers) teachers.append(this.teacherRow(t));
     for (const r of this.requests) this.root.querySelector('.requests').append(this.requestCard(r));
+  }
+
+  // ----------------------------------------------------- asking to join
+
+  joinRow(j) {
+    const el = document.createElement('div');
+    el.className = 'teacher';
+    el.innerHTML = `
+      <div class="row"><b>${esc(j.name)}</b> <small class="muted">${esc(day(j.created))}</small></div>
+      <p class="muted">${esc(this.subjectNames(j))}${j.school ? ` · ${esc(j.school)}` : ''}</p>
+      <div class="row">
+        <button class="accept primary">قبول</button>
+        <button class="reject danger-ghost">رفض</button>
+        ${this.chatLink(j.phone)}
+      </div>`;
+    const accept = el.querySelector('.accept');
+    accept.onclick = () =>
+      this.busy(accept, async () => {
+        const { code } = await this.post('admin/reviewers/requests/accept', { id: j.id });
+        await this.load();
+        this.showInvite(j.name, code, j.phone);
+      });
+    const reject = el.querySelector('.reject');
+    reject.onclick = () =>
+      this.busy(reject, async () => {
+        if (!confirm(`رفض طلب ${j.name}؟ سيُحذف الطلب ورقمه نهائياً.`)) return;
+        await this.post('admin/reviewers/requests/reject', { id: j.id });
+        await this.load();
+      });
+    return el;
+  }
+
+  subjectNames(t) {
+    return t.subjects.map((s) => this.subjects.get(s) || s).join('، ');
+  }
+
+  chatLink(phone) {
+    return phone
+      ? `<a href="https://wa.me/${esc(phone)}" target="_blank" rel="noopener">واتساب <bdi dir="ltr">+${esc(phone)}</bdi></a>`
+      : '';
   }
 
   // ------------------------------------------------------------ teachers
@@ -127,12 +173,13 @@ export class ReviewersView extends ServerView {
       : '<span class="badge low">اسمه مخفي حتى يوافق من صفحته</span>';
     el.innerHTML = `
       <div class="row"><b>${esc(t.name)}</b> ${consent} ${t.active ? '' : '<span class="badge low">دخوله موقوف</span>'}</div>
-      <p class="muted">${esc(t.subjects.map((s) => this.subjects.get(s) || s).join('، '))}${t.school ? ` · ${esc(t.school)}` : ''} · الأسئلة التي راجعها: ${t.reviewed}</p>
+      <p class="muted">${esc(this.subjectNames(t))}${t.school ? ` · ${esc(t.school)}` : ''} · الأسئلة التي راجعها: ${t.reviewed}</p>
       <div class="row">
         <button class="edit">تعديل</button>
         <button class="code-new">رمز جديد</button>
         <button class="toggle">${t.active ? 'إيقاف الدخول' : 'السماح بالدخول'}</button>
         <button class="delete danger-ghost">حذف</button>
+        ${this.chatLink(t.phone)}
       </div>`;
     const on = (cls, fn) => {
       const b = el.querySelector(cls);
@@ -143,7 +190,7 @@ export class ReviewersView extends ServerView {
       if (!confirm(`إصدار رمز جديد لـ ${t.name}؟ سيتوقف الرمز القديم.`)) return;
       const { code } = await this.post('admin/reviewers/code', { id: t.id });
       await this.load();
-      this.showInvite(t.name, code);
+      this.showInvite(t.name, code, t.phone);
     });
     on('.toggle', async () => {
       await this.post('admin/reviewers', { ...t, active: !t.active });
@@ -174,6 +221,7 @@ export class ReviewersView extends ServerView {
       <div class="grid">
         <label>الاسم كما سيظهر للطلاب <input name="name" maxlength="60" required></label>
         <label>المدرسة (اختياري) <input name="school" maxlength="80"></label>
+        <label>واتساب مع رمز الدولة (اختياري) <input name="phone" inputmode="tel" dir="ltr" maxlength="20" placeholder="970599123456"></label>
       </div>
       <b>المبحث</b>
       <div class="checks">${[...this.subjects]
@@ -183,6 +231,7 @@ export class ReviewersView extends ServerView {
       <div class="row"><button class="primary">${t ? 'حفظ' : 'إضافة وإصدار الرمز'}</button><button type="button" class="cancel">إلغاء</button></div>`;
     el.elements.name.value = t?.name || '';
     el.elements.school.value = t?.school || '';
+    el.elements.phone.value = t?.phone || '';
     const boxes = [...el.querySelectorAll('[type=checkbox]')];
     for (const b of boxes) b.checked = Boolean(t?.subjects.includes(b.value));
     el.querySelector('.cancel').onclick = () => this.render();
@@ -190,28 +239,32 @@ export class ReviewersView extends ServerView {
       e.preventDefault();
       this.busy(el.querySelector('.primary'), async () => {
         const name = el.elements.name.value.trim();
+        const phone = el.elements.phone.value.replace(/\D/g, '').replace(/^00/, '');
         const { code } = await this.post('admin/reviewers', {
           id: t?.id,
           name,
           school: el.elements.school.value,
+          phone,
           subjects: boxes.filter((b) => b.checked).map((b) => b.value),
           active: t ? t.active : true,
         });
         await this.load();
-        if (code) this.showInvite(name, code);
+        if (code) this.showInvite(name, code, phone);
       });
     };
     return el;
   }
 
   /** The code is shown once: the server keeps only its fingerprint. */
-  showInvite(name, code) {
+  showInvite(name, code, phone) {
     const el = document.createElement('div');
     el.className = 'card invite';
     el.innerHTML = `
       <p>رمز ${esc(name)}، ويظهر هذه المرة فقط:</p>
       <p class="code">${esc(code)}</p>
-      <div class="row"><button class="copy primary">نسخ رسالة الدعوة</button><button class="hide">إخفاء</button></div>`;
+      <div class="row">
+        ${phone ? `<a class="file-btn primary" href="https://wa.me/${esc(phone)}?text=${encodeURIComponent(inviteText(name, code))}" target="_blank" rel="noopener">إرسال عبر واتساب</a>` : ''}
+        <button class="copy${phone ? '' : ' primary'}">نسخ رسالة الدعوة</button><button class="hide">إخفاء</button></div>`;
     el.querySelector('.copy').onclick = async () => {
       try {
         await navigator.clipboard.writeText(inviteText(name, code));

@@ -60,7 +60,22 @@ function openServerView(View, id) {
     toast,
     github,
     errorMessage,
+    onRequests: showJoinCount,
   }).load();
+}
+
+/** Teachers waiting for an answer, on the tab itself so they are not missed. */
+function showJoinCount(n) {
+  $('joinCount').textContent = n;
+  $('joinCount').hidden = !n;
+}
+
+async function checkJoinRequests() {
+  if (!__TUTOR_URL__ || !settings.githubToken) return;
+  const res = await fetch(`${__TUTOR_URL__}admin/reviewers/requests`, {
+    headers: { Authorization: `Bearer ${settings.githubToken}` },
+  }).catch(() => null);
+  if (res?.ok) showJoinCount((await res.json()).requests.length);
 }
 
 function github() {
@@ -480,3 +495,4 @@ renderReview();
 if (!settings.anthropicKey || !settings.githubToken) show('settings');
 else if (draft) show('review');
 loadIndex().then(() => draft && renderReview());
+checkJoinRequests();

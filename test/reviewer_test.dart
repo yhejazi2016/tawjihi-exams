@@ -46,4 +46,16 @@ void main() {
     );
     expect(session.reports['math-2022-s1/2'], ['answer: ج']);
   });
+
+  test('WhatsApp numbers get their country code', () {
+    expect(whatsAppNumber('0599 123-456', '970'), '970599123456');
+    expect(whatsAppNumber('٠٥٩٩١٢٣٤٥٦', '972'), '972599123456');
+    expect(whatsAppNumber('+972 59 912 3456', '970'), '972599123456');
+    expect(whatsAppNumber('00970599123456', '972'), '970599123456');
+    expect(whatsAppNumber('599123456', '970'), '970599123456');
+    expect(whatsAppNumber('+962 7 9012 3456', '970'), '962790123456');
+    for (final bad in ['', '12345', '022951234', '05991234567']) {
+      expect(whatsAppNumber(bad, '970'), isNull, reason: bad);
+    }
+  });
 }

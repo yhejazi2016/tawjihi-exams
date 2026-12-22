@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../models.dart';
 import '../review_service.dart';
 import '../ui.dart';
-import 'about_screen.dart';
+import 'join_reviewers_screen.dart';
 import 'reviewer_screen.dart';
 
 void openReviewers(BuildContext context) =>
@@ -28,14 +27,18 @@ class _ReviewersScreenState extends State<ReviewersScreen> {
     if (mounted) setState(() => _future = _load());
   }
 
-  Future<void> _join() async {
-    final uri = Uri.https('wa.me', developerWhatsApp.substring(1), {
-      'text': 'السلام عليكم، أنا معلم/ة وأرغب في مراجعة أسئلة مبحثي في تطبيق مُرشِد.\nالاسم:\nالمبحث:\nالمدرسة:',
-    });
-    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication).catchError((_) => false);
-    if (ok || !mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('تعذّر فتح واتساب. راسلنا على $developerEmail')));
+  Future<void> _join(Catalog catalog) async {
+    final sent = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => JoinReviewersScreen(catalog: catalog)),
+    );
+    if (sent != true || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('وصل طلبك، شكراً لك. إذا قُبل فسنرسل لك الرمز على واتساب.'),
+        duration: Duration(seconds: 6),
+      ),
+    );
   }
 
   @override
@@ -98,11 +101,11 @@ class _ReviewersScreenState extends State<ReviewersScreen> {
                     ),
                     const Divider(height: 1),
                     ListTile(
-                      leading: const Icon(Icons.chat_outlined),
+                      leading: const Icon(Icons.person_add_alt),
                       title: const Text('انضم إلى المراجعين'),
-                      subtitle: const Text('راسلنا عبر واتساب لتحصل على رمز'),
+                      subtitle: const Text('أرسل طلبك، وإذا قُبل يصلك رمزك على واتساب'),
                       trailing: const Icon(Icons.chevron_left),
-                      onTap: _join,
+                      onTap: () => _join(catalog),
                     ),
                   ],
                 ),
