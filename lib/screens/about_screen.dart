@@ -49,13 +49,13 @@ class AboutScreen extends StatelessWidget {
             child: Column(children: [
               const ListTile(
                 leading: Icon(Icons.person_outline),
-                title: Text(developerName, textDirection: TextDirection.ltr),
-                subtitle: Text('Developer', textDirection: TextDirection.ltr),
+                title: Text(developerName, textDirection: TextDirection.ltr, textAlign: TextAlign.right),
+                subtitle: Text('Developer', textDirection: TextDirection.ltr, textAlign: TextAlign.right),
               ),
               const Divider(height: 1),
               ListTile(
                 leading: const Icon(Icons.email_outlined),
-                title: const Text(developerEmail, textDirection: TextDirection.ltr),
+                title: const Text(developerEmail, textDirection: TextDirection.ltr, textAlign: TextAlign.right),
                 subtitle: const Text('البريد الإلكتروني'),
                 onTap: () => _open(context,
                     Uri(scheme: 'mailto', path: developerEmail), developerEmail),
@@ -63,7 +63,7 @@ class AboutScreen extends StatelessWidget {
               const Divider(height: 1),
               ListTile(
                 leading: const Icon(Icons.chat_outlined),
-                title: const Text(developerWhatsApp, textDirection: TextDirection.ltr),
+                title: const Text(developerWhatsApp, textDirection: TextDirection.ltr, textAlign: TextAlign.right),
                 subtitle: const Text('واتساب'),
                 onTap: () => _open(
                     context,
