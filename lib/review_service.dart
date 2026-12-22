@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 
 import 'models.dart';
+import 'store.dart';
 import 'tutor_service.dart';
 
 /// A teacher who agreed to appear in «المعلمون المراجعون».
@@ -65,6 +66,22 @@ String questionVersion(Question q) {
   return sha256.convert(utf8.encode(parts.join('\u0001'))).toString().substring(0, 16);
 }
 
+/// A phone number as wa.me needs it: digits only, with the country code.
+/// A local number such as 0599123456 gets [country]. Null when it is not one.
+String? whatsAppNumber(String input, String country) {
+  var s = input.replaceAllMapped(RegExp('[٠-٩]'), (m) => '${m[0]!.codeUnitAt(0) - 0x660}');
+  final international = s.trim().startsWith('+') || s.trim().startsWith('00');
+  s = s.replaceAll(RegExp(r'\D'), '');
+  if (international) {
+    s = s.replaceFirst(RegExp('^00'), '');
+  } else if (!s.startsWith(RegExp('97[02]'))) {
+    s = '$country${s.replaceFirst(RegExp('^0'), '')}';
+  }
+  // A mobile number here has nine digits after the code, starting with 5.
+  final ok = s.startsWith(RegExp('97[02]')) ? RegExp(r'^97[02]5\d{8}$') : RegExp(r'^[1-9]\d{8,14}$');
+  return ok.hasMatch(s) ? s : null;
+}
+
 class ReviewError implements Exception {
   final String message;
 
@@ -103,6 +120,17 @@ class ReviewService {
   static Future<List<Reviewer>> reviewers() async => [
     for (final r in (await _call('reviewers'))['reviewers'] as List) Reviewer.fromJson(r),
   ];
+
+  /// Asks to become a reviewer. The admin accepts it in the admin panel.
+  static Future<void> join({
+    required String name,
+    required String school,
+    required List<String> subjects,
+    required String phone,
+  }) => _call(
+    'reviewers/requests',
+    body: {'device': Store.instance.deviceId, 'name': name, 'school': school, 'subjects': subjects, 'phone': phone},
+  );
 
   static final _byExam = <String, Future<Map<int, List<(String version, String name)>>>>{};
 

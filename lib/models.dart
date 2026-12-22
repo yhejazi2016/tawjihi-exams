@@ -88,6 +88,18 @@ class Catalog {
     return null;
   }
 
+  /// Subjects such as math exist twice, so the streams tell them apart.
+  String subjectLabel(String id) {
+    final s = subject(id);
+    if (s == null) return id;
+    if (subjects.where((x) => x.name == s.name).length == 1) return s.name;
+    final streams = [
+      for (final b in branches)
+        if (s.branches.contains(b.id)) b.name,
+    ];
+    return '${s.name} (${streams.join('، ')})';
+  }
+
   ExamSummary? exam(String id) {
     for (final s in subjects) {
       for (final e in s.exams) {

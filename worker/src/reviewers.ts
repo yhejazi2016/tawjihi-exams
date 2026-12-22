@@ -2,15 +2,19 @@
 //
 //   GET  /reviewers                                         ->  {reviewers}  (students)
 //   GET  /reviews?exam=physics-2025-s1                      ->  {reviews}    (students)
+//   POST /reviewers/requests {device, name, school?, subjects, phone}  ->  {ok}  (a teacher asking to join)
 //
 //   GET  /reviewer/me                                       ->  {reviewer, reviews, reports}  (teacher)
 //   POST /reviewer/consent {consent}                        ->  {ok}                          (teacher)
 //   POST /reviewer/reviews {exam, question, version, verdict, note?}  ->  {ok}                (teacher)
 //
 //   GET  /admin/reviewers                                   ->  {reviewers}      (admin)
-//   POST /admin/reviewers {id?, name, school?, subjects, active?}  ->  {id, code?}  (admin)
+//   POST /admin/reviewers {id?, name, school?, subjects, phone?, active?}  ->  {id, code?}  (admin)
 //   POST /admin/reviewers/code {id}                         ->  {code}           (admin)
 //   POST /admin/reviewers/delete {id}                       ->  {ok}             (admin)
+//   GET  /admin/reviewers/requests                          ->  {requests}       (admin)
+//   POST /admin/reviewers/requests/accept {id}              ->  {code}           (admin)
+//   POST /admin/reviewers/requests/reject {id}              ->  {ok}             (admin)
 //   GET  /admin/reviews?status=open|closed                  ->  {reviews}        (admin)
 //   POST /admin/reviews/status {reviewer, exam, question, status}  ->  {updated} (admin)
 //
@@ -22,6 +26,9 @@ import { ReportError, requireAdmin, STATUSES, target, type ReportEnv } from './r
 
 export const MAX_REVIEW_NOTE = 1000;
 const MAX_LISTED = 1000;
+// Anyone can send a request, so what waits for the admin is capped.
+const MAX_REQUESTS_PER_IP = 5;
+const MAX_REQUESTS = 200;
 // 32 characters without the look-alikes 0/O and 1/I; 10 of them are 50 random bits.
 const CODE_CHARS = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 const CODE_LENGTH = 10;
@@ -38,8 +45,7 @@ export function newCode(): string {
 export async function hashCode(code: string): Promise<string | null> {
   const clean = code.toUpperCase().replace(/[\s-]/g, '');
   if (clean.length !== CODE_LENGTH || [...clean].some((c) => !CODE_CHARS.includes(c))) return null;
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(clean));
-  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+  return sha256(clean);
 }
 
 /** Exam ids start with their subject id: "mathlit-2025-s1" is not "math". */
@@ -63,7 +69,53 @@ export function parseReviewer(body: any) {
   if (!subjects.length || subjects.length > 20 || !subjects.every((s) => typeof s === 'string' && /^[a-z]{2,32}$/.test(s))) {
     throw new ReportError(400, 'اختر مبحث المعلم');
   }
-  return { name, school: text(body.school, 80), subjects: [...new Set(subjects)].join(','), active: body.active === false ? 0 : 1 };
+  const phone = body.phone ?? '';
+  if (phone !== '' && (typeof phone !== 'string' || !/^[1-9]\d{8,14}$/.test(phone))) throw new ReportError(400, 'رقم الواتساب غير صالح');
+  return { name, school: text(body.school, 80), subjects: [...new Set(subjects)].join(','), phone, active: body.active === false ? 0 : 1 };
+}
+
+export function parseRequest(body: any) {
+  const device = body?.device;
+  if (typeof device !== 'string' || !/^[A-Za-z0-9-]{8,64}$/.test(device)) throw new ReportError(400, 'معرّف الجهاز غير صالح');
+  const { name, school, subjects, phone } = parseReviewer(body);
+  if (!phone) throw new ReportError(400, 'اكتب رقم الواتساب');
+  return { device, name, school, subjects, phone };
+}
+
+/** One IPv6 connection owns a whole /64, so only that part counts. */
+export function connection(ip: string): string {
+  if (!ip.includes(':')) return ip;
+  const [head, tail] = ip.toLowerCase().split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const groups = tail === undefined ? left : [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
+  return groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, '')).join(':');
+}
+
+async function sha256(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function addRequest(req: Request, env: ReportEnv) {
+  const r = parseRequest(await req.json());
+  const ip = await sha256(connection(req.headers.get('CF-Connecting-IP') ?? ''));
+  const count = await env.DB.prepare(
+    'SELECT COUNT(*) AS total, COALESCE(SUM(ip_hash = ?1), 0) AS mine FROM reviewer_requests WHERE device <> ?2',
+  )
+    .bind(ip, r.device)
+    .first<{ total: number; mine: number }>();
+  if ((count?.mine ?? 0) >= MAX_REQUESTS_PER_IP || (count?.total ?? 0) >= MAX_REQUESTS) {
+    throw new ReportError(429, 'وصلت طلبات كثيرة ولم تُراجع بعد. حاول لاحقاً أو راسلنا عبر واتساب');
+  }
+  await env.DB.prepare(
+    `INSERT INTO reviewer_requests (device, ip_hash, name, school, subjects, phone, created) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+     ON CONFLICT (device) DO UPDATE SET ip_hash = excluded.ip_hash, name = excluded.name, school = excluded.school,
+       subjects = excluded.subjects, phone = excluded.phone, created = excluded.created`,
+  )
+    .bind(r.device, ip, r.name, r.school, r.subjects, r.phone, new Date().toISOString())
+    .run();
+  return { ok: true };
 }
 
 function parseId(value: unknown): number {
@@ -103,6 +155,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv): P
       .all<{ subjects: string }>();
     return { reviewers: results.map((r) => ({ ...r, subjects: r.subjects.split(',') })) };
   }
+  if (route === 'POST /reviewers/requests') return addRequest(req, env);
   if (route === 'GET /reviews') {
     const exam = url.searchParams.get('exam') ?? '';
     if (!/^[a-z0-9-]{3,64}$/.test(exam)) throw new ReportError(400, 'النموذج غير صالح');
@@ -174,7 +227,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv): P
 
   if (route === 'GET /admin/reviewers') {
     const { results } = await db
-      .prepare('SELECT id, name, school, subjects, active, consent_at, reviewed, created FROM reviewers ORDER BY id')
+      .prepare('SELECT id, name, school, subjects, phone, active, consent_at, reviewed, created FROM reviewers ORDER BY id')
       .all<{ subjects: string; active: number }>();
     return { reviewers: results.map((r) => ({ ...r, subjects: r.subjects.split(','), active: Boolean(r.active) })) };
   }
@@ -186,19 +239,45 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv): P
       const res = await db
         .prepare(
           `UPDATE reviewers SET consent_at = CASE WHEN name = ?1 AND school = ?2 THEN consent_at END,
-             name = ?1, school = ?2, subjects = ?3, active = ?4 WHERE id = ?5`,
+             name = ?1, school = ?2, subjects = ?3, active = ?4, phone = ?6 WHERE id = ?5`,
         )
-        .bind(r.name, r.school, r.subjects, r.active, parseId(body.id))
+        .bind(r.name, r.school, r.subjects, r.active, parseId(body.id), r.phone)
         .run();
       if (!res.meta.changes) throw new ReportError(404, 'المعلم غير موجود');
       return { id: body.id };
     }
     const code = newCode();
     const row = await db
-      .prepare('INSERT INTO reviewers (name, school, subjects, code_hash, created) VALUES (?1, ?2, ?3, ?4, ?5) RETURNING id')
-      .bind(r.name, r.school, r.subjects, await hashCode(code), new Date().toISOString())
+      .prepare('INSERT INTO reviewers (name, school, subjects, code_hash, created, phone) VALUES (?1, ?2, ?3, ?4, ?5, ?6) RETURNING id')
+      .bind(r.name, r.school, r.subjects, await hashCode(code), new Date().toISOString(), r.phone)
       .first<{ id: number }>();
     return { id: row!.id, code };
+  }
+  if (route === 'GET /admin/reviewers/requests') {
+    const { results } = await db
+      .prepare('SELECT id, name, school, subjects, phone, created FROM reviewer_requests ORDER BY created')
+      .all<{ subjects: string }>();
+    return { requests: results.map((r) => ({ ...r, subjects: r.subjects.split(',') })) };
+  }
+  if (route === 'POST /admin/reviewers/requests/accept') {
+    const id = parseId(((await req.json()) as any)?.id);
+    const code = newCode();
+    const [added] = await db.batch([
+      db
+        .prepare(
+          `INSERT INTO reviewers (name, school, subjects, phone, code_hash, created)
+           SELECT name, school, subjects, phone, ?2, ?3 FROM reviewer_requests WHERE id = ?1`,
+        )
+        .bind(id, await hashCode(code), new Date().toISOString()),
+      db.prepare('DELETE FROM reviewer_requests WHERE id = ?1').bind(id),
+    ]);
+    if (!added.meta.changes) throw new ReportError(404, 'الطلب غير موجود. اضغط تحديث');
+    return { code };
+  }
+  if (route === 'POST /admin/reviewers/requests/reject') {
+    const id = parseId(((await req.json()) as any)?.id);
+    await db.prepare('DELETE FROM reviewer_requests WHERE id = ?1').bind(id).run();
+    return { ok: true };
   }
   if (route === 'POST /admin/reviewers/code') {
     const id = parseId(((await req.json()) as any)?.id);

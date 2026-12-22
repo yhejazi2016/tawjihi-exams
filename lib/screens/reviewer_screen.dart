@@ -279,7 +279,7 @@ class _ReviewDeskState extends State<ReviewDesk> {
             children: [
               for (final id in [null, ..._s.subjects])
                 ChoiceChip(
-                  label: Text(id == null ? 'كل المباحث' : _subjectLabel(snap.data, id)),
+                  label: Text(id == null ? 'كل المباحث' : snap.data?.subjectLabel(id) ?? id),
                   selected: _subject == id,
                   onSelected: _sending
                       ? null
@@ -306,18 +306,6 @@ class _ReviewDeskState extends State<ReviewDesk> {
       if (_s.consent) ...[const SizedBox(height: 12), _consentCard(theme)],
     ],
   );
-
-  /// Subjects such as math exist twice, so the streams tell them apart.
-  String _subjectLabel(Catalog? catalog, String id) {
-    final s = catalog?.subject(id);
-    if (s == null) return id;
-    if (catalog!.subjects.where((x) => x.name == s.name).length == 1) return s.name;
-    final streams = [
-      for (final b in catalog.branches)
-        if (s.branches.contains(b.id)) b.name,
-    ];
-    return '${s.name} (${streams.join('، ')})';
-  }
 
   Widget _consentCard(ThemeData theme) => Card(
     color: _s.consent ? null : theme.colorScheme.primaryContainer,
