@@ -5,8 +5,8 @@
   "year": 2024,
   "session": "الدورة الاستكمالية",
   "type": "final",
-  "duration": 15,
-  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية والشرعي، اللغة الإنجليزية، الدورة الاستكمالية 2024 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "duration": 120,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية والشرعي، اللغة الإنجليزية، الدورة الاستكمالية 2024 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي).  في الكتابة يختار الطالب أحد الموضوعين. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
   "questions": [
     {
       "id": 1,
@@ -169,6 +169,268 @@
       ],
       "answer": 1,
       "explanation": "regret + not + -ing."
+    },
+    {
+      "id": 15,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the three stories:\n\n(A) One day, I noticed that some bananas, which I had bought about a week before, were going brown. ‘Let’s make some banana cakes,’ I said to my six-year-old daughter, Fatima. It took quite a long time, but it kept Fatima busy and we had fun making them. When they were done, we tried one and it was actually delicious, so I suggested taking one to Mr. Aziz, the old man who lives next door. When Mr. Aziz opened the door, before I could say a word, Fatima told him: ‘We had some old bananas that were going bad, so instead of throwing them away we made them into a cake for you. I hope you like it.’\n(B) A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\n(C) About three or four times a year, a company that I do some work for organises a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\n1. Which story is about a coincidence?\n2. Which story is about a misunderstanding?\n3. Which story is about an unintended meaning?\n4. In which story does the narrator have a conversation with an old school friend?",
+      "model_answer": "1. B\n2. C\n3. A\n4. B"
+    },
+    {
+      "id": 16,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the three stories:\n\n(A) One day, I noticed that some bananas, which I had bought about a week before, were going brown. ‘Let’s make some banana cakes,’ I said to my six-year-old daughter, Fatima. It took quite a long time, but it kept Fatima busy and we had fun making them. When they were done, we tried one and it was actually delicious, so I suggested taking one to Mr. Aziz, the old man who lives next door. When Mr. Aziz opened the door, before I could say a word, Fatima told him: ‘We had some old bananas that were going bad, so instead of throwing them away we made them into a cake for you. I hope you like it.’\n(B) A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\n(C) About three or four times a year, a company that I do some work for organises a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\n1. What did Fatima tell Mr. Aziz when he opened the door?\n2. How long had Jan been living in Italy?\n3. Where do the employees stay during the company's meetings?",
+      "model_answer": "1. 'We had some old bananas that were going bad, so instead of throwing them away we made them into a cake for you. I hope you like it.'\n2. For over five years.\n3. In a hotel."
+    },
+    {
+      "id": 17,
+      "unit": "Reading",
+      "text": "Read the three stories:\n\n(A) One day, I noticed that some bananas, which I had bought about a week before, were going brown. ‘Let’s make some banana cakes,’ I said to my six-year-old daughter, Fatima. It took quite a long time, but it kept Fatima busy and we had fun making them. When they were done, we tried one and it was actually delicious, so I suggested taking one to Mr. Aziz, the old man who lives next door. When Mr. Aziz opened the door, before I could say a word, Fatima told him: ‘We had some old bananas that were going bad, so instead of throwing them away we made them into a cake for you. I hope you like it.’\n(B) A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\n(C) About three or four times a year, a company that I do some work for organises a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\nTrue or False: Fatima was shy and did not speak to Mr. Aziz.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "She spoke before her mother could say a word."
+    },
+    {
+      "id": 18,
+      "unit": "Reading",
+      "text": "Read the three stories:\n\n(A) One day, I noticed that some bananas, which I had bought about a week before, were going brown. ‘Let’s make some banana cakes,’ I said to my six-year-old daughter, Fatima. It took quite a long time, but it kept Fatima busy and we had fun making them. When they were done, we tried one and it was actually delicious, so I suggested taking one to Mr. Aziz, the old man who lives next door. When Mr. Aziz opened the door, before I could say a word, Fatima told him: ‘We had some old bananas that were going bad, so instead of throwing them away we made them into a cake for you. I hope you like it.’\n(B) A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\n(C) About three or four times a year, a company that I do some work for organises a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\nTrue or False: Suzan met Jan in a cafe in London.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "She met her on the train."
+    },
+    {
+      "id": 19,
+      "unit": "Reading",
+      "text": "Read the three stories:\n\n(A) One day, I noticed that some bananas, which I had bought about a week before, were going brown. ‘Let’s make some banana cakes,’ I said to my six-year-old daughter, Fatima. It took quite a long time, but it kept Fatima busy and we had fun making them. When they were done, we tried one and it was actually delicious, so I suggested taking one to Mr. Aziz, the old man who lives next door. When Mr. Aziz opened the door, before I could say a word, Fatima told him: ‘We had some old bananas that were going bad, so instead of throwing them away we made them into a cake for you. I hope you like it.’\n(B) A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\n(C) About three or four times a year, a company that I do some work for organises a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\nTrue or False: The company's meetings were a good chance for employees to exchange talks.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'a good chance for colleagues ... to catch up with each other'."
+    },
+    {
+      "id": 20,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the three stories:\n\n(A) One day, I noticed that some bananas, which I had bought about a week before, were going brown. ‘Let’s make some banana cakes,’ I said to my six-year-old daughter, Fatima. It took quite a long time, but it kept Fatima busy and we had fun making them. When they were done, we tried one and it was actually delicious, so I suggested taking one to Mr. Aziz, the old man who lives next door. When Mr. Aziz opened the door, before I could say a word, Fatima told him: ‘We had some old bananas that were going bad, so instead of throwing them away we made them into a cake for you. I hope you like it.’\n(B) A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\n(C) About three or four times a year, a company that I do some work for organises a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\nWhat do these refer to?\n1. them (line 3: 'we had fun making them')\n2. where (line 14: 'Italy, where she had lived')",
+      "model_answer": "1. the banana cakes\n2. Italy"
+    },
+    {
+      "id": 21,
+      "unit": "Reading",
+      "text": "Read the text (my dream job):\n\nMy dream job combines my love for the arts with my passion for helping others. As a child, I always dreamed about being on stage, performing for an audience. However, the thought of stage fright often frightened me. Over the years, I realized that my dream job would be one where I can reveal my talents in a supportive environment, helping others overcome their fears as well. This led me to consider a career in a non-profit organization that uses theater and performance as a tool for social change and charity work.\nIn this role, I would be able to make a living by doing what I love while also giving back to the community. The job security might not be as high as in some other jobs, but the rewards of seeing lives changed and communities strengthened would far outweigh any uncertainties. The mixture of creativity, public service, and personal satisfaction makes this job my ideal career path.\nWorking in such atmosphere would allow me to connect my passion for the arts with my desire to make a difference in my community. I could help others discover their own talents and build their confidence, changing stage fright to empowerment. This dream job not only goes with my skills and interests but also provides a meaningful way to contribute to society, making the world a better place through the power of performance and charity.\n\nTrue or False: The writer has no interest in combining his passion for the arts with his dream job.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'My dream job combines my love for the arts with my passion for helping others.'"
+    },
+    {
+      "id": 22,
+      "unit": "Reading",
+      "text": "Read the text (my dream job):\n\nMy dream job combines my love for the arts with my passion for helping others. As a child, I always dreamed about being on stage, performing for an audience. However, the thought of stage fright often frightened me. Over the years, I realized that my dream job would be one where I can reveal my talents in a supportive environment, helping others overcome their fears as well. This led me to consider a career in a non-profit organization that uses theater and performance as a tool for social change and charity work.\nIn this role, I would be able to make a living by doing what I love while also giving back to the community. The job security might not be as high as in some other jobs, but the rewards of seeing lives changed and communities strengthened would far outweigh any uncertainties. The mixture of creativity, public service, and personal satisfaction makes this job my ideal career path.\nWorking in such atmosphere would allow me to connect my passion for the arts with my desire to make a difference in my community. I could help others discover their own talents and build their confidence, changing stage fright to empowerment. This dream job not only goes with my skills and interests but also provides a meaningful way to contribute to society, making the world a better place through the power of performance and charity.\n\nTrue or False: The writer wants to help others overcome their stage fright in his dream job.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'helping others overcome their fears as well'."
+    },
+    {
+      "id": 23,
+      "unit": "Reading",
+      "text": "Read the text (my dream job):\n\nMy dream job combines my love for the arts with my passion for helping others. As a child, I always dreamed about being on stage, performing for an audience. However, the thought of stage fright often frightened me. Over the years, I realized that my dream job would be one where I can reveal my talents in a supportive environment, helping others overcome their fears as well. This led me to consider a career in a non-profit organization that uses theater and performance as a tool for social change and charity work.\nIn this role, I would be able to make a living by doing what I love while also giving back to the community. The job security might not be as high as in some other jobs, but the rewards of seeing lives changed and communities strengthened would far outweigh any uncertainties. The mixture of creativity, public service, and personal satisfaction makes this job my ideal career path.\nWorking in such atmosphere would allow me to connect my passion for the arts with my desire to make a difference in my community. I could help others discover their own talents and build their confidence, changing stage fright to empowerment. This dream job not only goes with my skills and interests but also provides a meaningful way to contribute to society, making the world a better place through the power of performance and charity.\n\nTrue or False: The writer's dream job involves some forms of public service.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'The mixture of creativity, public service, and personal satisfaction'."
+    },
+    {
+      "id": 24,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (my dream job):\n\nMy dream job combines my love for the arts with my passion for helping others. As a child, I always dreamed about being on stage, performing for an audience. However, the thought of stage fright often frightened me. Over the years, I realized that my dream job would be one where I can reveal my talents in a supportive environment, helping others overcome their fears as well. This led me to consider a career in a non-profit organization that uses theater and performance as a tool for social change and charity work.\nIn this role, I would be able to make a living by doing what I love while also giving back to the community. The job security might not be as high as in some other jobs, but the rewards of seeing lives changed and communities strengthened would far outweigh any uncertainties. The mixture of creativity, public service, and personal satisfaction makes this job my ideal career path.\nWorking in such atmosphere would allow me to connect my passion for the arts with my desire to make a difference in my community. I could help others discover their own talents and build their confidence, changing stage fright to empowerment. This dream job not only goes with my skills and interests but also provides a meaningful way to contribute to society, making the world a better place through the power of performance and charity.\n\nComplete: The elements that make the writer's dream job ideal for him are a mixture of ______, ______ and ______.",
+      "model_answer": "creativity, public service and personal satisfaction"
+    },
+    {
+      "id": 25,
+      "unit": "Vocabulary",
+      "text": "Match with the meaning: very surprising",
+      "options": [
+        "participate",
+        "shrink",
+        "neglect",
+        "astonishing",
+        "sectors"
+      ],
+      "answer": 3,
+      "explanation": "Answer: astonishing."
+    },
+    {
+      "id": 26,
+      "unit": "Vocabulary",
+      "text": "Match with the meaning: take part",
+      "options": [
+        "participate",
+        "shrink",
+        "neglect",
+        "astonishing",
+        "sectors"
+      ],
+      "answer": 0,
+      "explanation": "Answer: participate."
+    },
+    {
+      "id": 27,
+      "unit": "Vocabulary",
+      "text": "Match with the meaning: become smaller",
+      "options": [
+        "participate",
+        "shrink",
+        "neglect",
+        "astonishing",
+        "sectors"
+      ],
+      "answer": 1,
+      "explanation": "Answer: shrink."
+    },
+    {
+      "id": 28,
+      "unit": "Vocabulary",
+      "text": "Match with the meaning: ignore",
+      "options": [
+        "participate",
+        "shrink",
+        "neglect",
+        "astonishing",
+        "sectors"
+      ],
+      "answer": 2,
+      "explanation": "Answer: neglect."
+    },
+    {
+      "id": 29,
+      "unit": "Vocabulary",
+      "text": "Match with the meaning: part or area",
+      "options": [
+        "participate",
+        "shrink",
+        "neglect",
+        "astonishing",
+        "sectors"
+      ],
+      "answer": 4,
+      "explanation": "Answer: sectors."
+    },
+    {
+      "id": 30,
+      "unit": "Vocabulary",
+      "text": "He shows great ______ as an athlete.",
+      "options": [
+        "worth",
+        "bald",
+        "tragedy",
+        "potential",
+        "convinced"
+      ],
+      "answer": 3,
+      "explanation": "Answer: potential."
+    },
+    {
+      "id": 31,
+      "unit": "Vocabulary",
+      "text": "We become ______ that life is dangerous and beyond control.",
+      "options": [
+        "worth",
+        "bald",
+        "tragedy",
+        "potential",
+        "convinced"
+      ],
+      "answer": 4,
+      "explanation": "Answer: convinced."
+    },
+    {
+      "id": 32,
+      "unit": "Vocabulary",
+      "text": "It's not ______ spending money on a new computer if the old one still works.",
+      "options": [
+        "worth",
+        "bald",
+        "tragedy",
+        "potential",
+        "convinced"
+      ],
+      "answer": 0,
+      "explanation": "Answer: worth."
+    },
+    {
+      "id": 33,
+      "unit": "Vocabulary",
+      "text": "Her family seem to have been involved in a ______ after that accident.",
+      "options": [
+        "worth",
+        "bald",
+        "tragedy",
+        "potential",
+        "convinced"
+      ],
+      "answer": 2,
+      "explanation": "Answer: tragedy."
+    },
+    {
+      "id": 34,
+      "unit": "Vocabulary",
+      "text": "His head was large and ______, surrounded with some dark hair.",
+      "options": [
+        "worth",
+        "bald",
+        "tragedy",
+        "potential",
+        "convinced"
+      ],
+      "answer": 1,
+      "explanation": "Answer: bald."
+    },
+    {
+      "id": 35,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense:\n1. After she ______ (read) the letter, she called her friend.\n2. Where ______ you ______ (go) yesterday?\n3. Emily ______ (not complete) her project yet.\n4. My colleague and I ______ (work) together on many projects for over ten years. We still collaborate.\n5. This machine ______ (make) a loud noise right now. Do you think it needs maintenance?",
+      "model_answer": "1. had read\n2. did ... go\n3. hasn't completed\n4. have worked (have been working)\n5. is making"
+    },
+    {
+      "id": 36,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using the words in brackets:\n1. 'How often do you exercise each week?' (I asked them)\n2. 'Be careful not to touch the hot stove.' (They warned us against)\n3. 'Are you planning to attend the conference?' (She asked me)\n4. The team players were overconfident, so they lost the match. (They wish)",
+      "model_answer": "1. I asked them how often they exercised each week.\n2. They warned us against touching the hot stove.\n3. She asked me if/whether I was planning to attend the conference.\n4. They wish they hadn't been overconfident."
+    },
+    {
+      "id": 37,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Add question tags:\n1. Salma can't speak French, ______?\n2. He likes to play soccer, ______?",
+      "model_answer": "1. can she?\n2. doesn't he?"
+    },
+    {
+      "id": 38,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Choose one:\n1. Write a summary of a questionnaire's results about school subjects and studying habits: favourite subject Math (male 30%, female 20%); less than 5 hours of study per week (male 15%, female 5%); preferring to study alone (male 45%, female 55%).\n2. You are Mr. Ali Najib, Purchasing Manager of Kino Machine Tools. Write a reply email to Mr. Khalid Al Fayez, General Manager of Al Itehad Company: apologise for the late payment, give an explanation, and say what you have done to solve the problem.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing.\nFor the summary: an introduction to the survey, the main results compared between males and females using percentages and comparison language (more than, whereas, while), and a short conclusion."
     }
   ]
 }

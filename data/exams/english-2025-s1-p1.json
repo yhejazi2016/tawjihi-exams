@@ -5,8 +5,8 @@
   "year": 2025,
   "session": "الدورة الأولى",
   "type": "final",
-  "duration": 15,
-  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الورقة الأولى للأدبي، وجلسة العلمي والريادة والأعمال، اللغة الإنجليزية، الدورة الأولى 2025 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "duration": 165,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الورقة الأولى للأدبي، وجلسة العلمي والريادة والأعمال، اللغة الإنجليزية، الدورة الأولى 2025 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). حُذفت من التصحيح جملة (The president may give a speech...) لعدم التأكد من الخطأ المقصود. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
   "questions": [
     {
       "id": 1,
@@ -161,6 +161,437 @@
       ],
       "answer": 0,
       "explanation": "Present continuous for a fixed arrangement."
+    },
+    {
+      "id": 15,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (Olympic sports):\n\n( A ) There are limits to how many sports can be included in the Olympic Games. In the 2012 Summer Games, there were 26, and the International Olympic Committee (IOC) have added two more for 2016 (golf and rugby sevens). There are various criteria that the IOC bases its decisions on, but the most important is probably international popularity. Sports tend to get included if they have a tradition and are played and watched by enough people in enough countries.\n( B ) This leads to some interesting questions. Why, for example, was baseball included from 1984, but then dropped for 2012? Although some think it is only popular in the USA, it actually has a large following in South America and Asia too. The main reason for leaving it out, according to some, is a combination of geography and politics: there is little interest in the sport in Europe, and European members are in a majority on the IOC.\n( C ) Of the other sports not (yet) included, one that stands out is squash. It has a long tradition and is played all over the world. It’s also more obviously a real sport than some other Olympic ‘sports’. In fact, it’s more mysterious why certain sports are included. Take speed walking, for example, a long-standing Olympic regular. The rules say that the athletes have to have both feet in contact with the ground at all times, and must keep their legs straight. The result, to me at least, looks very silly.\n( D ) More importantly, it breaks one of my two personal rules for judging serious sports because it puts artificial limits on what can be done. This is why I can’t take any sport seriously if it involves doing something in water that is more naturally done out of water. My other rule is that the scoring has to be objective and measurable, not a matter of opinion. And of course both of these criteria would rule out everyone’s favourite example of an Olympic non-sport: synchronised swimming.\n\nMatch the titles with their paragraphs (A, B, C, D):\n1. Two examples of strange decisions.\n2. What makes an Olympic sport?\n3. My own criteria.\n4. A change of mind.",
+      "model_answer": "1. C\n2. A\n3. D\n4. B"
+    },
+    {
+      "id": 16,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (Olympic sports):\n\n( A ) There are limits to how many sports can be included in the Olympic Games. In the 2012 Summer Games, there were 26, and the International Olympic Committee (IOC) have added two more for 2016 (golf and rugby sevens). There are various criteria that the IOC bases its decisions on, but the most important is probably international popularity. Sports tend to get included if they have a tradition and are played and watched by enough people in enough countries.\n( B ) This leads to some interesting questions. Why, for example, was baseball included from 1984, but then dropped for 2012? Although some think it is only popular in the USA, it actually has a large following in South America and Asia too. The main reason for leaving it out, according to some, is a combination of geography and politics: there is little interest in the sport in Europe, and European members are in a majority on the IOC.\n( C ) Of the other sports not (yet) included, one that stands out is squash. It has a long tradition and is played all over the world. It’s also more obviously a real sport than some other Olympic ‘sports’. In fact, it’s more mysterious why certain sports are included. Take speed walking, for example, a long-standing Olympic regular. The rules say that the athletes have to have both feet in contact with the ground at all times, and must keep their legs straight. The result, to me at least, looks very silly.\n( D ) More importantly, it breaks one of my two personal rules for judging serious sports because it puts artificial limits on what can be done. This is why I can’t take any sport seriously if it involves doing something in water that is more naturally done out of water. My other rule is that the scoring has to be objective and measurable, not a matter of opinion. And of course both of these criteria would rule out everyone’s favourite example of an Olympic non-sport: synchronised swimming.\n\nWhat sports were added to the Olympics in 2016?",
+      "model_answer": "Golf and rugby sevens."
+    },
+    {
+      "id": 17,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (Olympic sports):\n\n( A ) There are limits to how many sports can be included in the Olympic Games. In the 2012 Summer Games, there were 26, and the International Olympic Committee (IOC) have added two more for 2016 (golf and rugby sevens). There are various criteria that the IOC bases its decisions on, but the most important is probably international popularity. Sports tend to get included if they have a tradition and are played and watched by enough people in enough countries.\n( B ) This leads to some interesting questions. Why, for example, was baseball included from 1984, but then dropped for 2012? Although some think it is only popular in the USA, it actually has a large following in South America and Asia too. The main reason for leaving it out, according to some, is a combination of geography and politics: there is little interest in the sport in Europe, and European members are in a majority on the IOC.\n( C ) Of the other sports not (yet) included, one that stands out is squash. It has a long tradition and is played all over the world. It’s also more obviously a real sport than some other Olympic ‘sports’. In fact, it’s more mysterious why certain sports are included. Take speed walking, for example, a long-standing Olympic regular. The rules say that the athletes have to have both feet in contact with the ground at all times, and must keep their legs straight. The result, to me at least, looks very silly.\n( D ) More importantly, it breaks one of my two personal rules for judging serious sports because it puts artificial limits on what can be done. This is why I can’t take any sport seriously if it involves doing something in water that is more naturally done out of water. My other rule is that the scoring has to be objective and measurable, not a matter of opinion. And of course both of these criteria would rule out everyone’s favourite example of an Olympic non-sport: synchronised swimming.\n\nAccording to 'international popularity', what are the conditions for including sports in the Olympics? (two)",
+      "model_answer": "a. They have a tradition.\nb. They are played and watched by enough people in enough countries."
+    },
+    {
+      "id": 18,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (Olympic sports):\n\n( A ) There are limits to how many sports can be included in the Olympic Games. In the 2012 Summer Games, there were 26, and the International Olympic Committee (IOC) have added two more for 2016 (golf and rugby sevens). There are various criteria that the IOC bases its decisions on, but the most important is probably international popularity. Sports tend to get included if they have a tradition and are played and watched by enough people in enough countries.\n( B ) This leads to some interesting questions. Why, for example, was baseball included from 1984, but then dropped for 2012? Although some think it is only popular in the USA, it actually has a large following in South America and Asia too. The main reason for leaving it out, according to some, is a combination of geography and politics: there is little interest in the sport in Europe, and European members are in a majority on the IOC.\n( C ) Of the other sports not (yet) included, one that stands out is squash. It has a long tradition and is played all over the world. It’s also more obviously a real sport than some other Olympic ‘sports’. In fact, it’s more mysterious why certain sports are included. Take speed walking, for example, a long-standing Olympic regular. The rules say that the athletes have to have both feet in contact with the ground at all times, and must keep their legs straight. The result, to me at least, looks very silly.\n( D ) More importantly, it breaks one of my two personal rules for judging serious sports because it puts artificial limits on what can be done. This is why I can’t take any sport seriously if it involves doing something in water that is more naturally done out of water. My other rule is that the scoring has to be objective and measurable, not a matter of opinion. And of course both of these criteria would rule out everyone’s favourite example of an Olympic non-sport: synchronised swimming.\n\nWhy was baseball mainly dropped from the Olympics according to some people?",
+      "model_answer": "A combination of geography and politics: there is little interest in the sport in Europe, and European members are in a majority on the IOC."
+    },
+    {
+      "id": 19,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (Olympic sports):\n\n( A ) There are limits to how many sports can be included in the Olympic Games. In the 2012 Summer Games, there were 26, and the International Olympic Committee (IOC) have added two more for 2016 (golf and rugby sevens). There are various criteria that the IOC bases its decisions on, but the most important is probably international popularity. Sports tend to get included if they have a tradition and are played and watched by enough people in enough countries.\n( B ) This leads to some interesting questions. Why, for example, was baseball included from 1984, but then dropped for 2012? Although some think it is only popular in the USA, it actually has a large following in South America and Asia too. The main reason for leaving it out, according to some, is a combination of geography and politics: there is little interest in the sport in Europe, and European members are in a majority on the IOC.\n( C ) Of the other sports not (yet) included, one that stands out is squash. It has a long tradition and is played all over the world. It’s also more obviously a real sport than some other Olympic ‘sports’. In fact, it’s more mysterious why certain sports are included. Take speed walking, for example, a long-standing Olympic regular. The rules say that the athletes have to have both feet in contact with the ground at all times, and must keep their legs straight. The result, to me at least, looks very silly.\n( D ) More importantly, it breaks one of my two personal rules for judging serious sports because it puts artificial limits on what can be done. This is why I can’t take any sport seriously if it involves doing something in water that is more naturally done out of water. My other rule is that the scoring has to be objective and measurable, not a matter of opinion. And of course both of these criteria would rule out everyone’s favourite example of an Olympic non-sport: synchronised swimming.\n\nHow does the writer judge serious sports? (two rules)",
+      "model_answer": "a. The sport must not put artificial limits on what can be done.\nb. The scoring has to be objective and measurable, not a matter of opinion."
+    },
+    {
+      "id": 20,
+      "unit": "Reading",
+      "text": "Read the text (Olympic sports):\n\n( A ) There are limits to how many sports can be included in the Olympic Games. In the 2012 Summer Games, there were 26, and the International Olympic Committee (IOC) have added two more for 2016 (golf and rugby sevens). There are various criteria that the IOC bases its decisions on, but the most important is probably international popularity. Sports tend to get included if they have a tradition and are played and watched by enough people in enough countries.\n( B ) This leads to some interesting questions. Why, for example, was baseball included from 1984, but then dropped for 2012? Although some think it is only popular in the USA, it actually has a large following in South America and Asia too. The main reason for leaving it out, according to some, is a combination of geography and politics: there is little interest in the sport in Europe, and European members are in a majority on the IOC.\n( C ) Of the other sports not (yet) included, one that stands out is squash. It has a long tradition and is played all over the world. It’s also more obviously a real sport than some other Olympic ‘sports’. In fact, it’s more mysterious why certain sports are included. Take speed walking, for example, a long-standing Olympic regular. The rules say that the athletes have to have both feet in contact with the ground at all times, and must keep their legs straight. The result, to me at least, looks very silly.\n( D ) More importantly, it breaks one of my two personal rules for judging serious sports because it puts artificial limits on what can be done. This is why I can’t take any sport seriously if it involves doing something in water that is more naturally done out of water. My other rule is that the scoring has to be objective and measurable, not a matter of opinion. And of course both of these criteria would rule out everyone’s favourite example of an Olympic non-sport: synchronised swimming.\n\nTrue or False: There are no restrictions on how many sports can be included in the Olympics.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'There are limits to how many sports can be included.'"
+    },
+    {
+      "id": 21,
+      "unit": "Reading",
+      "text": "Read the text (Olympic sports):\n\n( A ) There are limits to how many sports can be included in the Olympic Games. In the 2012 Summer Games, there were 26, and the International Olympic Committee (IOC) have added two more for 2016 (golf and rugby sevens). There are various criteria that the IOC bases its decisions on, but the most important is probably international popularity. Sports tend to get included if they have a tradition and are played and watched by enough people in enough countries.\n( B ) This leads to some interesting questions. Why, for example, was baseball included from 1984, but then dropped for 2012? Although some think it is only popular in the USA, it actually has a large following in South America and Asia too. The main reason for leaving it out, according to some, is a combination of geography and politics: there is little interest in the sport in Europe, and European members are in a majority on the IOC.\n( C ) Of the other sports not (yet) included, one that stands out is squash. It has a long tradition and is played all over the world. It’s also more obviously a real sport than some other Olympic ‘sports’. In fact, it’s more mysterious why certain sports are included. Take speed walking, for example, a long-standing Olympic regular. The rules say that the athletes have to have both feet in contact with the ground at all times, and must keep their legs straight. The result, to me at least, looks very silly.\n( D ) More importantly, it breaks one of my two personal rules for judging serious sports because it puts artificial limits on what can be done. This is why I can’t take any sport seriously if it involves doing something in water that is more naturally done out of water. My other rule is that the scoring has to be objective and measurable, not a matter of opinion. And of course both of these criteria would rule out everyone’s favourite example of an Olympic non-sport: synchronised swimming.\n\nTrue or False: According to the writer, baseball is popular in the USA, South America and Asia.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'it actually has a large following in South America and Asia too.'"
+    },
+    {
+      "id": 22,
+      "unit": "Reading",
+      "text": "Read the text (Olympic sports):\n\n( A ) There are limits to how many sports can be included in the Olympic Games. In the 2012 Summer Games, there were 26, and the International Olympic Committee (IOC) have added two more for 2016 (golf and rugby sevens). There are various criteria that the IOC bases its decisions on, but the most important is probably international popularity. Sports tend to get included if they have a tradition and are played and watched by enough people in enough countries.\n( B ) This leads to some interesting questions. Why, for example, was baseball included from 1984, but then dropped for 2012? Although some think it is only popular in the USA, it actually has a large following in South America and Asia too. The main reason for leaving it out, according to some, is a combination of geography and politics: there is little interest in the sport in Europe, and European members are in a majority on the IOC.\n( C ) Of the other sports not (yet) included, one that stands out is squash. It has a long tradition and is played all over the world. It’s also more obviously a real sport than some other Olympic ‘sports’. In fact, it’s more mysterious why certain sports are included. Take speed walking, for example, a long-standing Olympic regular. The rules say that the athletes have to have both feet in contact with the ground at all times, and must keep their legs straight. The result, to me at least, looks very silly.\n( D ) More importantly, it breaks one of my two personal rules for judging serious sports because it puts artificial limits on what can be done. This is why I can’t take any sport seriously if it involves doing something in water that is more naturally done out of water. My other rule is that the scoring has to be objective and measurable, not a matter of opinion. And of course both of these criteria would rule out everyone’s favourite example of an Olympic non-sport: synchronised swimming.\n\nTrue or False: The writer believes speed walking is an exciting and serious sport.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "He says it 'looks very silly'."
+    },
+    {
+      "id": 23,
+      "unit": "Reading",
+      "text": "Read the text (Olympic sports):\n\n( A ) There are limits to how many sports can be included in the Olympic Games. In the 2012 Summer Games, there were 26, and the International Olympic Committee (IOC) have added two more for 2016 (golf and rugby sevens). There are various criteria that the IOC bases its decisions on, but the most important is probably international popularity. Sports tend to get included if they have a tradition and are played and watched by enough people in enough countries.\n( B ) This leads to some interesting questions. Why, for example, was baseball included from 1984, but then dropped for 2012? Although some think it is only popular in the USA, it actually has a large following in South America and Asia too. The main reason for leaving it out, according to some, is a combination of geography and politics: there is little interest in the sport in Europe, and European members are in a majority on the IOC.\n( C ) Of the other sports not (yet) included, one that stands out is squash. It has a long tradition and is played all over the world. It’s also more obviously a real sport than some other Olympic ‘sports’. In fact, it’s more mysterious why certain sports are included. Take speed walking, for example, a long-standing Olympic regular. The rules say that the athletes have to have both feet in contact with the ground at all times, and must keep their legs straight. The result, to me at least, looks very silly.\n( D ) More importantly, it breaks one of my two personal rules for judging serious sports because it puts artificial limits on what can be done. This is why I can’t take any sport seriously if it involves doing something in water that is more naturally done out of water. My other rule is that the scoring has to be objective and measurable, not a matter of opinion. And of course both of these criteria would rule out everyone’s favourite example of an Olympic non-sport: synchronised swimming.\n\nTrue or False: Synchronised swimming is excluded by the writer's personal rules for serious sports.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'both of these criteria would rule out ... synchronised swimming.'"
+    },
+    {
+      "id": 24,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (Olympic sports):\n\n( A ) There are limits to how many sports can be included in the Olympic Games. In the 2012 Summer Games, there were 26, and the International Olympic Committee (IOC) have added two more for 2016 (golf and rugby sevens). There are various criteria that the IOC bases its decisions on, but the most important is probably international popularity. Sports tend to get included if they have a tradition and are played and watched by enough people in enough countries.\n( B ) This leads to some interesting questions. Why, for example, was baseball included from 1984, but then dropped for 2012? Although some think it is only popular in the USA, it actually has a large following in South America and Asia too. The main reason for leaving it out, according to some, is a combination of geography and politics: there is little interest in the sport in Europe, and European members are in a majority on the IOC.\n( C ) Of the other sports not (yet) included, one that stands out is squash. It has a long tradition and is played all over the world. It’s also more obviously a real sport than some other Olympic ‘sports’. In fact, it’s more mysterious why certain sports are included. Take speed walking, for example, a long-standing Olympic regular. The rules say that the athletes have to have both feet in contact with the ground at all times, and must keep their legs straight. The result, to me at least, looks very silly.\n( D ) More importantly, it breaks one of my two personal rules for judging serious sports because it puts artificial limits on what can be done. This is why I can’t take any sport seriously if it involves doing something in water that is more naturally done out of water. My other rule is that the scoring has to be objective and measurable, not a matter of opinion. And of course both of these criteria would rule out everyone’s favourite example of an Olympic non-sport: synchronised swimming.\n\nComplete: The writer is surprised that squash isn't included in the Olympics yet although it ______ and ______.",
+      "model_answer": "has a long tradition / is played all over the world."
+    },
+    {
+      "id": 25,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (Olympic sports):\n\n( A ) There are limits to how many sports can be included in the Olympic Games. In the 2012 Summer Games, there were 26, and the International Olympic Committee (IOC) have added two more for 2016 (golf and rugby sevens). There are various criteria that the IOC bases its decisions on, but the most important is probably international popularity. Sports tend to get included if they have a tradition and are played and watched by enough people in enough countries.\n( B ) This leads to some interesting questions. Why, for example, was baseball included from 1984, but then dropped for 2012? Although some think it is only popular in the USA, it actually has a large following in South America and Asia too. The main reason for leaving it out, according to some, is a combination of geography and politics: there is little interest in the sport in Europe, and European members are in a majority on the IOC.\n( C ) Of the other sports not (yet) included, one that stands out is squash. It has a long tradition and is played all over the world. It’s also more obviously a real sport than some other Olympic ‘sports’. In fact, it’s more mysterious why certain sports are included. Take speed walking, for example, a long-standing Olympic regular. The rules say that the athletes have to have both feet in contact with the ground at all times, and must keep their legs straight. The result, to me at least, looks very silly.\n( D ) More importantly, it breaks one of my two personal rules for judging serious sports because it puts artificial limits on what can be done. This is why I can’t take any sport seriously if it involves doing something in water that is more naturally done out of water. My other rule is that the scoring has to be objective and measurable, not a matter of opinion. And of course both of these criteria would rule out everyone’s favourite example of an Olympic non-sport: synchronised swimming.\n\nComplete: The rules of speed walking require that athletes should have both feet ______ with the ground and should keep ______.",
+      "model_answer": "in contact / their legs straight."
+    },
+    {
+      "id": 26,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (Olympic sports):\n\n( A ) There are limits to how many sports can be included in the Olympic Games. In the 2012 Summer Games, there were 26, and the International Olympic Committee (IOC) have added two more for 2016 (golf and rugby sevens). There are various criteria that the IOC bases its decisions on, but the most important is probably international popularity. Sports tend to get included if they have a tradition and are played and watched by enough people in enough countries.\n( B ) This leads to some interesting questions. Why, for example, was baseball included from 1984, but then dropped for 2012? Although some think it is only popular in the USA, it actually has a large following in South America and Asia too. The main reason for leaving it out, according to some, is a combination of geography and politics: there is little interest in the sport in Europe, and European members are in a majority on the IOC.\n( C ) Of the other sports not (yet) included, one that stands out is squash. It has a long tradition and is played all over the world. It’s also more obviously a real sport than some other Olympic ‘sports’. In fact, it’s more mysterious why certain sports are included. Take speed walking, for example, a long-standing Olympic regular. The rules say that the athletes have to have both feet in contact with the ground at all times, and must keep their legs straight. The result, to me at least, looks very silly.\n( D ) More importantly, it breaks one of my two personal rules for judging serious sports because it puts artificial limits on what can be done. This is why I can’t take any sport seriously if it involves doing something in water that is more naturally done out of water. My other rule is that the scoring has to be objective and measurable, not a matter of opinion. And of course both of these criteria would rule out everyone’s favourite example of an Olympic non-sport: synchronised swimming.\n\nWhat do these words refer to?\n1. the most important (paragraph A)\n2. it (paragraph D: 'it breaks one of my two personal rules')",
+      "model_answer": "1. the most important criterion (of the IOC's criteria).\n2. speed walking."
+    },
+    {
+      "id": 27,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (the connected generation):\n\nYoung people today, often referred to as \"the connected generation,\" depend heavily on technology for communication. A recent study shows that 85% of individuals aged 18-29 use smartphones as their main tool for staying connected. This dependence on technology is reflected in their communication habits, with 72% preferring texting over face-to-face interactions and 65% engaging with social media daily to stay updated with friends and family.\nVideo calls have also become a common method, with many young people using platforms and sites weekly. Additionally, 50% of young people in the study mentioned that group chats have become an essential part of their work and academic conversations. These numbers highlight a growing trend where online interactions control how this generation connects.\nHowever, the study also reveals some disadvantages. Around 60% of respondents reported feeling addicted to their devices, with many describing the constant need to check notifications and comments as noisy. Additionally, 55% admitted that technology sometimes creates emotional distance in relationships, as digital interactions often lack the depth and personal touch of face-to- face conversations.\nInterestingly, 40% of young people expressed a desire to reduce screen time to focus more on real connections. Despite these concerns, 88% of respondents agreed that technology makes it easier to keep relationships across distances and borders.\nThe findings underline a need for balance. While technology offers significant benefits, such as breaking physical barriers and enabling instant communication, it also presents negative effects on society and economy such as cybersecurity costs and job displacement. Encouraging young people to use technology wisely can help. And to get the benefits of technology without losing the personal touch of traditional communication, young people can do the followings: setting screen-time limits, prioritizing real interactions, and choosing deeper conversations over quick texts.\n\nWrite the missing information:\n1. Using mobile phones as a primary way of communication: ___%\n2. ______: 65%\n3. Using chats for work and study purposes: ___%\n4. ______: 60%",
+      "model_answer": "1. 85%\n2. Engaging with social media daily to stay updated with friends and family.\n3. 50%\n4. Feeling addicted to their devices."
+    },
+    {
+      "id": 28,
+      "unit": "Reading",
+      "text": "Read the text (the connected generation):\n\nYoung people today, often referred to as \"the connected generation,\" depend heavily on technology for communication. A recent study shows that 85% of individuals aged 18-29 use smartphones as their main tool for staying connected. This dependence on technology is reflected in their communication habits, with 72% preferring texting over face-to-face interactions and 65% engaging with social media daily to stay updated with friends and family.\nVideo calls have also become a common method, with many young people using platforms and sites weekly. Additionally, 50% of young people in the study mentioned that group chats have become an essential part of their work and academic conversations. These numbers highlight a growing trend where online interactions control how this generation connects.\nHowever, the study also reveals some disadvantages. Around 60% of respondents reported feeling addicted to their devices, with many describing the constant need to check notifications and comments as noisy. Additionally, 55% admitted that technology sometimes creates emotional distance in relationships, as digital interactions often lack the depth and personal touch of face-to- face conversations.\nInterestingly, 40% of young people expressed a desire to reduce screen time to focus more on real connections. Despite these concerns, 88% of respondents agreed that technology makes it easier to keep relationships across distances and borders.\nThe findings underline a need for balance. While technology offers significant benefits, such as breaking physical barriers and enabling instant communication, it also presents negative effects on society and economy such as cybersecurity costs and job displacement. Encouraging young people to use technology wisely can help. And to get the benefits of technology without losing the personal touch of traditional communication, young people can do the followings: setting screen-time limits, prioritizing real interactions, and choosing deeper conversations over quick texts.\n\nTrue or False: Texting is more popular than face-to-face communication among young people.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "72% prefer texting over face-to-face interactions."
+    },
+    {
+      "id": 29,
+      "unit": "Reading",
+      "text": "Read the text (the connected generation):\n\nYoung people today, often referred to as \"the connected generation,\" depend heavily on technology for communication. A recent study shows that 85% of individuals aged 18-29 use smartphones as their main tool for staying connected. This dependence on technology is reflected in their communication habits, with 72% preferring texting over face-to-face interactions and 65% engaging with social media daily to stay updated with friends and family.\nVideo calls have also become a common method, with many young people using platforms and sites weekly. Additionally, 50% of young people in the study mentioned that group chats have become an essential part of their work and academic conversations. These numbers highlight a growing trend where online interactions control how this generation connects.\nHowever, the study also reveals some disadvantages. Around 60% of respondents reported feeling addicted to their devices, with many describing the constant need to check notifications and comments as noisy. Additionally, 55% admitted that technology sometimes creates emotional distance in relationships, as digital interactions often lack the depth and personal touch of face-to- face conversations.\nInterestingly, 40% of young people expressed a desire to reduce screen time to focus more on real connections. Despite these concerns, 88% of respondents agreed that technology makes it easier to keep relationships across distances and borders.\nThe findings underline a need for balance. While technology offers significant benefits, such as breaking physical barriers and enabling instant communication, it also presents negative effects on society and economy such as cybersecurity costs and job displacement. Encouraging young people to use technology wisely can help. And to get the benefits of technology without losing the personal touch of traditional communication, young people can do the followings: setting screen-time limits, prioritizing real interactions, and choosing deeper conversations over quick texts.\n\nTrue or False: Many young people feel comfortable to continually check their notifications.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "They describe the constant need to check notifications as noisy."
+    },
+    {
+      "id": 30,
+      "unit": "Reading",
+      "text": "Read the text (the connected generation):\n\nYoung people today, often referred to as \"the connected generation,\" depend heavily on technology for communication. A recent study shows that 85% of individuals aged 18-29 use smartphones as their main tool for staying connected. This dependence on technology is reflected in their communication habits, with 72% preferring texting over face-to-face interactions and 65% engaging with social media daily to stay updated with friends and family.\nVideo calls have also become a common method, with many young people using platforms and sites weekly. Additionally, 50% of young people in the study mentioned that group chats have become an essential part of their work and academic conversations. These numbers highlight a growing trend where online interactions control how this generation connects.\nHowever, the study also reveals some disadvantages. Around 60% of respondents reported feeling addicted to their devices, with many describing the constant need to check notifications and comments as noisy. Additionally, 55% admitted that technology sometimes creates emotional distance in relationships, as digital interactions often lack the depth and personal touch of face-to- face conversations.\nInterestingly, 40% of young people expressed a desire to reduce screen time to focus more on real connections. Despite these concerns, 88% of respondents agreed that technology makes it easier to keep relationships across distances and borders.\nThe findings underline a need for balance. While technology offers significant benefits, such as breaking physical barriers and enabling instant communication, it also presents negative effects on society and economy such as cybersecurity costs and job displacement. Encouraging young people to use technology wisely can help. And to get the benefits of technology without losing the personal touch of traditional communication, young people can do the followings: setting screen-time limits, prioritizing real interactions, and choosing deeper conversations over quick texts.\n\nTrue or False: Over half of respondents feel that technology may create emotional distance in relationships.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "55% admitted this."
+    },
+    {
+      "id": 31,
+      "unit": "Reading",
+      "text": "Read the text (the connected generation):\n\nYoung people today, often referred to as \"the connected generation,\" depend heavily on technology for communication. A recent study shows that 85% of individuals aged 18-29 use smartphones as their main tool for staying connected. This dependence on technology is reflected in their communication habits, with 72% preferring texting over face-to-face interactions and 65% engaging with social media daily to stay updated with friends and family.\nVideo calls have also become a common method, with many young people using platforms and sites weekly. Additionally, 50% of young people in the study mentioned that group chats have become an essential part of their work and academic conversations. These numbers highlight a growing trend where online interactions control how this generation connects.\nHowever, the study also reveals some disadvantages. Around 60% of respondents reported feeling addicted to their devices, with many describing the constant need to check notifications and comments as noisy. Additionally, 55% admitted that technology sometimes creates emotional distance in relationships, as digital interactions often lack the depth and personal touch of face-to- face conversations.\nInterestingly, 40% of young people expressed a desire to reduce screen time to focus more on real connections. Despite these concerns, 88% of respondents agreed that technology makes it easier to keep relationships across distances and borders.\nThe findings underline a need for balance. While technology offers significant benefits, such as breaking physical barriers and enabling instant communication, it also presents negative effects on society and economy such as cybersecurity costs and job displacement. Encouraging young people to use technology wisely can help. And to get the benefits of technology without losing the personal touch of traditional communication, young people can do the followings: setting screen-time limits, prioritizing real interactions, and choosing deeper conversations over quick texts.\n\nTrue or False: Most young people believe that technology makes it harder to maintain remote relationships.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "88% agreed it makes it easier."
+    },
+    {
+      "id": 32,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (the connected generation):\n\nYoung people today, often referred to as \"the connected generation,\" depend heavily on technology for communication. A recent study shows that 85% of individuals aged 18-29 use smartphones as their main tool for staying connected. This dependence on technology is reflected in their communication habits, with 72% preferring texting over face-to-face interactions and 65% engaging with social media daily to stay updated with friends and family.\nVideo calls have also become a common method, with many young people using platforms and sites weekly. Additionally, 50% of young people in the study mentioned that group chats have become an essential part of their work and academic conversations. These numbers highlight a growing trend where online interactions control how this generation connects.\nHowever, the study also reveals some disadvantages. Around 60% of respondents reported feeling addicted to their devices, with many describing the constant need to check notifications and comments as noisy. Additionally, 55% admitted that technology sometimes creates emotional distance in relationships, as digital interactions often lack the depth and personal touch of face-to- face conversations.\nInterestingly, 40% of young people expressed a desire to reduce screen time to focus more on real connections. Despite these concerns, 88% of respondents agreed that technology makes it easier to keep relationships across distances and borders.\nThe findings underline a need for balance. While technology offers significant benefits, such as breaking physical barriers and enabling instant communication, it also presents negative effects on society and economy such as cybersecurity costs and job displacement. Encouraging young people to use technology wisely can help. And to get the benefits of technology without losing the personal touch of traditional communication, young people can do the followings: setting screen-time limits, prioritizing real interactions, and choosing deeper conversations over quick texts.\n\nComplete:\n1. Online interactions often lack the ______ and ______ of face-to-face talks.\n2. 40% of respondents showed their wish to ______ online time.\n3. ______ and ______ are negative impacts of technology on society and economy.\n4. To get the advantages of technology without missing traditional interactions, you can: ______, ______ and ______.",
+      "model_answer": "1. depth / personal touch\n2. reduce (screen time)\n3. cybersecurity costs / job displacement\n4. setting screen-time limits / prioritizing real interactions / choosing deeper conversations over quick texts"
+    },
+    {
+      "id": 33,
+      "unit": "Vocabulary",
+      "text": "Choose the word that replaces the underlined part: Vitamin D and calcium are still basic nutrients that are (very necessary) for health.",
+      "options": [
+        "throughout",
+        "fields",
+        "persevered",
+        "essential",
+        "promising"
+      ],
+      "answer": 3,
+      "explanation": "Answer: essential."
+    },
+    {
+      "id": 34,
+      "unit": "Vocabulary",
+      "text": "Choose the word that replaces the underlined part: The project seemed impossible, but the team (didn't give up) and found a solution.",
+      "options": [
+        "throughout",
+        "fields",
+        "persevered",
+        "essential",
+        "promising"
+      ],
+      "answer": 2,
+      "explanation": "Answer: persevered."
+    },
+    {
+      "id": 35,
+      "unit": "Vocabulary",
+      "text": "Choose the word that replaces the underlined part: (From beginning to end of) Palestinian history, many cultures have influenced its art and traditions.",
+      "options": [
+        "throughout",
+        "fields",
+        "persevered",
+        "essential",
+        "promising"
+      ],
+      "answer": 0,
+      "explanation": "Answer: throughout."
+    },
+    {
+      "id": 36,
+      "unit": "Vocabulary",
+      "text": "Choose the word that replaces the underlined part: Many graduates hope to find work in their chosen (areas of interest).",
+      "options": [
+        "throughout",
+        "fields",
+        "persevered",
+        "essential",
+        "promising"
+      ],
+      "answer": 1,
+      "explanation": "Answer: fields."
+    },
+    {
+      "id": 37,
+      "unit": "Vocabulary",
+      "text": "Choose the word that replaces the underlined part: The new drug has shown (future possibilities) effects, yet further testing is required.",
+      "options": [
+        "throughout",
+        "fields",
+        "persevered",
+        "essential",
+        "promising"
+      ],
+      "answer": 4,
+      "explanation": "Answer: promising."
+    },
+    {
+      "id": 38,
+      "unit": "Vocabulary",
+      "text": "To ______ in the Powerball game, you can buy a ticket for 2 dollars per hour.",
+      "options": [
+        "hub",
+        "participate",
+        "reluctant",
+        "judging",
+        "returns"
+      ],
+      "answer": 1,
+      "explanation": "Answer: participate."
+    },
+    {
+      "id": 39,
+      "unit": "Vocabulary",
+      "text": "Despite being ______ at first, they eventually agreed to try the new restaurant.",
+      "options": [
+        "hub",
+        "participate",
+        "reluctant",
+        "judging",
+        "returns"
+      ],
+      "answer": 2,
+      "explanation": "Answer: reluctant."
+    },
+    {
+      "id": 40,
+      "unit": "Vocabulary",
+      "text": "Investors are looking for investments with good ______ and low risks.",
+      "options": [
+        "hub",
+        "participate",
+        "reluctant",
+        "judging",
+        "returns"
+      ],
+      "answer": 4,
+      "explanation": "Answer: returns."
+    },
+    {
+      "id": 41,
+      "unit": "Vocabulary",
+      "text": "The Police Officer tried not to let his personal feelings affect how he was ______ the situation.",
+      "options": [
+        "hub",
+        "participate",
+        "reluctant",
+        "judging",
+        "returns"
+      ],
+      "answer": 3,
+      "explanation": "Answer: judging."
+    },
+    {
+      "id": 42,
+      "unit": "Vocabulary",
+      "text": "The downtown area became a ______ of activity during the city's annual festival.",
+      "options": [
+        "hub",
+        "participate",
+        "reluctant",
+        "judging",
+        "returns"
+      ],
+      "answer": 0,
+      "explanation": "Answer: hub."
+    },
+    {
+      "id": 43,
+      "unit": "Vocabulary",
+      "text": "We must not ______ security and freedom, both are our rights.",
+      "options": [
+        "catching up",
+        "handed over",
+        "choose between",
+        "expert in",
+        "turned out"
+      ],
+      "answer": 2,
+      "explanation": "Answer: choose between."
+    },
+    {
+      "id": 44,
+      "unit": "Vocabulary",
+      "text": "A highly experienced team led by a recognized ______ the field will prepare these reports.",
+      "options": [
+        "catching up",
+        "handed over",
+        "choose between",
+        "expert in",
+        "turned out"
+      ],
+      "answer": 3,
+      "explanation": "Answer: expert in."
+    },
+    {
+      "id": 45,
+      "unit": "Vocabulary",
+      "text": "It ______ that she had known him when they were children.",
+      "options": [
+        "catching up",
+        "handed over",
+        "choose between",
+        "expert in",
+        "turned out"
+      ],
+      "answer": 4,
+      "explanation": "Answer: turned out."
+    },
+    {
+      "id": 46,
+      "unit": "Vocabulary",
+      "text": "After the long trip, she spent the evening ______ with her family and telling them about her adventures.",
+      "options": [
+        "catching up",
+        "handed over",
+        "choose between",
+        "expert in",
+        "turned out"
+      ],
+      "answer": 0,
+      "explanation": "Answer: catching up."
+    },
+    {
+      "id": 47,
+      "unit": "Vocabulary",
+      "text": "The manager ______ the project to the new team leader.",
+      "options": [
+        "catching up",
+        "handed over",
+        "choose between",
+        "expert in",
+        "turned out"
+      ],
+      "answer": 1,
+      "explanation": "Answer: handed over."
+    },
+    {
+      "id": 48,
+      "type": "written",
+      "unit": "Vocabulary",
+      "text": "Match the prefixes (mis- / co- / under- / over-) with the words (workers / using / cooked / confident), then complete:\n1. Being ______ in his abilities led him to underestimate the challenges of the project.\n2. The chicken was ______, so we had to put it back in the oven.\n3. He appreciates the support of his ______, especially during stressful periods at work.\n4. ______ of some personal data can lead to many social problems.",
+      "model_answer": "1. overconfident\n2. undercooked\n3. co-workers\n4. Misusing"
+    },
+    {
+      "id": 49,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense of the verbs in brackets:\n1. The company ______ its financial targets for the third quarter yet. (not / meet)\n2. ______ you ______ of selling your car? I'm interested in buying it. (think)\n3. They saw an accident while they ______ for the bus. (wait)\n4. Honey never ______ and it has natural antibacterial properties. (spoil)\n5. I ______ her immediately although it was dark. (recognize)",
+      "model_answer": "1. hasn't met\n2. Are you thinking (or: Have you been thinking)\n3. were waiting\n4. spoils\n5. recognized"
+    },
+    {
+      "id": 50,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Report the questions:\n1. \"How long have you been working in your present job?\" He asked me ...\n2. \"Do we need to bring our own lunch for the journey?\" The students questioned their teacher ...",
+      "model_answer": "1. He asked me how long I had been working in my present job.\n2. The students questioned their teacher whether (if) they needed to bring their own lunch for the journey."
+    },
+    {
+      "id": 51,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite keeping the same meaning:\n1. Laila stayed up late watching movies and missed the interview next day. She should ...\n2. \"You'd better change your diet habits to lose some weight.\" The nutritionist advised me ...\n3. \"Don't touch the iron, it's very hot!\" His mother warned him against ...",
+      "model_answer": "1. She should have gone to bed early (or: She shouldn't have stayed up late watching movies).\n2. The nutritionist advised me to change my diet habits to lose some weight.\n3. His mother warned him against touching the iron because it was very hot."
+    },
+    {
+      "id": 52,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using a causative (have/get + object + past participle):\n1. The documents were in English so the secretary had arranged for someone to translate them.\n2. She asks someone to write her autobiography for publishing.",
+      "model_answer": "1. The secretary had had (got) the documents translated.\n2. She has (gets) her autobiography written for publishing."
+    },
+    {
+      "id": 53,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using the given words:\n1. Our neighbours sold their house at a very low price even though it's worth a lot more. They wish ...\n2. She didn't explore more places while traveling last year. She regrets ...",
+      "model_answer": "1. They wish they hadn't sold their house at such a low price.\n2. She regrets not exploring (not having explored) more places while traveling last year."
+    },
+    {
+      "id": 54,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Add tag questions:\n1. They won't leave without saying goodbye, ...?\n2. She'd finished her homework before playing video games, ...?\n3. He put his mobile phone off, ...?",
+      "model_answer": "1. will they?\n2. hadn't she?\n3. didn't he?"
+    },
+    {
+      "id": 55,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Correct the mistake in each sentence:\n1. He refused paying the fine, so he was sent to the jail.\n2. It took me a while to get used to wake up early for work.\n3. That car nearly hit you. You should look before crossing.\n4. As soon as we arrive at the station, the train left.",
+      "model_answer": "1. paying → to pay\n2. wake → waking\n3. should look → should have looked\n4. arrive → arrived"
+    },
+    {
+      "id": 56,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Write ONE of the following:\n1. You are Ziad, 18. You want to join a course in Data Science & Artificial Intelligence. Write a personal statement: why you are applying (big data, machine learning, AI), what you have done (data analysis competitions, AI research), and why you are suitable.\n2. You are Jasem Ali, Sales Manager of a supermarket branch. Write an enquiry letter to the Purchasing Manager of ComfortOffice Ltd about their new office chairs: colours and sizes, price, guarantee, payment, delivery period, material quality, discounts for large orders.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing.\nPersonal statement: introduce yourself and the course; your motivation; your experience and achievements with examples; why you fit the course; a confident closing.\nEnquiry letter: addresses and date; Dear Sir/Madam; say where you saw the product and your interest; a list of polite questions (Could you please tell me...?); ask for a catalogue/price list; Yours faithfully + name and title."
     }
   ]
 }

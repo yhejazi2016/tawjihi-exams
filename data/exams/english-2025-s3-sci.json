@@ -1,0 +1,470 @@
+{
+  "id": "english-2025-s3-sci",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الاستكمالية 2025 - العلمي والريادة والأعمال",
+  "year": 2025,
+  "session": "الدورة الاستكمالية",
+  "type": "final",
+  "duration": 135,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع العلمي والريادة والأعمال، اللغة الإنجليزية، الدورة الاستكمالية 2025 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Vocabulary",
+      "text": "The ______ of a product is how much you can sell it for.",
+      "options": [
+        "marketing",
+        "market value"
+      ],
+      "answer": 1,
+      "explanation": "market value = selling price."
+    },
+    {
+      "id": 2,
+      "unit": "Vocabulary",
+      "text": "The hikers were ______ after getting lost in the forest.",
+      "options": [
+        "on danger",
+        "in danger"
+      ],
+      "answer": 1,
+      "explanation": "The phrase is 'in danger'."
+    },
+    {
+      "id": 3,
+      "unit": "Vocabulary",
+      "text": "The pilot announced that the ______ would happen in five minutes.",
+      "options": [
+        "take off",
+        "takeoff"
+      ],
+      "answer": 1,
+      "explanation": "Noun form: takeoff."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "Children started to ______ after the teacher left the room.",
+      "options": [
+        "misbehave",
+        "misuse"
+      ],
+      "answer": 0,
+      "explanation": "misbehave = behave badly."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "Parents are responsible ______ their children's education.",
+      "options": [
+        "for",
+        "of"
+      ],
+      "answer": 0,
+      "explanation": "responsible for."
+    },
+    {
+      "id": 6,
+      "unit": "Grammar",
+      "text": "I don't mind ______ if he is busy right now.",
+      "options": [
+        "to wait",
+        "waiting"
+      ],
+      "answer": 1,
+      "explanation": "mind + -ing."
+    },
+    {
+      "id": 7,
+      "unit": "Grammar",
+      "text": "Ahmad regrets ______ his friend's feelings.",
+      "options": [
+        "hurting",
+        "he had hurt"
+      ],
+      "answer": 0,
+      "explanation": "regret + -ing."
+    },
+    {
+      "id": 8,
+      "unit": "Grammar",
+      "text": "I'm not feeling well, so I ______ go to the party tonight.",
+      "options": [
+        "probably won't",
+        "will probably"
+      ],
+      "answer": 0,
+      "explanation": "probably comes before won't in negatives."
+    },
+    {
+      "id": 9,
+      "unit": "Grammar",
+      "text": "Ali asked his friend how often ______ to the cinema.",
+      "options": [
+        "he went",
+        "went he"
+      ],
+      "answer": 0,
+      "explanation": "Reported questions use statement word order."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "They are accustomed to ______ under pressure.",
+      "options": [
+        "work",
+        "working"
+      ],
+      "answer": 1,
+      "explanation": "be accustomed to + -ing."
+    },
+    {
+      "id": 11,
+      "unit": "Reading",
+      "text": "Read the text (young people's worries):\n\nThe results of a new poll show that financial problems have taken over from the environment as the main concerns for young people. The survey asked over 12,000 people aged between 14 and 18 what they were most worried about. The clear ‘winner’ was ‘finding a job’, while the environment was only the seventh greatest worry. This compares with similar polls in the last fifteen years, when environmental worries came first.\nOne of the poll’s organisers commented that the results demonstrated a clear change in attitude. ‘It’s not just that getting a job is the main worry,’ he said. ‘Also included in the top six worries were getting into debt (6th) and passing exams (4th=). I’m convinced that there’s a connection. Because of changes in the job market, there is more and more pressure on young people nowadays to pass exams and go on to university in the hope of finding a good job. Rising university fees make it inevitable that many students graduate from university with huge debts.’ Other concerns mentioned by large numbers of young people also tended to be personal rather than social, including worries about relationships (2nd), health (3rd) and ‘fitting in with peers’ (4th=).\nAnnette Coleman, director of the Green Earth organisation, said yesterday that she was ‘disappointed, but not surprised’ at the fall in the number of young people concerned about the environment. ‘It’s not that environmental concerns are less urgent than before – quite the opposite in fact. It’s just that after decades of publicity on topics like climate change, so little has actually changed. A lot of people get the feeling that there’s nothing we can do about it, and young people in particular tend to be impatient. Of course, the other thing is that in times of economic difficulty, people are more likely to focus on worries that are more immediate and have an impact on their daily lives.’\n\nTrue or False: The main concern of young people in the new poll was the environment.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "The main concern was finding a job."
+    },
+    {
+      "id": 12,
+      "unit": "Reading",
+      "text": "Read the text (young people's worries):\n\nThe results of a new poll show that financial problems have taken over from the environment as the main concerns for young people. The survey asked over 12,000 people aged between 14 and 18 what they were most worried about. The clear ‘winner’ was ‘finding a job’, while the environment was only the seventh greatest worry. This compares with similar polls in the last fifteen years, when environmental worries came first.\nOne of the poll’s organisers commented that the results demonstrated a clear change in attitude. ‘It’s not just that getting a job is the main worry,’ he said. ‘Also included in the top six worries were getting into debt (6th) and passing exams (4th=). I’m convinced that there’s a connection. Because of changes in the job market, there is more and more pressure on young people nowadays to pass exams and go on to university in the hope of finding a good job. Rising university fees make it inevitable that many students graduate from university with huge debts.’ Other concerns mentioned by large numbers of young people also tended to be personal rather than social, including worries about relationships (2nd), health (3rd) and ‘fitting in with peers’ (4th=).\nAnnette Coleman, director of the Green Earth organisation, said yesterday that she was ‘disappointed, but not surprised’ at the fall in the number of young people concerned about the environment. ‘It’s not that environmental concerns are less urgent than before – quite the opposite in fact. It’s just that after decades of publicity on topics like climate change, so little has actually changed. A lot of people get the feeling that there’s nothing we can do about it, and young people in particular tend to be impatient. Of course, the other thing is that in times of economic difficulty, people are more likely to focus on worries that are more immediate and have an impact on their daily lives.’\n\nTrue or False: More than 12,000 teenagers took part in the survey.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'over 12,000 people aged between 14 and 18'."
+    },
+    {
+      "id": 13,
+      "unit": "Reading",
+      "text": "Read the text (young people's worries):\n\nThe results of a new poll show that financial problems have taken over from the environment as the main concerns for young people. The survey asked over 12,000 people aged between 14 and 18 what they were most worried about. The clear ‘winner’ was ‘finding a job’, while the environment was only the seventh greatest worry. This compares with similar polls in the last fifteen years, when environmental worries came first.\nOne of the poll’s organisers commented that the results demonstrated a clear change in attitude. ‘It’s not just that getting a job is the main worry,’ he said. ‘Also included in the top six worries were getting into debt (6th) and passing exams (4th=). I’m convinced that there’s a connection. Because of changes in the job market, there is more and more pressure on young people nowadays to pass exams and go on to university in the hope of finding a good job. Rising university fees make it inevitable that many students graduate from university with huge debts.’ Other concerns mentioned by large numbers of young people also tended to be personal rather than social, including worries about relationships (2nd), health (3rd) and ‘fitting in with peers’ (4th=).\nAnnette Coleman, director of the Green Earth organisation, said yesterday that she was ‘disappointed, but not surprised’ at the fall in the number of young people concerned about the environment. ‘It’s not that environmental concerns are less urgent than before – quite the opposite in fact. It’s just that after decades of publicity on topics like climate change, so little has actually changed. A lot of people get the feeling that there’s nothing we can do about it, and young people in particular tend to be impatient. Of course, the other thing is that in times of economic difficulty, people are more likely to focus on worries that are more immediate and have an impact on their daily lives.’\n\nTrue or False: Passing exams and fitting in with peers were both ranked in fourth place.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Both are '4th='."
+    },
+    {
+      "id": 14,
+      "unit": "Reading",
+      "text": "Read the text (young people's worries):\n\nThe results of a new poll show that financial problems have taken over from the environment as the main concerns for young people. The survey asked over 12,000 people aged between 14 and 18 what they were most worried about. The clear ‘winner’ was ‘finding a job’, while the environment was only the seventh greatest worry. This compares with similar polls in the last fifteen years, when environmental worries came first.\nOne of the poll’s organisers commented that the results demonstrated a clear change in attitude. ‘It’s not just that getting a job is the main worry,’ he said. ‘Also included in the top six worries were getting into debt (6th) and passing exams (4th=). I’m convinced that there’s a connection. Because of changes in the job market, there is more and more pressure on young people nowadays to pass exams and go on to university in the hope of finding a good job. Rising university fees make it inevitable that many students graduate from university with huge debts.’ Other concerns mentioned by large numbers of young people also tended to be personal rather than social, including worries about relationships (2nd), health (3rd) and ‘fitting in with peers’ (4th=).\nAnnette Coleman, director of the Green Earth organisation, said yesterday that she was ‘disappointed, but not surprised’ at the fall in the number of young people concerned about the environment. ‘It’s not that environmental concerns are less urgent than before – quite the opposite in fact. It’s just that after decades of publicity on topics like climate change, so little has actually changed. A lot of people get the feeling that there’s nothing we can do about it, and young people in particular tend to be impatient. Of course, the other thing is that in times of economic difficulty, people are more likely to focus on worries that are more immediate and have an impact on their daily lives.’\n\nTrue or False: Annette Coleman felt happy about the poll results.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "She was 'disappointed, but not surprised'."
+    },
+    {
+      "id": 15,
+      "unit": "Reading",
+      "text": "Read the text (young people's worries):\n\nThe results of a new poll show that financial problems have taken over from the environment as the main concerns for young people. The survey asked over 12,000 people aged between 14 and 18 what they were most worried about. The clear ‘winner’ was ‘finding a job’, while the environment was only the seventh greatest worry. This compares with similar polls in the last fifteen years, when environmental worries came first.\nOne of the poll’s organisers commented that the results demonstrated a clear change in attitude. ‘It’s not just that getting a job is the main worry,’ he said. ‘Also included in the top six worries were getting into debt (6th) and passing exams (4th=). I’m convinced that there’s a connection. Because of changes in the job market, there is more and more pressure on young people nowadays to pass exams and go on to university in the hope of finding a good job. Rising university fees make it inevitable that many students graduate from university with huge debts.’ Other concerns mentioned by large numbers of young people also tended to be personal rather than social, including worries about relationships (2nd), health (3rd) and ‘fitting in with peers’ (4th=).\nAnnette Coleman, director of the Green Earth organisation, said yesterday that she was ‘disappointed, but not surprised’ at the fall in the number of young people concerned about the environment. ‘It’s not that environmental concerns are less urgent than before – quite the opposite in fact. It’s just that after decades of publicity on topics like climate change, so little has actually changed. A lot of people get the feeling that there’s nothing we can do about it, and young people in particular tend to be impatient. Of course, the other thing is that in times of economic difficulty, people are more likely to focus on worries that are more immediate and have an impact on their daily lives.’\n\nWhat causes many students to graduate with debt?",
+      "options": [
+        "Cheap housing",
+        "Rising university fees",
+        "Part-time jobs",
+        "Lack of banks"
+      ],
+      "answer": 1,
+      "explanation": "'Rising university fees make it inevitable...'"
+    },
+    {
+      "id": 16,
+      "unit": "Reading",
+      "text": "Read the text (young people's worries):\n\nThe results of a new poll show that financial problems have taken over from the environment as the main concerns for young people. The survey asked over 12,000 people aged between 14 and 18 what they were most worried about. The clear ‘winner’ was ‘finding a job’, while the environment was only the seventh greatest worry. This compares with similar polls in the last fifteen years, when environmental worries came first.\nOne of the poll’s organisers commented that the results demonstrated a clear change in attitude. ‘It’s not just that getting a job is the main worry,’ he said. ‘Also included in the top six worries were getting into debt (6th) and passing exams (4th=). I’m convinced that there’s a connection. Because of changes in the job market, there is more and more pressure on young people nowadays to pass exams and go on to university in the hope of finding a good job. Rising university fees make it inevitable that many students graduate from university with huge debts.’ Other concerns mentioned by large numbers of young people also tended to be personal rather than social, including worries about relationships (2nd), health (3rd) and ‘fitting in with peers’ (4th=).\nAnnette Coleman, director of the Green Earth organisation, said yesterday that she was ‘disappointed, but not surprised’ at the fall in the number of young people concerned about the environment. ‘It’s not that environmental concerns are less urgent than before – quite the opposite in fact. It’s just that after decades of publicity on topics like climate change, so little has actually changed. A lot of people get the feeling that there’s nothing we can do about it, and young people in particular tend to be impatient. Of course, the other thing is that in times of economic difficulty, people are more likely to focus on worries that are more immediate and have an impact on their daily lives.’\n\nWhich worry was placed second in the poll?",
+      "options": [
+        "Relationships",
+        "Health",
+        "Exams",
+        "Debt"
+      ],
+      "answer": 0,
+      "explanation": "relationships (2nd)."
+    },
+    {
+      "id": 17,
+      "unit": "Reading",
+      "text": "Read the text (young people's worries):\n\nThe results of a new poll show that financial problems have taken over from the environment as the main concerns for young people. The survey asked over 12,000 people aged between 14 and 18 what they were most worried about. The clear ‘winner’ was ‘finding a job’, while the environment was only the seventh greatest worry. This compares with similar polls in the last fifteen years, when environmental worries came first.\nOne of the poll’s organisers commented that the results demonstrated a clear change in attitude. ‘It’s not just that getting a job is the main worry,’ he said. ‘Also included in the top six worries were getting into debt (6th) and passing exams (4th=). I’m convinced that there’s a connection. Because of changes in the job market, there is more and more pressure on young people nowadays to pass exams and go on to university in the hope of finding a good job. Rising university fees make it inevitable that many students graduate from university with huge debts.’ Other concerns mentioned by large numbers of young people also tended to be personal rather than social, including worries about relationships (2nd), health (3rd) and ‘fitting in with peers’ (4th=).\nAnnette Coleman, director of the Green Earth organisation, said yesterday that she was ‘disappointed, but not surprised’ at the fall in the number of young people concerned about the environment. ‘It’s not that environmental concerns are less urgent than before – quite the opposite in fact. It’s just that after decades of publicity on topics like climate change, so little has actually changed. A lot of people get the feeling that there’s nothing we can do about it, and young people in particular tend to be impatient. Of course, the other thing is that in times of economic difficulty, people are more likely to focus on worries that are more immediate and have an impact on their daily lives.’\n\nAccording to Annette Coleman, why do young people care less about the environment?",
+      "options": [
+        "They have solved climate change",
+        "Their health problems are more serious",
+        "They are impatient and little progress has been made",
+        "The media ignores climate issues"
+      ],
+      "answer": 2,
+      "explanation": "'so little has actually changed... young people tend to be impatient.'"
+    },
+    {
+      "id": 18,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (young people's worries):\n\nThe results of a new poll show that financial problems have taken over from the environment as the main concerns for young people. The survey asked over 12,000 people aged between 14 and 18 what they were most worried about. The clear ‘winner’ was ‘finding a job’, while the environment was only the seventh greatest worry. This compares with similar polls in the last fifteen years, when environmental worries came first.\nOne of the poll’s organisers commented that the results demonstrated a clear change in attitude. ‘It’s not just that getting a job is the main worry,’ he said. ‘Also included in the top six worries were getting into debt (6th) and passing exams (4th=). I’m convinced that there’s a connection. Because of changes in the job market, there is more and more pressure on young people nowadays to pass exams and go on to university in the hope of finding a good job. Rising university fees make it inevitable that many students graduate from university with huge debts.’ Other concerns mentioned by large numbers of young people also tended to be personal rather than social, including worries about relationships (2nd), health (3rd) and ‘fitting in with peers’ (4th=).\nAnnette Coleman, director of the Green Earth organisation, said yesterday that she was ‘disappointed, but not surprised’ at the fall in the number of young people concerned about the environment. ‘It’s not that environmental concerns are less urgent than before – quite the opposite in fact. It’s just that after decades of publicity on topics like climate change, so little has actually changed. A lot of people get the feeling that there’s nothing we can do about it, and young people in particular tend to be impatient. Of course, the other thing is that in times of economic difficulty, people are more likely to focus on worries that are more immediate and have an impact on their daily lives.’\n\nComplete:\n1. The first greatest worry in the new poll was ______.\n2. Young people feel pressure to pass exams because of changes in the ______.\n3. In times of economic difficulty, people focus more on worries that are ______ and ______.",
+      "model_answer": "1. finding a job\n2. job market\n3. more immediate / have an impact on their daily lives"
+    },
+    {
+      "id": 19,
+      "unit": "Reading",
+      "text": "Read the text (Ahmed's business):\n\nAhmed was a university student who wanted to support his family. He made an attempt to start a small online business while still studying. His idea was to design and sell graphic posters for schools and companies. At first, there was a lack of money and experience, but he didn’t give up.\nAhmed worked hard to reach the education sector, where many teachers needed visual posters. His big breakthrough came when one school agreed to buy his designs. Soon, he began to distribute his posters to other schools in the city.\nThe business started running smoothly, and he began to make good returns from his sales. Inspired by his success, Ahmed also decided to create posters for humanitarian groups that wanted to spread awareness about health and safety.\nToday, his small idea has grown into a bigger project, and Ahmed is proud that his business helps both education and society.\n\nTrue or False: Ahmed wanted to start a business to help his family.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'wanted to support his family.'"
+    },
+    {
+      "id": 20,
+      "unit": "Reading",
+      "text": "Read the text (Ahmed's business):\n\nAhmed was a university student who wanted to support his family. He made an attempt to start a small online business while still studying. His idea was to design and sell graphic posters for schools and companies. At first, there was a lack of money and experience, but he didn’t give up.\nAhmed worked hard to reach the education sector, where many teachers needed visual posters. His big breakthrough came when one school agreed to buy his designs. Soon, he began to distribute his posters to other schools in the city.\nThe business started running smoothly, and he began to make good returns from his sales. Inspired by his success, Ahmed also decided to create posters for humanitarian groups that wanted to spread awareness about health and safety.\nToday, his small idea has grown into a bigger project, and Ahmed is proud that his business helps both education and society.\n\nTrue or False: His first success came when a school bought his designs.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'His big breakthrough came when one school agreed to buy his designs.'"
+    },
+    {
+      "id": 21,
+      "unit": "Reading",
+      "text": "Read the text (Ahmed's business):\n\nAhmed was a university student who wanted to support his family. He made an attempt to start a small online business while still studying. His idea was to design and sell graphic posters for schools and companies. At first, there was a lack of money and experience, but he didn’t give up.\nAhmed worked hard to reach the education sector, where many teachers needed visual posters. His big breakthrough came when one school agreed to buy his designs. Soon, he began to distribute his posters to other schools in the city.\nThe business started running smoothly, and he began to make good returns from his sales. Inspired by his success, Ahmed also decided to create posters for humanitarian groups that wanted to spread awareness about health and safety.\nToday, his small idea has grown into a bigger project, and Ahmed is proud that his business helps both education and society.\n\nTrue or False: Ahmed only worked with schools and refused to help other groups.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "He also made posters for humanitarian groups."
+    },
+    {
+      "id": 22,
+      "unit": "Reading",
+      "text": "Read the text (Ahmed's business):\n\nAhmed was a university student who wanted to support his family. He made an attempt to start a small online business while still studying. His idea was to design and sell graphic posters for schools and companies. At first, there was a lack of money and experience, but he didn’t give up.\nAhmed worked hard to reach the education sector, where many teachers needed visual posters. His big breakthrough came when one school agreed to buy his designs. Soon, he began to distribute his posters to other schools in the city.\nThe business started running smoothly, and he began to make good returns from his sales. Inspired by his success, Ahmed also decided to create posters for humanitarian groups that wanted to spread awareness about health and safety.\nToday, his small idea has grown into a bigger project, and Ahmed is proud that his business helps both education and society.\n\nTrue or False: His business helps both education and society today.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Stated in the last paragraph."
+    },
+    {
+      "id": 23,
+      "unit": "Reading",
+      "text": "Read the text (Ahmed's business):\n\nAhmed was a university student who wanted to support his family. He made an attempt to start a small online business while still studying. His idea was to design and sell graphic posters for schools and companies. At first, there was a lack of money and experience, but he didn’t give up.\nAhmed worked hard to reach the education sector, where many teachers needed visual posters. His big breakthrough came when one school agreed to buy his designs. Soon, he began to distribute his posters to other schools in the city.\nThe business started running smoothly, and he began to make good returns from his sales. Inspired by his success, Ahmed also decided to create posters for humanitarian groups that wanted to spread awareness about health and safety.\nToday, his small idea has grown into a bigger project, and Ahmed is proud that his business helps both education and society.\n\nWhat was Ahmed's business idea?",
+      "options": [
+        "Selling food",
+        "Making graphic posters",
+        "Teaching online",
+        "Running a café"
+      ],
+      "answer": 1,
+      "explanation": "design and sell graphic posters."
+    },
+    {
+      "id": 24,
+      "unit": "Reading",
+      "text": "Read the text (Ahmed's business):\n\nAhmed was a university student who wanted to support his family. He made an attempt to start a small online business while still studying. His idea was to design and sell graphic posters for schools and companies. At first, there was a lack of money and experience, but he didn’t give up.\nAhmed worked hard to reach the education sector, where many teachers needed visual posters. His big breakthrough came when one school agreed to buy his designs. Soon, he began to distribute his posters to other schools in the city.\nThe business started running smoothly, and he began to make good returns from his sales. Inspired by his success, Ahmed also decided to create posters for humanitarian groups that wanted to spread awareness about health and safety.\nToday, his small idea has grown into a bigger project, and Ahmed is proud that his business helps both education and society.\n\nWhich sector first supported Ahmed's work?",
+      "options": [
+        "Tourism",
+        "Health",
+        "Education",
+        "Sports"
+      ],
+      "answer": 2,
+      "explanation": "the education sector."
+    },
+    {
+      "id": 25,
+      "unit": "Reading",
+      "text": "Read the text (Ahmed's business):\n\nAhmed was a university student who wanted to support his family. He made an attempt to start a small online business while still studying. His idea was to design and sell graphic posters for schools and companies. At first, there was a lack of money and experience, but he didn’t give up.\nAhmed worked hard to reach the education sector, where many teachers needed visual posters. His big breakthrough came when one school agreed to buy his designs. Soon, he began to distribute his posters to other schools in the city.\nThe business started running smoothly, and he began to make good returns from his sales. Inspired by his success, Ahmed also decided to create posters for humanitarian groups that wanted to spread awareness about health and safety.\nToday, his small idea has grown into a bigger project, and Ahmed is proud that his business helps both education and society.\n\nWhy did he work with humanitarian groups?",
+      "options": [
+        "To spread awareness",
+        "To earn money only",
+        "To get a free poster",
+        "To close his business"
+      ],
+      "answer": 0,
+      "explanation": "to spread awareness about health and safety."
+    },
+    {
+      "id": 26,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (Ahmed's business):\n\nAhmed was a university student who wanted to support his family. He made an attempt to start a small online business while still studying. His idea was to design and sell graphic posters for schools and companies. At first, there was a lack of money and experience, but he didn’t give up.\nAhmed worked hard to reach the education sector, where many teachers needed visual posters. His big breakthrough came when one school agreed to buy his designs. Soon, he began to distribute his posters to other schools in the city.\nThe business started running smoothly, and he began to make good returns from his sales. Inspired by his success, Ahmed also decided to create posters for humanitarian groups that wanted to spread awareness about health and safety.\nToday, his small idea has grown into a bigger project, and Ahmed is proud that his business helps both education and society.\n\nComplete:\n1. At the start, Ahmed faced a problem in not having enough ______ and ______.\n2. Ahmed started to get good ______ from his sales.\n3. The pronoun 'his' in 'his small idea has grown' refers to ______.",
+      "model_answer": "1. money / experience\n2. returns\n3. Ahmed"
+    },
+    {
+      "id": 27,
+      "unit": "Vocabulary",
+      "text": "Which word means: connected with yourself?",
+      "options": [
+        "accent",
+        "mentioned",
+        "profits",
+        "personal",
+        "terror"
+      ],
+      "answer": 3,
+      "explanation": "Answer: personal."
+    },
+    {
+      "id": 28,
+      "unit": "Vocabulary",
+      "text": "Which word means: way of speaking?",
+      "options": [
+        "accent",
+        "mentioned",
+        "profits",
+        "personal",
+        "terror"
+      ],
+      "answer": 0,
+      "explanation": "Answer: accent."
+    },
+    {
+      "id": 29,
+      "unit": "Vocabulary",
+      "text": "Which word means: great fear?",
+      "options": [
+        "accent",
+        "mentioned",
+        "profits",
+        "personal",
+        "terror"
+      ],
+      "answer": 4,
+      "explanation": "Answer: terror."
+    },
+    {
+      "id": 30,
+      "unit": "Vocabulary",
+      "text": "Which word means: returns?",
+      "options": [
+        "accent",
+        "mentioned",
+        "profits",
+        "personal",
+        "terror"
+      ],
+      "answer": 2,
+      "explanation": "Answer: profits."
+    },
+    {
+      "id": 31,
+      "unit": "Vocabulary",
+      "text": "Which word means: said something about?",
+      "options": [
+        "accent",
+        "mentioned",
+        "profits",
+        "personal",
+        "terror"
+      ],
+      "answer": 1,
+      "explanation": "Answer: mentioned."
+    },
+    {
+      "id": 32,
+      "unit": "Vocabulary",
+      "text": "The teachers ______ active students who finish their homework on time.",
+      "options": [
+        "field",
+        "objective",
+        "fantasy",
+        "addicted",
+        "reward"
+      ],
+      "answer": 4,
+      "explanation": "Answer: reward."
+    },
+    {
+      "id": 33,
+      "unit": "Vocabulary",
+      "text": "She enjoys reading ______ stories and novels.",
+      "options": [
+        "field",
+        "objective",
+        "fantasy",
+        "addicted",
+        "reward"
+      ],
+      "answer": 2,
+      "explanation": "Answer: fantasy."
+    },
+    {
+      "id": 34,
+      "unit": "Vocabulary",
+      "text": "If you are ______ to something, you can't stop yourself from doing it.",
+      "options": [
+        "field",
+        "objective",
+        "fantasy",
+        "addicted",
+        "reward"
+      ],
+      "answer": 3,
+      "explanation": "Answer: addicted."
+    },
+    {
+      "id": 35,
+      "unit": "Vocabulary",
+      "text": "I don't know much about biology. It's not my ______.",
+      "options": [
+        "field",
+        "objective",
+        "fantasy",
+        "addicted",
+        "reward"
+      ],
+      "answer": 0,
+      "explanation": "Answer: field."
+    },
+    {
+      "id": 36,
+      "unit": "Vocabulary",
+      "text": "Try to be ______ when assessing your own work.",
+      "options": [
+        "field",
+        "objective",
+        "fantasy",
+        "addicted",
+        "reward"
+      ],
+      "answer": 1,
+      "explanation": "Answer: objective."
+    },
+    {
+      "id": 37,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense:\n1. Don't pass. The men ______ to move this huge rock. (try)\n2. The mechanic ______ my car since the morning and he still needs more time. (repair)\n3. I'm very sorry, you rang the doorbell while I ______. (sleep)\n4. We ______ all the water before we were halfway up the mountain. (finish)\n5. She attends lectures in the morning, and in the afternoons, she ______ in the library. (study)",
+      "model_answer": "1. are trying\n2. has been repairing\n3. was sleeping\n4. had finished\n5. studies"
+    },
+    {
+      "id": 38,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using the given words:\n1. \"Have you studied reported speech before?\" Laila's father asked her ...\n2. \"Don't throw factories' waste into the river.\" Scientists warned people against ...\n3. I didn't know the answer to the question. I wish ...\n4. Our editor has asked the writer to edit the article. (causative)",
+      "model_answer": "1. Laila's father asked her if (whether) she had studied reported speech before.\n2. Scientists warned people against throwing factories' waste into the river.\n3. I wish I had known the answer to the question.\n4. Our editor has had (got) the article edited (by the writer)."
+    },
+    {
+      "id": 39,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Add tag questions:\n1. They seem active, ...?\n2. The phone didn't ring, ...?",
+      "model_answer": "1. don't they?\n2. did it?"
+    },
+    {
+      "id": 40,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Write ONE of the following:\n1. The Green Land College offers a course in ways of protecting the environment. You are Sameera, 18. Write an application (about 150 words) explaining your reasons for choosing the programme, your experience, your ambitions, and your interests.\n2. You are Ali. Write an email to Mrs. Salma explaining the reasons for not paying for the goods you ordered (e.g. a problem with your bank account, a delay in the money transfer or online payment), and ask her for extra time to pay.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing.\nEmail: formal greeting (Dear Mrs. Salma); apologise and explain the technical/banking problem; ask politely for extra time and give a date; thank her; Yours sincerely, Ali."
+    }
+  ]
+}

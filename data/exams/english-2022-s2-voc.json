@@ -1,0 +1,511 @@
+{
+  "id": "english-2022-s2-voc",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الثانية 2022 - الفروع المهنية والشرعي",
+  "year": 2022,
+  "session": "الدورة الثانية",
+  "type": "final",
+  "duration": 120,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية والشرعي، اللغة الإنجليزية، الدورة الثانية 2022 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). في الكتابة يختار الطالب أحد الموضوعين. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Vocabulary",
+      "text": "Maram was aware ______ a tall dark figure watching her last night.",
+      "options": [
+        "for",
+        "of"
+      ],
+      "answer": 1,
+      "explanation": "aware of."
+    },
+    {
+      "id": 2,
+      "unit": "Vocabulary",
+      "text": "My university teacher wrote a letter of recommendation to support my ______.",
+      "options": [
+        "job application",
+        "job prospect"
+      ],
+      "answer": 0,
+      "explanation": "job application."
+    },
+    {
+      "id": 3,
+      "unit": "Vocabulary",
+      "text": "The meeting will start at 3:00, please be ______.",
+      "options": [
+        "on time",
+        "in time"
+      ],
+      "answer": 0,
+      "explanation": "on time = at the planned time."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "I arrived at the airport half an hour before the ______.",
+      "options": [
+        "takeoff",
+        "take off"
+      ],
+      "answer": 0,
+      "explanation": "Noun: takeoff."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "If you are not satisfied ______ the life you are living, do not just complain. Do something about it.",
+      "options": [
+        "from",
+        "with"
+      ],
+      "answer": 1,
+      "explanation": "satisfied with."
+    },
+    {
+      "id": 6,
+      "unit": "Grammar",
+      "text": "Our school has announced that the exams ______ start next month.",
+      "options": [
+        "will",
+        "might"
+      ],
+      "answer": 0,
+      "explanation": "An official announcement: will."
+    },
+    {
+      "id": 7,
+      "unit": "Grammar",
+      "text": "I can't be sure, but this idea ______ solve the problem.",
+      "options": [
+        "will",
+        "will probably"
+      ],
+      "answer": 1,
+      "explanation": "'can't be sure': will probably."
+    },
+    {
+      "id": 8,
+      "unit": "Grammar",
+      "text": "Watch out! You ______ fall down the stairs.",
+      "options": [
+        "are going to",
+        "will"
+      ],
+      "answer": 0,
+      "explanation": "Present evidence: going to."
+    },
+    {
+      "id": 9,
+      "unit": "Grammar",
+      "text": "Sami has already made his plans. He ______ tomorrow.",
+      "options": [
+        "is leaving",
+        "is going to leave"
+      ],
+      "answer": 0,
+      "explanation": "Fixed arrangement: present continuous."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "Muna is very clever, so she ______ win the competition.",
+      "options": [
+        "may",
+        "may well"
+      ],
+      "answer": 1,
+      "explanation": "may well = quite likely."
+    },
+    {
+      "id": 11,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (ICT businesses in Palestine):\n\nInformation and Communications Technology businesses could be the best hope for the economic future of Palestine, according to experts inside and outside the country. A recent report said that the ICT sector makes up over 5% of the Palestinian economy.\nWhy ICT? For Mustafa Jawad, the 23-year-old head of an online graphic design company, the answer is simple: 'For an ICT start-up, all you need is a computer and a connection. You can distribute your final product by exporting it to the Internet cloud.' There are still problems, though. The main one is a lack of 3G networks in Palestine, because access to the necessary wavebands is not available yet.\nMustafa was always good at art and languages, and when he finished school everyone advised him to study English at university. Instead, he taught himself how to programme and started making his own software programmes, his first attempt was a game. It was so popular with his fellow students that he decided starting his own company might be a real possibility.\nHis big breakthrough came when he attended a 'start-up weekend' in Ramallah. He managed to get a small amount of financial support, which gave him the time to develop more ideas. Perhaps more importantly, he met other business people, both Palestinian and from other countries. He learnt a lot about the practical side of running a business and about how to get his products noticed. Mustafa is currently working on a programme that makes the teaching of chemistry in schools more fun. He has already had interest from within Palestine and from other countries in the Arab world. Like a lot of other young Palestinian business people, he wants to do something positive to help his country, but he stresses that his company isn’t a humanitarian operation. 'It's a business, ' he says, 'and the aim is to get good returns on the investment.' One way he believes he can help is to pass on what he's learnt to others even younger than he is. 'I learnt a lot from that start-up weekend. When I go to the next one, I hope I'll learn more, but I'll also be able to advise others.'\n\n1. Why is it simple to start up an ICT company according to Mustafa Jawad?\n2. What is the biggest problem for ICT companies in Palestine?\n3. How did Mustafa learn to make computer software?\n4. How did the start-up weekend help Mustafa in his work? (two)",
+      "model_answer": "1. All you need is a computer and a connection, and you can distribute your final product by exporting it to the Internet cloud.\n2. The lack of 3G networks in Palestine.\n3. He taught himself how to programme.\n4. a. He got a small amount of financial support, which gave him time to develop more ideas.  b. He met other business people and learnt about the practical side of running a business and how to get his products noticed."
+    },
+    {
+      "id": 12,
+      "unit": "Reading",
+      "text": "Read the text (ICT businesses in Palestine):\n\nInformation and Communications Technology businesses could be the best hope for the economic future of Palestine, according to experts inside and outside the country. A recent report said that the ICT sector makes up over 5% of the Palestinian economy.\nWhy ICT? For Mustafa Jawad, the 23-year-old head of an online graphic design company, the answer is simple: 'For an ICT start-up, all you need is a computer and a connection. You can distribute your final product by exporting it to the Internet cloud.' There are still problems, though. The main one is a lack of 3G networks in Palestine, because access to the necessary wavebands is not available yet.\nMustafa was always good at art and languages, and when he finished school everyone advised him to study English at university. Instead, he taught himself how to programme and started making his own software programmes, his first attempt was a game. It was so popular with his fellow students that he decided starting his own company might be a real possibility.\nHis big breakthrough came when he attended a 'start-up weekend' in Ramallah. He managed to get a small amount of financial support, which gave him the time to develop more ideas. Perhaps more importantly, he met other business people, both Palestinian and from other countries. He learnt a lot about the practical side of running a business and about how to get his products noticed. Mustafa is currently working on a programme that makes the teaching of chemistry in schools more fun. He has already had interest from within Palestine and from other countries in the Arab world. Like a lot of other young Palestinian business people, he wants to do something positive to help his country, but he stresses that his company isn’t a humanitarian operation. 'It's a business, ' he says, 'and the aim is to get good returns on the investment.' One way he believes he can help is to pass on what he's learnt to others even younger than he is. 'I learnt a lot from that start-up weekend. When I go to the next one, I hope I'll learn more, but I'll also be able to advise others.'\n\nTrue or False: Mustafa is head of an online graphic design company.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'the 23-year-old head of an online graphic design company'."
+    },
+    {
+      "id": 13,
+      "unit": "Reading",
+      "text": "Read the text (ICT businesses in Palestine):\n\nInformation and Communications Technology businesses could be the best hope for the economic future of Palestine, according to experts inside and outside the country. A recent report said that the ICT sector makes up over 5% of the Palestinian economy.\nWhy ICT? For Mustafa Jawad, the 23-year-old head of an online graphic design company, the answer is simple: 'For an ICT start-up, all you need is a computer and a connection. You can distribute your final product by exporting it to the Internet cloud.' There are still problems, though. The main one is a lack of 3G networks in Palestine, because access to the necessary wavebands is not available yet.\nMustafa was always good at art and languages, and when he finished school everyone advised him to study English at university. Instead, he taught himself how to programme and started making his own software programmes, his first attempt was a game. It was so popular with his fellow students that he decided starting his own company might be a real possibility.\nHis big breakthrough came when he attended a 'start-up weekend' in Ramallah. He managed to get a small amount of financial support, which gave him the time to develop more ideas. Perhaps more importantly, he met other business people, both Palestinian and from other countries. He learnt a lot about the practical side of running a business and about how to get his products noticed. Mustafa is currently working on a programme that makes the teaching of chemistry in schools more fun. He has already had interest from within Palestine and from other countries in the Arab world. Like a lot of other young Palestinian business people, he wants to do something positive to help his country, but he stresses that his company isn’t a humanitarian operation. 'It's a business, ' he says, 'and the aim is to get good returns on the investment.' One way he believes he can help is to pass on what he's learnt to others even younger than he is. 'I learnt a lot from that start-up weekend. When I go to the next one, I hope I'll learn more, but I'll also be able to advise others.'\n\nTrue or False: Mustafa studied art and languages at university.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "He was good at art and languages, but taught himself programming instead of going to study English."
+    },
+    {
+      "id": 14,
+      "unit": "Reading",
+      "text": "Read the text (ICT businesses in Palestine):\n\nInformation and Communications Technology businesses could be the best hope for the economic future of Palestine, according to experts inside and outside the country. A recent report said that the ICT sector makes up over 5% of the Palestinian economy.\nWhy ICT? For Mustafa Jawad, the 23-year-old head of an online graphic design company, the answer is simple: 'For an ICT start-up, all you need is a computer and a connection. You can distribute your final product by exporting it to the Internet cloud.' There are still problems, though. The main one is a lack of 3G networks in Palestine, because access to the necessary wavebands is not available yet.\nMustafa was always good at art and languages, and when he finished school everyone advised him to study English at university. Instead, he taught himself how to programme and started making his own software programmes, his first attempt was a game. It was so popular with his fellow students that he decided starting his own company might be a real possibility.\nHis big breakthrough came when he attended a 'start-up weekend' in Ramallah. He managed to get a small amount of financial support, which gave him the time to develop more ideas. Perhaps more importantly, he met other business people, both Palestinian and from other countries. He learnt a lot about the practical side of running a business and about how to get his products noticed. Mustafa is currently working on a programme that makes the teaching of chemistry in schools more fun. He has already had interest from within Palestine and from other countries in the Arab world. Like a lot of other young Palestinian business people, he wants to do something positive to help his country, but he stresses that his company isn’t a humanitarian operation. 'It's a business, ' he says, 'and the aim is to get good returns on the investment.' One way he believes he can help is to pass on what he's learnt to others even younger than he is. 'I learnt a lot from that start-up weekend. When I go to the next one, I hope I'll learn more, but I'll also be able to advise others.'\n\nTrue or False: One of Mustafa's programs is about teaching Chemistry.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'a programme that makes the teaching of chemistry in schools more fun'."
+    },
+    {
+      "id": 15,
+      "unit": "Reading",
+      "text": "Read the text (ICT businesses in Palestine):\n\nInformation and Communications Technology businesses could be the best hope for the economic future of Palestine, according to experts inside and outside the country. A recent report said that the ICT sector makes up over 5% of the Palestinian economy.\nWhy ICT? For Mustafa Jawad, the 23-year-old head of an online graphic design company, the answer is simple: 'For an ICT start-up, all you need is a computer and a connection. You can distribute your final product by exporting it to the Internet cloud.' There are still problems, though. The main one is a lack of 3G networks in Palestine, because access to the necessary wavebands is not available yet.\nMustafa was always good at art and languages, and when he finished school everyone advised him to study English at university. Instead, he taught himself how to programme and started making his own software programmes, his first attempt was a game. It was so popular with his fellow students that he decided starting his own company might be a real possibility.\nHis big breakthrough came when he attended a 'start-up weekend' in Ramallah. He managed to get a small amount of financial support, which gave him the time to develop more ideas. Perhaps more importantly, he met other business people, both Palestinian and from other countries. He learnt a lot about the practical side of running a business and about how to get his products noticed. Mustafa is currently working on a programme that makes the teaching of chemistry in schools more fun. He has already had interest from within Palestine and from other countries in the Arab world. Like a lot of other young Palestinian business people, he wants to do something positive to help his country, but he stresses that his company isn’t a humanitarian operation. 'It's a business, ' he says, 'and the aim is to get good returns on the investment.' One way he believes he can help is to pass on what he's learnt to others even younger than he is. 'I learnt a lot from that start-up weekend. When I go to the next one, I hope I'll learn more, but I'll also be able to advise others.'\n\nTrue or False: Mustafa doesn't care about investing money through his company.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'the aim is to get good returns on the investment.'"
+    },
+    {
+      "id": 16,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (ICT businesses in Palestine):\n\nInformation and Communications Technology businesses could be the best hope for the economic future of Palestine, according to experts inside and outside the country. A recent report said that the ICT sector makes up over 5% of the Palestinian economy.\nWhy ICT? For Mustafa Jawad, the 23-year-old head of an online graphic design company, the answer is simple: 'For an ICT start-up, all you need is a computer and a connection. You can distribute your final product by exporting it to the Internet cloud.' There are still problems, though. The main one is a lack of 3G networks in Palestine, because access to the necessary wavebands is not available yet.\nMustafa was always good at art and languages, and when he finished school everyone advised him to study English at university. Instead, he taught himself how to programme and started making his own software programmes, his first attempt was a game. It was so popular with his fellow students that he decided starting his own company might be a real possibility.\nHis big breakthrough came when he attended a 'start-up weekend' in Ramallah. He managed to get a small amount of financial support, which gave him the time to develop more ideas. Perhaps more importantly, he met other business people, both Palestinian and from other countries. He learnt a lot about the practical side of running a business and about how to get his products noticed. Mustafa is currently working on a programme that makes the teaching of chemistry in schools more fun. He has already had interest from within Palestine and from other countries in the Arab world. Like a lot of other young Palestinian business people, he wants to do something positive to help his country, but he stresses that his company isn’t a humanitarian operation. 'It's a business, ' he says, 'and the aim is to get good returns on the investment.' One way he believes he can help is to pass on what he's learnt to others even younger than he is. 'I learnt a lot from that start-up weekend. When I go to the next one, I hope I'll learn more, but I'll also be able to advise others.'\n\nComplete:\n1. According to experts, ICT businesses could be ______ future of Palestine.\n2. ICT stands for ______.\n3. Mustafa believes he can help others by ______.\nWhat do these refer to? 4. 5% (line 3)  5. his country  6. the next one",
+      "model_answer": "1. the best hope for the economic\n2. Information and Communications Technology\n3. passing on what he's learnt to others even younger than he is\n4. the share of the ICT sector in the Palestinian economy\n5. Palestine\n6. the next start-up weekend"
+    },
+    {
+      "id": 17,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (time management):\n\nThere are many ways students can improve their time management skills .Some students are gifted at managing their time and using it to great effect. Managing your time effectively means understanding your areas of strengths and limitations, as well as being honest with yourself and with others. One of these important skills is planning. Short- and long-term planning can help students set goals, prioritize tasks and ensure the most critical responsibilities that are handled first. It also allows them to complete more in less time, this is because their attention is focused and they are not wasting time on distractions or useless activities such as surfing the internet or spending time chatting with virtual people.\nA specific agenda may help well in managing your time. It would be helpful for students to work on a daily “to do” list showing things needed to be done. For example, if anything is not completed as scheduled, it gets moved to the next day’s priority list. As students tick off items from their to-do list, they could gain a sense of achievement as they are able to fulfill their desired goals.\nEfficient use of time reduces stress, students can complete their work on time, stay engaged with their learning, and have more free time for practicing activities that are important to them, such as sports, hobbies, youth groups and spending time with family and friends. If you feel stressed and find yourself having trouble staying on a task, set the timer for a specific amount of time, such as 30 minutes. The timer serves as a visual reminder on your computer screen as it counts down and sounds as an alarm when time is up. You can also block certain websites or programs if you think you'll have a temptation to visit them in the middle of your productivity session. Though, for students who seek success, the skill of managing time has become a must.\n\n1. What does managing time effectively mean?\n2. How is planning important? (two)\n3. Why is it important to have a specific agenda with you?\n4. How do students feel when they tick off items from their to-do list? (two)",
+      "model_answer": "1. Understanding your areas of strengths and limitations, and being honest with yourself and with others.\n2. a. It helps students set goals, prioritise tasks and handle the most critical responsibilities first.  b. It allows them to complete more in less time.\n3. It shows the things that need to be done every day; anything not completed is moved to the next day's priority list.\n4. a. They gain a sense of achievement.  b. They feel able to fulfil their desired goals."
+    },
+    {
+      "id": 18,
+      "unit": "Reading",
+      "text": "Read the text (time management):\n\nThere are many ways students can improve their time management skills .Some students are gifted at managing their time and using it to great effect. Managing your time effectively means understanding your areas of strengths and limitations, as well as being honest with yourself and with others. One of these important skills is planning. Short- and long-term planning can help students set goals, prioritize tasks and ensure the most critical responsibilities that are handled first. It also allows them to complete more in less time, this is because their attention is focused and they are not wasting time on distractions or useless activities such as surfing the internet or spending time chatting with virtual people.\nA specific agenda may help well in managing your time. It would be helpful for students to work on a daily “to do” list showing things needed to be done. For example, if anything is not completed as scheduled, it gets moved to the next day’s priority list. As students tick off items from their to-do list, they could gain a sense of achievement as they are able to fulfill their desired goals.\nEfficient use of time reduces stress, students can complete their work on time, stay engaged with their learning, and have more free time for practicing activities that are important to them, such as sports, hobbies, youth groups and spending time with family and friends. If you feel stressed and find yourself having trouble staying on a task, set the timer for a specific amount of time, such as 30 minutes. The timer serves as a visual reminder on your computer screen as it counts down and sounds as an alarm when time is up. You can also block certain websites or programs if you think you'll have a temptation to visit them in the middle of your productivity session. Though, for students who seek success, the skill of managing time has become a must.\n\nTrue or False: Managing time effectively is an easy task for all students.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Only 'some students are gifted at managing their time'."
+    },
+    {
+      "id": 19,
+      "unit": "Reading",
+      "text": "Read the text (time management):\n\nThere are many ways students can improve their time management skills .Some students are gifted at managing their time and using it to great effect. Managing your time effectively means understanding your areas of strengths and limitations, as well as being honest with yourself and with others. One of these important skills is planning. Short- and long-term planning can help students set goals, prioritize tasks and ensure the most critical responsibilities that are handled first. It also allows them to complete more in less time, this is because their attention is focused and they are not wasting time on distractions or useless activities such as surfing the internet or spending time chatting with virtual people.\nA specific agenda may help well in managing your time. It would be helpful for students to work on a daily “to do” list showing things needed to be done. For example, if anything is not completed as scheduled, it gets moved to the next day’s priority list. As students tick off items from their to-do list, they could gain a sense of achievement as they are able to fulfill their desired goals.\nEfficient use of time reduces stress, students can complete their work on time, stay engaged with their learning, and have more free time for practicing activities that are important to them, such as sports, hobbies, youth groups and spending time with family and friends. If you feel stressed and find yourself having trouble staying on a task, set the timer for a specific amount of time, such as 30 minutes. The timer serves as a visual reminder on your computer screen as it counts down and sounds as an alarm when time is up. You can also block certain websites or programs if you think you'll have a temptation to visit them in the middle of your productivity session. Though, for students who seek success, the skill of managing time has become a must.\n\nTrue or False: Surfing the internet is one form of the useless activities mentioned in the text.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'useless activities such as surfing the internet'."
+    },
+    {
+      "id": 20,
+      "unit": "Reading",
+      "text": "Read the text (time management):\n\nThere are many ways students can improve their time management skills .Some students are gifted at managing their time and using it to great effect. Managing your time effectively means understanding your areas of strengths and limitations, as well as being honest with yourself and with others. One of these important skills is planning. Short- and long-term planning can help students set goals, prioritize tasks and ensure the most critical responsibilities that are handled first. It also allows them to complete more in less time, this is because their attention is focused and they are not wasting time on distractions or useless activities such as surfing the internet or spending time chatting with virtual people.\nA specific agenda may help well in managing your time. It would be helpful for students to work on a daily “to do” list showing things needed to be done. For example, if anything is not completed as scheduled, it gets moved to the next day’s priority list. As students tick off items from their to-do list, they could gain a sense of achievement as they are able to fulfill their desired goals.\nEfficient use of time reduces stress, students can complete their work on time, stay engaged with their learning, and have more free time for practicing activities that are important to them, such as sports, hobbies, youth groups and spending time with family and friends. If you feel stressed and find yourself having trouble staying on a task, set the timer for a specific amount of time, such as 30 minutes. The timer serves as a visual reminder on your computer screen as it counts down and sounds as an alarm when time is up. You can also block certain websites or programs if you think you'll have a temptation to visit them in the middle of your productivity session. Though, for students who seek success, the skill of managing time has become a must.\n\nTrue or False: Students feel stressed when they use their time effectively.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'Efficient use of time reduces stress'."
+    },
+    {
+      "id": 21,
+      "unit": "Reading",
+      "text": "Read the text (time management):\n\nThere are many ways students can improve their time management skills .Some students are gifted at managing their time and using it to great effect. Managing your time effectively means understanding your areas of strengths and limitations, as well as being honest with yourself and with others. One of these important skills is planning. Short- and long-term planning can help students set goals, prioritize tasks and ensure the most critical responsibilities that are handled first. It also allows them to complete more in less time, this is because their attention is focused and they are not wasting time on distractions or useless activities such as surfing the internet or spending time chatting with virtual people.\nA specific agenda may help well in managing your time. It would be helpful for students to work on a daily “to do” list showing things needed to be done. For example, if anything is not completed as scheduled, it gets moved to the next day’s priority list. As students tick off items from their to-do list, they could gain a sense of achievement as they are able to fulfill their desired goals.\nEfficient use of time reduces stress, students can complete their work on time, stay engaged with their learning, and have more free time for practicing activities that are important to them, such as sports, hobbies, youth groups and spending time with family and friends. If you feel stressed and find yourself having trouble staying on a task, set the timer for a specific amount of time, such as 30 minutes. The timer serves as a visual reminder on your computer screen as it counts down and sounds as an alarm when time is up. You can also block certain websites or programs if you think you'll have a temptation to visit them in the middle of your productivity session. Though, for students who seek success, the skill of managing time has become a must.\n\nTrue or False: Managing time effectively is an important matter for success.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'for students who seek success, the skill of managing time has become a must.'"
+    },
+    {
+      "id": 22,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (time management):\n\nThere are many ways students can improve their time management skills .Some students are gifted at managing their time and using it to great effect. Managing your time effectively means understanding your areas of strengths and limitations, as well as being honest with yourself and with others. One of these important skills is planning. Short- and long-term planning can help students set goals, prioritize tasks and ensure the most critical responsibilities that are handled first. It also allows them to complete more in less time, this is because their attention is focused and they are not wasting time on distractions or useless activities such as surfing the internet or spending time chatting with virtual people.\nA specific agenda may help well in managing your time. It would be helpful for students to work on a daily “to do” list showing things needed to be done. For example, if anything is not completed as scheduled, it gets moved to the next day’s priority list. As students tick off items from their to-do list, they could gain a sense of achievement as they are able to fulfill their desired goals.\nEfficient use of time reduces stress, students can complete their work on time, stay engaged with their learning, and have more free time for practicing activities that are important to them, such as sports, hobbies, youth groups and spending time with family and friends. If you feel stressed and find yourself having trouble staying on a task, set the timer for a specific amount of time, such as 30 minutes. The timer serves as a visual reminder on your computer screen as it counts down and sounds as an alarm when time is up. You can also block certain websites or programs if you think you'll have a temptation to visit them in the middle of your productivity session. Though, for students who seek success, the skill of managing time has become a must.\n\nComplete:\n1. Planning could take two forms: ______ and ______.\n2. You can set the timer for a specific time if you ______.\nWhat do these refer to? 3. this ('this is because their attention is focused')  4. it ('it gets moved to the next day')  5. them ('if you think you'll have a temptation to visit them')",
+      "model_answer": "1. short-term / long-term planning\n2. feel stressed and find yourself having trouble staying on a task\n3. completing more in less time\n4. anything that is not completed as scheduled\n5. certain websites or programs"
+    },
+    {
+      "id": 23,
+      "unit": "Vocabulary",
+      "text": "What ______ do you use when judging the quality of a student's work? (qualifications)",
+      "options": [
+        "participate",
+        "attempt",
+        "revealed",
+        "reluctant",
+        "criteria"
+      ],
+      "answer": 4,
+      "explanation": "Answer: criteria."
+    },
+    {
+      "id": 24,
+      "unit": "Vocabulary",
+      "text": "A survey of 500 companies in Palestine has ______ the need for more qualified staff. (shown)",
+      "options": [
+        "participate",
+        "attempt",
+        "revealed",
+        "reluctant",
+        "criteria"
+      ],
+      "answer": 2,
+      "explanation": "Answer: revealed."
+    },
+    {
+      "id": 25,
+      "unit": "Vocabulary",
+      "text": "There are regular class discussions, but some of the students never ______. (take part)",
+      "options": [
+        "participate",
+        "attempt",
+        "revealed",
+        "reluctant",
+        "criteria"
+      ],
+      "answer": 0,
+      "explanation": "Answer: participate."
+    },
+    {
+      "id": 26,
+      "unit": "Vocabulary",
+      "text": "Some of the older staff were ______ to use the new equipment. (not willing)",
+      "options": [
+        "participate",
+        "attempt",
+        "revealed",
+        "reluctant",
+        "criteria"
+      ],
+      "answer": 3,
+      "explanation": "Answer: reluctant."
+    },
+    {
+      "id": 27,
+      "unit": "Vocabulary",
+      "text": "It was a good ______ to fix the machine but unfortunately, it failed. (try)",
+      "options": [
+        "participate",
+        "attempt",
+        "revealed",
+        "reluctant",
+        "criteria"
+      ],
+      "answer": 1,
+      "explanation": "Answer: attempt."
+    },
+    {
+      "id": 28,
+      "unit": "Vocabulary",
+      "text": "The people I stayed with were very kind, so I did not feel like a ______ for long.",
+      "options": [
+        "terror",
+        "personal",
+        "remote",
+        "stranger",
+        "fantasy"
+      ],
+      "answer": 3,
+      "explanation": "Answer: stranger."
+    },
+    {
+      "id": 29,
+      "unit": "Vocabulary",
+      "text": "She was trembling from ______ after the explosion.",
+      "options": [
+        "terror",
+        "personal",
+        "remote",
+        "stranger",
+        "fantasy"
+      ],
+      "answer": 0,
+      "explanation": "Answer: terror."
+    },
+    {
+      "id": 30,
+      "unit": "Vocabulary",
+      "text": "I believe that colour and style are a matter of ______ taste.",
+      "options": [
+        "terror",
+        "personal",
+        "remote",
+        "stranger",
+        "fantasy"
+      ],
+      "answer": 1,
+      "explanation": "Answer: personal."
+    },
+    {
+      "id": 31,
+      "unit": "Vocabulary",
+      "text": "Children sometimes can't distinguish between ______ and reality.",
+      "options": [
+        "terror",
+        "personal",
+        "remote",
+        "stranger",
+        "fantasy"
+      ],
+      "answer": 4,
+      "explanation": "Answer: fantasy."
+    },
+    {
+      "id": 32,
+      "unit": "Vocabulary",
+      "text": "Adam needed to be alone, so he moved to a ______ farmhouse in the North.",
+      "options": [
+        "terror",
+        "personal",
+        "remote",
+        "stranger",
+        "fantasy"
+      ],
+      "answer": 2,
+      "explanation": "Answer: remote."
+    },
+    {
+      "id": 33,
+      "unit": "Vocabulary",
+      "text": "They ______ me ______ in a spare room for a few days while I was visiting the town.",
+      "options": [
+        "come across",
+        "take over",
+        "put up",
+        "cutting back",
+        "standing by"
+      ],
+      "answer": 2,
+      "explanation": "Answer: put up."
+    },
+    {
+      "id": 34,
+      "unit": "Vocabulary",
+      "text": "Some hospitals are ______ on staff because of serious financial problems.",
+      "options": [
+        "come across",
+        "take over",
+        "put up",
+        "cutting back",
+        "standing by"
+      ],
+      "answer": 3,
+      "explanation": "Answer: cutting back."
+    },
+    {
+      "id": 35,
+      "unit": "Vocabulary",
+      "text": "I've never ______ anyone quite like her before.",
+      "options": [
+        "come across",
+        "take over",
+        "put up",
+        "cutting back",
+        "standing by"
+      ],
+      "answer": 0,
+      "explanation": "Answer: come across."
+    },
+    {
+      "id": 36,
+      "unit": "Vocabulary",
+      "text": "Firefighters were ______ in case of emergencies.",
+      "options": [
+        "come across",
+        "take over",
+        "put up",
+        "cutting back",
+        "standing by"
+      ],
+      "answer": 4,
+      "explanation": "Answer: standing by."
+    },
+    {
+      "id": 37,
+      "unit": "Vocabulary",
+      "text": "Ibrahim has been selected to ______ the principal's duties till the end of the year.",
+      "options": [
+        "come across",
+        "take over",
+        "put up",
+        "cutting back",
+        "standing by"
+      ],
+      "answer": 1,
+      "explanation": "Answer: take over."
+    },
+    {
+      "id": 38,
+      "type": "written",
+      "unit": "Vocabulary",
+      "text": "Complete using behaving / working / use / confident / pilot with co-, mis-, over- or under-:\n1. The teacher said any child caught ______ would be punished.\n2. Two men in blue came out of the plane, the pilot and the ______.\n3. The whole staff seemed very tired, probably from ______.\n4. In her interviews, Amani is always brave; she never seems ______.\n5. The ______ of the equipment could endanger the lives of staff and students.",
+      "model_answer": "1. misbehaving\n2. co-pilot\n3. overworking\n4. underconfident\n5. misuse"
+    },
+    {
+      "id": 39,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense:\n1. Rania ______ (feel) a little better after she had taken the medicine.\n2. The house is dirty. We ______ (not clean) it for weeks.\n3. We ______ (watch) television when the power went off.\n4. What ______ you ______ (do) at the moment?\n5. It ______ (snow) all day. I wonder when it will stop.",
+      "model_answer": "1. felt\n2. haven't cleaned\n3. were watching\n4. are ... doing\n5. has been snowing"
+    },
+    {
+      "id": 40,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using the words in brackets:\n1. 'You'd better not go there alone.' (Mum warned me)\n2. 'Did you go to Ahmad's party?' (He wanted to know)\n3. Ann accepted the offer of a low-paid job. (She regrets)\n4. 'How many trees have you planted?' (Fadi asked Sami)\n5. The teacher paid for the tickets. (Form a question for the answer 'The teacher')",
+      "model_answer": "1. Mum warned me not to go there alone.\n2. He wanted to know if/whether I had gone to Ahmad's party.\n3. She regrets accepting (having accepted) the offer of a low-paid job.\n4. Fadi asked Sami how many trees he had planted.\n5. Who paid for the tickets?"
+    },
+    {
+      "id": 41,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with to + infinitive or -ing:\n1. I don't like that house. I'd hate ______ in big houses. (live)\n2. My mother enjoys ______ to classical music. (listen)\n3. Did you remember ______ the stove before leaving the house? (turn off)",
+      "model_answer": "1. to live\n2. listening\n3. to turn off"
+    },
+    {
+      "id": 42,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with a, an, the or – (no article):\n1. Tom wants to be ___ engineer when he grows up.\n2. I think ___ man over there is very ill.\n3. Mary often goes hiking on ___ Fridays.\n4. Have you ever seen ___ real crocodile?",
+      "model_answer": "1. an\n2. the\n3. – (no article)\n4. a"
+    },
+    {
+      "id": 43,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Add question tags:\n1. My sister sat next to you yesterday, ______?\n2. He'd never seen you before, ______?\n3. Your parents won't come to the party, ______?",
+      "model_answer": "1. didn't she?\n2. had he?\n3. will they?"
+    },
+    {
+      "id": 44,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using a causative structure:\n1. You'd better ask the electrician to repair the fridge.\n2. You need to cut your hair before the wedding party.",
+      "model_answer": "1. You'd better have/get the fridge repaired (by the electrician).\n2. You need to have/get your hair cut before the wedding party."
+    },
+    {
+      "id": 45,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Correct the mistake (one in each sentence):\n1. While I was doing my homework, someone knocks on the door.\n2. Fatima raises chicken in her yard.\n3. I am sure scientists are going to find a solution to the problem of climate change.\n4. Linda offered looking after my baby while I was preparing dinner.\n5. I didn't tell him about the accident yet.",
+      "model_answer": "1. knocks → knocked\n2. chicken → chickens\n3. are going to find → will find (a belief about the future)\n4. looking → to look\n5. didn't tell → haven't told"
+    },
+    {
+      "id": 46,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Choose one:\n1. You are Khalil from Ramallah. Write a personal statement to apply for a 'Computer Programming' course at Al-Nawras Tech. Center: reasons for choosing the course; your experience, skills, qualifications and ambitions; your future goals in this field.\n2. You are Nidal. Write a letter to your friend Rami about your future job: reasons for choosing it, its good and bad points, and the difficulties you may face with suggestions to overcome them.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing."
+    }
+  ]
+}
