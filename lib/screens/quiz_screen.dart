@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
+import 'report_sheet.dart';
 import 'result_screen.dart';
 
 class QuizScreen extends StatefulWidget {
@@ -194,6 +195,7 @@ class _QuizScreenState extends State<QuizScreen> {
                 Row(children: [
                   if (q.unit != null) Chip(label: Text(q.unit!), visualDensity: VisualDensity.compact),
                   const Spacer(),
+                  ReportButton(examId: exam.id, examTitle: exam.title, question: q, compact: true),
                   IconButton.filledTonal(
                     tooltip: 'تعليم للمراجعة',
                     isSelected: _flagged.contains(i),

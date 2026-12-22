@@ -42,10 +42,6 @@ jobs:
           cache: npm
           cache-dependency-path: admin/package-lock.json
 
-      - name: Build upload panel
-        working-directory: admin
-        run: npm ci && npm run build
-
       - name: Find tutor URL (Cloudflare Worker)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -60,6 +56,10 @@ jobs:
           fi
           echo "Tutor URL: ${url:-not configured}"
           echo "TUTOR_URL=$url" >> "$GITHUB_ENV"
+
+      - name: Build upload panel
+        working-directory: admin
+        run: npm ci && npm run build
 
       - name: Build web app
         run: flutter build web --dart-define=TUTOR_URL=$TUTOR_URL --release --base-href /${{ github.event.repository.name }}/app/ --no-web-resources-cdn

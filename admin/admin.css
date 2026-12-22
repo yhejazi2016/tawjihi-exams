@@ -89,3 +89,14 @@ label.file-btn { display: inline-block; margin: 0; }
 .units summary { cursor: pointer; padding: 4px 0; }
 .units details .bars { margin-top: 8px; }
 @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
+
+/* ---------- reports ---------- */
+.q-text { white-space: pre-wrap; margin: 8px 0; }
+.q-options { list-style: none; padding: 0; margin: 8px 0; }
+.q-options li { padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 4px; }
+.q-options .right { border-color: var(--ok); background: #f1f8f2; }
+.report-list { list-style: none; padding: 0; margin: 12px 0; }
+.report-list li { background: #fff8e1; border-radius: 9px; padding: 8px 12px; margin-bottom: 6px; overflow-wrap: anywhere; }
+.report-list p { margin: 4px 0 0; white-space: pre-wrap; }
+nav { overflow-x: auto; }
+.tab { white-space: nowrap; }

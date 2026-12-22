@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models.dart';
 import '../tutor_service.dart';
 import '../ui.dart';
+import 'report_sheet.dart';
 import 'tutor_screen.dart';
 
 /// Every question with the student's answer and the correct one.
@@ -133,14 +134,14 @@ class _ReviewCard extends StatelessWidget {
               child: Text('الحل: ${bidi(q.explanation!)}'),
             ),
           ],
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: TextButton.icon(
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            ReportButton(examId: exam.id, examTitle: exam.title, question: q),
+            TextButton.icon(
               icon: const Icon(Icons.school_outlined),
               label: const Text('اشرح لي'),
               onPressed: () => _explain(context),
             ),
-          ),
+          ]),
         ]),
       ),
     );

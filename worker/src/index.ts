@@ -6,6 +6,7 @@
 //   POST /chat   {device, subject?, question?, messages}  ->  {reply, sources}
 //   GET  /books[?subject=physics]                          ->  {books}
 //   POST /mindmap {device, subject?, text?, file?}         ->  {title, root}   (see mindmap.ts)
+//   /reports  mistakes students report in questions        (see reports.ts)
 
 import Anthropic from '@anthropic-ai/sdk';
 import type {
@@ -19,6 +20,7 @@ import type {
 import { buildTree, InputError, MINDMAP_INSTRUCTIONS, MINDMAP_SCHEMA, mindmapContent } from './mindmap';
 import { normalizeAr } from './normalize';
 import { INSTRUCTIONS } from './prompt';
+import { addReport, listReports, ReportError, requireAdmin, setStatus } from './reports';
 
 export interface Env {
   DB: D1Database;
@@ -30,6 +32,9 @@ export interface Env {
   MAX_PER_DEVICE_PER_DAY: string;
   MAX_PER_DAY_TOTAL: string;
   ALLOWED_ORIGINS: string;
+  /** See ReportEnv in reports.ts. */
+  GITHUB_REPO: string;
+  GITHUB_API?: string;
 }
 
 const MAX_MESSAGE_CHARS = 2000;
@@ -60,9 +65,20 @@ export default {
           'Cache-Control': 'public, max-age=600',
         });
       }
+      if (url.pathname === '/reports' && req.method === 'POST') {
+        return json(await addReport(await req.json(), env), 200, cors);
+      }
+      if (url.pathname === '/reports' && req.method === 'GET') {
+        await requireAdmin(req, env);
+        return json(await listReports(url.searchParams.get('status'), env), 200, cors);
+      }
+      if (url.pathname === '/reports/status' && req.method === 'POST') {
+        await requireAdmin(req, env);
+        return json(await setStatus(await req.json(), env), 200, cors);
+      }
       throw new HttpError(404, 'Not found');
     } catch (e) {
-      if (e instanceof HttpError || e instanceof InputError) return json({ error: e.message }, e.status, cors);
+      if (e instanceof HttpError || e instanceof InputError || e instanceof ReportError) return json({ error: e.message }, e.status, cors);
       console.error('tutor', e);
       return json({ error: 'تعذّر الوصول إلى المعلم الآن. حاول بعد قليل' }, 502, cors);
     }
@@ -77,7 +93,7 @@ function corsHeaders(req: Request, env: Env): Record<string, string> {
     'Access-Control-Allow-Origin': origin,
     Vary: 'Origin',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Authorization, Content-Type',
     'Access-Control-Max-Age': '86400',
   };
 }
