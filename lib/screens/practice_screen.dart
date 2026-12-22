@@ -19,6 +19,9 @@ class _PracticeScreenState extends State<PracticeScreen> {
   late List<PracticeItem> _items = widget.items;
   final _chosen = <int, int>{};
   int _index = 0;
+
+  /// Written questions whose model answer is open, by position.
+  final _revealed = <int>{};
   bool _done = false;
 
   int get _correct => _chosen.entries.where((e) => e.value == _items[e.key].question.answer).length;
@@ -41,6 +44,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
   void _restart(List<PracticeItem> items) => setState(() {
     _items = items;
     _chosen.clear();
+    _revealed.clear();
     _index = 0;
     _done = false;
   });
@@ -102,6 +106,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
         const SizedBox(height: 8),
         QuestionBody(q),
         const SizedBox(height: 20),
+        if (q.isWritten) ..._written(context, q, chosen),
         for (var o = 0; o < q.options.length; o++)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -133,14 +138,17 @@ class _PracticeScreenState extends State<PracticeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  chosen == q.answer ? 'إجابة صحيحة' : 'إجابة خاطئة',
+                  q.isWritten
+                      ? (chosen == q.answer ? 'قيّمت إجابتك: أصبت' : 'قيّمت إجابتك: لم تُصب')
+                      : (chosen == q.answer ? 'إجابة صحيحة' : 'إجابة خاطئة'),
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: chosen == q.answer ? Colors.green.shade800 : Colors.red.shade800,
                   ),
                 ),
                 if (_notebookNote(item, chosen == q.answer) case final note?)
                   Text(note, style: theme.textTheme.bodySmall),
-                if (q.explanation != null) ...[
+                if (q.explanation != null &&
+                    !(q.isWritten && (q.modelAnswer == null || q.explanation == q.modelAnswer))) ...[
                   const SizedBox(height: 8),
                   Text('الحل: ${bidi(q.explanation!)}', style: const TextStyle(height: 1.6)),
                 ],
@@ -150,6 +158,68 @@ class _PracticeScreenState extends State<PracticeScreen> {
         ],
       ],
     );
+  }
+
+  /// A written question: the student solves it on paper, opens the model
+  /// answer and marks themselves, as in the exam screen.
+  List<Widget> _written(BuildContext context, Question q, int? chosen) {
+    final theme = Theme.of(context);
+    final model = q.modelAnswer ?? q.explanation ?? '';
+    if (chosen == null && !_revealed.contains(_index)) {
+      return [
+        Text('حلّ السؤال على ورقة، ثم اعرض الحل النموذجي وقيّم إجابتك.', style: theme.textTheme.bodyMedium),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(padding: const EdgeInsets.all(14)),
+          icon: const Icon(Icons.visibility_outlined),
+          label: const Text('عرض الحل النموذجي'),
+          onPressed: () => setState(() => _revealed.add(_index)),
+        ),
+      ];
+    }
+    return [
+      Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.secondaryContainer,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('الحل النموذجي', style: theme.textTheme.titleSmall),
+            const SizedBox(height: 6),
+            Text(bidiProse(model), style: const TextStyle(fontSize: 16, height: 1.6)),
+          ],
+        ),
+      ),
+      const SizedBox(height: 12),
+      if (chosen == null) ...[
+        Text('قارن إجابتك بالحل:', style: theme.textTheme.titleSmall),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(foregroundColor: Colors.green.shade800),
+                onPressed: () => _choose(1),
+                icon: const Icon(Icons.check_circle_outline),
+                label: const Text('أصبت'),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(foregroundColor: Colors.red.shade800),
+                onPressed: () => _choose(0),
+                icon: const Icon(Icons.highlight_off),
+                label: const Text('لم أُصب'),
+              ),
+            ),
+          ],
+        ),
+      ],
+    ];
   }
 
   /// Tells the student where the question stands in the mistakes notebook.
