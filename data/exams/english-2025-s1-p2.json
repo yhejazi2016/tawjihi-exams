@@ -1,0 +1,168 @@
+{
+  "id": "english-2025-s1-p2",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الأولى 2025 - الورقة الثانية",
+  "year": 2025,
+  "session": "الدورة الأولى",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع الأدبي (الورقة الثانية)، اللغة الإنجليزية، الدورة الأولى 2025 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Reading",
+      "text": "(Reading: A short history of money) ______ is a way of exchanging goods with certain problems in early human societies.",
+      "options": [
+        "Credit cards",
+        "Cheques",
+        "Bartering",
+        "Bracelets"
+      ],
+      "answer": 2,
+      "explanation": "Bartering only worked if both sides wanted each other's goods."
+    },
+    {
+      "id": 2,
+      "unit": "Reading",
+      "text": "(Reading: A short history of money) \"Representative money\" stands for ______.",
+      "options": [
+        "the value of the paper it is printed on",
+        "a promise to exchange it for something valuable",
+        "a system of bartering",
+        "modern digital currencies"
+      ],
+      "answer": 1,
+      "explanation": "It is valuable because of what it represents."
+    },
+    {
+      "id": 3,
+      "unit": "Romeo and Juliet",
+      "text": "Tybalt says he hates ______ as much as he hates the Montagues.",
+      "options": [
+        "fighting",
+        "peace",
+        "Mercutio",
+        "the Capulets"
+      ],
+      "answer": 1,
+      "explanation": "\"I hate the word peace, as I hate all Montagues.\""
+    },
+    {
+      "id": 4,
+      "unit": "Romeo and Juliet",
+      "text": "What feeling does Romeo have before attending the party?",
+      "options": [
+        "Excitement",
+        "Confidence about meeting Juliet",
+        "A terrible feeling of something bad starting",
+        "Indifference to the party"
+      ],
+      "answer": 2,
+      "explanation": "Romeo fears something terrible will begin that night."
+    },
+    {
+      "id": 5,
+      "unit": "Romeo and Juliet",
+      "text": "Romeo says that Juliet's hand ______.",
+      "options": [
+        "is too rough to touch his hand",
+        "is too perfect for his rough touch",
+        "is cold and needs warmth",
+        "feels stronger than his own"
+      ],
+      "answer": 1,
+      "explanation": "He calls his own hand rough and unworthy."
+    },
+    {
+      "id": 6,
+      "unit": "Romeo and Juliet",
+      "text": "Even after her death, Romeo believes that Juliet's ______ hasn't been taken from her.",
+      "options": [
+        "beauty",
+        "soul",
+        "spirit",
+        "innocence"
+      ],
+      "answer": 0,
+      "explanation": "Death has not taken her beauty."
+    },
+    {
+      "id": 7,
+      "unit": "Romeo and Juliet",
+      "text": "What is Romeo referring to when he says \"the hand that cut off your youth\"?",
+      "options": [
+        "The knife that killed Juliet",
+        "The hand of Tybalt, which caused Juliet's death",
+        "The hand of the Prince that exiled him",
+        "His own hand, which has killed Tybalt"
+      ],
+      "answer": 3,
+      "explanation": "He speaks to Tybalt's body about his own hand."
+    },
+    {
+      "id": 8,
+      "unit": "King Lear",
+      "text": "Cordelia answers Lear's question about her love for him that she ______.",
+      "options": [
+        "loves him more than her sisters",
+        "loves him as much as a daughter should",
+        "doesn't love him at all",
+        "loves him more than any precious thing in the world"
+      ],
+      "answer": 1,
+      "explanation": "She loves him according to her duty, no more, no less."
+    },
+    {
+      "id": 9,
+      "unit": "King Lear",
+      "text": "When Lear arrives at Regan's house, Goneril and Regan ______.",
+      "options": [
+        "welcome him warmly",
+        "argue over who will take care of him",
+        "refuse to let him keep his knights",
+        "offer to share his knights"
+      ],
+      "answer": 2,
+      "explanation": "They reduce his knights until he has none."
+    },
+    {
+      "id": 10,
+      "unit": "King Lear",
+      "text": "Cornwall punishes Gloucester by ______.",
+      "options": [
+        "blinding him",
+        "sending him to prison",
+        "exiling him from the kingdom",
+        "tying him to a tree"
+      ],
+      "answer": 0,
+      "explanation": "Cornwall puts out Gloucester's eyes."
+    },
+    {
+      "id": 11,
+      "unit": "King Lear",
+      "text": "______ helps Lear start to recover from his madness.",
+      "options": [
+        "Seeing Edgar",
+        "The support of Albany",
+        "A meeting with Gloucester",
+        "Medicine from Cordelia's doctor"
+      ],
+      "answer": 3,
+      "explanation": "Cordelia's doctor treats him."
+    },
+    {
+      "id": 12,
+      "unit": "King Lear",
+      "text": "During her quarrel with Goneril, Regan ______.",
+      "options": [
+        "is poisoned and collapses",
+        "stabs Goneril with a knife",
+        "confesses her crimes",
+        "kills Edmund"
+      ],
+      "answer": 0,
+      "explanation": "Goneril poisons Regan."
+    }
+  ]
+}

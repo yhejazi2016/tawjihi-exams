@@ -1,0 +1,210 @@
+{
+  "id": "english-2022-s1",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الأولى 2022",
+  "year": 2022,
+  "session": "الدورة الأولى",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، ورقتا الفرع العلمي والفرع الشرعي، اللغة الإنجليزية، الدورة الأولى 2022 - فقرات الاختيار (Circle / Choose). حُذفت فقرتا (experts in / on) و(are going to / are travelling) لأن الخيارين مقبولان. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Vocabulary",
+      "text": "The manual explains what to do if a ______ is injured and in need of medical attention.",
+      "options": [
+        "co-worker",
+        "coincidence"
+      ],
+      "answer": 0,
+      "explanation": "co-worker = colleague."
+    },
+    {
+      "id": 2,
+      "unit": "Vocabulary",
+      "text": "I'm only glad that it was an accident and that he didn't do it ______.",
+      "options": [
+        "on time",
+        "on purpose"
+      ],
+      "answer": 1,
+      "explanation": "on purpose = deliberately."
+    },
+    {
+      "id": 3,
+      "unit": "Vocabulary",
+      "text": "Two town guides are ______ to make visitors feel really welcome.",
+      "options": [
+        "on duty",
+        "on arrival"
+      ],
+      "answer": 0,
+      "explanation": "on duty = working."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "Living under the rule of law is an important safeguard against ______ of power.",
+      "options": [
+        "misheard",
+        "misuse"
+      ],
+      "answer": 1,
+      "explanation": "misuse of power."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "Sometimes people ______ some goods by giving them high value even though in reality they are not.",
+      "options": [
+        "overrate",
+        "underrate"
+      ],
+      "answer": 0,
+      "explanation": "Giving too high a value = overrate."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "You have to apply for this job ______, not by phone or email.",
+      "options": [
+        "in writing",
+        "on writing"
+      ],
+      "answer": 0,
+      "explanation": "in writing."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "In urban areas, there are now more ______ for women with high school education.",
+      "options": [
+        "job descriptions",
+        "job opportunities"
+      ],
+      "answer": 1,
+      "explanation": "job opportunities."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "They had to do ______ then advertise the products.",
+      "options": [
+        "market research",
+        "market share"
+      ],
+      "answer": 0,
+      "explanation": "market research comes before advertising."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "We were spending too much so we have had to introduce some ______.",
+      "options": [
+        "cutbacks",
+        "cuts back"
+      ],
+      "answer": 0,
+      "explanation": "Noun: cutbacks."
+    },
+    {
+      "id": 10,
+      "unit": "Vocabulary",
+      "text": "Even though the bus was late leaving, we arrived ______.",
+      "options": [
+        "on time",
+        "in time"
+      ],
+      "answer": 0,
+      "explanation": "on time = at the planned time."
+    },
+    {
+      "id": 11,
+      "unit": "Vocabulary",
+      "text": "A police officer was injured while he was ______.",
+      "options": [
+        "on duty",
+        "on purpose"
+      ],
+      "answer": 0,
+      "explanation": "on duty = working."
+    },
+    {
+      "id": 12,
+      "unit": "Vocabulary",
+      "text": "I don't think this house would be suitable ______ a large family.",
+      "options": [
+        "of",
+        "for"
+      ],
+      "answer": 1,
+      "explanation": "suitable for."
+    },
+    {
+      "id": 13,
+      "unit": "Vocabulary",
+      "text": "Samia works with small businesses to make online ______ profitable.",
+      "options": [
+        "upmarket",
+        "marketing"
+      ],
+      "answer": 1,
+      "explanation": "online marketing."
+    },
+    {
+      "id": 14,
+      "unit": "Vocabulary",
+      "text": "Scientists think they are beginning to ______ in the fight against cancer.",
+      "options": [
+        "break through",
+        "breakthrough"
+      ],
+      "answer": 0,
+      "explanation": "Verb: break through."
+    },
+    {
+      "id": 15,
+      "unit": "Grammar",
+      "text": "I am not sure yet, but I ______ catch the 8:30 train.",
+      "options": [
+        "will probably",
+        "will"
+      ],
+      "answer": 0,
+      "explanation": "'not sure': will probably."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "Don't drive like a crazy man. We ______ an accident.",
+      "options": [
+        "are having",
+        "are going to have"
+      ],
+      "answer": 1,
+      "explanation": "Prediction from present evidence: going to."
+    },
+    {
+      "id": 17,
+      "unit": "Grammar",
+      "text": "I promise I ______ learn the poem by heart.",
+      "options": [
+        "am going to",
+        "will"
+      ],
+      "answer": 1,
+      "explanation": "Promises: will."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "Samar has a fever. She ______ go to school tomorrow.",
+      "options": [
+        "may not",
+        "will"
+      ],
+      "answer": 0,
+      "explanation": "A fever makes going doubtful: may not."
+    }
+  ]
+}

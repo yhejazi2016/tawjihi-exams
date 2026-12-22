@@ -1,0 +1,184 @@
+{
+  "id": "english-2024-s2-p2",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الثانية 2024 - الورقة الثانية",
+  "year": 2024,
+  "session": "الدورة الثانية",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع الأدبي (الورقة الثانية)، اللغة الإنجليزية، الدورة الثانية 2024 - فقرات الاختيار (Circle / Choose). حُذفت فقرة لعنة لير على غونريل لتقارب خيارين. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Vocabulary",
+      "text": "It's up to you to decide, but ______ I think it's worth considering all possible outcomes before making a decision.",
+      "options": [
+        "personally",
+        "obviously"
+      ],
+      "answer": 0,
+      "explanation": "personally = in my opinion."
+    },
+    {
+      "id": 2,
+      "unit": "Vocabulary",
+      "text": "The city council implemented new programs to support ______ population.",
+      "options": [
+        "the careless",
+        "the homeless"
+      ],
+      "answer": 1,
+      "explanation": "the homeless = people with no home."
+    },
+    {
+      "id": 3,
+      "unit": "Vocabulary",
+      "text": "He struggled with ______ to internet gaming, spending hours online every day.",
+      "options": [
+        "addict",
+        "addiction"
+      ],
+      "answer": 1,
+      "explanation": "Noun: addiction."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "We're making good progress, ______ we've still got a long way to go.",
+      "options": [
+        "because",
+        "but"
+      ],
+      "answer": 1,
+      "explanation": "Contrast: but."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "There are many areas where the problems of ______ and unemployment still persist.",
+      "options": [
+        "poverty",
+        "wealth"
+      ],
+      "answer": 0,
+      "explanation": "poverty is a problem, like unemployment."
+    },
+    {
+      "id": 6,
+      "unit": "Romeo and Juliet",
+      "text": "The turning point of the story occurs when ______.",
+      "options": [
+        "Romeo and Juliet get married",
+        "Mercutio is killed",
+        "Romeo kills Tybalt",
+        "Juliet's parents insist she marry Paris"
+      ],
+      "answer": 2,
+      "explanation": "Killing Tybalt leads to Romeo's banishment."
+    },
+    {
+      "id": 7,
+      "unit": "Romeo and Juliet",
+      "text": "Benvolio draws his sword in the street at the beginning of the play to ______.",
+      "options": [
+        "protect himself from Tybalt",
+        "stop the fight before it begins",
+        "attack the servants",
+        "defend Montague's honor"
+      ],
+      "answer": 1,
+      "explanation": "\"Put up your swords\": he tries to keep the peace."
+    },
+    {
+      "id": 8,
+      "unit": "Romeo and Juliet",
+      "text": "Juliet says that she will ______ if she knows Romeo loves her.",
+      "options": [
+        "give up her Capulet name",
+        "reject Paris's proposal for marriage",
+        "not marry Romeo",
+        "leave Verona forever"
+      ],
+      "answer": 0,
+      "explanation": "\"I'll no longer be a Capulet.\""
+    },
+    {
+      "id": 9,
+      "unit": "Romeo and Juliet",
+      "text": "______ is the person who makes the greatest efforts to help Romeo and Juliet.",
+      "options": [
+        "Lady Capulet",
+        "Friar John",
+        "Prince Escalus",
+        "Friar Laurence"
+      ],
+      "answer": 3,
+      "explanation": "Friar Laurence marries them and plans the potion."
+    },
+    {
+      "id": 10,
+      "unit": "Romeo and Juliet",
+      "text": "Tybalt's conversation with Lord Capulet reveals that he is ______.",
+      "options": [
+        "respectful",
+        "pleasant",
+        "aggressive",
+        "fearful"
+      ],
+      "answer": 2,
+      "explanation": "He wants to fight Romeo at the party."
+    },
+    {
+      "id": 11,
+      "unit": "King Lear",
+      "text": "______ refuses to marry Cordelia after her father gives her share to her sisters.",
+      "options": [
+        "The King of France",
+        "The Earl of Kent",
+        "The Duke of Burgundy",
+        "Edmund"
+      ],
+      "answer": 2,
+      "explanation": "Burgundy will not take her without a dowry."
+    },
+    {
+      "id": 12,
+      "unit": "King Lear",
+      "text": "After being blinded and thrown out of his house, Gloucester's remaining wish is ______.",
+      "options": [
+        "to take revenge on Cornwall and Regan",
+        "to meet Edgar once more",
+        "to regain his sight and power",
+        "to find a way to restore order in the kingdom"
+      ],
+      "answer": 1,
+      "explanation": "He wishes he could touch his son Edgar again."
+    },
+    {
+      "id": 13,
+      "unit": "King Lear",
+      "text": "During the battle Edgar takes Gloucester to rest ______.",
+      "options": [
+        "inside a tent",
+        "in a cave",
+        "beside the river",
+        "under a tree"
+      ],
+      "answer": 3,
+      "explanation": "In the shadow of a tree."
+    },
+    {
+      "id": 14,
+      "unit": "King Lear",
+      "text": "Lear refuses to see Cordelia in Dover because ______.",
+      "options": [
+        "he is angry with her for leaving",
+        "he is ashamed of his behaviour",
+        "he is afraid of Cordelia's reaction",
+        "he believes Cordelia is against him"
+      ],
+      "answer": 1,
+      "explanation": "Shame keeps him away."
+    }
+  ]
+}

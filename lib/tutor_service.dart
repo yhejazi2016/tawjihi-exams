@@ -90,7 +90,14 @@ class TutorQuestion {
   final String exam;
   const TutorQuestion(this.question, this.chosen, this.exam);
 
-  Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => question.isWritten
+      ? {
+          'text': question.text,
+          'options': const <String>[],
+          'explanation': [?question.modelAnswer, ?question.explanation].join('\n'),
+          'exam': exam,
+        }
+      : {
         'text': question.text,
         'options': question.options,
         'answer': question.answer,

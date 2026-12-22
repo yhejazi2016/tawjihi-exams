@@ -1,0 +1,216 @@
+{
+  "id": "english-2025-s1-voc",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الأولى 2025 - الفروع المهنية",
+  "year": 2025,
+  "session": "الدورة الأولى",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية، اللغة الإنجليزية، 28/06/2025 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Reading",
+      "text": "(Reading: technology and society) Governments struggle to control social media because ______.",
+      "options": [
+        "it's not needed in democratic countries",
+        "it spreads faster than their ability to control it",
+        "it's blocked in many countries",
+        "people rarely use social media for communication"
+      ],
+      "answer": 1,
+      "explanation": "Social media spreads faster than governments can control it."
+    },
+    {
+      "id": 2,
+      "unit": "Reading",
+      "text": "(Reading: technology and society) The writer is certain that new information and communication technologies are ______.",
+      "options": [
+        "a force for social change and economic development",
+        "always lead to negative outcomes",
+        "only beneficial for developed countries",
+        "not reliable for economic growth"
+      ],
+      "answer": 0,
+      "explanation": "The text presents ICT as a force for change."
+    },
+    {
+      "id": 3,
+      "unit": "Reading",
+      "text": "(Reading: technology and society) Ramallah is being considered as a technology hub because ______.",
+      "options": [
+        "the Israeli occupation has stopped all technological progress",
+        "it's free from economic and political challenges",
+        "young Palestinians are starting technological companies despite restrictions",
+        "the global technological community has moved there permanently"
+      ],
+      "answer": 2,
+      "explanation": "Young Palestinians build start-ups despite restrictions."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "Let me know about the meeting ______, so I can prepare for it.",
+      "options": [
+        "in advance",
+        "on advance"
+      ],
+      "answer": 0,
+      "explanation": "in advance = beforehand."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "The ______ clearly presents the responsibilities and qualifications required for the job.",
+      "options": [
+        "job security",
+        "job description"
+      ],
+      "answer": 1,
+      "explanation": "A job description lists duties and requirements."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "While visiting Paris ______, he managed to visit a few tourist places.",
+      "options": [
+        "on business",
+        "in business"
+      ],
+      "answer": 0,
+      "explanation": "on business = for work."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "When buying a new house, it's important to compare its price to the current ______.",
+      "options": [
+        "market value",
+        "marketing"
+      ],
+      "answer": 0,
+      "explanation": "market value = what it would sell for."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "The car experienced a ______ on the highway near Ramallah.",
+      "options": [
+        "break down",
+        "breakdown"
+      ],
+      "answer": 1,
+      "explanation": "Noun form: breakdown."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "He was satisfied ______ the service at the restaurant and decided to leave a generous tip.",
+      "options": [
+        "with",
+        "for"
+      ],
+      "answer": 0,
+      "explanation": "satisfied with."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "The soil is completely dry. If I don't water the plants, they ______.",
+      "options": [
+        "are dying",
+        "are going to die"
+      ],
+      "answer": 1,
+      "explanation": "Prediction based on present evidence."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "He can remember ______ in hospital when he was so young.",
+      "options": [
+        "being",
+        "to be"
+      ],
+      "answer": 0,
+      "explanation": "remember + -ing for past memories."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "If you don't have any money, I ______ for the order.",
+      "options": [
+        "will pay",
+        "am paying"
+      ],
+      "answer": 0,
+      "explanation": "'will' for an offer."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "It was too late so we decided ______ a taxi home.",
+      "options": [
+        "taking",
+        "to take"
+      ],
+      "answer": 1,
+      "explanation": "decide + to-infinitive."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "Sorry to keep you ______ so long.",
+      "options": [
+        "to wait",
+        "waiting"
+      ],
+      "answer": 1,
+      "explanation": "keep somebody + -ing."
+    },
+    {
+      "id": 15,
+      "unit": "Grammar",
+      "text": "I was reading the book that I ______ from the library.",
+      "options": [
+        "had borrowed",
+        "borrow"
+      ],
+      "answer": 0,
+      "explanation": "Past perfect for the earlier action."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "I ______ my lunch now, so I'll call you later.",
+      "options": [
+        "am having",
+        "have"
+      ],
+      "answer": 0,
+      "explanation": "Present continuous for an action happening now."
+    },
+    {
+      "id": 17,
+      "unit": "Grammar",
+      "text": "He studied hard for the exam. He ______ pass it easily.",
+      "options": [
+        "may not",
+        "may well"
+      ],
+      "answer": 1,
+      "explanation": "may well = it is quite likely."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "The game was great! You should ______ a ticket!",
+      "options": [
+        "have bought",
+        "buy"
+      ],
+      "answer": 0,
+      "explanation": "should have + p.p. for past regret/advice."
+    }
+  ]
+}

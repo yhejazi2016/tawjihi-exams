@@ -212,6 +212,13 @@ class _QuizScreenState extends State<QuizScreen> {
                   Image.network(q.image!, errorBuilder: (_, _, _) => const SizedBox.shrink()),
                 ],
                 const SizedBox(height: 20),
+                if (q.isWritten)
+                  _WrittenAnswer(
+                    key: ValueKey(i),
+                    question: q,
+                    mark: _answers[i],
+                    onMark: _choose,
+                  ),
                 for (var o = 0; o < q.options.length; o++)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
@@ -291,6 +298,106 @@ class _OptionTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A written question: the student writes the answer (here or on paper),
+/// opens the model answer and marks themselves right or wrong.
+class _WrittenAnswer extends StatefulWidget {
+  final Question question;
+  final int? mark;
+  final ValueChanged<int> onMark;
+  const _WrittenAnswer({super.key, required this.question, required this.mark, required this.onMark});
+  @override
+  State<_WrittenAnswer> createState() => _WrittenAnswerState();
+}
+
+class _WrittenAnswerState extends State<_WrittenAnswer> {
+  late bool _shown = widget.mark != null;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final model = widget.question.modelAnswer ?? widget.question.explanation ?? '';
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const TextField(
+        minLines: 3,
+        maxLines: 8,
+        decoration: InputDecoration(
+          border: OutlineInputBorder(),
+          hintText: 'اكتب إجابتك هنا أو على ورقة، ثم اعرض الحل النموذجي',
+        ),
+      ),
+      const SizedBox(height: 12),
+      if (!_shown)
+        OutlinedButton.icon(
+          icon: const Icon(Icons.visibility_outlined),
+          label: const Text('عرض الحل النموذجي'),
+          onPressed: () => setState(() => _shown = true),
+        )
+      else ...[
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.secondaryContainer,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('الحل النموذجي', style: theme.textTheme.titleSmall),
+            const SizedBox(height: 6),
+            Text(bidiProse(model), style: const TextStyle(fontSize: 16, height: 1.6)),
+          ]),
+        ),
+        const SizedBox(height: 12),
+        Text('قارن إجابتك بالحل:', style: theme.textTheme.titleSmall),
+        const SizedBox(height: 8),
+        Row(children: [
+          Expanded(
+            child: _MarkButton(
+              label: 'أصبت',
+              icon: Icons.check_circle_outline,
+              color: Colors.green,
+              selected: widget.mark == 1,
+              onTap: () => widget.onMark(1),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: _MarkButton(
+              label: 'لم أُصب',
+              icon: Icons.highlight_off,
+              color: Colors.red,
+              selected: widget.mark == 0,
+              onTap: () => widget.onMark(0),
+            ),
+          ),
+        ]),
+      ],
+    ]);
+  }
+}
+
+class _MarkButton extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final Color color;
+  final bool selected;
+  final VoidCallback onTap;
+  const _MarkButton({required this.label, required this.icon, required this.color, required this.selected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => selected
+      ? FilledButton.icon(
+          style: FilledButton.styleFrom(backgroundColor: color),
+          onPressed: onTap,
+          icon: Icon(icon),
+          label: Text(label),
+        )
+      : OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(foregroundColor: color),
+          onPressed: onTap,
+          icon: Icon(icon),
+          label: Text(label),
+        );
 }
 
 class _NavDot extends StatelessWidget {

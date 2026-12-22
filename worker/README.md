@@ -29,17 +29,17 @@
 
 ## إضافة كتاب
 
-1. ارفع ملف PDF إلى Release اسمه `books` في المستودع (Releases › books › Edit › أرفق الملف).
+1. ضع ملف PDF في `data/books/` (يُنشر مع الموقع ويُحمّل منه الطلاب).
 2. حوّل الكتاب إلى ملف SQL:
 
 ```bash
-python3 tool/ingest_book.py physics-12-1.pdf --id physics-12-1 --subject physics \
+python3 tool/ingest_book.py data/books/physics-12-1.pdf --id physics-12-1 --subject physics \
     --title "الفيزياء للصف الثاني عشر - الجزء الأول" --part "الجزء الأول" \
-    --pdf-url https://github.com/yhejazi2016/tawjihi-exams/releases/download/books/physics-12-1.pdf \
+    --page-offset 4 --pdf-url https://yhejazi2016.github.io/tawjihi-exams/data/books/physics-12-1.pdf \
     > worker/books/physics-12-1.sql
 ```
 
-قيمة `--subject` هي معرّف المادة نفسه في `data/index.json`. إذا كان الكتاب ممسوحاً ضوئياً بلا طبقة نص، يُستخرج النص أولاً إلى مجلد فيه `1.txt` و`2.txt` وهكذا، ثم يُمرَّر المجلد بدل ملف PDF.
+قيمة `--subject` هي معرّف المادة نفسه في `data/index.json`. `--page-offset` هو الفرق بين رقم الصفحة في ملف PDF ورقمها المطبوع في الكتاب (4 في كتب 2025). إذا كان الكتاب ممسوحاً ضوئياً أو نصه مشوّهاً (مثل كتاب الرياضيات)، يُستخرج النص أولاً بـ OCR إلى مجلد فيه `1.txt` و`2.txt` وهكذا، ثم يُمرَّر المجلد بدل ملف PDF. الطريقة مشروحة في أول `tool/ingest_book.py`.
 
 3. أضف ملف SQL إلى المستودع وادمجه، فيحمّله الـ workflow في قاعدة البيانات.
 

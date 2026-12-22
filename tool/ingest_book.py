@@ -2,7 +2,12 @@
 """Turn a textbook into an SQL file for the tutor's search index (Cloudflare D1).
 
 Input is either a PDF with a real text layer, or a folder of per-page .txt files
-named 1.txt, 2.txt, ... (for scanned books that were OCR'd or transcribed first).
+named 1.txt, 2.txt, ... (for scanned books, or books whose text layer is garbled,
+OCR'd first). Some textbooks (e.g. grade-12 math) store Arabic ligatures reversed,
+so pdftotext gives "يف" for "في" and "عىل" for "على"; OCR those instead:
+
+    pdftoppm -r 200 -gray -png book.pdf img/p
+    for f in img/*.png; do n=$(basename $f .png | sed 's/p-0*//'); tesseract $f txt/$n -l ara+eng; done
 
     python3 tool/ingest_book.py book.pdf --id physics-12-1 --subject physics \
         --title "الفيزياء للصف الثاني عشر - الجزء الأول" --part "الجزء الأول" \
@@ -43,6 +48,16 @@ def normalize(text: str) -> str:
                 break
         out.append(t)
     return " ".join(out)
+
+
+def clean(text: str) -> str:
+    """Undo common pdftotext artefacts in the Palestinian textbooks."""
+    text = re.sub("[\u202a-\u202e\u200e\u200f]", "", text)    # bidi controls
+    text = re.sub("ال\ufffd([أإآ]) ", r"ال\1", text)             # "ال�إ شراف" -> "الإشراف"
+    text = text.replace("\ufffd", "")
+    # Diacritics come out detached ("ال ُّل َغ ُة"); drop them with the stray space.
+    text = re.sub(" ?[\u064B-\u0652\u0670]+", "", text)
+    return text.replace("\u0640", "")                             # tatweel
 
 
 def pdf_pages(path: pathlib.Path) -> list[str]:
@@ -93,7 +108,7 @@ def main() -> None:
                     help="subtract from the file page number to get the printed page number")
     a = ap.parse_args()
 
-    pages = txt_pages(a.source) if a.source.is_dir() else pdf_pages(a.source)
+    pages = [clean(p) for p in (txt_pages(a.source) if a.source.is_dir() else pdf_pages(a.source))]
     print(f"DELETE FROM chunks_fts WHERE rowid IN (SELECT id FROM chunks WHERE book_id = {sql(a.id)});")
     print(f"DELETE FROM chunks WHERE book_id = {sql(a.id)};")
     print("INSERT OR REPLACE INTO books (id, subject, title, grade, part, pdf_url, pages) VALUES "
