@@ -15,6 +15,8 @@ const MAX_PER_DEVICE_PER_DAY = 30;
 const MAX_PER_DAY_TOTAL = 1000;
 const MAX_LISTED = 1000;
 
+import type { Notify } from './telegram.ts';
+
 export class ReportError extends Error {
   readonly status: number;
   constructor(status: number, message: string) {
@@ -53,7 +55,7 @@ export function parseStatus(body: any) {
   return { ...target(body), status: body.status as (typeof STATUSES)[number] };
 }
 
-export async function addReport(body: any, env: ReportEnv) {
+export async function addReport(body: any, env: ReportEnv, notify?: Notify) {
   const r = parseReport(body);
   const now = new Date().toISOString();
   const count = await env.DB.prepare(
@@ -71,6 +73,7 @@ export async function addReport(body: any, env: ReportEnv) {
   )
     .bind(r.device, r.exam, r.question, r.kind, r.note, now)
     .run();
+  notify?.({ type: 'report', exam: r.exam, question: r.question, kind: r.kind, note: r.note });
   return { ok: true };
 }
 

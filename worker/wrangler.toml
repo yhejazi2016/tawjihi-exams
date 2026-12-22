@@ -20,3 +20,5 @@ MAX_PER_DAY_TOTAL = "2000"
 ALLOWED_ORIGINS = "https://yhejazi2016.github.io"
 # Whoever can write to this repository can read the error reports in the admin panel.
 GITHUB_REPO = "yhejazi2016/tawjihi-exams"
+# Opened by the button under each Telegram alert.
+ADMIN_URL = "https://yhejazi2016.github.io/tawjihi-exams/admin/"
