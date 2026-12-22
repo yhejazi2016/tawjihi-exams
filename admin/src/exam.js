@@ -33,12 +33,12 @@ export function validate(draft) {
   return errors;
 }
 
-const AI_NOTE = 'الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.';
+const AI_NOTE = 'الإجابات والحلول من إعداد الذكاء الاصطناعي وليست مفتاح الإجابات الرسمي، ولا تتحمل وزارة التربية والتعليم أي مسؤولية عنها.';
 
 // Same wording the existing exams use when answers were not from the ministry key.
 function sourceText(source, questions) {
   let s = source.trim();
-  if (questions.some((q) => q.source === 'solved') && !s.includes('Claude')) s = s ? `${s} ${AI_NOTE}` : AI_NOTE;
+  if (questions.some((q) => q.source === 'solved') && !s.includes('الذكاء الاصطناعي')) s = s ? `${s} ${AI_NOTE}` : AI_NOTE;
   return s || undefined;
 }
 
