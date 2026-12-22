@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
+import 'about_screen.dart';
 import 'branch_screen.dart';
 import 'exam_detail_screen.dart';
 import 'exams_screen.dart';
@@ -27,7 +28,14 @@ class _ShellState extends State<Shell> {
   Widget build(BuildContext context) {
     const titles = ['مُرشِد', 'المعلم الذكي', 'المفضلة', 'سجل محاولاتي'];
     return Scaffold(
-      appBar: AppBar(title: Text(titles[_tab])),
+      appBar: AppBar(title: Text(titles[_tab]), actions: [
+        IconButton(
+          tooltip: 'عن التطبيق',
+          icon: const Icon(Icons.info_outline),
+          onPressed: () => Navigator.push(
+              context, MaterialPageRoute(builder: (_) => const AboutScreen())),
+        ),
+      ]),
       body: ListenableBuilder(
         listenable: Store.instance,
         builder: (context, _) => Loader<Catalog>(
