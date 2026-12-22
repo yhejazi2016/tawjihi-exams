@@ -31,7 +31,7 @@ export interface ReportEnv {
   GITHUB_API?: string;
 }
 
-function target(body: any): { exam: string; question: number } {
+export function target(body: any): { exam: string; question: number } {
   const exam = body?.exam;
   const question = body?.question;
   if (typeof exam !== 'string' || !/^[a-z0-9-]{3,64}$/.test(exam)) throw new ReportError(400, 'النموذج غير صالح');

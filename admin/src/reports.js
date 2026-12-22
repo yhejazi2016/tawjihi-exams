@@ -1,7 +1,8 @@
 // Follow-up page for the mistakes students report from the app. The reports
 // live in the worker's database (worker/src/reports.ts); the question itself
 // is read from the repository, so it always shows the current version.
-import { esc, examRows, rawUrl } from './stats.js';
+import { ServerView } from './server_view.js';
+import { esc } from './stats.js';
 
 const KINDS = {
   answer: 'الإجابة المعتمدة خاطئة',
@@ -11,7 +12,6 @@ const KINDS = {
   other: 'خطأ آخر',
 };
 const STATUS = { fixed: 'أُصلح', dismissed: 'لا خطأ فيه' };
-const LETTERS = 'أبجدهو';
 
 const when = (iso) => new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -28,67 +28,17 @@ export function groupReports(reports) {
   );
 }
 
-export class ReportsView {
-  constructor(root, { server, repo, token, openSettings, toast }) {
-    Object.assign(this, { root, server, repo, token, openSettings, toast });
-    this.closed = false;
-  }
-
-  async call(path, options = {}) {
-    let res;
-    try {
-      res = await fetch(this.server + path, {
-        ...options,
-        headers: { Authorization: `Bearer ${this.token}`, ...(options.body ? { 'Content-Type': 'application/json' } : {}) },
-        cache: 'no-store',
-      });
-    } catch {
-      throw new Error('تعذر الاتصال بالخادم. تحقق من الإنترنت.');
-    }
-    const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(body.error || `خطأ من الخادم (${res.status})`);
-    return body;
-  }
-
-  async readRepo(path) {
-    const res = await fetch(`${rawUrl(this.repo, path)}?t=${Date.now()}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`GitHub ${res.status}`);
-    return res.json();
-  }
-
-  message(text, button, onClick) {
-    this.root.innerHTML = `<div class="card"><p></p><button></button></div>`;
-    this.root.querySelector('p').textContent = text;
-    const b = this.root.querySelector('button');
-    b.textContent = button;
-    b.onclick = onClick;
-  }
+export class ReportsView extends ServerView {
+  closed = false;
 
   async load() {
-    if (!this.server) return this.message('خادم البلاغات غير مفعّل بعد.', 'إعادة المحاولة', () => this.load());
-    if (!this.token) return this.message('أدخل رمز GitHub في الإعدادات لتظهر لك البلاغات.', 'فتح الإعدادات', this.openSettings);
+    if (!this.ready('البلاغات')) return;
     this.root.innerHTML = '<p class="muted">جارٍ تحميل البلاغات...</p>';
     try {
       const { reports } = await this.call(`reports?status=${this.closed ? 'closed' : 'open'}`);
       this.groups = groupReports(reports);
       this.total = reports.length;
-      this.exams = new Map();
-      this.names = new Map();
-      if (this.groups.length) {
-        const index = await this.readRepo('data/index.json');
-        for (const r of examRows(index)) this.names.set(r.id, `${r.subjectName} · ${r.title}`);
-        const ids = [...new Set(this.groups.map((g) => g.exam))].filter((id) => this.names.has(id));
-        const next = async () => {
-          for (let id = ids.shift(); id; id = ids.shift()) {
-            try {
-              this.exams.set(id, await this.readRepo(`data/exams/${id}.json`));
-            } catch {
-              // The card then says the question could not be read.
-            }
-          }
-        };
-        await Promise.all(Array.from({ length: 6 }, next));
-      }
+      await this.loadExams(this.groups.map((g) => g.exam));
       this.render();
     } catch (e) {
       this.message(`تعذر تحميل البلاغات: ${e.message}`, 'إعادة المحاولة', () => this.load());
@@ -117,19 +67,6 @@ export class ReportsView {
     for (const g of this.groups) this.root.append(this.card(g));
   }
 
-  questionHtml(g) {
-    const q = this.exams.get(g.exam)?.questions.find((x) => x.id === g.question);
-    if (!q) return '<p class="muted">تعذرت قراءة السؤال، وقد يكون حُذف من النموذج.</p>';
-    const options = (q.options || [])
-      .map((o, i) => `<li class="${i === q.answer ? 'right' : ''}">${LETTERS[i] || i + 1}) ${esc(o)}${i === q.answer ? ' ✓' : ''}</li>`)
-      .join('');
-    const solution = [q.model_answer, q.explanation].filter(Boolean).join('\n');
-    return `<p class="q-text">${esc(q.text)}</p>
-      ${q.image ? `<img class="preview" src="${esc(q.image)}" alt="صورة السؤال">` : ''}
-      ${options ? `<ul class="q-options">${options}</ul>` : ''}
-      ${solution ? `<details><summary>الحل في التطبيق</summary><p class="q-text">${esc(solution)}</p></details>` : ''}`;
-  }
-
   card(g) {
     const el = document.createElement('article');
     el.className = 'card report';
@@ -139,7 +76,7 @@ export class ReportsView {
         <b>${esc(this.names.get(g.exam) || g.exam)} · سؤال ${g.question}</b>
         ${g.reports.length > 1 ? `<span class="badge low">البلاغات: ${g.reports.length}</span>` : ''}
       </div>
-      ${this.questionHtml(g)}
+      ${this.questionHtml(g.exam, g.question)}
       <ul class="report-list">${g.reports
         .map(
           (r) => `<li><b>${esc(KINDS[r.kind] || r.kind)}</b>${this.closed ? ` <span class="badge">${esc(STATUS[r.status] || r.status)}</span>` : ''}
