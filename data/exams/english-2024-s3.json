@@ -1,0 +1,416 @@
+{
+  "id": "english-2024-s3",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+  "year": 2024,
+  "session": "الدورة الاستكمالية",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرعان العلمي والأدبي، اللغة الإنجليزية، الدورة الاستكمالية 2024 - فقرات الاختيار (Circle / Choose). حُذفت فقرات مسرح غلوب وتاريخ كتابة المسرحية لعدم وضوح المطلوب. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Reading",
+      "text": "(Reading: Coincidence) How long had it been since Susan last thought about Jan before talking to her old school friend?",
+      "options": [
+        "A few months",
+        "Over five years",
+        "Over ten years",
+        "A couple of weeks"
+      ],
+      "answer": 2,
+      "explanation": "\"for over ten years\"."
+    },
+    {
+      "id": 2,
+      "unit": "Reading",
+      "text": "(Reading: Coincidence) How did the speaker and Jan recognize each other?",
+      "options": [
+        "their eyes met",
+        "they heard each other's voices",
+        "they recognized each other's names",
+        "they recognized each other's clothing"
+      ],
+      "answer": 0,
+      "explanation": "\"Our eyes met\"."
+    },
+    {
+      "id": 3,
+      "unit": "Reading",
+      "text": "(Reading: Misunderstanding) How often does the company organize a day of meeting for those who work from home?",
+      "options": [
+        "Once a month",
+        "About three or four times a year",
+        "Every week",
+        "Once a year"
+      ],
+      "answer": 1,
+      "explanation": "\"About three or four times a year\"."
+    },
+    {
+      "id": 4,
+      "unit": "Reading",
+      "text": "(Reading: Misunderstanding) What was the purpose of the meetings organised by the company?",
+      "options": [
+        "To review performance",
+        "To offer training",
+        "To allow colleagues who work from home to catch up",
+        "To discuss new projects"
+      ],
+      "answer": 2,
+      "explanation": "A chance for colleagues to catch up."
+    },
+    {
+      "id": 5,
+      "unit": "Reading",
+      "text": "(Reading: The Nakba) How many Palestinians were forced to leave their homes as a result of the Nakba?",
+      "options": [
+        "over 700,000",
+        "around 100,000",
+        "less than 50,000",
+        "exactly 1 million"
+      ],
+      "answer": 0,
+      "explanation": "\"over 700,000\"."
+    },
+    {
+      "id": 6,
+      "unit": "Reading",
+      "text": "(Reading: The Nakba) Where do most Palestinians living abroad settle?",
+      "options": [
+        "Palestine itself",
+        "Jordan",
+        "USA",
+        "Europe"
+      ],
+      "answer": 1,
+      "explanation": "\"mostly in Jordan or other Arab states\"."
+    },
+    {
+      "id": 7,
+      "unit": "Reading",
+      "text": "(Reading: The Nakba) What became a \"home from home\" for many displaced Palestinians?",
+      "options": [
+        "refugee camps",
+        "their own homes",
+        "the author's home in New York",
+        "Arab States"
+      ],
+      "answer": 2,
+      "explanation": "The aunt's home in New York."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "He posted the invitations to the party ______ to ensure everyone could come.",
+      "options": [
+        "in advance",
+        "in business"
+      ],
+      "answer": 0,
+      "explanation": "in advance = beforehand."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "The contract needs to be signed ______.",
+      "options": [
+        "on writing",
+        "in writing"
+      ],
+      "answer": 1,
+      "explanation": "in writing."
+    },
+    {
+      "id": 10,
+      "unit": "Vocabulary",
+      "text": "The ______ reviewed the checklist before landing.",
+      "options": [
+        "co-author",
+        "co-pilot"
+      ],
+      "answer": 1,
+      "explanation": "Landing: co-pilot."
+    },
+    {
+      "id": 11,
+      "unit": "Vocabulary",
+      "text": "She realized she had been ______ by incorrect information.",
+      "options": [
+        "misled",
+        "misheard"
+      ],
+      "answer": 0,
+      "explanation": "mislead = give wrong ideas."
+    },
+    {
+      "id": 12,
+      "unit": "Vocabulary",
+      "text": "______ can reduce stress and anxiety at work.",
+      "options": [
+        "Job application",
+        "Job security"
+      ],
+      "answer": 1,
+      "explanation": "Job security reduces worry."
+    },
+    {
+      "id": 13,
+      "unit": "Vocabulary",
+      "text": "She was worried about the long-term effects of ______ on her health.",
+      "options": [
+        "overwork",
+        "underwork"
+      ],
+      "answer": 0,
+      "explanation": "overwork harms health."
+    },
+    {
+      "id": 14,
+      "unit": "Vocabulary",
+      "text": "The ______ of the project to the new team was completed smoothly.",
+      "options": [
+        "handover",
+        "hand over"
+      ],
+      "answer": 0,
+      "explanation": "Noun: handover."
+    },
+    {
+      "id": 15,
+      "unit": "Vocabulary",
+      "text": "The tickets for the concert are ______ now.",
+      "options": [
+        "on receipt",
+        "on sale"
+      ],
+      "answer": 1,
+      "explanation": "on sale = available to buy."
+    },
+    {
+      "id": 16,
+      "unit": "Vocabulary",
+      "text": "The company invested in ______ before launching the new product.",
+      "options": [
+        "market research",
+        "upmarket"
+      ],
+      "answer": 0,
+      "explanation": "market research."
+    },
+    {
+      "id": 17,
+      "unit": "Vocabulary",
+      "text": "I'm glad that it was an accident and that you didn't do it ______.",
+      "options": [
+        "on market",
+        "on purpose"
+      ],
+      "answer": 1,
+      "explanation": "on purpose = deliberately."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "The ______ news arrived just as we were preparing for the party.",
+      "options": [
+        "disappointed",
+        "disappointing"
+      ],
+      "answer": 1,
+      "explanation": "-ing adjective for the news."
+    },
+    {
+      "id": 19,
+      "unit": "Grammar",
+      "text": "The ______ lake looked beautiful under the winter sun.",
+      "options": [
+        "frozen",
+        "freezing"
+      ],
+      "answer": 0,
+      "explanation": "frozen = turned into ice."
+    },
+    {
+      "id": 20,
+      "unit": "Grammar",
+      "text": "They ______ arrive later than expected due to traffic.",
+      "options": [
+        "may",
+        "won't"
+      ],
+      "answer": 0,
+      "explanation": "Possibility: may."
+    },
+    {
+      "id": 21,
+      "unit": "Grammar",
+      "text": "We ______ need to buy more supplies if the current ones last.",
+      "options": [
+        "will probably",
+        "probably won't"
+      ],
+      "answer": 1,
+      "explanation": "If supplies last, we probably won't need more."
+    },
+    {
+      "id": 22,
+      "unit": "Grammar",
+      "text": "He ______ apologized for the misunderstanding instead of ignoring it.",
+      "options": [
+        "should",
+        "should have"
+      ],
+      "answer": 1,
+      "explanation": "should have + p.p. for past criticism."
+    },
+    {
+      "id": 23,
+      "unit": "Grammar",
+      "text": "We must wake her. She ______ for 15 hours.",
+      "options": [
+        "has slept",
+        "has been sleeping"
+      ],
+      "answer": 1,
+      "explanation": "Present perfect continuous for a continuing action."
+    },
+    {
+      "id": 24,
+      "unit": "Grammar",
+      "text": "Don't interrupt me! I ______ about my exam now.",
+      "options": [
+        "am thinking",
+        "think"
+      ],
+      "answer": 0,
+      "explanation": "Action in progress now."
+    },
+    {
+      "id": 25,
+      "unit": "Grammar",
+      "text": "I have already ______ my homework. I'm ready to go for a walk with you.",
+      "options": [
+        "finished",
+        "been finishing"
+      ],
+      "answer": 0,
+      "explanation": "Completed action: have finished."
+    },
+    {
+      "id": 26,
+      "unit": "Grammar",
+      "text": "My parents ______ roller-skates because they are dangerous.",
+      "options": [
+        "doesn't like",
+        "don't like"
+      ],
+      "answer": 1,
+      "explanation": "Plural subject: don't."
+    },
+    {
+      "id": 27,
+      "unit": "Romeo and Juliet",
+      "text": "Lady Capulet and Lady Montague are wise because they ______.",
+      "options": [
+        "try to prevent their husbands from joining the fight",
+        "encourage their husbands to join the fight",
+        "join the fight themselves",
+        "shout at Prince Escalus"
+      ],
+      "answer": 0,
+      "explanation": "They hold their husbands back."
+    },
+    {
+      "id": 28,
+      "unit": "Romeo and Juliet",
+      "text": "Tybalt doesn't attack Romeo at the Capulets' party because ______.",
+      "options": [
+        "Romeo runs away",
+        "Mercutio interferes",
+        "Juliet begs mercy for Romeo",
+        "Lord Capulet stops him"
+      ],
+      "answer": 3,
+      "explanation": "Capulet orders Tybalt to leave Romeo alone."
+    },
+    {
+      "id": 29,
+      "unit": "Romeo and Juliet",
+      "text": "When Romeo arrives during the fight in the street, ______.",
+      "options": [
+        "Tybalt gives him a hug",
+        "Tybalt insults him by calling him a villain",
+        "Mercutio shouts at him",
+        "Benvolio tries to send him away"
+      ],
+      "answer": 1,
+      "explanation": "\"Romeo, thou art a villain.\""
+    },
+    {
+      "id": 30,
+      "unit": "King Lear",
+      "text": "Cordelia refuses to flatter her father as her sisters have done because she ______.",
+      "options": [
+        "finds them insincere and doesn't want to boast as they do",
+        "can't think of a good answer to give her father",
+        "has promised the King of France that she won't accept her share",
+        "is scared her two sisters will harm her father"
+      ],
+      "answer": 0,
+      "explanation": "She will not use false words."
+    },
+    {
+      "id": 31,
+      "unit": "King Lear",
+      "text": "Lear begins to fear that he ______ after he experiences Goneril's poor treatment.",
+      "options": [
+        "will love poor treatment",
+        "will get banished",
+        "will go mad",
+        "will be homeless"
+      ],
+      "answer": 2,
+      "explanation": "\"O, let me not be mad.\""
+    },
+    {
+      "id": 32,
+      "unit": "King Lear",
+      "text": "After confessing to poisoning Regan, Goneril ______.",
+      "options": [
+        "is arrested and imprisoned",
+        "is killed by Albany",
+        "runs out of the kingdom",
+        "commits suicide"
+      ],
+      "answer": 3,
+      "explanation": "She kills herself."
+    },
+    {
+      "id": 33,
+      "unit": "King Lear",
+      "text": "Goneril and Regan's comments about Lear's age and judgment reveal that they ______.",
+      "options": [
+        "care about their father's well-being",
+        "intend to take advantage of Lear's weakness and take power from him",
+        "plan to support Lear and help him",
+        "want to reconcile with Cordelia"
+      ],
+      "answer": 1,
+      "explanation": "They plan to control him."
+    },
+    {
+      "id": 34,
+      "unit": "King Lear",
+      "text": "Edmund ______ to make the pretended fight with Edgar seem more real.",
+      "options": [
+        "breaks the furniture in the room",
+        "pretends to be injured",
+        "calls for help loudly",
+        "cuts his arm with his sword"
+      ],
+      "answer": 3,
+      "explanation": "He wounds his own arm."
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models.dart';
+import '../tutor_service.dart';
 import '../ui.dart';
+import 'tutor_screen.dart';
 
 /// Every question with the student's answer and the correct one.
 class ReviewScreen extends StatefulWidget {
@@ -36,7 +38,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             itemCount: indices.length,
             separatorBuilder: (_, _) => const SizedBox(height: 12),
-            itemBuilder: (context, k) => _ReviewCard(index: indices[k], q: qs[indices[k]], chosen: answers[indices[k]]),
+            itemBuilder: (context, k) => _ReviewCard(exam: widget.exam, index: indices[k], q: qs[indices[k]], chosen: answers[indices[k]]),
           ),
         ),
       ]),
@@ -45,10 +47,22 @@ class _ReviewScreenState extends State<ReviewScreen> {
 }
 
 class _ReviewCard extends StatelessWidget {
+  final Exam exam;
   final int index;
   final Question q;
   final int? chosen;
-  const _ReviewCard({required this.index, required this.q, required this.chosen});
+  const _ReviewCard({required this.exam, required this.index, required this.q, required this.chosen});
+
+  Future<void> _explain(BuildContext context) async {
+    final catalog = await loadCatalog();
+    if (!context.mounted) return;
+    final subject = catalog.subject(exam.subjectId);
+    final label = [?subject?.name, exam.title, 'سؤال ${index + 1}'].join(' · ');
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => TutorScreen(subject: subject, question: TutorQuestion(q, chosen, label))),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -90,6 +104,23 @@ class _ReviewCard extends StatelessWidget {
                 if (o == chosen && o != q.answer) const Text('إجابتك', style: TextStyle(color: Colors.red)),
               ]),
             ),
+          if (q.isWritten) ...[
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.secondaryContainer,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text('الحل النموذجي:\n${bidiProse(q.modelAnswer ?? '')}', style: const TextStyle(height: 1.6)),
+            ),
+            if (chosen != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(right ? 'تقييمك: أصبت' : 'تقييمك: لم تُصب',
+                    style: TextStyle(color: right ? Colors.green : Colors.red)),
+              ),
+          ],
           if (q.explanation != null) ...[
             const SizedBox(height: 6),
             Container(
@@ -102,6 +133,14 @@ class _ReviewCard extends StatelessWidget {
               child: Text('الحل: ${bidi(q.explanation!)}'),
             ),
           ],
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton.icon(
+              icon: const Icon(Icons.school_outlined),
+              label: const Text('اشرح لي'),
+              onPressed: () => _explain(context),
+            ),
+          ),
         ]),
       ),
     );

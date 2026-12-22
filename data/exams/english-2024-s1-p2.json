@@ -1,0 +1,236 @@
+{
+  "id": "english-2024-s1-p2",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الأولى 2024 - الورقة الثانية",
+  "year": 2024,
+  "session": "الدورة الأولى",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع الأدبي (الورقة الثانية)، اللغة الإنجليزية، الدورة الأولى 2024 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Reading",
+      "text": "(Reading: New Year celebrations) Which event marks the beginning of the Chinese New Year?",
+      "options": [
+        "The appearance of the new moon",
+        "The darkest day of the month",
+        "The full moon fifteen days later",
+        "The big family meal on New Year's Eve"
+      ],
+      "answer": 0,
+      "explanation": "The celebrations start with the new moon."
+    },
+    {
+      "id": 2,
+      "unit": "Reading",
+      "text": "(Reading: New Year celebrations) What is the significance of the colour red during Chinese New Year?",
+      "options": [
+        "It symbolizes good luck",
+        "It represents the migration of Prophet Mohammad",
+        "It is believed to frighten away bad spirits",
+        "It is the color associated with fireworks"
+      ],
+      "answer": 2,
+      "explanation": "Red is believed to frighten away bad spirits."
+    },
+    {
+      "id": 3,
+      "unit": "Reading",
+      "text": "(Reading: New Year celebrations) What is the common idea underlying many New Year customs?",
+      "options": [
+        "The migration of Prophet Mohammad",
+        "The appearance of the new moon",
+        "The significance of the colour red",
+        "The idea of a new beginning"
+      ],
+      "answer": 3,
+      "explanation": "The text names the idea of a new beginning."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "He shot his rifle in the air to ______ the wolves.",
+      "options": [
+        "drive away",
+        "frighten away"
+      ],
+      "answer": 1,
+      "explanation": "frighten away = scare something so it leaves."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "Tickets are usually sold quickly, so you must get yours ______.",
+      "options": [
+        "on demand",
+        "in advance"
+      ],
+      "answer": 1,
+      "explanation": "in advance = beforehand."
+    },
+    {
+      "id": 6,
+      "unit": "Grammar",
+      "text": "Alia ______ to be here an hour ago.",
+      "options": [
+        "was supposed",
+        "is supposed"
+      ],
+      "answer": 0,
+      "explanation": "'an hour ago' needs the past: was supposed."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "She felt the company undervalued her work. 'Under' in 'undervalued' means ______.",
+      "options": [
+        "not exactly",
+        "not enough"
+      ],
+      "answer": 1,
+      "explanation": "under- = not enough."
+    },
+    {
+      "id": 8,
+      "unit": "Grammar",
+      "text": "Please take ______ you want from the fridge if you feel hungry.",
+      "options": [
+        "whatever",
+        "however"
+      ],
+      "answer": 0,
+      "explanation": "whatever = anything that."
+    },
+    {
+      "id": 9,
+      "unit": "Romeo and Juliet",
+      "text": "The opening fights end when ______.",
+      "options": [
+        "the Prince threatens them all with death if they fight again",
+        "the Montagues wound a Capulet servant",
+        "the Capulet servants get scared and run away",
+        "Montagues and Capulets tell the servants to stop"
+      ],
+      "answer": 0,
+      "explanation": "Prince Escalus stops the fight with a death threat."
+    },
+    {
+      "id": 10,
+      "unit": "Romeo and Juliet",
+      "text": "When Paris asks Lord Capulet to marry Juliet, Lord Capulet's reply is ______.",
+      "options": [
+        "Paris needs more money to support her",
+        "Juliet doesn't want to marry anyone",
+        "Juliet's mother doesn't approve of Paris",
+        "Paris should wait because Juliet is less than 14"
+      ],
+      "answer": 3,
+      "explanation": "Capulet says she is too young and asks Paris to wait."
+    },
+    {
+      "id": 11,
+      "unit": "Romeo and Juliet",
+      "text": "Juliet goes to Friar Laurence's church because ______.",
+      "options": [
+        "she wants him to cancel her marriage to Romeo",
+        "she wants to go to confession",
+        "she wants to get his advice",
+        "she has a letter to send to Romeo"
+      ],
+      "answer": 2,
+      "explanation": "She asks the Friar for help to avoid marrying Paris."
+    },
+    {
+      "id": 12,
+      "unit": "Romeo and Juliet",
+      "text": "Romeo isn't afraid to be discovered talking to Juliet because ______.",
+      "options": [
+        "he is confident in his fighting skills",
+        "he knows that Juliet will keep him safe",
+        "he believes his love will protect him",
+        "he thinks Benvolio and Mercutio will rescue him"
+      ],
+      "answer": 2,
+      "explanation": "He says love's wings carried him over the walls."
+    },
+    {
+      "id": 13,
+      "unit": "Romeo and Juliet",
+      "text": "The Capulets and Montagues agree to end their quarrel and ______.",
+      "options": [
+        "have a double funeral for Romeo and Juliet",
+        "raise statues of their children",
+        "move to another town",
+        "give a donation to the Friar's church"
+      ],
+      "answer": 1,
+      "explanation": "They promise golden statues."
+    },
+    {
+      "id": 14,
+      "unit": "King Lear",
+      "text": "The person who stood up for Cordelia when her father punished her was ______.",
+      "options": [
+        "Burgundy",
+        "Albany",
+        "Kent",
+        "Gloucester"
+      ],
+      "answer": 2,
+      "explanation": "Kent defends Cordelia and is banished."
+    },
+    {
+      "id": 15,
+      "unit": "King Lear",
+      "text": "The illegitimate son of Gloucester was ______.",
+      "options": [
+        "Eric",
+        "Edmund",
+        "Ethan",
+        "Edward"
+      ],
+      "answer": 1,
+      "explanation": "Edmund."
+    },
+    {
+      "id": 16,
+      "unit": "King Lear",
+      "text": "When Lear visited Goneril she demanded him to ______.",
+      "options": [
+        "send away some of his knights",
+        "acknowledge her as the queen of England",
+        "kill Cordelia",
+        "send away the fool"
+      ],
+      "answer": 0,
+      "explanation": "She wants fewer knights."
+    },
+    {
+      "id": 17,
+      "unit": "King Lear",
+      "text": "Gloucester was accused of betrayal because ______.",
+      "options": [
+        "he attempted to kill Goneril and Regan",
+        "he threw Lear into prison",
+        "he exiled Edgar",
+        "he took Lear's side"
+      ],
+      "answer": 3,
+      "explanation": "He helped Lear."
+    },
+    {
+      "id": 18,
+      "unit": "King Lear",
+      "text": "After the battle Lear and Cordelia ______.",
+      "options": [
+        "were separated from one another",
+        "were taken to prison",
+        "were both killed",
+        "Cordelia was killed and Lear was taken to prison"
+      ],
+      "answer": 1,
+      "explanation": "Both are taken prisoner."
+    }
+  ]
+}

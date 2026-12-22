@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# tutor worker
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars

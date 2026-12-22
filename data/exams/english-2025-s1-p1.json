@@ -1,0 +1,166 @@
+{
+  "id": "english-2025-s1-p1",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الأولى 2025 - الورقة الأولى",
+  "year": 2025,
+  "session": "الدورة الأولى",
+  "type": "final",
+  "duration": 15,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الورقة الأولى للأدبي، وجلسة العلمي والريادة والأعمال، اللغة الإنجليزية، الدورة الأولى 2025 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Vocabulary",
+      "text": "Please confirm the details of the agreement ______ before we go ahead.",
+      "options": [
+        "in writing",
+        "in debt"
+      ],
+      "answer": 0,
+      "explanation": "Confirm in writing = confirm on paper."
+    },
+    {
+      "id": 2,
+      "unit": "Vocabulary",
+      "text": "This book is ______ for 15% off at the book store and still available.",
+      "options": [
+        "on receipt",
+        "on sale"
+      ],
+      "answer": 1,
+      "explanation": "On sale = offered at a reduced price."
+    },
+    {
+      "id": 3,
+      "unit": "Vocabulary",
+      "text": "My brother has just arrived at the airport, at least two hours before ______.",
+      "options": [
+        "take off",
+        "takeoff"
+      ],
+      "answer": 1,
+      "explanation": "After 'before' we need the noun 'takeoff'; 'take off' is the verb."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "A strong ______ plan can make a product more popular for customers.",
+      "options": [
+        "marketing",
+        "financial market"
+      ],
+      "answer": 0,
+      "explanation": "A marketing plan promotes a product."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "They accused me ______ cheating on the test, but I had studied hard.",
+      "options": [
+        "of",
+        "from"
+      ],
+      "answer": 0,
+      "explanation": "accuse somebody of something."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "This project aims to make young people more aware of ______ in the health sector.",
+      "options": [
+        "job opportunities",
+        "job applications"
+      ],
+      "answer": 0,
+      "explanation": "Job opportunities = available jobs."
+    },
+    {
+      "id": 7,
+      "unit": "Grammar",
+      "text": "The sky is completely red; it is ______ a beautiful sunset.",
+      "options": [
+        "going to be",
+        "being"
+      ],
+      "answer": 0,
+      "explanation": "'going to' for a prediction based on present evidence."
+    },
+    {
+      "id": 8,
+      "unit": "Grammar",
+      "text": "I can't be sure, but the new policy ______ improve employee satisfaction.",
+      "options": [
+        "could",
+        "will"
+      ],
+      "answer": 0,
+      "explanation": "'could' expresses possibility, matching 'I can't be sure'."
+    },
+    {
+      "id": 9,
+      "unit": "Grammar",
+      "text": "I remember ______ him not to do it, but he did it anyway.",
+      "options": [
+        "to tell",
+        "telling"
+      ],
+      "answer": 1,
+      "explanation": "remember + -ing = remember something you did in the past."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "The client promised ______ late. I hope he'll come soon.",
+      "options": [
+        "not to be",
+        "to not be"
+      ],
+      "answer": 0,
+      "explanation": "The negative infinitive is 'not to + verb'."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "You ______ be tired. You've been travelling all day.",
+      "options": [
+        "must",
+        "should"
+      ],
+      "answer": 0,
+      "explanation": "'must' for a logical deduction."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "That dress fits you perfectly. You ______ great.",
+      "options": [
+        "look",
+        "are looking"
+      ],
+      "answer": 0,
+      "explanation": "'look' (seem) is a stative verb here."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "After the family ______ breakfast, they went to the zoo.",
+      "options": [
+        "had",
+        "had had"
+      ],
+      "answer": 1,
+      "explanation": "Past perfect for the earlier action: had had."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "They are ______ a wedding next week. The invitations have already been sent.",
+      "options": [
+        "attending",
+        "going to attend"
+      ],
+      "answer": 0,
+      "explanation": "Present continuous for a fixed arrangement."
+    }
+  ]
+}
