@@ -61,13 +61,22 @@
           "count": 10
         },
         {
+          "id": "math-2025-final-demo",
+          "title": "نموذج توضيحي بصيغة الوزاري",
+          "year": 2025,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 12,
+          "count": 6
+        },
+        {
           "id": "math-2025-s1-p1",
           "title": "الامتحان الوزاري - الدورة الأولى 2025 - الورقة الأولى",
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 35,
-          "count": 17
+          "duration": 165,
+          "count": 29
         },
         {
           "id": "math-2025-s1-p2",
@@ -75,8 +84,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 35,
-          "count": 17
+          "duration": 165,
+          "count": 29
         },
         {
           "id": "math-2025-s2-p1",
@@ -84,8 +93,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 45,
-          "count": 16
+          "duration": 165,
+          "count": 28
         },
         {
           "id": "math-2025-s2-p2",
@@ -93,8 +102,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 45,
-          "count": 17
+          "duration": 165,
+          "count": 29
         },
         {
           "id": "math-2025-s3",
@@ -102,8 +111,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 50,
-          "count": 18
+          "duration": 180,
+          "count": 30
         },
         {
           "id": "math-2024-s1-p1",
@@ -111,8 +120,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 8
+          "duration": 165,
+          "count": 23
         },
         {
           "id": "math-2024-s1-p2",
@@ -120,8 +129,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 165,
+          "count": 25
         },
         {
           "id": "math-2024-s2-p1",
@@ -129,8 +138,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 165,
+          "count": 25
         },
         {
           "id": "math-2024-s2-p2",
@@ -138,8 +147,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 165,
+          "count": 22
         },
         {
           "id": "math-2024-s3",
@@ -147,8 +156,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 180,
+          "count": 25
         },
         {
           "id": "math-2023-final-1",
@@ -156,8 +165,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 10
+          "duration": 165,
+          "count": 25
         },
         {
           "id": "math-2023-final-2",
@@ -165,26 +174,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 10
-        },
-        {
-          "id": "math-2022-s1-p1",
-          "title": "الامتحان الوزاري - الدورة الأولى 2022 - الورقة الأولى",
-          "year": 2022,
-          "session": "الدورة الأولى",
-          "type": "final",
-          "duration": 30,
-          "count": 14
-        },
-        {
-          "id": "math-2022-s1-p2",
-          "title": "الامتحان الوزاري - الدورة الأولى 2022 - الورقة الثانية",
-          "year": 2022,
-          "session": "الدورة الأولى",
-          "type": "final",
-          "duration": 30,
-          "count": 12
+          "duration": 165,
+          "count": 25
         },
         {
           "id": "math-2026-trial-1",
@@ -196,13 +187,49 @@
           "count": 10
         },
         {
-          "id": "math-2025-final-demo",
-          "title": "نموذج توضيحي بصيغة الوزاري",
-          "year": 2025,
+          "id": "math-2022-s1-p1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022 - الورقة الأولى",
+          "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 12,
-          "count": 6
+          "duration": 150,
+          "count": 26
+        },
+        {
+          "id": "math-2022-s1-p2",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022 - الورقة الثانية",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 150,
+          "count": 26
+        },
+        {
+          "id": "math-2022-s2-p1",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022 - الورقة الأولى",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 150,
+          "count": 18
+        },
+        {
+          "id": "math-2022-s2-p2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022 - الورقة الثانية",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 150,
+          "count": 16
+        },
+        {
+          "id": "math-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 180,
+          "count": 21
         }
       ]
     },
@@ -231,8 +258,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 40,
-          "count": 18
+          "duration": 165,
+          "count": 29
         },
         {
           "id": "physics-2025-s2",
@@ -240,8 +267,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 40,
-          "count": 18
+          "duration": 165,
+          "count": 30
         },
         {
           "id": "physics-2025-s3",
@@ -249,8 +276,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 35,
-          "count": 17
+          "duration": 135,
+          "count": 29
         },
         {
           "id": "physics-2024-s1",
@@ -258,8 +285,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 165,
+          "count": 22
         },
         {
           "id": "physics-2024-s2",
@@ -267,8 +294,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 8
+          "duration": 165,
+          "count": 22
         },
         {
           "id": "physics-2024-s3",
@@ -276,8 +303,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 15,
-          "count": 7
+          "duration": 135,
+          "count": 20
         },
         {
           "id": "physics-2023-final-1",
@@ -285,8 +312,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 10
+          "duration": 165,
+          "count": 27
         },
         {
           "id": "physics-2022-s1",
@@ -294,8 +321,26 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 14
+          "duration": 150,
+          "count": 28
+        },
+        {
+          "id": "physics-2022-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 150,
+          "count": 21
+        },
+        {
+          "id": "physics-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 120,
+          "count": 17
         },
         {
           "id": "physics-2026-trial-1",
@@ -323,8 +368,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 40,
-          "count": 18
+          "duration": 165,
+          "count": 30
         },
         {
           "id": "chemistry-2025-s2",
@@ -332,8 +377,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 35,
-          "count": 17
+          "duration": 165,
+          "count": 29
         },
         {
           "id": "chemistry-2025-s3",
@@ -341,8 +386,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 35,
-          "count": 17
+          "duration": 135,
+          "count": 29
         },
         {
           "id": "chemistry-2024-s1",
@@ -350,8 +395,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 165,
+          "count": 25
         },
         {
           "id": "chemistry-2024-s2",
@@ -359,8 +404,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 165,
+          "count": 24
         },
         {
           "id": "chemistry-2024-s3",
@@ -368,8 +413,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 135,
+          "count": 25
         },
         {
           "id": "chemistry-2023-final-1",
@@ -377,8 +422,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 10
+          "duration": 165,
+          "count": 28
         },
         {
           "id": "chemistry-2022-s1",
@@ -386,8 +431,26 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 15
+          "duration": 150,
+          "count": 32
+        },
+        {
+          "id": "chemistry-2022-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 150,
+          "count": 19
+        },
+        {
+          "id": "chemistry-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 120,
+          "count": 14
         }
       ]
     },
@@ -406,8 +469,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 40,
-          "count": 17
+          "duration": 165,
+          "count": 34
         },
         {
           "id": "biology-2025-s2",
@@ -415,8 +478,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 35,
-          "count": 18
+          "duration": 165,
+          "count": 36
         },
         {
           "id": "biology-2025-s3",
@@ -424,8 +487,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 35,
-          "count": 16
+          "duration": 135,
+          "count": 34
         },
         {
           "id": "biology-2024-s1",
@@ -433,8 +496,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 165,
+          "count": 24
         },
         {
           "id": "biology-2024-s2",
@@ -442,8 +505,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 165,
+          "count": 23
         },
         {
           "id": "biology-2024-s3",
@@ -451,8 +514,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 135,
+          "count": 25
         },
         {
           "id": "biology-2023-final-1",
@@ -460,8 +523,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 10
+          "duration": 165,
+          "count": 34
         },
         {
           "id": "biology-2022-s1",
@@ -469,8 +532,26 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 14
+          "duration": 150,
+          "count": 33
+        },
+        {
+          "id": "biology-2022-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 150,
+          "count": 23
+        },
+        {
+          "id": "biology-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 120,
+          "count": 21
         }
       ]
     },
@@ -495,8 +576,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 13
+          "duration": 180,
+          "count": 44
         },
         {
           "id": "arabic-2025-s1-p2",
@@ -504,8 +585,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 9
+          "duration": 120,
+          "count": 32
         },
         {
           "id": "arabic-2025-s2-p1",
@@ -513,8 +594,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 9
+          "duration": 180,
+          "count": 39
         },
         {
           "id": "arabic-2025-s2-p2",
@@ -522,8 +603,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 10
+          "duration": 120,
+          "count": 30
         },
         {
           "id": "arabic-2025-s3",
@@ -531,8 +612,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 21
+          "duration": 180,
+          "count": 57
         },
         {
           "id": "arabic-2024-s1-p1",
@@ -540,8 +621,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 9
+          "duration": 180,
+          "count": 46
         },
         {
           "id": "arabic-2024-s1-p2",
@@ -549,8 +630,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 8
+          "duration": 120,
+          "count": 45
         },
         {
           "id": "arabic-2024-s2-p1",
@@ -558,8 +639,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 7
+          "duration": 180,
+          "count": 43
         },
         {
           "id": "arabic-2024-s2-p2",
@@ -567,17 +648,26 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 10
+          "duration": 120,
+          "count": 47
         },
         {
           "id": "arabic-2024-s3",
-          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024 - الأدبي والشرعي",
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 15,
-          "count": 9
+          "duration": 180,
+          "count": 81
+        },
+        {
+          "id": "arabic-2024-s3-sci",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024 - العلمي والريادة والأعمال",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 150,
+          "count": 46
         },
         {
           "id": "arabic-2023-final-1",
@@ -594,8 +684,44 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 17
+          "duration": 180,
+          "count": 63
+        },
+        {
+          "id": "arabic-2022-s1-p2",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022 - الورقة الثانية",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 120,
+          "count": 31
+        },
+        {
+          "id": "arabic-2022-s2-p1",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022 - الورقة الأولى",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 180,
+          "count": 46
+        },
+        {
+          "id": "arabic-2022-s2-p2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022 - الورقة الثانية",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 120,
+          "count": 27
+        },
+        {
+          "id": "arabic-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 180,
+          "count": 53
         }
       ]
     },
@@ -620,8 +746,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 14
+          "duration": 165,
+          "count": 56
         },
         {
           "id": "english-2025-s1-p2",
@@ -629,8 +755,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 12
+          "duration": 135,
+          "count": 41
         },
         {
           "id": "english-2025-s1-voc",
@@ -638,8 +764,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 18
+          "duration": 150,
+          "count": 52
         },
         {
           "id": "english-2025-s2-p1",
@@ -647,8 +773,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 18
+          "duration": 165,
+          "count": 55
         },
         {
           "id": "english-2025-s2-p2",
@@ -656,8 +782,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 13
+          "duration": 135,
+          "count": 36
         },
         {
           "id": "english-2025-s2-voc",
@@ -665,8 +791,26 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 16
+          "duration": 150,
+          "count": 54
+        },
+        {
+          "id": "english-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025 - الأدبي",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 180,
+          "count": 68
+        },
+        {
+          "id": "english-2025-s3-sci",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025 - العلمي والريادة والأعمال",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 135,
+          "count": 40
         },
         {
           "id": "english-2025-s3-voc",
@@ -674,17 +818,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 15,
-          "count": 10
-        },
-        {
-          "id": "english-2025-s3",
-          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
-          "year": 2025,
-          "session": "الدورة الاستكمالية",
-          "type": "final",
-          "duration": 15,
-          "count": 19
+          "duration": 120,
+          "count": 37
         },
         {
           "id": "english-2024-s1-p1",
@@ -692,8 +827,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 14
+          "duration": 165,
+          "count": 45
         },
         {
           "id": "english-2024-s1-p2",
@@ -701,8 +836,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 18
+          "duration": 135,
+          "count": 39
         },
         {
           "id": "english-2024-s1-voc",
@@ -710,8 +845,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 19
+          "duration": 150,
+          "count": 53
         },
         {
           "id": "english-2024-s2-p1",
@@ -719,8 +854,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 18
+          "duration": 165,
+          "count": 54
         },
         {
           "id": "english-2024-s2-p2",
@@ -728,8 +863,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 14
+          "duration": 135,
+          "count": 30
         },
         {
           "id": "english-2024-s2-voc",
@@ -737,8 +872,26 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 19
+          "duration": 150,
+          "count": 52
+        },
+        {
+          "id": "english-2024-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024 - الأدبي",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 180,
+          "count": 67
+        },
+        {
+          "id": "english-2024-s3-sci",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024 - العلمي",
+          "year": 2024,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 150,
+          "count": 51
         },
         {
           "id": "english-2024-s3-voc",
@@ -746,17 +899,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 15,
-          "count": 14
-        },
-        {
-          "id": "english-2024-s3",
-          "title": "الامتحان الوزاري - الدورة الاستكمالية 2024",
-          "year": 2024,
-          "session": "الدورة الاستكمالية",
-          "type": "final",
-          "duration": 15,
-          "count": 34
+          "duration": 120,
+          "count": 38
         },
         {
           "id": "english-2023-final-1",
@@ -769,30 +913,57 @@
         },
         {
           "id": "english-2022-s1",
-          "title": "الامتحان الوزاري - الدورة الأولى 2022",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022 - العلمي",
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 18
+          "duration": 165,
+          "count": 50
+        },
+        {
+          "id": "english-2022-s1-voc",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022 - الفروع المهنية والشرعي",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 120,
+          "count": 44
         },
         {
           "id": "english-2022-s2",
-          "title": "الامتحان الوزاري - الدورة الثانية 2022",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022 - العلمي",
           "year": 2022,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 20
+          "duration": 165,
+          "count": 48
+        },
+        {
+          "id": "english-2022-s2-voc",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022 - الفروع المهنية والشرعي",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 120,
+          "count": 46
         },
         {
           "id": "english-2022-s3",
-          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022 - العلمي",
           "year": 2022,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 15,
-          "count": 14
+          "duration": 120,
+          "count": 40
+        },
+        {
+          "id": "english-2022-s3-voc",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022 - الفروع المهنية والشرعي",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 120,
+          "count": 39
         }
       ]
     },
@@ -812,24 +983,6 @@
       ],
       "exams": [
         {
-          "id": "islamic-2025-s2",
-          "title": "الامتحان الوزاري - الدورة الثانية 2025",
-          "year": 2025,
-          "session": "الدورة الثانية",
-          "type": "final",
-          "duration": 20,
-          "count": 17
-        },
-        {
-          "id": "islamic-2025-s3",
-          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
-          "year": 2025,
-          "session": "الدورة الاستكمالية",
-          "type": "final",
-          "duration": 20,
-          "count": 15
-        },
-        {
           "id": "islamic-2025-s1",
           "title": "الامتحان الوزاري - الدورة الأولى 2025",
           "year": 2025,
@@ -839,13 +992,31 @@
           "count": 58
         },
         {
+          "id": "islamic-2025-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2025",
+          "year": 2025,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 150,
+          "count": 62
+        },
+        {
+          "id": "islamic-2025-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2025",
+          "year": 2025,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 150,
+          "count": 42
+        },
+        {
           "id": "islamic-2024-s1",
           "title": "الامتحان الوزاري - الدورة الأولى 2024",
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 7
+          "duration": 150,
+          "count": 42
         },
         {
           "id": "islamic-2024-s2",
@@ -853,8 +1024,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 8
+          "duration": 150,
+          "count": 43
         },
         {
           "id": "islamic-2024-s3",
@@ -862,8 +1033,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 150,
+          "count": 40
         },
         {
           "id": "islamic-2023-final-1",
@@ -880,8 +1051,26 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 8
+          "duration": 150,
+          "count": 53
+        },
+        {
+          "id": "islamic-2022-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 150,
+          "count": 44
+        },
+        {
+          "id": "islamic-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 120,
+          "count": 47
         }
       ]
     },
@@ -905,8 +1094,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 14
+          "duration": 150,
+          "count": 58
         },
         {
           "id": "christian-2025-s2",
@@ -914,8 +1103,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 12
+          "duration": 150,
+          "count": 53
         },
         {
           "id": "christian-2025-s3",
@@ -923,8 +1112,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 16
+          "duration": 150,
+          "count": 53
         },
         {
           "id": "christian-2024-s3",
@@ -932,8 +1121,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 150,
+          "count": 53
         },
         {
           "id": "christian-2023-final-1",
@@ -950,8 +1139,8 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 12
+          "duration": 150,
+          "count": 58
         },
         {
           "id": "christian-2022-s2",
@@ -959,8 +1148,17 @@
           "year": 2022,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 11
+          "duration": 150,
+          "count": 59
+        },
+        {
+          "id": "christian-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 150,
+          "count": 50
         }
       ]
     },
@@ -980,8 +1178,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 35
         },
         {
           "id": "history-2025-s2",
@@ -989,8 +1187,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 35
         },
         {
           "id": "history-2025-s3",
@@ -998,8 +1196,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 120,
+          "count": 35
         },
         {
           "id": "history-2024-s1",
@@ -1007,8 +1205,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 30
         },
         {
           "id": "history-2024-s2",
@@ -1016,8 +1214,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 8
+          "duration": 150,
+          "count": 28
         },
         {
           "id": "history-2024-s3",
@@ -1025,8 +1223,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 120,
+          "count": 30
         },
         {
           "id": "history-2022-s1",
@@ -1034,8 +1232,26 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 13
+          "duration": 150,
+          "count": 33
+        },
+        {
+          "id": "history-2022-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 150,
+          "count": 28
+        },
+        {
+          "id": "history-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 120,
+          "count": 21
         }
       ]
     },
@@ -1055,8 +1271,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 16
+          "duration": 150,
+          "count": 36
         },
         {
           "id": "geography-2025-s2",
@@ -1064,8 +1280,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 15
+          "duration": 150,
+          "count": 33
         },
         {
           "id": "geography-2025-s3",
@@ -1073,8 +1289,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 15
+          "duration": 120,
+          "count": 30
         },
         {
           "id": "geography-2024-s1",
@@ -1082,8 +1298,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 30
         },
         {
           "id": "geography-2024-s2",
@@ -1091,8 +1307,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 6
+          "duration": 150,
+          "count": 26
         },
         {
           "id": "geography-2024-s3",
@@ -1100,8 +1316,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 120,
+          "count": 24
         }
       ]
     },
@@ -1132,8 +1348,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 40,
-          "count": 18
+          "duration": 150,
+          "count": 34
         },
         {
           "id": "it-2025-s2",
@@ -1141,8 +1357,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 40,
-          "count": 18
+          "duration": 150,
+          "count": 34
         },
         {
           "id": "it-2025-s3",
@@ -1150,8 +1366,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 40,
-          "count": 17
+          "duration": 120,
+          "count": 35
         },
         {
           "id": "it-2024-s1",
@@ -1159,8 +1375,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 25
         },
         {
           "id": "it-2024-s2",
@@ -1168,8 +1384,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 24
         },
         {
           "id": "it-2024-s3",
@@ -1177,8 +1393,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 120,
+          "count": 24
         },
         {
           "id": "it-2023-final-1",
@@ -1190,13 +1406,31 @@
           "count": 10
         },
         {
+          "id": "it-2022-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 150,
+          "count": 21
+        },
+        {
           "id": "it-2022-s2",
           "title": "الامتحان الوزاري - الدورة الثانية 2022",
           "year": 2022,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 15
+          "duration": 150,
+          "count": 35
+        },
+        {
+          "id": "it-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 120,
+          "count": 21
         }
       ]
     },
@@ -1216,8 +1450,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 35,
-          "count": 18
+          "duration": 165,
+          "count": 30
         },
         {
           "id": "mathlit-2025-s2",
@@ -1225,8 +1459,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 35,
-          "count": 15
+          "duration": 165,
+          "count": 26
         },
         {
           "id": "mathlit-2025-s3",
@@ -1234,8 +1468,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 13
+          "duration": 135,
+          "count": 25
         },
         {
           "id": "mathlit-2024-s1",
@@ -1243,8 +1477,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 120,
+          "count": 25
         },
         {
           "id": "mathlit-2024-s2",
@@ -1252,8 +1486,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 120,
+          "count": 24
         },
         {
           "id": "mathlit-2024-s3",
@@ -1261,8 +1495,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 135,
+          "count": 23
         },
         {
           "id": "mathlit-2022-s1",
@@ -1270,8 +1504,26 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 14
+          "duration": 150,
+          "count": 27
+        },
+        {
+          "id": "mathlit-2022-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 150,
+          "count": 16
+        },
+        {
+          "id": "mathlit-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 120,
+          "count": 17
         }
       ]
     },
@@ -1293,8 +1545,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 34
         },
         {
           "id": "itlit-2025-s2",
@@ -1302,8 +1554,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 35
         },
         {
           "id": "itlit-2025-s3",
@@ -1311,8 +1563,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 18
+          "duration": 120,
+          "count": 35
         },
         {
           "id": "itlit-2024-s1",
@@ -1320,8 +1572,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 25
         },
         {
           "id": "itlit-2024-s2",
@@ -1329,8 +1581,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 25
         },
         {
           "id": "itlit-2024-s3",
@@ -1338,8 +1590,35 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 120,
+          "count": 25
+        },
+        {
+          "id": "itlit-2022-s1",
+          "title": "الامتحان الوزاري - الدورة الأولى 2022",
+          "year": 2022,
+          "session": "الدورة الأولى",
+          "type": "final",
+          "duration": 150,
+          "count": 21
+        },
+        {
+          "id": "itlit-2022-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 150,
+          "count": 21
+        },
+        {
+          "id": "itlit-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 120,
+          "count": 21
         }
       ]
     },
@@ -1358,8 +1637,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 13
+          "duration": 150,
+          "count": 31
         },
         {
           "id": "sciculture-2025-s2",
@@ -1367,8 +1646,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 25,
-          "count": 14
+          "duration": 150,
+          "count": 32
         },
         {
           "id": "sciculture-2025-s3",
@@ -1376,8 +1655,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 25,
-          "count": 16
+          "duration": 120,
+          "count": 34
         },
         {
           "id": "sciculture-2024-s1",
@@ -1385,8 +1664,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 8
+          "duration": 150,
+          "count": 23
         },
         {
           "id": "sciculture-2024-s2",
@@ -1394,8 +1673,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 150,
+          "count": 24
         },
         {
           "id": "sciculture-2024-s3",
@@ -1403,8 +1682,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 120,
+          "count": 25
         },
         {
           "id": "sciculture-2022-s1",
@@ -1412,8 +1691,26 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 13
+          "duration": 150,
+          "count": 31
+        },
+        {
+          "id": "sciculture-2022-s2",
+          "title": "الامتحان الوزاري - الدورة الثانية 2022",
+          "year": 2022,
+          "session": "الدورة الثانية",
+          "type": "final",
+          "duration": 150,
+          "count": 21
+        },
+        {
+          "id": "sciculture-2022-s3",
+          "title": "الامتحان الوزاري - الدورة الاستكمالية 2022",
+          "year": 2022,
+          "session": "الدورة الاستكمالية",
+          "type": "final",
+          "duration": 120,
+          "count": 21
         }
       ]
     },
@@ -1432,8 +1729,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 33
         },
         {
           "id": "fiqh-2025-s2",
@@ -1441,8 +1738,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 33
         },
         {
           "id": "fiqh-2025-s3",
@@ -1450,8 +1747,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 14
+          "duration": 120,
+          "count": 28
         },
         {
           "id": "fiqh-2024-s1",
@@ -1459,8 +1756,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 30
         },
         {
           "id": "fiqh-2024-s2",
@@ -1468,8 +1765,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 120,
+          "count": 26
         },
         {
           "id": "fiqh-2024-s3",
@@ -1477,8 +1774,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 30
         },
         {
           "id": "fiqh-2022-s1",
@@ -1486,8 +1783,8 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 13
+          "duration": 150,
+          "count": 37
         },
         {
           "id": "fiqh-2022-s2",
@@ -1495,8 +1792,8 @@
           "year": 2022,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 25,
-          "count": 12
+          "duration": 150,
+          "count": 36
         }
       ]
     },
@@ -1515,8 +1812,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 16
+          "duration": 150,
+          "count": 32
         },
         {
           "id": "hadith-2025-s2",
@@ -1524,8 +1821,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 32
         },
         {
           "id": "hadith-2025-s3",
@@ -1533,8 +1830,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 18
+          "duration": 120,
+          "count": 33
         },
         {
           "id": "hadith-2024-s1",
@@ -1542,8 +1839,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 26
         },
         {
           "id": "hadith-2024-s2",
@@ -1551,8 +1848,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 150,
+          "count": 25
         },
         {
           "id": "hadith-2024-s3",
@@ -1560,8 +1857,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 150,
+          "count": 28
         },
         {
           "id": "hadith-2022-s1",
@@ -1569,8 +1866,8 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 14
+          "duration": 150,
+          "count": 30
         },
         {
           "id": "hadith-2022-s2",
@@ -1578,8 +1875,8 @@
           "year": 2022,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 25,
-          "count": 15
+          "duration": 150,
+          "count": 30
         }
       ]
     },
@@ -1598,8 +1895,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 16
+          "duration": 150,
+          "count": 33
         },
         {
           "id": "quran-2025-s1-p2",
@@ -1607,8 +1904,8 @@
           "year": 2025,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 16
+          "duration": 150,
+          "count": 27
         },
         {
           "id": "quran-2025-s2-p1",
@@ -1616,8 +1913,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 30
         },
         {
           "id": "quran-2025-s2-p2",
@@ -1625,8 +1922,8 @@
           "year": 2025,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 150,
+          "count": 29
         },
         {
           "id": "quran-2025-s3-p1",
@@ -1634,8 +1931,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 13
+          "duration": 120,
+          "count": 27
         },
         {
           "id": "quran-2025-s3-p2",
@@ -1643,8 +1940,8 @@
           "year": 2025,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 30,
-          "count": 17
+          "duration": 120,
+          "count": 27
         },
         {
           "id": "quran-2024-s1-p1",
@@ -1652,8 +1949,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 180,
+          "count": 31
         },
         {
           "id": "quran-2024-s1-p2",
@@ -1661,8 +1958,8 @@
           "year": 2024,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 7
+          "duration": 120,
+          "count": 19
         },
         {
           "id": "quran-2024-s2-p1",
@@ -1670,8 +1967,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 180,
+          "count": 27
         },
         {
           "id": "quran-2024-s2-p2",
@@ -1679,8 +1976,8 @@
           "year": 2024,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 120,
+          "count": 18
         },
         {
           "id": "quran-2024-s3-p1",
@@ -1688,8 +1985,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 9
+          "duration": 150,
+          "count": 26
         },
         {
           "id": "quran-2024-s3-p2",
@@ -1697,8 +1994,8 @@
           "year": 2024,
           "session": "الدورة الاستكمالية",
           "type": "final",
-          "duration": 20,
-          "count": 10
+          "duration": 120,
+          "count": 21
         },
         {
           "id": "quran-2022-s1-p1",
@@ -1706,8 +2003,8 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 14
+          "duration": 180,
+          "count": 32
         },
         {
           "id": "quran-2022-s1-p2",
@@ -1715,8 +2012,8 @@
           "year": 2022,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 15,
-          "count": 7
+          "duration": 120,
+          "count": 24
         },
         {
           "id": "quran-2022-s2-p1",
@@ -1724,8 +2021,8 @@
           "year": 2022,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 25,
-          "count": 13
+          "duration": 150,
+          "count": 30
         },
         {
           "id": "quran-2022-s2-p2",
@@ -1733,8 +2030,8 @@
           "year": 2022,
           "session": "الدورة الثانية",
           "type": "final",
-          "duration": 15,
-          "count": 7
+          "duration": 150,
+          "count": 24
         }
       ]
     }

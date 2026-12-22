@@ -5,8 +5,8 @@
   "year": 2025,
   "session": "الدورة الثانية",
   "type": "final",
-  "duration": 15,
-  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع الأدبي (الورقة الثانية)، اللغة الإنجليزية، 18/08/2025 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "duration": 135,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفرع الأدبي (الورقة الثانية)، اللغة الإنجليزية، 18/08/2025 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). في الأدب يختار الطالب قصة واحدة: Romeo and Juliet أو King Lear. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
   "questions": [
     {
       "id": 1,
@@ -176,6 +176,219 @@
       ],
       "answer": 3,
       "explanation": "Edgar fights and defeats Edmund."
+    },
+    {
+      "id": 14,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text:\n\nBuilding bridges to the world After the 1948 disaster, over 700,000 Palestinians lost everything and were forced into a Diaspora that spread round the planet. For many years afterwards, the Palestinian cause received little attention or understanding from the world.\nThat changed dramatically in 1974, when the late national leader, President Yassir Arafat, stepped onto the world’s political stage to speak to the United Nations. His famous words rang out:\n‘Today, I have come bearing an olive branch and a freedom fighter’s gun. Do not let the olive branch fall from my hand.’ This landmark speech showed the world two things: first that the Palestinian cause could not be forgotten, and secondly that there really could be a peaceful way forward. Arafat’s words also affected Palestinians deeply. They made many realise that it was necessary to build bridges between Palestine and the West. This was the way to create international understanding and, one day, a free and independent Palestine.\nThe years since the national leader President Arafat’s speech to the UN have not been easy, and there have been many setbacks. Yet there are also reasons for optimism. In recent years, as a result of the continuous diplomatic struggle of the present Palestinian leadership, under their representative President Mahmoud Abbas, more and more countries have officially recognised Palestine as an independent state, and in 2012 the United Nations General Assembly voted to upgrade the status of the Palestinians to that of a ‘non-member observer state’. There is hope that at last, thanks to the efforts of Palestinians around the world, the tide has finally turned.\n\n1. How did Arafat's speech influence the world? (two)\n2. What have been major diplomatic achievements for Palestine in recent years? (two)",
+      "model_answer": "1. a. It showed that the Palestinian cause could not be forgotten.\n   b. It showed that there really could be a peaceful way forward.\n2. a. More and more countries have officially recognised Palestine as an independent state.\n   b. In 2012 the UN General Assembly upgraded Palestine's status to a 'non-member observer state'."
+    },
+    {
+      "id": 15,
+      "unit": "Reading",
+      "text": "Read the text:\n\nBuilding bridges to the world After the 1948 disaster, over 700,000 Palestinians lost everything and were forced into a Diaspora that spread round the planet. For many years afterwards, the Palestinian cause received little attention or understanding from the world.\nThat changed dramatically in 1974, when the late national leader, President Yassir Arafat, stepped onto the world’s political stage to speak to the United Nations. His famous words rang out:\n‘Today, I have come bearing an olive branch and a freedom fighter’s gun. Do not let the olive branch fall from my hand.’ This landmark speech showed the world two things: first that the Palestinian cause could not be forgotten, and secondly that there really could be a peaceful way forward. Arafat’s words also affected Palestinians deeply. They made many realise that it was necessary to build bridges between Palestine and the West. This was the way to create international understanding and, one day, a free and independent Palestine.\nThe years since the national leader President Arafat’s speech to the UN have not been easy, and there have been many setbacks. Yet there are also reasons for optimism. In recent years, as a result of the continuous diplomatic struggle of the present Palestinian leadership, under their representative President Mahmoud Abbas, more and more countries have officially recognised Palestine as an independent state, and in 2012 the United Nations General Assembly voted to upgrade the status of the Palestinians to that of a ‘non-member observer state’. There is hope that at last, thanks to the efforts of Palestinians around the world, the tide has finally turned.\n\nTrue or False: The Palestinian cause was widely recognized immediately after the 1948 disaster.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "For many years it received little attention."
+    },
+    {
+      "id": 16,
+      "unit": "Reading",
+      "text": "Read the text:\n\nBuilding bridges to the world After the 1948 disaster, over 700,000 Palestinians lost everything and were forced into a Diaspora that spread round the planet. For many years afterwards, the Palestinian cause received little attention or understanding from the world.\nThat changed dramatically in 1974, when the late national leader, President Yassir Arafat, stepped onto the world’s political stage to speak to the United Nations. His famous words rang out:\n‘Today, I have come bearing an olive branch and a freedom fighter’s gun. Do not let the olive branch fall from my hand.’ This landmark speech showed the world two things: first that the Palestinian cause could not be forgotten, and secondly that there really could be a peaceful way forward. Arafat’s words also affected Palestinians deeply. They made many realise that it was necessary to build bridges between Palestine and the West. This was the way to create international understanding and, one day, a free and independent Palestine.\nThe years since the national leader President Arafat’s speech to the UN have not been easy, and there have been many setbacks. Yet there are also reasons for optimism. In recent years, as a result of the continuous diplomatic struggle of the present Palestinian leadership, under their representative President Mahmoud Abbas, more and more countries have officially recognised Palestine as an independent state, and in 2012 the United Nations General Assembly voted to upgrade the status of the Palestinians to that of a ‘non-member observer state’. There is hope that at last, thanks to the efforts of Palestinians around the world, the tide has finally turned.\n\nTrue or False: Since Arafat's speech, Palestine has faced no difficulties.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'there have been many setbacks.'"
+    },
+    {
+      "id": 17,
+      "unit": "Reading",
+      "text": "Read the text:\n\nBuilding bridges to the world After the 1948 disaster, over 700,000 Palestinians lost everything and were forced into a Diaspora that spread round the planet. For many years afterwards, the Palestinian cause received little attention or understanding from the world.\nThat changed dramatically in 1974, when the late national leader, President Yassir Arafat, stepped onto the world’s political stage to speak to the United Nations. His famous words rang out:\n‘Today, I have come bearing an olive branch and a freedom fighter’s gun. Do not let the olive branch fall from my hand.’ This landmark speech showed the world two things: first that the Palestinian cause could not be forgotten, and secondly that there really could be a peaceful way forward. Arafat’s words also affected Palestinians deeply. They made many realise that it was necessary to build bridges between Palestine and the West. This was the way to create international understanding and, one day, a free and independent Palestine.\nThe years since the national leader President Arafat’s speech to the UN have not been easy, and there have been many setbacks. Yet there are also reasons for optimism. In recent years, as a result of the continuous diplomatic struggle of the present Palestinian leadership, under their representative President Mahmoud Abbas, more and more countries have officially recognised Palestine as an independent state, and in 2012 the United Nations General Assembly voted to upgrade the status of the Palestinians to that of a ‘non-member observer state’. There is hope that at last, thanks to the efforts of Palestinians around the world, the tide has finally turned.\n\nTrue or False: Due to the perseverance of Palestinians worldwide, the situation has finally begun to change.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'thanks to the efforts of Palestinians around the world, the tide has finally turned.'"
+    },
+    {
+      "id": 18,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text:\n\nBuilding bridges to the world After the 1948 disaster, over 700,000 Palestinians lost everything and were forced into a Diaspora that spread round the planet. For many years afterwards, the Palestinian cause received little attention or understanding from the world.\nThat changed dramatically in 1974, when the late national leader, President Yassir Arafat, stepped onto the world’s political stage to speak to the United Nations. His famous words rang out:\n‘Today, I have come bearing an olive branch and a freedom fighter’s gun. Do not let the olive branch fall from my hand.’ This landmark speech showed the world two things: first that the Palestinian cause could not be forgotten, and secondly that there really could be a peaceful way forward. Arafat’s words also affected Palestinians deeply. They made many realise that it was necessary to build bridges between Palestine and the West. This was the way to create international understanding and, one day, a free and independent Palestine.\nThe years since the national leader President Arafat’s speech to the UN have not been easy, and there have been many setbacks. Yet there are also reasons for optimism. In recent years, as a result of the continuous diplomatic struggle of the present Palestinian leadership, under their representative President Mahmoud Abbas, more and more countries have officially recognised Palestine as an independent state, and in 2012 the United Nations General Assembly voted to upgrade the status of the Palestinians to that of a ‘non-member observer state’. There is hope that at last, thanks to the efforts of Palestinians around the world, the tide has finally turned.\n\nWhat do these words refer to?\n1. my (in Arafat's words: 'Do not let the olive branch fall from my hand')\n2. this (paragraph 3: 'This was the way to create international understanding')",
+      "model_answer": "1. President Yassir Arafat's\n2. building bridges between Palestine and the West"
+    },
+    {
+      "id": 19,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (money and happiness):\n\nMoney has long been a subject of debate when it comes to its role in happiness. While some argue that money can buy happiness, others believe that true happiness comes from non-materialistic sources.\nThis text will explore the complex relationship between money and happiness.\n1………………………………..: At its core, money serves to fulfill basic needs—food, shelter, and health care. Research has shown that individuals who struggle to meet these basic needs often report lower levels of happiness. Once these essential requirements are met, however, the direct connection between additional income and happiness begins to decrease.\n2. ………………………………..: Studies suggest that people often get more happiness from experiences (travel, social events, hobbies) than from material possessions (cars, electronics). Investing in experiences tends to strengthen social connections and create lasting memories, which contribute to overall well-being.\n3. ………………………………..: Money can also play a role in how individuals recognize their own happiness relative to others. The phenomenon of social comparison can lead to dissatisfaction if one's wealth or possessions are seen as lower compared to peers, despite having sufficient resources for a comfortable life.\n4. ………………………………..: Interestingly, spending money on others—whether through gifts, charity, or helping friends in need—has been shown to significantly develop personal happiness. Acts of kindness can create a sense of belonging and purpose, supporting the idea that happiness isn't just linked to personal gain.\nRelationship between money and happiness is complex. While money can provide a foundation for happiness by ensuring basic needs are met, true satisfaction often comes from deeper connections, achieving experiences, and acts of kindness. Finally, understanding the role of money in our lives can help individuals make more informed decisions about how they set their resources for maximum happiness.\n\nMatch the titles with the numbered paragraphs (1–4):\na. Generosity\nb. Experiences vs Material Goods\nc. Social Comparison\nd. Basic needs and Security",
+      "model_answer": "a. 4\nb. 2\nc. 3\nd. 1"
+    },
+    {
+      "id": 20,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (money and happiness):\n\nMoney has long been a subject of debate when it comes to its role in happiness. While some argue that money can buy happiness, others believe that true happiness comes from non-materialistic sources.\nThis text will explore the complex relationship between money and happiness.\n1………………………………..: At its core, money serves to fulfill basic needs—food, shelter, and health care. Research has shown that individuals who struggle to meet these basic needs often report lower levels of happiness. Once these essential requirements are met, however, the direct connection between additional income and happiness begins to decrease.\n2. ………………………………..: Studies suggest that people often get more happiness from experiences (travel, social events, hobbies) than from material possessions (cars, electronics). Investing in experiences tends to strengthen social connections and create lasting memories, which contribute to overall well-being.\n3. ………………………………..: Money can also play a role in how individuals recognize their own happiness relative to others. The phenomenon of social comparison can lead to dissatisfaction if one's wealth or possessions are seen as lower compared to peers, despite having sufficient resources for a comfortable life.\n4. ………………………………..: Interestingly, spending money on others—whether through gifts, charity, or helping friends in need—has been shown to significantly develop personal happiness. Acts of kindness can create a sense of belonging and purpose, supporting the idea that happiness isn't just linked to personal gain.\nRelationship between money and happiness is complex. While money can provide a foundation for happiness by ensuring basic needs are met, true satisfaction often comes from deeper connections, achieving experiences, and acts of kindness. Finally, understanding the role of money in our lives can help individuals make more informed decisions about how they set their resources for maximum happiness.\n\nComplete:\n1. This text aims to examine the connection between ______ and ______.\n2. People who struggle to afford essential needs often experience ______.\n3. Experiences lead to greater happiness than material items because they tend to ______ and ______.\n4. Social comparison can lead to ______ especially if wealth isn't the same.",
+      "model_answer": "1. money / happiness\n2. lower levels of happiness\n3. strengthen social connections / create lasting memories\n4. dissatisfaction"
+    },
+    {
+      "id": 21,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (money and happiness):\n\nMoney has long been a subject of debate when it comes to its role in happiness. While some argue that money can buy happiness, others believe that true happiness comes from non-materialistic sources.\nThis text will explore the complex relationship between money and happiness.\n1………………………………..: At its core, money serves to fulfill basic needs—food, shelter, and health care. Research has shown that individuals who struggle to meet these basic needs often report lower levels of happiness. Once these essential requirements are met, however, the direct connection between additional income and happiness begins to decrease.\n2. ………………………………..: Studies suggest that people often get more happiness from experiences (travel, social events, hobbies) than from material possessions (cars, electronics). Investing in experiences tends to strengthen social connections and create lasting memories, which contribute to overall well-being.\n3. ………………………………..: Money can also play a role in how individuals recognize their own happiness relative to others. The phenomenon of social comparison can lead to dissatisfaction if one's wealth or possessions are seen as lower compared to peers, despite having sufficient resources for a comfortable life.\n4. ………………………………..: Interestingly, spending money on others—whether through gifts, charity, or helping friends in need—has been shown to significantly develop personal happiness. Acts of kindness can create a sense of belonging and purpose, supporting the idea that happiness isn't just linked to personal gain.\nRelationship between money and happiness is complex. While money can provide a foundation for happiness by ensuring basic needs are met, true satisfaction often comes from deeper connections, achieving experiences, and acts of kindness. Finally, understanding the role of money in our lives can help individuals make more informed decisions about how they set their resources for maximum happiness.\n\nComplete the diagram: True satisfaction comes from ... (three things)",
+      "model_answer": "Deeper connections, achieving experiences, and acts of kindness."
+    },
+    {
+      "id": 22,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: This is the first time fighting has broken out between the Montagues and Capulets.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "It is the third such fight in the streets of Verona."
+    },
+    {
+      "id": 23,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: Romeo compares Juliet's beauty to that of a crow among doves.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "He compares her to a white dove among crows."
+    },
+    {
+      "id": 24,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: The Globe theatre was unusual because it had a square shape.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "It was round (circular)."
+    },
+    {
+      "id": 25,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: Capulet and Montague agree that Romeo and Juliet should be remembered for their love.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "They promise to put up gold statues of the two lovers."
+    },
+    {
+      "id": 26,
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) True or False: Mercutio becomes angry with Romeo for not defending his honour against Tybalt.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "He thinks Romeo is a coward for refusing to fight."
+    },
+    {
+      "id": 27,
+      "type": "written",
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) Read the quotation: \"How can you talk about peace when you are holding your sword? Peace! I hate that word. I hate it as much as I hate all the ...... and you!\"\n1. Who says these words?\n2. To whom?\n3. Why is the listener holding his sword?\n4. What is the reason behind this fighting in the street?\n5. Complete the blank, and say what 'that word' refers to.",
+      "model_answer": "1. Tybalt.\n2. Benvolio.\n3. To stop the fight between the servants (to separate them).\n4. The old hatred (feud) between the Montagues and the Capulets.\n5. Montagues; 'that word' = peace."
+    },
+    {
+      "id": 28,
+      "type": "written",
+      "unit": "Romeo and Juliet",
+      "text": "(Romeo and Juliet) Answer:\n1. Why does Lord Capulet hesitate to let Juliet marry Paris?\n2. How does Romeo say he overcomes the high walls to reach Juliet?\n3. Why does Romeo say \"I am full of fiery anger now\" when Tybalt returns?\n4. What is Lady Capulet's reaction when she hears of Tybalt's death?\n5. What does Juliet threaten to do if Friar Laurence can't stop her marriage to Paris?",
+      "model_answer": "1. Because Juliet is too young (not yet fourteen).\n2. Love gave him wings to fly over the walls.\n3. Because Tybalt has just killed his friend Mercutio.\n4. She is very sad and angry and demands that Romeo be punished with death.\n5. She threatens to kill herself with a knife."
+    },
+    {
+      "id": 29,
+      "unit": "King Lear",
+      "text": "(King Lear) True or False: The Duke of Burgundy marries Cordelia after she loses her inheritance.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Burgundy refuses her; the King of France marries her."
+    },
+    {
+      "id": 30,
+      "unit": "King Lear",
+      "text": "(King Lear) True or False: Regan and Goneril are kind and caring toward their father.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "They are cruel and ungrateful."
+    },
+    {
+      "id": 31,
+      "unit": "King Lear",
+      "text": "(King Lear) True or False: Lear holds a mock trial for his daughters in the hut.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "In his madness he 'tries' Goneril and Regan."
+    },
+    {
+      "id": 32,
+      "unit": "King Lear",
+      "text": "(King Lear) True or False: Regan becomes a widow after the death of Cornwall.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Cornwall dies of the wound from his servant."
+    },
+    {
+      "id": 33,
+      "unit": "King Lear",
+      "text": "(King Lear) True or False: Goneril kills herself after realising her husband knows about her letter to Edmund.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Her plot is discovered by Albany."
+    },
+    {
+      "id": 34,
+      "type": "written",
+      "unit": "King Lear",
+      "text": "(King Lear) Read the quotation: \"Come, let's away to prison: We two will sing like birds in the cage.\"\n1. Who says these words? To whom?\n2. When does the speaker say these words?\n3. What does Edmund give one of his soldiers?\n4. True or False: The French army wins the battle.",
+      "model_answer": "1. Lear, to Cordelia.\n2. After the French army is defeated and they are captured and sent to prison.\n3. A secret written order to kill Lear and Cordelia (in prison).\n4. False."
+    },
+    {
+      "id": 35,
+      "type": "written",
+      "unit": "King Lear",
+      "text": "(King Lear) Answer:\n1. How does Edmund deceive his father, Gloucester?\n2. Why do Regan and the Duke of Cornwall imprison Kent?\n3. What does Cornwall do to Gloucester when he refuses to follow orders?\n4. How does Albany react to Goneril's behaviour?\n5. What news does Edgar bring about Gloucester's death?",
+      "model_answer": "1. He shows him a forged letter saying Edgar plans to kill him, and later cuts his own arm to pretend Edgar attacked him.\n2. Because Kent attacked Oswald, Goneril's messenger (they put him in the stocks).\n3. He blinds him (pulls out his eyes).\n4. He is ashamed and angry; he criticises her cruelty to her father and turns against her.\n5. When Edgar told his father who he was, Gloucester's heart could not bear the mixture of joy and sorrow, and he died."
+    },
+    {
+      "id": 36,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Write ONE of the following:\n1. When you take up something new, do you stick to it or give up? Write a three-paragraph essay explaining the best time to make new resolutions and how to make them last.\n2. \"The history of money is a fascinating journey that reflects the development of human civilization.\" Write a three-paragraph essay: the origin of money; benefits of coins and paper money; the role of money in modern economics.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing.\nResolutions: introduction about your own habit; when to start (New Year, a new term, any moment of real motivation); how to keep them (SMART goals, small steps, support, celebrating progress); conclusion.\nMoney: bartering and its problems, cowries; coins (Lydians) and paper money (China), easy to carry and agreed value; cards, contactless and digital currency, trade, savings and banks."
     }
   ]
 }

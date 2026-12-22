@@ -5,8 +5,8 @@
   "year": 2025,
   "session": "الدورة الاستكمالية",
   "type": "final",
-  "duration": 15,
-  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية، اللغة الإنجليزية، الدورة الاستكمالية 2025 - فقرات الاختيار (Circle / Choose). حُذفت أسئلة الفهم التي تحتاج إلى نص القراءة كاملاً. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "duration": 120,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية، اللغة الإنجليزية، الدورة الاستكمالية 2025 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). حُذفت فقرة (which in line 13) لعدم التأكد. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
   "questions": [
     {
       "id": 1,
@@ -117,6 +117,313 @@
       ],
       "answer": 1,
       "explanation": "Unpopular, so he probably won't win."
+    },
+    {
+      "id": 11,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (time management):\n\nDo you sometimes feel that you’re wasting a lot of your time and not getting enough done? Don’t worry – you’re not alone. Most of us fail to manage our time effectively. There are lots of books about time management on the market, but you don’t need to waste time (and money) reading them. Here are some tried and tested tips for getting things done. Tip 1: _____________________________ It’s so easy to make excuses and find ways to avoid the thing you know you should be doing. Experts advise us to break this habit by becoming aware of our own excuses. The ‘right time’ to do something never arrives: the best time to do something is usually now. Once you’ve got started, you’ll probably find that it wasn’t as hard as you thought. Tip 2: _____________________________ It’s important to make yourself a ‘to do’ list or exam revision timetable, but remember that listing things isn’t the same as doing them. Once you’ve worked out what needs to be done, decide which tasks have the highest priority and which can be left till later. Tip 3: Keep going. It’s inevitable that things don’t always go as well as you expect them to. If you find that you’ve ‘hit a wall’, there are two things you can do. First, persevere: with a bit more effort, you may find that you break through the wall. But if that doesn’t work, try having a (short) break. Do something completely different, and come back to the task. Tip 4: _____________________________ Even if you’re under stress, there’s no point making yourself ill – that will just make the pressure worse. Make sure you remember to eat regularly and healthily, and, even though it may be hard, try to get enough sleep. Tip 5: _____________________________ You can’t always make your brain work ‘on demand’. Don’t spend too long on one task, and learn to recognise when you’re slowing down. Divide large tasks into smaller parts that are easier to manage, and reward yourself for completing them by doing something fun.\n\nChoose the best title for Tips 1, 2, 4 and 5: A. Look after yourself  B. First things first  C. Just do it!  D. One step at a time",
+      "model_answer": "Tip 1: C (Just do it!)\nTip 2: B (First things first)\nTip 4: A (Look after yourself)\nTip 5: D (One step at a time)"
+    },
+    {
+      "id": 12,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (time management):\n\nDo you sometimes feel that you’re wasting a lot of your time and not getting enough done? Don’t worry – you’re not alone. Most of us fail to manage our time effectively. There are lots of books about time management on the market, but you don’t need to waste time (and money) reading them. Here are some tried and tested tips for getting things done. Tip 1: _____________________________ It’s so easy to make excuses and find ways to avoid the thing you know you should be doing. Experts advise us to break this habit by becoming aware of our own excuses. The ‘right time’ to do something never arrives: the best time to do something is usually now. Once you’ve got started, you’ll probably find that it wasn’t as hard as you thought. Tip 2: _____________________________ It’s important to make yourself a ‘to do’ list or exam revision timetable, but remember that listing things isn’t the same as doing them. Once you’ve worked out what needs to be done, decide which tasks have the highest priority and which can be left till later. Tip 3: Keep going. It’s inevitable that things don’t always go as well as you expect them to. If you find that you’ve ‘hit a wall’, there are two things you can do. First, persevere: with a bit more effort, you may find that you break through the wall. But if that doesn’t work, try having a (short) break. Do something completely different, and come back to the task. Tip 4: _____________________________ Even if you’re under stress, there’s no point making yourself ill – that will just make the pressure worse. Make sure you remember to eat regularly and healthily, and, even though it may be hard, try to get enough sleep. Tip 5: _____________________________ You can’t always make your brain work ‘on demand’. Don’t spend too long on one task, and learn to recognise when you’re slowing down. Divide large tasks into smaller parts that are easier to manage, and reward yourself for completing them by doing something fun.\n\n1. What should you do after making a 'to do' list?\n2. What can you do if things don't go as well as you expect them to? (two)",
+      "model_answer": "1. Decide which tasks have the highest priority and which can be left till later.\n2. a. Persevere: make a bit more effort to break through the wall.\n   b. Have a short break, do something completely different, then come back to the task."
+    },
+    {
+      "id": 13,
+      "unit": "Reading",
+      "text": "Read the text (time management):\n\nDo you sometimes feel that you’re wasting a lot of your time and not getting enough done? Don’t worry – you’re not alone. Most of us fail to manage our time effectively. There are lots of books about time management on the market, but you don’t need to waste time (and money) reading them. Here are some tried and tested tips for getting things done. Tip 1: _____________________________ It’s so easy to make excuses and find ways to avoid the thing you know you should be doing. Experts advise us to break this habit by becoming aware of our own excuses. The ‘right time’ to do something never arrives: the best time to do something is usually now. Once you’ve got started, you’ll probably find that it wasn’t as hard as you thought. Tip 2: _____________________________ It’s important to make yourself a ‘to do’ list or exam revision timetable, but remember that listing things isn’t the same as doing them. Once you’ve worked out what needs to be done, decide which tasks have the highest priority and which can be left till later. Tip 3: Keep going. It’s inevitable that things don’t always go as well as you expect them to. If you find that you’ve ‘hit a wall’, there are two things you can do. First, persevere: with a bit more effort, you may find that you break through the wall. But if that doesn’t work, try having a (short) break. Do something completely different, and come back to the task. Tip 4: _____________________________ Even if you’re under stress, there’s no point making yourself ill – that will just make the pressure worse. Make sure you remember to eat regularly and healthily, and, even though it may be hard, try to get enough sleep. Tip 5: _____________________________ You can’t always make your brain work ‘on demand’. Don’t spend too long on one task, and learn to recognise when you’re slowing down. Divide large tasks into smaller parts that are easier to manage, and reward yourself for completing them by doing something fun.\n\nTrue or False: Experts advise us to become aware of our own excuses for delaying things.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Stated in Tip 1."
+    },
+    {
+      "id": 14,
+      "unit": "Reading",
+      "text": "Read the text (time management):\n\nDo you sometimes feel that you’re wasting a lot of your time and not getting enough done? Don’t worry – you’re not alone. Most of us fail to manage our time effectively. There are lots of books about time management on the market, but you don’t need to waste time (and money) reading them. Here are some tried and tested tips for getting things done. Tip 1: _____________________________ It’s so easy to make excuses and find ways to avoid the thing you know you should be doing. Experts advise us to break this habit by becoming aware of our own excuses. The ‘right time’ to do something never arrives: the best time to do something is usually now. Once you’ve got started, you’ll probably find that it wasn’t as hard as you thought. Tip 2: _____________________________ It’s important to make yourself a ‘to do’ list or exam revision timetable, but remember that listing things isn’t the same as doing them. Once you’ve worked out what needs to be done, decide which tasks have the highest priority and which can be left till later. Tip 3: Keep going. It’s inevitable that things don’t always go as well as you expect them to. If you find that you’ve ‘hit a wall’, there are two things you can do. First, persevere: with a bit more effort, you may find that you break through the wall. But if that doesn’t work, try having a (short) break. Do something completely different, and come back to the task. Tip 4: _____________________________ Even if you’re under stress, there’s no point making yourself ill – that will just make the pressure worse. Make sure you remember to eat regularly and healthily, and, even though it may be hard, try to get enough sleep. Tip 5: _____________________________ You can’t always make your brain work ‘on demand’. Don’t spend too long on one task, and learn to recognise when you’re slowing down. Divide large tasks into smaller parts that are easier to manage, and reward yourself for completing them by doing something fun.\n\nTrue or False: Working without sleep is an effective way to get more done.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Try to get enough sleep."
+    },
+    {
+      "id": 15,
+      "unit": "Reading",
+      "text": "Read the text (time management):\n\nDo you sometimes feel that you’re wasting a lot of your time and not getting enough done? Don’t worry – you’re not alone. Most of us fail to manage our time effectively. There are lots of books about time management on the market, but you don’t need to waste time (and money) reading them. Here are some tried and tested tips for getting things done. Tip 1: _____________________________ It’s so easy to make excuses and find ways to avoid the thing you know you should be doing. Experts advise us to break this habit by becoming aware of our own excuses. The ‘right time’ to do something never arrives: the best time to do something is usually now. Once you’ve got started, you’ll probably find that it wasn’t as hard as you thought. Tip 2: _____________________________ It’s important to make yourself a ‘to do’ list or exam revision timetable, but remember that listing things isn’t the same as doing them. Once you’ve worked out what needs to be done, decide which tasks have the highest priority and which can be left till later. Tip 3: Keep going. It’s inevitable that things don’t always go as well as you expect them to. If you find that you’ve ‘hit a wall’, there are two things you can do. First, persevere: with a bit more effort, you may find that you break through the wall. But if that doesn’t work, try having a (short) break. Do something completely different, and come back to the task. Tip 4: _____________________________ Even if you’re under stress, there’s no point making yourself ill – that will just make the pressure worse. Make sure you remember to eat regularly and healthily, and, even though it may be hard, try to get enough sleep. Tip 5: _____________________________ You can’t always make your brain work ‘on demand’. Don’t spend too long on one task, and learn to recognise when you’re slowing down. Divide large tasks into smaller parts that are easier to manage, and reward yourself for completing them by doing something fun.\n\nTrue or False: You should keep working on one task even if your brain is slowing down.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Don't spend too long on one task."
+    },
+    {
+      "id": 16,
+      "unit": "Reading",
+      "text": "Read the text (My dream job):\n\nEver since I was a child, I have dreamed of becoming a travel photographer. At first, it was only a fantasy, but later I revealed this dream to my family and friends. They were surprised but supportive. I love exploring new places, meeting people, and capturing moments through my camera.\nThis passion started when I got my first camera as a birthday gift. From that day, I knew I wanted to turn this hobby into a real career. Traveling allows me to learn about different cultures and traditions.\nSome people say this job does not offer much job security, but for me, the joy and passion outweigh the risks. I believe that doing something you love is more important than choosing a career only for money. Of course, I also need to make a living, and I plan to sell my photos and work with travel magazines.\nIn the world of work, there are many safe choices, but I choose a path that makes me happy. I want my pictures to inspire others to see the beauty of the world. My dream job is not just work; it is a way of life.\n\nThe writer's dream job is to become a ______.",
+      "options": [
+        "teacher",
+        "travel photographer",
+        "doctor",
+        "pilot"
+      ],
+      "answer": 1,
+      "explanation": "Stated in the first sentence."
+    },
+    {
+      "id": 17,
+      "unit": "Reading",
+      "text": "Read the text (My dream job):\n\nEver since I was a child, I have dreamed of becoming a travel photographer. At first, it was only a fantasy, but later I revealed this dream to my family and friends. They were surprised but supportive. I love exploring new places, meeting people, and capturing moments through my camera.\nThis passion started when I got my first camera as a birthday gift. From that day, I knew I wanted to turn this hobby into a real career. Traveling allows me to learn about different cultures and traditions.\nSome people say this job does not offer much job security, but for me, the joy and passion outweigh the risks. I believe that doing something you love is more important than choosing a career only for money. Of course, I also need to make a living, and I plan to sell my photos and work with travel magazines.\nIn the world of work, there are many safe choices, but I choose a path that makes me happy. I want my pictures to inspire others to see the beauty of the world. My dream job is not just work; it is a way of life.\n\nThe writer revealed his dream to ______.",
+      "options": [
+        "strangers",
+        "his teachers",
+        "his family and friends",
+        "no one"
+      ],
+      "answer": 2,
+      "explanation": "'I revealed this dream to my family and friends.'"
+    },
+    {
+      "id": 18,
+      "unit": "Reading",
+      "text": "Read the text (My dream job):\n\nEver since I was a child, I have dreamed of becoming a travel photographer. At first, it was only a fantasy, but later I revealed this dream to my family and friends. They were surprised but supportive. I love exploring new places, meeting people, and capturing moments through my camera.\nThis passion started when I got my first camera as a birthday gift. From that day, I knew I wanted to turn this hobby into a real career. Traveling allows me to learn about different cultures and traditions.\nSome people say this job does not offer much job security, but for me, the joy and passion outweigh the risks. I believe that doing something you love is more important than choosing a career only for money. Of course, I also need to make a living, and I plan to sell my photos and work with travel magazines.\nIn the world of work, there are many safe choices, but I choose a path that makes me happy. I want my pictures to inspire others to see the beauty of the world. My dream job is not just work; it is a way of life.\n\nTraveling allows the writer to ______.",
+      "options": [
+        "rest at home",
+        "become a security guard",
+        "play games",
+        "learn about cultures and traditions"
+      ],
+      "answer": 3,
+      "explanation": "Stated in paragraph 2."
+    },
+    {
+      "id": 19,
+      "unit": "Reading",
+      "text": "Read the text (My dream job):\n\nEver since I was a child, I have dreamed of becoming a travel photographer. At first, it was only a fantasy, but later I revealed this dream to my family and friends. They were surprised but supportive. I love exploring new places, meeting people, and capturing moments through my camera.\nThis passion started when I got my first camera as a birthday gift. From that day, I knew I wanted to turn this hobby into a real career. Traveling allows me to learn about different cultures and traditions.\nSome people say this job does not offer much job security, but for me, the joy and passion outweigh the risks. I believe that doing something you love is more important than choosing a career only for money. Of course, I also need to make a living, and I plan to sell my photos and work with travel magazines.\nIn the world of work, there are many safe choices, but I choose a path that makes me happy. I want my pictures to inspire others to see the beauty of the world. My dream job is not just work; it is a way of life.\n\nThe writer plans to make a living by ______.",
+      "options": [
+        "selling photos and working with magazines",
+        "teaching in schools",
+        "hiring a gallery",
+        "opening a shop"
+      ],
+      "answer": 0,
+      "explanation": "Stated in paragraph 3."
+    },
+    {
+      "id": 20,
+      "unit": "Reading",
+      "text": "Read the text (My dream job):\n\nEver since I was a child, I have dreamed of becoming a travel photographer. At first, it was only a fantasy, but later I revealed this dream to my family and friends. They were surprised but supportive. I love exploring new places, meeting people, and capturing moments through my camera.\nThis passion started when I got my first camera as a birthday gift. From that day, I knew I wanted to turn this hobby into a real career. Traveling allows me to learn about different cultures and traditions.\nSome people say this job does not offer much job security, but for me, the joy and passion outweigh the risks. I believe that doing something you love is more important than choosing a career only for money. Of course, I also need to make a living, and I plan to sell my photos and work with travel magazines.\nIn the world of work, there are many safe choices, but I choose a path that makes me happy. I want my pictures to inspire others to see the beauty of the world. My dream job is not just work; it is a way of life.\n\nTrue or False: The writer's family supported his dream.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'They were surprised but supportive.'"
+    },
+    {
+      "id": 21,
+      "unit": "Reading",
+      "text": "Read the text (My dream job):\n\nEver since I was a child, I have dreamed of becoming a travel photographer. At first, it was only a fantasy, but later I revealed this dream to my family and friends. They were surprised but supportive. I love exploring new places, meeting people, and capturing moments through my camera.\nThis passion started when I got my first camera as a birthday gift. From that day, I knew I wanted to turn this hobby into a real career. Traveling allows me to learn about different cultures and traditions.\nSome people say this job does not offer much job security, but for me, the joy and passion outweigh the risks. I believe that doing something you love is more important than choosing a career only for money. Of course, I also need to make a living, and I plan to sell my photos and work with travel magazines.\nIn the world of work, there are many safe choices, but I choose a path that makes me happy. I want my pictures to inspire others to see the beauty of the world. My dream job is not just work; it is a way of life.\n\nTrue or False: The writer thinks that money is the most important thing when choosing a career.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Doing what you love is more important."
+    },
+    {
+      "id": 22,
+      "unit": "Reading",
+      "text": "Read the text (My dream job):\n\nEver since I was a child, I have dreamed of becoming a travel photographer. At first, it was only a fantasy, but later I revealed this dream to my family and friends. They were surprised but supportive. I love exploring new places, meeting people, and capturing moments through my camera.\nThis passion started when I got my first camera as a birthday gift. From that day, I knew I wanted to turn this hobby into a real career. Traveling allows me to learn about different cultures and traditions.\nSome people say this job does not offer much job security, but for me, the joy and passion outweigh the risks. I believe that doing something you love is more important than choosing a career only for money. Of course, I also need to make a living, and I plan to sell my photos and work with travel magazines.\nIn the world of work, there are many safe choices, but I choose a path that makes me happy. I want my pictures to inspire others to see the beauty of the world. My dream job is not just work; it is a way of life.\n\nTrue or False: Seeing the beauty of the world through the writer's pictures is what he wants for others.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "He wants his pictures to inspire others to see the beauty of the world."
+    },
+    {
+      "id": 23,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (My dream job):\n\nEver since I was a child, I have dreamed of becoming a travel photographer. At first, it was only a fantasy, but later I revealed this dream to my family and friends. They were surprised but supportive. I love exploring new places, meeting people, and capturing moments through my camera.\nThis passion started when I got my first camera as a birthday gift. From that day, I knew I wanted to turn this hobby into a real career. Traveling allows me to learn about different cultures and traditions.\nSome people say this job does not offer much job security, but for me, the joy and passion outweigh the risks. I believe that doing something you love is more important than choosing a career only for money. Of course, I also need to make a living, and I plan to sell my photos and work with travel magazines.\nIn the world of work, there are many safe choices, but I choose a path that makes me happy. I want my pictures to inspire others to see the beauty of the world. My dream job is not just work; it is a way of life.\n\nComplete:\n1. The writer enjoys exploring new places and ______ people.\n2. The writer's passion began when he received ______.\n3. There are many ______ in the world of work, as the writer says.",
+      "model_answer": "1. meeting\n2. his first camera as a birthday gift\n3. safe choices"
+    },
+    {
+      "id": 24,
+      "unit": "Vocabulary",
+      "text": "Which word means: complete group?",
+      "options": [
+        "colleague",
+        "fees",
+        "worth",
+        "set",
+        "lack"
+      ],
+      "answer": 3,
+      "explanation": "Answer: set."
+    },
+    {
+      "id": 25,
+      "unit": "Vocabulary",
+      "text": "Which word means: money you pay for a service?",
+      "options": [
+        "colleague",
+        "fees",
+        "worth",
+        "set",
+        "lack"
+      ],
+      "answer": 1,
+      "explanation": "Answer: fees."
+    },
+    {
+      "id": 26,
+      "unit": "Vocabulary",
+      "text": "Which word means: someone you work with?",
+      "options": [
+        "colleague",
+        "fees",
+        "worth",
+        "set",
+        "lack"
+      ],
+      "answer": 0,
+      "explanation": "Answer: colleague."
+    },
+    {
+      "id": 27,
+      "unit": "Vocabulary",
+      "text": "Which word means: giving good value?",
+      "options": [
+        "colleague",
+        "fees",
+        "worth",
+        "set",
+        "lack"
+      ],
+      "answer": 2,
+      "explanation": "Answer: worth."
+    },
+    {
+      "id": 28,
+      "unit": "Vocabulary",
+      "text": "Which word means: not having enough?",
+      "options": [
+        "colleague",
+        "fees",
+        "worth",
+        "set",
+        "lack"
+      ],
+      "answer": 4,
+      "explanation": "Answer: lack."
+    },
+    {
+      "id": 29,
+      "unit": "Vocabulary",
+      "text": "The local ______ organized a cleanup event to improve their neighbourhood park.",
+      "options": [
+        "stuck",
+        "impatient",
+        "citizens",
+        "infuriated",
+        "prospects"
+      ],
+      "answer": 2,
+      "explanation": "Answer: citizens."
+    },
+    {
+      "id": 30,
+      "unit": "Vocabulary",
+      "text": "The sudden increase in prices ______ the small business owners.",
+      "options": [
+        "stuck",
+        "impatient",
+        "citizens",
+        "infuriated",
+        "prospects"
+      ],
+      "answer": 3,
+      "explanation": "Answer: infuriated."
+    },
+    {
+      "id": 31,
+      "unit": "Vocabulary",
+      "text": "I was ______ in traffic for over an hour because of an accident on the main street.",
+      "options": [
+        "stuck",
+        "impatient",
+        "citizens",
+        "infuriated",
+        "prospects"
+      ],
+      "answer": 0,
+      "explanation": "Answer: stuck."
+    },
+    {
+      "id": 32,
+      "unit": "Vocabulary",
+      "text": "The company's new product line has great ______ for success in the coming years.",
+      "options": [
+        "stuck",
+        "impatient",
+        "citizens",
+        "infuriated",
+        "prospects"
+      ],
+      "answer": 4,
+      "explanation": "Answer: prospects."
+    },
+    {
+      "id": 33,
+      "unit": "Vocabulary",
+      "text": "My father got ______ after waiting for a long time in the slow line at the bank.",
+      "options": [
+        "stuck",
+        "impatient",
+        "citizens",
+        "infuriated",
+        "prospects"
+      ],
+      "answer": 1,
+      "explanation": "Answer: impatient."
+    },
+    {
+      "id": 34,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense:\n1. The factory ______ new prototypes every month. (produce)\n2. Yesterday, the technician installed a new machine, and it ______ working immediately. (start)\n3. While we ______ dinner, the lights turned off. (have)\n4. The phone ______ loudly right now. Can you answer it? (ring)\n5. My brother and I ______ with my grandma for a long time. (live)",
+      "model_answer": "1. produces\n2. started\n3. were having\n4. is ringing\n5. have lived (have been living)"
+    },
+    {
+      "id": 35,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using the words in brackets:\n1. \"Where do you usually spend your holidays?\" (I asked him)\n2. \"Be careful not to open that window.\" (He warned us against)\n3. \"Can you be on time please?\" (The teacher asked her)\n4. I didn't practise playing the piano when I had the chance. (She wishes)",
+      "model_answer": "1. I asked him where he usually spent his holidays.\n2. He warned us against opening that window.\n3. The teacher asked her to be on time.\n4. She wishes she had practised playing the piano when she had the chance."
+    },
+    {
+      "id": 36,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Add question tags:\n1. You don't like coffee, ...?\n2. He has been to London, ...?",
+      "model_answer": "1. do you?\n2. hasn't he?"
+    },
+    {
+      "id": 37,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Write ONE of the following:\n1. You are Ahmad, 18. Write an application to a vocational college for a Car Maintenance and Repair course (car parts and their functions, repairing and replacing damaged parts, routine maintenance): your reasons, your experience, and how you expect your interest to develop.\n2. You are Salma, 17. Write an enquiry letter asking whether a local company offers part-time training in online marketing projects: introduce yourself, your purpose, dates of training, what you study, and offer more details.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing."
     }
   ]
 }

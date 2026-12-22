@@ -1,0 +1,446 @@
+{
+  "id": "english-2022-s3-voc",
+  "subject": "english",
+  "title": "الامتحان الوزاري - الدورة الاستكمالية 2022 - الفروع المهنية والشرعي",
+  "year": 2022,
+  "session": "الدورة الاستكمالية",
+  "type": "final",
+  "duration": 120,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية والشرعي، اللغة الإنجليزية، الدورة الاستكمالية 2022 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). في الكتابة يختار الطالب أحد الموضوعين. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Vocabulary",
+      "text": "There was no mention of typing reports in my ______.",
+      "options": [
+        "job description",
+        "job security"
+      ],
+      "answer": 0,
+      "explanation": "job description lists duties."
+    },
+    {
+      "id": 2,
+      "unit": "Vocabulary",
+      "text": "He moved away after the ______ of his marriage.",
+      "options": [
+        "break down",
+        "breakdown"
+      ],
+      "answer": 1,
+      "explanation": "Noun: breakdown."
+    },
+    {
+      "id": 3,
+      "unit": "Vocabulary",
+      "text": "There are many ______ advertisements on the internet.",
+      "options": [
+        "misbehaving",
+        "misleading"
+      ],
+      "answer": 1,
+      "explanation": "misleading = giving a wrong idea."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "The machine parts are still ______; they will probably be here next week.",
+      "options": [
+        "on order",
+        "on purpose"
+      ],
+      "answer": 0,
+      "explanation": "on order."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "He is really ______; he can do more than that.",
+      "options": [
+        "underconfident",
+        "overconfident"
+      ],
+      "answer": 0,
+      "explanation": "He doubts his ability: underconfident."
+    },
+    {
+      "id": 6,
+      "unit": "Grammar",
+      "text": "Be careful! That car ______ hit us.",
+      "options": [
+        "will",
+        "is going to"
+      ],
+      "answer": 1,
+      "explanation": "Present evidence: going to."
+    },
+    {
+      "id": 7,
+      "unit": "Grammar",
+      "text": "Rana ______ go out tonight. She is not feeling well.",
+      "options": [
+        "may",
+        "may not"
+      ],
+      "answer": 1,
+      "explanation": "Not feeling well: may not."
+    },
+    {
+      "id": 8,
+      "unit": "Grammar",
+      "text": "The cook uses different ______ for different purposes.",
+      "options": [
+        "oil",
+        "oils"
+      ],
+      "answer": 1,
+      "explanation": "Different kinds: oils."
+    },
+    {
+      "id": 9,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (dream jobs):\n\nA survey of 3,000 workers in the UK has revealed the top ten dream jobs. Being 'dream' jobs, a certain amount of fantasy is involved, but what is the reality behind the dream? We asked some professionals what doing these jobs was really like. Airline Pilot, James Hutchings: 'They didn’t really make this the first choice, did they? I'm not sure my job is what people were thinking of. They probably wanted to be jet fighter pilots. The work isn’t as exciting as people think. You don’t see the world, just the insides of airports. There isn’t much job security either. There are lots of ways you could lose your job. It suits me at the moment because I'm young and single, but I wouldn’t want to be still doing it in ten years' time. TV and theatre actor, Jane Nicholson: 'there's nothing I'd rather do. The feeling you get is like nothing else, and it outweighs the many negatives, like the pressure, the stage fright and the long periods without work. Unless you're a big star, you never know where the next job is going to come from. 'Pianist and singer, Amina Kureishi: 'almost anyone can become a musician, but the trick is to make a living from it. For most of us it’s a life of late nights, long hours practising and travelling from place to place. The majority of professional musicians need other incomes, usually from teaching. Charity worker, Ben Harper: 'I can understand why this work comes so high in the list. It's the job satisfaction, isn’t it? A lot of people probably feel they'd rather do something to help others than work for a company making money for someone else. But the thing is that for most charity workers, it's just an office job. Even non-profit organisations have to be run like businesses these days. The people at the top are paid well, but those lower down are often volunteers.'\n\n1. What has the survey shown?\n2. How does Hutchings explain that his work is not exciting? (two)\n3. Why does charity work come high in the list of dream jobs?",
+      "model_answer": "1. The top ten dream jobs (of 3,000 workers in the UK).\n2. a. You don't see the world, just the insides of airports.  b. There isn't much job security; there are lots of ways you could lose your job.\n3. Because of job satisfaction: many people would rather do something to help others than work for a company making money for someone else."
+    },
+    {
+      "id": 10,
+      "unit": "Reading",
+      "text": "Read the text (dream jobs):\n\nA survey of 3,000 workers in the UK has revealed the top ten dream jobs. Being 'dream' jobs, a certain amount of fantasy is involved, but what is the reality behind the dream? We asked some professionals what doing these jobs was really like. Airline Pilot, James Hutchings: 'They didn’t really make this the first choice, did they? I'm not sure my job is what people were thinking of. They probably wanted to be jet fighter pilots. The work isn’t as exciting as people think. You don’t see the world, just the insides of airports. There isn’t much job security either. There are lots of ways you could lose your job. It suits me at the moment because I'm young and single, but I wouldn’t want to be still doing it in ten years' time. TV and theatre actor, Jane Nicholson: 'there's nothing I'd rather do. The feeling you get is like nothing else, and it outweighs the many negatives, like the pressure, the stage fright and the long periods without work. Unless you're a big star, you never know where the next job is going to come from. 'Pianist and singer, Amina Kureishi: 'almost anyone can become a musician, but the trick is to make a living from it. For most of us it’s a life of late nights, long hours practising and travelling from place to place. The majority of professional musicians need other incomes, usually from teaching. Charity worker, Ben Harper: 'I can understand why this work comes so high in the list. It's the job satisfaction, isn’t it? A lot of people probably feel they'd rather do something to help others than work for a company making money for someone else. But the thing is that for most charity workers, it's just an office job. Even non-profit organisations have to be run like businesses these days. The people at the top are paid well, but those lower down are often volunteers.'\n\nTrue or False: Jane Nicholson likes her job.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'there's nothing I'd rather do.'"
+    },
+    {
+      "id": 11,
+      "unit": "Reading",
+      "text": "Read the text (dream jobs):\n\nA survey of 3,000 workers in the UK has revealed the top ten dream jobs. Being 'dream' jobs, a certain amount of fantasy is involved, but what is the reality behind the dream? We asked some professionals what doing these jobs was really like. Airline Pilot, James Hutchings: 'They didn’t really make this the first choice, did they? I'm not sure my job is what people were thinking of. They probably wanted to be jet fighter pilots. The work isn’t as exciting as people think. You don’t see the world, just the insides of airports. There isn’t much job security either. There are lots of ways you could lose your job. It suits me at the moment because I'm young and single, but I wouldn’t want to be still doing it in ten years' time. TV and theatre actor, Jane Nicholson: 'there's nothing I'd rather do. The feeling you get is like nothing else, and it outweighs the many negatives, like the pressure, the stage fright and the long periods without work. Unless you're a big star, you never know where the next job is going to come from. 'Pianist and singer, Amina Kureishi: 'almost anyone can become a musician, but the trick is to make a living from it. For most of us it’s a life of late nights, long hours practising and travelling from place to place. The majority of professional musicians need other incomes, usually from teaching. Charity worker, Ben Harper: 'I can understand why this work comes so high in the list. It's the job satisfaction, isn’t it? A lot of people probably feel they'd rather do something to help others than work for a company making money for someone else. But the thing is that for most charity workers, it's just an office job. Even non-profit organisations have to be run like businesses these days. The people at the top are paid well, but those lower down are often volunteers.'\n\nTrue or False: Many professional musicians don't need other incomes.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'The majority of professional musicians need other incomes'."
+    },
+    {
+      "id": 12,
+      "unit": "Reading",
+      "text": "Read the text (dream jobs):\n\nA survey of 3,000 workers in the UK has revealed the top ten dream jobs. Being 'dream' jobs, a certain amount of fantasy is involved, but what is the reality behind the dream? We asked some professionals what doing these jobs was really like. Airline Pilot, James Hutchings: 'They didn’t really make this the first choice, did they? I'm not sure my job is what people were thinking of. They probably wanted to be jet fighter pilots. The work isn’t as exciting as people think. You don’t see the world, just the insides of airports. There isn’t much job security either. There are lots of ways you could lose your job. It suits me at the moment because I'm young and single, but I wouldn’t want to be still doing it in ten years' time. TV and theatre actor, Jane Nicholson: 'there's nothing I'd rather do. The feeling you get is like nothing else, and it outweighs the many negatives, like the pressure, the stage fright and the long periods without work. Unless you're a big star, you never know where the next job is going to come from. 'Pianist and singer, Amina Kureishi: 'almost anyone can become a musician, but the trick is to make a living from it. For most of us it’s a life of late nights, long hours practising and travelling from place to place. The majority of professional musicians need other incomes, usually from teaching. Charity worker, Ben Harper: 'I can understand why this work comes so high in the list. It's the job satisfaction, isn’t it? A lot of people probably feel they'd rather do something to help others than work for a company making money for someone else. But the thing is that for most charity workers, it's just an office job. Even non-profit organisations have to be run like businesses these days. The people at the top are paid well, but those lower down are often volunteers.'\n\nTrue or False: All the people who work for non-profit organisations are equally paid.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "Those at the top are paid well; those lower down are often volunteers."
+    },
+    {
+      "id": 13,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (dream jobs):\n\nA survey of 3,000 workers in the UK has revealed the top ten dream jobs. Being 'dream' jobs, a certain amount of fantasy is involved, but what is the reality behind the dream? We asked some professionals what doing these jobs was really like. Airline Pilot, James Hutchings: 'They didn’t really make this the first choice, did they? I'm not sure my job is what people were thinking of. They probably wanted to be jet fighter pilots. The work isn’t as exciting as people think. You don’t see the world, just the insides of airports. There isn’t much job security either. There are lots of ways you could lose your job. It suits me at the moment because I'm young and single, but I wouldn’t want to be still doing it in ten years' time. TV and theatre actor, Jane Nicholson: 'there's nothing I'd rather do. The feeling you get is like nothing else, and it outweighs the many negatives, like the pressure, the stage fright and the long periods without work. Unless you're a big star, you never know where the next job is going to come from. 'Pianist and singer, Amina Kureishi: 'almost anyone can become a musician, but the trick is to make a living from it. For most of us it’s a life of late nights, long hours practising and travelling from place to place. The majority of professional musicians need other incomes, usually from teaching. Charity worker, Ben Harper: 'I can understand why this work comes so high in the list. It's the job satisfaction, isn’t it? A lot of people probably feel they'd rather do something to help others than work for a company making money for someone else. But the thing is that for most charity workers, it's just an office job. Even non-profit organisations have to be run like businesses these days. The people at the top are paid well, but those lower down are often volunteers.'\n\nWhat do these refer to?\n1. The work ('The work isn't as exciting as people think')\n2. It ('it outweighs the many negatives')\nComplete:\n3. The airline pilot job suits James Hutchings at the moment because he is ______ and ______.\n4. Amina Kureishi and other musicians see their work as ______ and ______.",
+      "model_answer": "1. the work of an airline pilot\n2. the feeling she gets from acting\n3. young / single\n4. a life of late nights / long hours practising and travelling from place to place"
+    },
+    {
+      "id": 14,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (the Olympic Games):\n\nThe modern Olympic Games or Olympics are the major international sporting events featuring summer and winter sports competitions because thousands of athletes from around the world participate in a variety of competitions. Over 200 countries now compete in the Summer Olympic Games. The Olympic Games are normally held every four years and the well-known Olympic flag, however, is a modern conception. Its five interlocking rings symbolize the uniting of all five continents participating in the games. Originally, the first Olympic Games were held in Olympia, Greece from the 8th century BC to the 4th century AD. Then for 1500 years, the Olympic Games weren't held until Baron Pierre de Coubertin founded the International Olympic Committee (IOC) in 1894. The IOC is the governing body of the Olympic Movement, with the Olympic Charter defining its structure and authority. The evolution of the Olympic Movement during the 20th and 21st centuries has resulted in several changes to the Olympic Games. Some of these include the creation of the Winter Olympic Games and the Paralympic Games. The first Winter Olympic Games were held in 1924 and athletes competed in events such as skating and ice hockey. The Paralympic Games are for people who have got physical disabilities. Some of the competitors are blind or deaf and many of them compete in wheelchairs.\n\n1. Why are the modern Olympic Games considered the major international sporting events?\n2. What do the five rings of the Olympic flag represent?\n3. When were the first Winter Olympic Games held?",
+      "model_answer": "1. Because thousands of athletes from around the world participate in a variety of competitions (over 200 countries).\n2. The uniting of all five continents participating in the games.\n3. In 1924."
+    },
+    {
+      "id": 15,
+      "unit": "Reading",
+      "text": "Read the text (the Olympic Games):\n\nThe modern Olympic Games or Olympics are the major international sporting events featuring summer and winter sports competitions because thousands of athletes from around the world participate in a variety of competitions. Over 200 countries now compete in the Summer Olympic Games. The Olympic Games are normally held every four years and the well-known Olympic flag, however, is a modern conception. Its five interlocking rings symbolize the uniting of all five continents participating in the games. Originally, the first Olympic Games were held in Olympia, Greece from the 8th century BC to the 4th century AD. Then for 1500 years, the Olympic Games weren't held until Baron Pierre de Coubertin founded the International Olympic Committee (IOC) in 1894. The IOC is the governing body of the Olympic Movement, with the Olympic Charter defining its structure and authority. The evolution of the Olympic Movement during the 20th and 21st centuries has resulted in several changes to the Olympic Games. Some of these include the creation of the Winter Olympic Games and the Paralympic Games. The first Winter Olympic Games were held in 1924 and athletes competed in events such as skating and ice hockey. The Paralympic Games are for people who have got physical disabilities. Some of the competitors are blind or deaf and many of them compete in wheelchairs.\n\nTrue or False: The International Olympic Committee was established by Pierre de Coubertin.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'Baron Pierre de Coubertin founded the International Olympic Committee (IOC) in 1894.'"
+    },
+    {
+      "id": 16,
+      "unit": "Reading",
+      "text": "Read the text (the Olympic Games):\n\nThe modern Olympic Games or Olympics are the major international sporting events featuring summer and winter sports competitions because thousands of athletes from around the world participate in a variety of competitions. Over 200 countries now compete in the Summer Olympic Games. The Olympic Games are normally held every four years and the well-known Olympic flag, however, is a modern conception. Its five interlocking rings symbolize the uniting of all five continents participating in the games. Originally, the first Olympic Games were held in Olympia, Greece from the 8th century BC to the 4th century AD. Then for 1500 years, the Olympic Games weren't held until Baron Pierre de Coubertin founded the International Olympic Committee (IOC) in 1894. The IOC is the governing body of the Olympic Movement, with the Olympic Charter defining its structure and authority. The evolution of the Olympic Movement during the 20th and 21st centuries has resulted in several changes to the Olympic Games. Some of these include the creation of the Winter Olympic Games and the Paralympic Games. The first Winter Olympic Games were held in 1924 and athletes competed in events such as skating and ice hockey. The Paralympic Games are for people who have got physical disabilities. Some of the competitors are blind or deaf and many of them compete in wheelchairs.\n\nTrue or False: The creation of the Winter Olympic Games has resulted from the evolution of the Olympic movement.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Stated in paragraph 3."
+    },
+    {
+      "id": 17,
+      "unit": "Reading",
+      "text": "Read the text (the Olympic Games):\n\nThe modern Olympic Games or Olympics are the major international sporting events featuring summer and winter sports competitions because thousands of athletes from around the world participate in a variety of competitions. Over 200 countries now compete in the Summer Olympic Games. The Olympic Games are normally held every four years and the well-known Olympic flag, however, is a modern conception. Its five interlocking rings symbolize the uniting of all five continents participating in the games. Originally, the first Olympic Games were held in Olympia, Greece from the 8th century BC to the 4th century AD. Then for 1500 years, the Olympic Games weren't held until Baron Pierre de Coubertin founded the International Olympic Committee (IOC) in 1894. The IOC is the governing body of the Olympic Movement, with the Olympic Charter defining its structure and authority. The evolution of the Olympic Movement during the 20th and 21st centuries has resulted in several changes to the Olympic Games. Some of these include the creation of the Winter Olympic Games and the Paralympic Games. The first Winter Olympic Games were held in 1924 and athletes competed in events such as skating and ice hockey. The Paralympic Games are for people who have got physical disabilities. Some of the competitors are blind or deaf and many of them compete in wheelchairs.\n\nTrue or False: Athletes who are blind or deaf can't compete in the Games.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'Some of the competitors are blind or deaf' (Paralympics)."
+    },
+    {
+      "id": 18,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (the Olympic Games):\n\nThe modern Olympic Games or Olympics are the major international sporting events featuring summer and winter sports competitions because thousands of athletes from around the world participate in a variety of competitions. Over 200 countries now compete in the Summer Olympic Games. The Olympic Games are normally held every four years and the well-known Olympic flag, however, is a modern conception. Its five interlocking rings symbolize the uniting of all five continents participating in the games. Originally, the first Olympic Games were held in Olympia, Greece from the 8th century BC to the 4th century AD. Then for 1500 years, the Olympic Games weren't held until Baron Pierre de Coubertin founded the International Olympic Committee (IOC) in 1894. The IOC is the governing body of the Olympic Movement, with the Olympic Charter defining its structure and authority. The evolution of the Olympic Movement during the 20th and 21st centuries has resulted in several changes to the Olympic Games. Some of these include the creation of the Winter Olympic Games and the Paralympic Games. The first Winter Olympic Games were held in 1924 and athletes competed in events such as skating and ice hockey. The Paralympic Games are for people who have got physical disabilities. Some of the competitors are blind or deaf and many of them compete in wheelchairs.\n\nComplete:\n1. The IOC stands for ______.\n2. The Paralympics are ______.\nWhat do these refer to? 3. Its ('Its five interlocking rings')  4. them ('many of them compete in wheelchairs')",
+      "model_answer": "1. the International Olympic Committee\n2. games for people who have physical disabilities\n3. the Olympic flag's\n4. the competitors in the Paralympic Games"
+    },
+    {
+      "id": 19,
+      "unit": "Vocabulary",
+      "text": "Ahmad, you are late again. What's your ______ this time? (untrue reason)",
+      "options": [
+        "reserve",
+        "neglected",
+        "sector",
+        "excuse",
+        "straight"
+      ],
+      "answer": 3,
+      "explanation": "Answer: excuse."
+    },
+    {
+      "id": 20,
+      "unit": "Vocabulary",
+      "text": "The teacher was very angry and asked the student to go home ______ and tell his mother about the fight. (immediately)",
+      "options": [
+        "reserve",
+        "neglected",
+        "sector",
+        "excuse",
+        "straight"
+      ],
+      "answer": 4,
+      "explanation": "Answer: straight."
+    },
+    {
+      "id": 21,
+      "unit": "Vocabulary",
+      "text": "Many of these ideas have been ______ by modern historians. (ignored)",
+      "options": [
+        "reserve",
+        "neglected",
+        "sector",
+        "excuse",
+        "straight"
+      ],
+      "answer": 1,
+      "explanation": "Answer: neglected."
+    },
+    {
+      "id": 22,
+      "unit": "Vocabulary",
+      "text": "They sold half the wood and kept the rest in ______ for winter.",
+      "options": [
+        "reserve",
+        "neglected",
+        "sector",
+        "excuse",
+        "straight"
+      ],
+      "answer": 0,
+      "explanation": "Answer: reserve."
+    },
+    {
+      "id": 23,
+      "unit": "Vocabulary",
+      "text": "You can't ignore it; we have seen rapid growth in the service ______. (part of a country's economy)",
+      "options": [
+        "reserve",
+        "neglected",
+        "sector",
+        "excuse",
+        "straight"
+      ],
+      "answer": 2,
+      "explanation": "Answer: sector."
+    },
+    {
+      "id": 24,
+      "unit": "Vocabulary",
+      "text": "Mary is one of our most ______ employees; she's really a hard worker.",
+      "options": [
+        "priority",
+        "panic",
+        "promising",
+        "controversial",
+        "citizens"
+      ],
+      "answer": 2,
+      "explanation": "Answer: promising."
+    },
+    {
+      "id": 25,
+      "unit": "Vocabulary",
+      "text": "All the workers disagreed with the company's ______ decision to have a longer working day.",
+      "options": [
+        "priority",
+        "panic",
+        "promising",
+        "controversial",
+        "citizens"
+      ],
+      "answer": 3,
+      "explanation": "Answer: controversial."
+    },
+    {
+      "id": 26,
+      "unit": "Vocabulary",
+      "text": "The whole nation is in a state of ______ following the attacks.",
+      "options": [
+        "priority",
+        "panic",
+        "promising",
+        "controversial",
+        "citizens"
+      ],
+      "answer": 1,
+      "explanation": "Answer: panic."
+    },
+    {
+      "id": 27,
+      "unit": "Vocabulary",
+      "text": "We need our schools to teach students to be good ______.",
+      "options": [
+        "priority",
+        "panic",
+        "promising",
+        "controversial",
+        "citizens"
+      ],
+      "answer": 4,
+      "explanation": "Answer: citizens."
+    },
+    {
+      "id": 28,
+      "unit": "Vocabulary",
+      "text": "With so little money available, repairs must remain a low ______.",
+      "options": [
+        "priority",
+        "panic",
+        "promising",
+        "controversial",
+        "citizens"
+      ],
+      "answer": 0,
+      "explanation": "Answer: priority."
+    },
+    {
+      "id": 29,
+      "unit": "Vocabulary",
+      "text": "If you're not completely satisfied ______ the product, you can get your money back.",
+      "options": [
+        "in",
+        "between",
+        "with",
+        "from",
+        "for"
+      ],
+      "answer": 2,
+      "explanation": "Answer: with."
+    },
+    {
+      "id": 30,
+      "unit": "Vocabulary",
+      "text": "This exercise is very suitable ______ back pain patients.",
+      "options": [
+        "in",
+        "between",
+        "with",
+        "from",
+        "for"
+      ],
+      "answer": 4,
+      "explanation": "Answer: for."
+    },
+    {
+      "id": 31,
+      "unit": "Vocabulary",
+      "text": "For dessert you could choose ______ ice cream and apple tart.",
+      "options": [
+        "in",
+        "between",
+        "with",
+        "from",
+        "for"
+      ],
+      "answer": 1,
+      "explanation": "Answer: between."
+    },
+    {
+      "id": 32,
+      "unit": "Vocabulary",
+      "text": "Before starting this step, you need an expert ______ family law.",
+      "options": [
+        "in",
+        "between",
+        "with",
+        "from",
+        "for"
+      ],
+      "answer": 0,
+      "explanation": "Answer: in."
+    },
+    {
+      "id": 33,
+      "unit": "Vocabulary",
+      "text": "Don't leave it like that; the cover protects the machine ______ dust.",
+      "options": [
+        "in",
+        "between",
+        "with",
+        "from",
+        "for"
+      ],
+      "answer": 3,
+      "explanation": "Answer: from."
+    },
+    {
+      "id": 34,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense:\n1. Listen! Someone ______ on the door. (knock)\n2. The manager ______ to the meeting yesterday. (not go)\n3. While I ______, I suddenly fell asleep. (study)\n4. He ______ with friends for too long. He needs to find a house of his own. (stay)",
+      "model_answer": "1. is knocking\n2. didn't go\n3. was studying\n4. has been staying"
+    },
+    {
+      "id": 35,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using the words in brackets:\n1. 'Where did you put the car keys?' (My friend asked me)\n2. 'Don't play football in the street.' (He warned them against)\n3. I didn't speak to him when I had the chance. (I wish)\n4. You'd better ask someone to check the letter before you send it. (causative structure)",
+      "model_answer": "1. My friend asked me where I had put the car keys.\n2. He warned them against playing football in the street.\n3. I wish I had spoken to him when I had the chance.\n4. You'd better have/get the letter checked before you send it."
+    },
+    {
+      "id": 36,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "1. Complete with a, an, the or – : a. What is ___ longest river in the world?  b. I bought ___ new TV set yesterday.\n2. Complete with to + infinitive or -ing: a. I don't mind ______ (wait) for you.  b. You should stop ______ (smoke).  c. Finally, I managed ______ (finish) the work on time.",
+      "model_answer": "1. a. the  b. a\n2. a. waiting  b. smoking  c. to finish"
+    },
+    {
+      "id": 37,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "1. Add question tags: a. He never acts as a gentleman, ______?  b. The children won't come to the party, ______?\n2. Do as required: a. John didn't get into his house. He lost his keys. (join using because)  b. When / Rania / usually get up? (make a question)",
+      "model_answer": "1. a. does he?  b. will they?\n2. a. John didn't get into his house because he had lost his keys.  b. When does Rania usually get up?"
+    },
+    {
+      "id": 38,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Correct the mistake (one in each sentence):\n1. Ahmad is not looking very well today.\n2. We had many interesting experience during our holiday.\n3. I know you don't like documentary films, but I'm sure you may enjoy this one.\n4. I'd like buying some new shoes, please.\n5. After Sami had painted the walls, he has a rest.",
+      "model_answer": "1. is not looking → doesn't look\n2. experience → experiences\n3. may → will (I'm sure)\n4. buying → to buy\n5. has → had"
+    },
+    {
+      "id": 39,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Choose one:\n1. You are Esmat, a manager at Al-Noor Marketing Centre. Write a letter to Sbitany Company enquiring about HP laptops (the Centre plans to buy 20): efficiency, portability, RAM size, screen, keyboard, battery life, guarantee period and price. Start with 'Dear Manager of Sbitany Company'.\n2. You are Nihad. Write an email to your cousin Sami, who has a time-management problem in his first year at university, advising him how to manage his time (look after yourself, make a 'to do' list, set priorities...).",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing."
+    }
+  ]
+}

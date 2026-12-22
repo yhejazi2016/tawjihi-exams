@@ -5,8 +5,8 @@
   "year": 2025,
   "session": "الدورة الأولى",
   "type": "final",
-  "duration": 15,
-  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية، اللغة الإنجليزية، 28/06/2025 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "duration": 150,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية، اللغة الإنجليزية، 28/06/2025 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
   "questions": [
     {
       "id": 1,
@@ -211,6 +211,377 @@
       ],
       "answer": 0,
       "explanation": "should have + p.p. for past regret/advice."
+    },
+    {
+      "id": 19,
+      "unit": "Reading",
+      "text": "Read the text (technology and society):\n\nIt isn’t hard to explain why parents, teachers and older people in general get so concerned about the negative effects of young people’s use of communications technology. They may be motivated by a wish to protect their children from harm or to control them, but throughout history older generations have always tried to put limits on the behaviour of the young.\nThe only difference now is that the Internet is such a powerful force, and older people generally don’t really understand this new world of social media and instant communication, so they’re unable to control it. And the situation is changing so fast that the gap in their knowledge is widening all the time.\nIn a similar way, governments, even in democratic countries, like to put limits on people’s behaviour. After all, it’s a large part of what governments are about. They may have more technological knowledge than the average parent, but the spread of social media sites and communications apps like Twitter and WhatsApp is making it harder and harder for them to control what their citizens are saying and doing.\nClearly, this isn’t always a positive trend, but what we can say for sure is that new information and communications technologies are a force for social change and economic development, especially in poorer countries without a reliable traditional phone network. The World Bank has calculated that in countries like this, a 10% increase in high-speed Internet connections leads to a 1.3% increase in economic growth. It is, they say, the single most powerful way to extend economic opportunities and services to millions of people, especially in remote areas’ A recent headline on the BBC website asked: ‘Could Ramallah become an Arab World technology hub?’ The article went on to show how young Palestinians are starting small technology companies that could help the Palestinian economy to break free from the restrictions placed on it by the Israeli occupation. As one interviewee explains: This is what is good about technology: it breaks the borders. A person with a laptop can work in the worst situations; he can work from his home and interact with the global community, without a passport and despite the occupation. It is limitless.’\n\nTrue or False: It's very hard to explain the worries of adults towards young people's use of technology.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'It isn't hard to explain...'"
+    },
+    {
+      "id": 20,
+      "unit": "Reading",
+      "text": "Read the text (technology and society):\n\nIt isn’t hard to explain why parents, teachers and older people in general get so concerned about the negative effects of young people’s use of communications technology. They may be motivated by a wish to protect their children from harm or to control them, but throughout history older generations have always tried to put limits on the behaviour of the young.\nThe only difference now is that the Internet is such a powerful force, and older people generally don’t really understand this new world of social media and instant communication, so they’re unable to control it. And the situation is changing so fast that the gap in their knowledge is widening all the time.\nIn a similar way, governments, even in democratic countries, like to put limits on people’s behaviour. After all, it’s a large part of what governments are about. They may have more technological knowledge than the average parent, but the spread of social media sites and communications apps like Twitter and WhatsApp is making it harder and harder for them to control what their citizens are saying and doing.\nClearly, this isn’t always a positive trend, but what we can say for sure is that new information and communications technologies are a force for social change and economic development, especially in poorer countries without a reliable traditional phone network. The World Bank has calculated that in countries like this, a 10% increase in high-speed Internet connections leads to a 1.3% increase in economic growth. It is, they say, the single most powerful way to extend economic opportunities and services to millions of people, especially in remote areas’ A recent headline on the BBC website asked: ‘Could Ramallah become an Arab World technology hub?’ The article went on to show how young Palestinians are starting small technology companies that could help the Palestinian economy to break free from the restrictions placed on it by the Israeli occupation. As one interviewee explains: This is what is good about technology: it breaks the borders. A person with a laptop can work in the worst situations; he can work from his home and interact with the global community, without a passport and despite the occupation. It is limitless.’\n\nTrue or False: Governments often try to control how people use new communication apps like WhatsApp.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Governments like to put limits on people's behaviour."
+    },
+    {
+      "id": 21,
+      "unit": "Reading",
+      "text": "Read the text (technology and society):\n\nIt isn’t hard to explain why parents, teachers and older people in general get so concerned about the negative effects of young people’s use of communications technology. They may be motivated by a wish to protect their children from harm or to control them, but throughout history older generations have always tried to put limits on the behaviour of the young.\nThe only difference now is that the Internet is such a powerful force, and older people generally don’t really understand this new world of social media and instant communication, so they’re unable to control it. And the situation is changing so fast that the gap in their knowledge is widening all the time.\nIn a similar way, governments, even in democratic countries, like to put limits on people’s behaviour. After all, it’s a large part of what governments are about. They may have more technological knowledge than the average parent, but the spread of social media sites and communications apps like Twitter and WhatsApp is making it harder and harder for them to control what their citizens are saying and doing.\nClearly, this isn’t always a positive trend, but what we can say for sure is that new information and communications technologies are a force for social change and economic development, especially in poorer countries without a reliable traditional phone network. The World Bank has calculated that in countries like this, a 10% increase in high-speed Internet connections leads to a 1.3% increase in economic growth. It is, they say, the single most powerful way to extend economic opportunities and services to millions of people, especially in remote areas’ A recent headline on the BBC website asked: ‘Could Ramallah become an Arab World technology hub?’ The article went on to show how young Palestinians are starting small technology companies that could help the Palestinian economy to break free from the restrictions placed on it by the Israeli occupation. As one interviewee explains: This is what is good about technology: it breaks the borders. A person with a laptop can work in the worst situations; he can work from his home and interact with the global community, without a passport and despite the occupation. It is limitless.’\n\nTrue or False: Governments might have more technological knowledge than the average parent.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'They may have more technological knowledge than the average parent.'"
+    },
+    {
+      "id": 22,
+      "unit": "Reading",
+      "text": "Read the text (technology and society):\n\nIt isn’t hard to explain why parents, teachers and older people in general get so concerned about the negative effects of young people’s use of communications technology. They may be motivated by a wish to protect their children from harm or to control them, but throughout history older generations have always tried to put limits on the behaviour of the young.\nThe only difference now is that the Internet is such a powerful force, and older people generally don’t really understand this new world of social media and instant communication, so they’re unable to control it. And the situation is changing so fast that the gap in their knowledge is widening all the time.\nIn a similar way, governments, even in democratic countries, like to put limits on people’s behaviour. After all, it’s a large part of what governments are about. They may have more technological knowledge than the average parent, but the spread of social media sites and communications apps like Twitter and WhatsApp is making it harder and harder for them to control what their citizens are saying and doing.\nClearly, this isn’t always a positive trend, but what we can say for sure is that new information and communications technologies are a force for social change and economic development, especially in poorer countries without a reliable traditional phone network. The World Bank has calculated that in countries like this, a 10% increase in high-speed Internet connections leads to a 1.3% increase in economic growth. It is, they say, the single most powerful way to extend economic opportunities and services to millions of people, especially in remote areas’ A recent headline on the BBC website asked: ‘Could Ramallah become an Arab World technology hub?’ The article went on to show how young Palestinians are starting small technology companies that could help the Palestinian economy to break free from the restrictions placed on it by the Israeli occupation. As one interviewee explains: This is what is good about technology: it breaks the borders. A person with a laptop can work in the worst situations; he can work from his home and interact with the global community, without a passport and despite the occupation. It is limitless.’\n\nTrue or False: Technology cannot help people work or connect globally in difficult situations.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "A person with a laptop can work in the worst situations."
+    },
+    {
+      "id": 23,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (technology and society):\n\nIt isn’t hard to explain why parents, teachers and older people in general get so concerned about the negative effects of young people’s use of communications technology. They may be motivated by a wish to protect their children from harm or to control them, but throughout history older generations have always tried to put limits on the behaviour of the young.\nThe only difference now is that the Internet is such a powerful force, and older people generally don’t really understand this new world of social media and instant communication, so they’re unable to control it. And the situation is changing so fast that the gap in their knowledge is widening all the time.\nIn a similar way, governments, even in democratic countries, like to put limits on people’s behaviour. After all, it’s a large part of what governments are about. They may have more technological knowledge than the average parent, but the spread of social media sites and communications apps like Twitter and WhatsApp is making it harder and harder for them to control what their citizens are saying and doing.\nClearly, this isn’t always a positive trend, but what we can say for sure is that new information and communications technologies are a force for social change and economic development, especially in poorer countries without a reliable traditional phone network. The World Bank has calculated that in countries like this, a 10% increase in high-speed Internet connections leads to a 1.3% increase in economic growth. It is, they say, the single most powerful way to extend economic opportunities and services to millions of people, especially in remote areas’ A recent headline on the BBC website asked: ‘Could Ramallah become an Arab World technology hub?’ The article went on to show how young Palestinians are starting small technology companies that could help the Palestinian economy to break free from the restrictions placed on it by the Israeli occupation. As one interviewee explains: This is what is good about technology: it breaks the borders. A person with a laptop can work in the worst situations; he can work from his home and interact with the global community, without a passport and despite the occupation. It is limitless.’\n\nComplete the table with two reasons for each statement:\n1. The concerns of adults about the negatives of young people's use of technology.\n2. Older generations' inability to understand social media and the Internet.\n3. According to the World Bank, high-speed Internet is important for remote areas.\n4. Technology can be limitless.",
+      "model_answer": "1. a. a wish to protect their children from harm  b. a wish to control them\n2. a. the Internet is such a powerful new force  b. the situation is changing so fast that the gap in their knowledge keeps widening\n3. a. a 10% increase in high-speed connections leads to a 1.3% increase in economic growth  b. it is the most powerful way to extend economic opportunities and services to millions of people\n4. a. it breaks the borders  b. a person with a laptop can work from home and interact with the global community, without a passport and despite the occupation"
+    },
+    {
+      "id": 24,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (technology and society):\n\nIt isn’t hard to explain why parents, teachers and older people in general get so concerned about the negative effects of young people’s use of communications technology. They may be motivated by a wish to protect their children from harm or to control them, but throughout history older generations have always tried to put limits on the behaviour of the young.\nThe only difference now is that the Internet is such a powerful force, and older people generally don’t really understand this new world of social media and instant communication, so they’re unable to control it. And the situation is changing so fast that the gap in their knowledge is widening all the time.\nIn a similar way, governments, even in democratic countries, like to put limits on people’s behaviour. After all, it’s a large part of what governments are about. They may have more technological knowledge than the average parent, but the spread of social media sites and communications apps like Twitter and WhatsApp is making it harder and harder for them to control what their citizens are saying and doing.\nClearly, this isn’t always a positive trend, but what we can say for sure is that new information and communications technologies are a force for social change and economic development, especially in poorer countries without a reliable traditional phone network. The World Bank has calculated that in countries like this, a 10% increase in high-speed Internet connections leads to a 1.3% increase in economic growth. It is, they say, the single most powerful way to extend economic opportunities and services to millions of people, especially in remote areas’ A recent headline on the BBC website asked: ‘Could Ramallah become an Arab World technology hub?’ The article went on to show how young Palestinians are starting small technology companies that could help the Palestinian economy to break free from the restrictions placed on it by the Israeli occupation. As one interviewee explains: This is what is good about technology: it breaks the borders. A person with a laptop can work in the worst situations; he can work from his home and interact with the global community, without a passport and despite the occupation. It is limitless.’\n\nWhat does 'them' refer to in: 'making it harder and harder for them to control what their citizens are saying'?",
+      "model_answer": "governments"
+    },
+    {
+      "id": 25,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (online businesses):\n\nThe way we buy and sell things has changed a lot because of online businesses. These businesses are like stores that never close. They are open all day, every day, and you can shop from anywhere in the world using a computer or a smartphone.\nOnline businesses can reach people everywhere, not just in your town or city. You can sell your products to people in other countries. For example, someone who makes handmade jewelry can sell it to customers all over the world. This gives businesses more chances to grow and make money.\nOne big advantage of online businesses is that they have lower costs compared to physical stores. There is no need to rent a shop, pay for services, or hire as many employees, which helps business owners save money.\nHowever, running an online business isn’t always easy. There’s a lot of competition because many people are selling similar things. To succeed, you need to make your business stand out. This means being different and better than others.\nOne way to stand out is by using great pictures and videos to show off your products. Good visuals help attract customers. You can also share your story: how you started your business and what makes your products special. Telling your story helps customers feel connected to you.\nTrust is also very important. People need to feel safe when buying from you. You can build trust by giving clear information about your products, offering secure payment options, and being honest about shipping and returns. Positive reviews from happy customers can also make new customers feel confident about shopping from you.\nOnline businesses have changed the way people shop and work. They give creative and hard- working people the chance to start their own business and be their own boss. If you’re interested and ready to work hard, you can build something amazing with an online business.\n\n1. How do online businesses help owners save money?\n2. Why is running an online business not always easy?\n3. What opportunity do online businesses give to creative and hard-working people?",
+      "model_answer": "1. They have lower costs: no need to rent a shop, pay for services, or hire as many employees.\n2. Because there is a lot of competition; many people are selling similar things.\n3. The chance to start their own business and be their own boss."
+    },
+    {
+      "id": 26,
+      "unit": "Reading",
+      "text": "Read the text (online businesses):\n\nThe way we buy and sell things has changed a lot because of online businesses. These businesses are like stores that never close. They are open all day, every day, and you can shop from anywhere in the world using a computer or a smartphone.\nOnline businesses can reach people everywhere, not just in your town or city. You can sell your products to people in other countries. For example, someone who makes handmade jewelry can sell it to customers all over the world. This gives businesses more chances to grow and make money.\nOne big advantage of online businesses is that they have lower costs compared to physical stores. There is no need to rent a shop, pay for services, or hire as many employees, which helps business owners save money.\nHowever, running an online business isn’t always easy. There’s a lot of competition because many people are selling similar things. To succeed, you need to make your business stand out. This means being different and better than others.\nOne way to stand out is by using great pictures and videos to show off your products. Good visuals help attract customers. You can also share your story: how you started your business and what makes your products special. Telling your story helps customers feel connected to you.\nTrust is also very important. People need to feel safe when buying from you. You can build trust by giving clear information about your products, offering secure payment options, and being honest about shipping and returns. Positive reviews from happy customers can also make new customers feel confident about shopping from you.\nOnline businesses have changed the way people shop and work. They give creative and hard- working people the chance to start their own business and be their own boss. If you’re interested and ready to work hard, you can build something amazing with an online business.\n\nTrue or False: Online businesses are open 24 hours a day.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'open all day, every day'."
+    },
+    {
+      "id": 27,
+      "unit": "Reading",
+      "text": "Read the text (online businesses):\n\nThe way we buy and sell things has changed a lot because of online businesses. These businesses are like stores that never close. They are open all day, every day, and you can shop from anywhere in the world using a computer or a smartphone.\nOnline businesses can reach people everywhere, not just in your town or city. You can sell your products to people in other countries. For example, someone who makes handmade jewelry can sell it to customers all over the world. This gives businesses more chances to grow and make money.\nOne big advantage of online businesses is that they have lower costs compared to physical stores. There is no need to rent a shop, pay for services, or hire as many employees, which helps business owners save money.\nHowever, running an online business isn’t always easy. There’s a lot of competition because many people are selling similar things. To succeed, you need to make your business stand out. This means being different and better than others.\nOne way to stand out is by using great pictures and videos to show off your products. Good visuals help attract customers. You can also share your story: how you started your business and what makes your products special. Telling your story helps customers feel connected to you.\nTrust is also very important. People need to feel safe when buying from you. You can build trust by giving clear information about your products, offering secure payment options, and being honest about shipping and returns. Positive reviews from happy customers can also make new customers feel confident about shopping from you.\nOnline businesses have changed the way people shop and work. They give creative and hard- working people the chance to start their own business and be their own boss. If you’re interested and ready to work hard, you can build something amazing with an online business.\n\nTrue or False: Selling handmade jewelry online can help reach customers worldwide.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Stated in paragraph 2."
+    },
+    {
+      "id": 28,
+      "unit": "Reading",
+      "text": "Read the text (online businesses):\n\nThe way we buy and sell things has changed a lot because of online businesses. These businesses are like stores that never close. They are open all day, every day, and you can shop from anywhere in the world using a computer or a smartphone.\nOnline businesses can reach people everywhere, not just in your town or city. You can sell your products to people in other countries. For example, someone who makes handmade jewelry can sell it to customers all over the world. This gives businesses more chances to grow and make money.\nOne big advantage of online businesses is that they have lower costs compared to physical stores. There is no need to rent a shop, pay for services, or hire as many employees, which helps business owners save money.\nHowever, running an online business isn’t always easy. There’s a lot of competition because many people are selling similar things. To succeed, you need to make your business stand out. This means being different and better than others.\nOne way to stand out is by using great pictures and videos to show off your products. Good visuals help attract customers. You can also share your story: how you started your business and what makes your products special. Telling your story helps customers feel connected to you.\nTrust is also very important. People need to feel safe when buying from you. You can build trust by giving clear information about your products, offering secure payment options, and being honest about shipping and returns. Positive reviews from happy customers can also make new customers feel confident about shopping from you.\nOnline businesses have changed the way people shop and work. They give creative and hard- working people the chance to start their own business and be their own boss. If you’re interested and ready to work hard, you can build something amazing with an online business.\n\nTrue or False: Building an online business does not require hard work.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'If you're interested and ready to work hard...'"
+    },
+    {
+      "id": 29,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (online businesses):\n\nThe way we buy and sell things has changed a lot because of online businesses. These businesses are like stores that never close. They are open all day, every day, and you can shop from anywhere in the world using a computer or a smartphone.\nOnline businesses can reach people everywhere, not just in your town or city. You can sell your products to people in other countries. For example, someone who makes handmade jewelry can sell it to customers all over the world. This gives businesses more chances to grow and make money.\nOne big advantage of online businesses is that they have lower costs compared to physical stores. There is no need to rent a shop, pay for services, or hire as many employees, which helps business owners save money.\nHowever, running an online business isn’t always easy. There’s a lot of competition because many people are selling similar things. To succeed, you need to make your business stand out. This means being different and better than others.\nOne way to stand out is by using great pictures and videos to show off your products. Good visuals help attract customers. You can also share your story: how you started your business and what makes your products special. Telling your story helps customers feel connected to you.\nTrust is also very important. People need to feel safe when buying from you. You can build trust by giving clear information about your products, offering secure payment options, and being honest about shipping and returns. Positive reviews from happy customers can also make new customers feel confident about shopping from you.\nOnline businesses have changed the way people shop and work. They give creative and hard- working people the chance to start their own business and be their own boss. If you’re interested and ready to work hard, you can build something amazing with an online business.\n\nComplete:\n1. Online businesses allow people to shop using ______ or ______.\n2. Selling products all over the world gives online businesses the opportunity to ______ and ______.\n3. To succeed, you need to make your business ______.",
+      "model_answer": "1. a computer / a smartphone\n2. grow / make money\n3. stand out (be different and better than others)"
+    },
+    {
+      "id": 30,
+      "unit": "Vocabulary",
+      "text": "Attending the meeting is ______, so you can choose not to join. (not compulsory)",
+      "options": [
+        "point",
+        "amateur",
+        "charity",
+        "optional",
+        "strangers"
+      ],
+      "answer": 3,
+      "explanation": "Answer: optional."
+    },
+    {
+      "id": 31,
+      "unit": "Vocabulary",
+      "text": "I see no ______ in waiting any longer, she won't come. (purpose)",
+      "options": [
+        "point",
+        "amateur",
+        "charity",
+        "optional",
+        "strangers"
+      ],
+      "answer": 0,
+      "explanation": "Answer: point."
+    },
+    {
+      "id": 32,
+      "unit": "Vocabulary",
+      "text": "My mother advised me not to talk to ______. (someone you don't know)",
+      "options": [
+        "point",
+        "amateur",
+        "charity",
+        "optional",
+        "strangers"
+      ],
+      "answer": 4,
+      "explanation": "Answer: strangers."
+    },
+    {
+      "id": 33,
+      "unit": "Vocabulary",
+      "text": "The ______ photographer captured stunning images of the sunset. (not professional)",
+      "options": [
+        "point",
+        "amateur",
+        "charity",
+        "optional",
+        "strangers"
+      ],
+      "answer": 1,
+      "explanation": "Answer: amateur."
+    },
+    {
+      "id": 34,
+      "unit": "Vocabulary",
+      "text": "Palestinian Red Crescent is a ______ organization which provides humanitarian aid. (non-profit)",
+      "options": [
+        "point",
+        "amateur",
+        "charity",
+        "optional",
+        "strangers"
+      ],
+      "answer": 2,
+      "explanation": "Answer: charity."
+    },
+    {
+      "id": 35,
+      "unit": "Vocabulary",
+      "text": "Despite being tired, she wasn't ______ to stay late at the office to finish the project.",
+      "options": [
+        "running",
+        "capable",
+        "neglect",
+        "astonishing",
+        "reluctant"
+      ],
+      "answer": 4,
+      "explanation": "Answer: reluctant."
+    },
+    {
+      "id": 36,
+      "unit": "Vocabulary",
+      "text": "I wonder who's ______ the show while the director is away.",
+      "options": [
+        "running",
+        "capable",
+        "neglect",
+        "astonishing",
+        "reluctant"
+      ],
+      "answer": 0,
+      "explanation": "Answer: running."
+    },
+    {
+      "id": 37,
+      "unit": "Vocabulary",
+      "text": "Despite his injury, he is still ______ of running the marathon.",
+      "options": [
+        "running",
+        "capable",
+        "neglect",
+        "astonishing",
+        "reluctant"
+      ],
+      "answer": 1,
+      "explanation": "Answer: capable."
+    },
+    {
+      "id": 38,
+      "unit": "Vocabulary",
+      "text": "The artist's attention to the smallest details in the painting was ______.",
+      "options": [
+        "running",
+        "capable",
+        "neglect",
+        "astonishing",
+        "reluctant"
+      ],
+      "answer": 3,
+      "explanation": "Answer: astonishing."
+    },
+    {
+      "id": 39,
+      "unit": "Vocabulary",
+      "text": "Successful people never ______ their duties.",
+      "options": [
+        "running",
+        "capable",
+        "neglect",
+        "astonishing",
+        "reluctant"
+      ],
+      "answer": 2,
+      "explanation": "Answer: neglect."
+    },
+    {
+      "id": 40,
+      "unit": "Vocabulary",
+      "text": "The airplane ______ on time and arrives at its destination early.",
+      "options": [
+        "turned out",
+        "catch up",
+        "ran into",
+        "takes off",
+        "put up"
+      ],
+      "answer": 3,
+      "explanation": "Answer: takes off."
+    },
+    {
+      "id": 41,
+      "unit": "Vocabulary",
+      "text": "The job ______ to be harder than we thought.",
+      "options": [
+        "turned out",
+        "catch up",
+        "ran into",
+        "takes off",
+        "put up"
+      ],
+      "answer": 0,
+      "explanation": "Answer: turned out."
+    },
+    {
+      "id": 42,
+      "unit": "Vocabulary",
+      "text": "She kindly ______ her visiting relatives ______ for a week in her new apartment.",
+      "options": [
+        "turned out",
+        "catch up",
+        "ran into",
+        "takes off",
+        "put up"
+      ],
+      "answer": 4,
+      "explanation": "Answer: put up."
+    },
+    {
+      "id": 43,
+      "unit": "Vocabulary",
+      "text": "Having lunch together was a good chance to ______ with my old friend.",
+      "options": [
+        "turned out",
+        "catch up",
+        "ran into",
+        "takes off",
+        "put up"
+      ],
+      "answer": 1,
+      "explanation": "Answer: catch up."
+    },
+    {
+      "id": 44,
+      "unit": "Vocabulary",
+      "text": "I ______ my old teacher at the grocery yesterday.",
+      "options": [
+        "turned out",
+        "catch up",
+        "ran into",
+        "takes off",
+        "put up"
+      ],
+      "answer": 2,
+      "explanation": "Answer: ran into."
+    },
+    {
+      "id": 45,
+      "type": "written",
+      "unit": "Vocabulary",
+      "text": "Complete using the words (founder / led / charged / confident) with (co- / mis- / over- / under-):\n1. The killer ______ the police with false evidence during his escape.\n2. The tourist was so angry because the taxi driver ______ him for the short ride.\n3. Steve Jobs was the ______ of Apple Company.\n4. Mary was ______ about her own abilities, even though she was highly skilled.",
+      "model_answer": "1. misled\n2. overcharged\n3. co-founder\n4. underconfident"
+    },
+    {
+      "id": 46,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense:\n1. Vegetarians ______ meat. (not, eat)\n2. He usually dislikes cold weather, but he ______ the snow on this trip. (enjoy)\n3. It was warm so I ______ off my coat. (take)\n4. Timaa' burnt her hand while she ______ the dinner. (cook)\n5. He ______ never ______ sushi before. (try)",
+      "model_answer": "1. don't eat\n2. is enjoying\n3. took\n4. was cooking\n5. has ... tried"
+    },
+    {
+      "id": 47,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Report:\n1. \"Where do you come from?\" He asked me ...\n2. \"Have we met somewhere before?\" The new student asked ...\n3. \"Don't buy that old house without checking it properly.\" My father warned me against ...",
+      "model_answer": "1. He asked me where I came from.\n2. The new student asked if (whether) we had met somewhere before.\n3. My father warned me against buying that old house without checking it properly."
+    },
+    {
+      "id": 48,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using the given words:\n1. She missed the deadline for the scholarship when she had the chance. She wishes ...\n2. I said something rude during the argument. I regret ...",
+      "model_answer": "1. She wishes she hadn't missed the deadline for the scholarship.\n2. I regret saying (having said) something rude during the argument."
+    },
+    {
+      "id": 49,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Add tag questions:\n1. He's learnt a lot recently, ...?\n2. They are never on time, ...?\n3. I and Ahmad got the golden medals, ...?",
+      "model_answer": "1. hasn't he?\n2. are they?\n3. didn't we?"
+    },
+    {
+      "id": 50,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using a causative (have/get + object + past participle):\n1. We usually ask someone to paint our house.\n2. She arranged for the assistant to prepare the meeting room.",
+      "model_answer": "1. We usually have (get) our house painted.\n2. She had (got) the meeting room prepared."
+    },
+    {
+      "id": 51,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Correct the mistake in each sentence:\n1. I am not knowing her. She's a person I have never seen before.\n2. Would you mind to help me do the dishes?\n3. It's getting dark. We should leave half an hour ago.\n4. For sure, I am not telling anyone the secret.\n5. He felt much better after he took the medicine.",
+      "model_answer": "1. am not knowing → don't know\n2. to help → helping\n3. should leave → should have left\n4. am not telling → won't tell\n5. took → had taken"
+    },
+    {
+      "id": 52,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Write ONE of the following:\n1. You are Salem, 18. Write an application to The Royal College of Art for the course 'Foundation in Photography and Visual Arts': your reasons for choosing it, your experience in the field, and how you expect your interest to develop.\n2. You are Sali Al-Ali, Sales Manager of an embroidery company. Write an email replying to Mrs. Khawlah Saed (manager of a Palestinian heritage company): thank her for her reply, place an order for 150 embroidered handbags, say you look forward to receiving the order and that you will pay on receipt.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing.\nOrder email: Dear Mrs. Saed; thank you for your reply; we would like to order 150 embroidered handbags (model, colours); delivery; we will pay on receipt; we look forward to receiving the order; Yours sincerely, Sali Al-Ali, Sales Manager."
     }
   ]
 }

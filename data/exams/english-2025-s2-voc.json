@@ -5,8 +5,8 @@
   "year": 2025,
   "session": "الدورة الثانية",
   "type": "final",
-  "duration": 15,
-  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية، اللغة الإنجليزية، 16/08/2025 - فقرات الاختيار (Circle / Choose). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "duration": 150,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية، اللغة الإنجليزية، 16/08/2025 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
   "questions": [
     {
       "id": 1,
@@ -191,6 +191,409 @@
       ],
       "answer": 0,
       "explanation": "shouldn't have + p.p. for past regret."
+    },
+    {
+      "id": 17,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the two texts:\n\nText A Most schools claim to prepare students for the world of work, but Milton Secondary School takes the claim very seriously. Before they even join the school, future pupils get an informal interview at their primary school to discuss their hopes and preferences for the future.\nThe emphasis on employment continues during the first two years at Milton, and then in the third year all pupils spend a day doing work experience at a local company. Two years later, this becomes a whole week spent with a company, usually arranged by the students themselves.\nThroughout their secondary education, students have professional careers advice, which costs the school over £30,000 a year. Head teacher Harriet Downs believes it’s worth it, though: ‘Teachers aren’t trained as careers advisers,’ she says, ‘so we bring in professional help. It’s part of a co- ordinated programme that aims to make students aware of the employment options available, and how to make the most of them. It’s too late to start talking about work in their final year.’ Text B In a speech yesterday, the Education Minister advised students to avoid arts subjects and choose science or maths if they want to improve their job prospects. In the past, he said, arts subjects like languages and history were chosen by students who didn’t have a clear idea of what they wanted to do in the future. He explained that this was because of a feeling that they involved skills that were useful for many different jobs, but he questioned whether this was still true: ‘Nowadays, we know differently, don’t we? The best subjects for keeping your options open are ones like science, technology and engineering.’ It quickly became clear that the Minister’s words were controversial, with teachers and university heads reacting strongly to his advice. ‘Of course science and technology are important,’ said one,‘but it would be completely wrong to neglect the arts. They provide important skills and an understanding of the world and people in general. Also, the economy depends as much on creativity as on technical knowledge.’\n\n1. What is the purpose of the informal interview before students join Milton school?\n2. What are the goals of Milton's coordinated careers advice programme? (two)",
+      "model_answer": "1. To discuss their hopes and preferences for the future.\n2. a. To make students aware of the employment options available.\n   b. To show them how to make the most of them."
+    },
+    {
+      "id": 18,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the two texts:\n\nText A Most schools claim to prepare students for the world of work, but Milton Secondary School takes the claim very seriously. Before they even join the school, future pupils get an informal interview at their primary school to discuss their hopes and preferences for the future.\nThe emphasis on employment continues during the first two years at Milton, and then in the third year all pupils spend a day doing work experience at a local company. Two years later, this becomes a whole week spent with a company, usually arranged by the students themselves.\nThroughout their secondary education, students have professional careers advice, which costs the school over £30,000 a year. Head teacher Harriet Downs believes it’s worth it, though: ‘Teachers aren’t trained as careers advisers,’ she says, ‘so we bring in professional help. It’s part of a co- ordinated programme that aims to make students aware of the employment options available, and how to make the most of them. It’s too late to start talking about work in their final year.’ Text B In a speech yesterday, the Education Minister advised students to avoid arts subjects and choose science or maths if they want to improve their job prospects. In the past, he said, arts subjects like languages and history were chosen by students who didn’t have a clear idea of what they wanted to do in the future. He explained that this was because of a feeling that they involved skills that were useful for many different jobs, but he questioned whether this was still true: ‘Nowadays, we know differently, don’t we? The best subjects for keeping your options open are ones like science, technology and engineering.’ It quickly became clear that the Minister’s words were controversial, with teachers and university heads reacting strongly to his advice. ‘Of course science and technology are important,’ said one,‘but it would be completely wrong to neglect the arts. They provide important skills and an understanding of the world and people in general. Also, the economy depends as much on creativity as on technical knowledge.’\n\n3. What advice did the Education Minister give to students regarding subject choices?\n4. Why does the university head believe that arts and technical subjects are equally important? (two)",
+      "model_answer": "3. To avoid arts subjects and choose science or maths to improve their job prospects.\n4. a. The arts provide important skills and an understanding of the world and people in general.\n   b. The economy depends as much on creativity as on technical knowledge."
+    },
+    {
+      "id": 19,
+      "unit": "Reading",
+      "text": "Read the two texts:\n\nText A Most schools claim to prepare students for the world of work, but Milton Secondary School takes the claim very seriously. Before they even join the school, future pupils get an informal interview at their primary school to discuss their hopes and preferences for the future.\nThe emphasis on employment continues during the first two years at Milton, and then in the third year all pupils spend a day doing work experience at a local company. Two years later, this becomes a whole week spent with a company, usually arranged by the students themselves.\nThroughout their secondary education, students have professional careers advice, which costs the school over £30,000 a year. Head teacher Harriet Downs believes it’s worth it, though: ‘Teachers aren’t trained as careers advisers,’ she says, ‘so we bring in professional help. It’s part of a co- ordinated programme that aims to make students aware of the employment options available, and how to make the most of them. It’s too late to start talking about work in their final year.’ Text B In a speech yesterday, the Education Minister advised students to avoid arts subjects and choose science or maths if they want to improve their job prospects. In the past, he said, arts subjects like languages and history were chosen by students who didn’t have a clear idea of what they wanted to do in the future. He explained that this was because of a feeling that they involved skills that were useful for many different jobs, but he questioned whether this was still true: ‘Nowadays, we know differently, don’t we? The best subjects for keeping your options open are ones like science, technology and engineering.’ It quickly became clear that the Minister’s words were controversial, with teachers and university heads reacting strongly to his advice. ‘Of course science and technology are important,’ said one,‘but it would be completely wrong to neglect the arts. They provide important skills and an understanding of the world and people in general. Also, the economy depends as much on creativity as on technical knowledge.’\n\nTrue or False: Milton School arranges work experience placements for all students.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "The week of work experience is usually arranged by the students themselves."
+    },
+    {
+      "id": 20,
+      "unit": "Reading",
+      "text": "Read the two texts:\n\nText A Most schools claim to prepare students for the world of work, but Milton Secondary School takes the claim very seriously. Before they even join the school, future pupils get an informal interview at their primary school to discuss their hopes and preferences for the future.\nThe emphasis on employment continues during the first two years at Milton, and then in the third year all pupils spend a day doing work experience at a local company. Two years later, this becomes a whole week spent with a company, usually arranged by the students themselves.\nThroughout their secondary education, students have professional careers advice, which costs the school over £30,000 a year. Head teacher Harriet Downs believes it’s worth it, though: ‘Teachers aren’t trained as careers advisers,’ she says, ‘so we bring in professional help. It’s part of a co- ordinated programme that aims to make students aware of the employment options available, and how to make the most of them. It’s too late to start talking about work in their final year.’ Text B In a speech yesterday, the Education Minister advised students to avoid arts subjects and choose science or maths if they want to improve their job prospects. In the past, he said, arts subjects like languages and history were chosen by students who didn’t have a clear idea of what they wanted to do in the future. He explained that this was because of a feeling that they involved skills that were useful for many different jobs, but he questioned whether this was still true: ‘Nowadays, we know differently, don’t we? The best subjects for keeping your options open are ones like science, technology and engineering.’ It quickly became clear that the Minister’s words were controversial, with teachers and university heads reacting strongly to his advice. ‘Of course science and technology are important,’ said one,‘but it would be completely wrong to neglect the arts. They provide important skills and an understanding of the world and people in general. Also, the economy depends as much on creativity as on technical knowledge.’\n\nTrue or False: Harriet Downs thinks that the professional careers advice is worth what it costs.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'Harriet Downs believes it's worth it.'"
+    },
+    {
+      "id": 21,
+      "unit": "Reading",
+      "text": "Read the two texts:\n\nText A Most schools claim to prepare students for the world of work, but Milton Secondary School takes the claim very seriously. Before they even join the school, future pupils get an informal interview at their primary school to discuss their hopes and preferences for the future.\nThe emphasis on employment continues during the first two years at Milton, and then in the third year all pupils spend a day doing work experience at a local company. Two years later, this becomes a whole week spent with a company, usually arranged by the students themselves.\nThroughout their secondary education, students have professional careers advice, which costs the school over £30,000 a year. Head teacher Harriet Downs believes it’s worth it, though: ‘Teachers aren’t trained as careers advisers,’ she says, ‘so we bring in professional help. It’s part of a co- ordinated programme that aims to make students aware of the employment options available, and how to make the most of them. It’s too late to start talking about work in their final year.’ Text B In a speech yesterday, the Education Minister advised students to avoid arts subjects and choose science or maths if they want to improve their job prospects. In the past, he said, arts subjects like languages and history were chosen by students who didn’t have a clear idea of what they wanted to do in the future. He explained that this was because of a feeling that they involved skills that were useful for many different jobs, but he questioned whether this was still true: ‘Nowadays, we know differently, don’t we? The best subjects for keeping your options open are ones like science, technology and engineering.’ It quickly became clear that the Minister’s words were controversial, with teachers and university heads reacting strongly to his advice. ‘Of course science and technology are important,’ said one,‘but it would be completely wrong to neglect the arts. They provide important skills and an understanding of the world and people in general. Also, the economy depends as much on creativity as on technical knowledge.’\n\nTrue or False: Teachers at Milton school can help students choose their future jobs.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'Teachers aren't trained as careers advisers.'"
+    },
+    {
+      "id": 22,
+      "unit": "Reading",
+      "text": "Read the two texts:\n\nText A Most schools claim to prepare students for the world of work, but Milton Secondary School takes the claim very seriously. Before they even join the school, future pupils get an informal interview at their primary school to discuss their hopes and preferences for the future.\nThe emphasis on employment continues during the first two years at Milton, and then in the third year all pupils spend a day doing work experience at a local company. Two years later, this becomes a whole week spent with a company, usually arranged by the students themselves.\nThroughout their secondary education, students have professional careers advice, which costs the school over £30,000 a year. Head teacher Harriet Downs believes it’s worth it, though: ‘Teachers aren’t trained as careers advisers,’ she says, ‘so we bring in professional help. It’s part of a co- ordinated programme that aims to make students aware of the employment options available, and how to make the most of them. It’s too late to start talking about work in their final year.’ Text B In a speech yesterday, the Education Minister advised students to avoid arts subjects and choose science or maths if they want to improve their job prospects. In the past, he said, arts subjects like languages and history were chosen by students who didn’t have a clear idea of what they wanted to do in the future. He explained that this was because of a feeling that they involved skills that were useful for many different jobs, but he questioned whether this was still true: ‘Nowadays, we know differently, don’t we? The best subjects for keeping your options open are ones like science, technology and engineering.’ It quickly became clear that the Minister’s words were controversial, with teachers and university heads reacting strongly to his advice. ‘Of course science and technology are important,’ said one,‘but it would be completely wrong to neglect the arts. They provide important skills and an understanding of the world and people in general. Also, the economy depends as much on creativity as on technical knowledge.’\n\nTrue or False: The Minister claimed that arts subjects were once seen as useful for various careers.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "They were thought to involve skills useful for many different jobs."
+    },
+    {
+      "id": 23,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the two texts:\n\nText A Most schools claim to prepare students for the world of work, but Milton Secondary School takes the claim very seriously. Before they even join the school, future pupils get an informal interview at their primary school to discuss their hopes and preferences for the future.\nThe emphasis on employment continues during the first two years at Milton, and then in the third year all pupils spend a day doing work experience at a local company. Two years later, this becomes a whole week spent with a company, usually arranged by the students themselves.\nThroughout their secondary education, students have professional careers advice, which costs the school over £30,000 a year. Head teacher Harriet Downs believes it’s worth it, though: ‘Teachers aren’t trained as careers advisers,’ she says, ‘so we bring in professional help. It’s part of a co- ordinated programme that aims to make students aware of the employment options available, and how to make the most of them. It’s too late to start talking about work in their final year.’ Text B In a speech yesterday, the Education Minister advised students to avoid arts subjects and choose science or maths if they want to improve their job prospects. In the past, he said, arts subjects like languages and history were chosen by students who didn’t have a clear idea of what they wanted to do in the future. He explained that this was because of a feeling that they involved skills that were useful for many different jobs, but he questioned whether this was still true: ‘Nowadays, we know differently, don’t we? The best subjects for keeping your options open are ones like science, technology and engineering.’ It quickly became clear that the Minister’s words were controversial, with teachers and university heads reacting strongly to his advice. ‘Of course science and technology are important,’ said one,‘but it would be completely wrong to neglect the arts. They provide important skills and an understanding of the world and people in general. Also, the economy depends as much on creativity as on technical knowledge.’\n\nComplete the table: what is done to prepare students for future work in: First & Second years / Third year / Fifth year / Throughout secondary school?",
+      "model_answer": "First & second years: the emphasis on employment continues.\nThird year: all pupils spend a day doing work experience at a local company.\nFifth year: a whole week spent with a company, usually arranged by the students.\nThroughout secondary school: professional careers advice."
+    },
+    {
+      "id": 24,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the two texts:\n\nText A Most schools claim to prepare students for the world of work, but Milton Secondary School takes the claim very seriously. Before they even join the school, future pupils get an informal interview at their primary school to discuss their hopes and preferences for the future.\nThe emphasis on employment continues during the first two years at Milton, and then in the third year all pupils spend a day doing work experience at a local company. Two years later, this becomes a whole week spent with a company, usually arranged by the students themselves.\nThroughout their secondary education, students have professional careers advice, which costs the school over £30,000 a year. Head teacher Harriet Downs believes it’s worth it, though: ‘Teachers aren’t trained as careers advisers,’ she says, ‘so we bring in professional help. It’s part of a co- ordinated programme that aims to make students aware of the employment options available, and how to make the most of them. It’s too late to start talking about work in their final year.’ Text B In a speech yesterday, the Education Minister advised students to avoid arts subjects and choose science or maths if they want to improve their job prospects. In the past, he said, arts subjects like languages and history were chosen by students who didn’t have a clear idea of what they wanted to do in the future. He explained that this was because of a feeling that they involved skills that were useful for many different jobs, but he questioned whether this was still true: ‘Nowadays, we know differently, don’t we? The best subjects for keeping your options open are ones like science, technology and engineering.’ It quickly became clear that the Minister’s words were controversial, with teachers and university heads reacting strongly to his advice. ‘Of course science and technology are important,’ said one,‘but it would be completely wrong to neglect the arts. They provide important skills and an understanding of the world and people in general. Also, the economy depends as much on creativity as on technical knowledge.’\n\nWhat do these pronouns refer to?\n1. they (Text A: 'Before they even join the school')\n2. ones (Text B: 'ones like science, technology and engineering')",
+      "model_answer": "1. future pupils\n2. subjects"
+    },
+    {
+      "id": 25,
+      "unit": "Reading",
+      "text": "Read the text (Communication today and in the past):\n\nCommunication has changed a lot over the years, from meeting personally and writing letters to using instant messaging and video calls. In the past, physical borders and restrictions made it hard to reach people in remote places. Letters could take weeks or even months to arrive, and this delay often caused panic during urgent situations. Despite these challenges, people were motivated to stay connected, showing how creative and determined they could be.\nToday, technology has made communication easier and more varied. Social media platforms are now the hub of global conversations, allowing people to share ideas and updates immediately. However, this trend of being constantly connected has its disadvantages. Many people have become addicted to their devices, fearing they might miss out something important. While technology is capable of removing physical barriers, it can create emotional distance, because face-to-face interactions are often replaced by virtual ones.\nInevitably, this change in how we communicate has shaped the way we live. Technology has made life more comfortable, but it also raises questions about whether our connections are truly meaningful. Are we really closer to each other, or has the fear of being left out led to weak interactions? Looking back at the past reminds us of the importance of balance. Using today’s tools wisely can help us build better, more meaningful relationships in a fast-moving world.\n\nTrue or False: People in the past were interested in staying connected despite communication difficulties.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'people were motivated to stay connected.'"
+    },
+    {
+      "id": 26,
+      "unit": "Reading",
+      "text": "Read the text (Communication today and in the past):\n\nCommunication has changed a lot over the years, from meeting personally and writing letters to using instant messaging and video calls. In the past, physical borders and restrictions made it hard to reach people in remote places. Letters could take weeks or even months to arrive, and this delay often caused panic during urgent situations. Despite these challenges, people were motivated to stay connected, showing how creative and determined they could be.\nToday, technology has made communication easier and more varied. Social media platforms are now the hub of global conversations, allowing people to share ideas and updates immediately. However, this trend of being constantly connected has its disadvantages. Many people have become addicted to their devices, fearing they might miss out something important. While technology is capable of removing physical barriers, it can create emotional distance, because face-to-face interactions are often replaced by virtual ones.\nInevitably, this change in how we communicate has shaped the way we live. Technology has made life more comfortable, but it also raises questions about whether our connections are truly meaningful. Are we really closer to each other, or has the fear of being left out led to weak interactions? Looking back at the past reminds us of the importance of balance. Using today’s tools wisely can help us build better, more meaningful relationships in a fast-moving world.\n\nTrue or False: The essay suggests that modern communication has no disadvantages.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'this trend of being constantly connected has its disadvantages.'"
+    },
+    {
+      "id": 27,
+      "unit": "Reading",
+      "text": "Read the text (Communication today and in the past):\n\nCommunication has changed a lot over the years, from meeting personally and writing letters to using instant messaging and video calls. In the past, physical borders and restrictions made it hard to reach people in remote places. Letters could take weeks or even months to arrive, and this delay often caused panic during urgent situations. Despite these challenges, people were motivated to stay connected, showing how creative and determined they could be.\nToday, technology has made communication easier and more varied. Social media platforms are now the hub of global conversations, allowing people to share ideas and updates immediately. However, this trend of being constantly connected has its disadvantages. Many people have become addicted to their devices, fearing they might miss out something important. While technology is capable of removing physical barriers, it can create emotional distance, because face-to-face interactions are often replaced by virtual ones.\nInevitably, this change in how we communicate has shaped the way we live. Technology has made life more comfortable, but it also raises questions about whether our connections are truly meaningful. Are we really closer to each other, or has the fear of being left out led to weak interactions? Looking back at the past reminds us of the importance of balance. Using today’s tools wisely can help us build better, more meaningful relationships in a fast-moving world.\n\nTrue or False: Technology can create emotional distance because of virtual interactions.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Face-to-face interactions are replaced by virtual ones."
+    },
+    {
+      "id": 28,
+      "unit": "Reading",
+      "text": "Read the text (Communication today and in the past):\n\nCommunication has changed a lot over the years, from meeting personally and writing letters to using instant messaging and video calls. In the past, physical borders and restrictions made it hard to reach people in remote places. Letters could take weeks or even months to arrive, and this delay often caused panic during urgent situations. Despite these challenges, people were motivated to stay connected, showing how creative and determined they could be.\nToday, technology has made communication easier and more varied. Social media platforms are now the hub of global conversations, allowing people to share ideas and updates immediately. However, this trend of being constantly connected has its disadvantages. Many people have become addicted to their devices, fearing they might miss out something important. While technology is capable of removing physical barriers, it can create emotional distance, because face-to-face interactions are often replaced by virtual ones.\nInevitably, this change in how we communicate has shaped the way we live. Technology has made life more comfortable, but it also raises questions about whether our connections are truly meaningful. Are we really closer to each other, or has the fear of being left out led to weak interactions? Looking back at the past reminds us of the importance of balance. Using today’s tools wisely can help us build better, more meaningful relationships in a fast-moving world.\n\nTrue or False: The writer encourages completely leaving modern communication tools.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "He encourages using them wisely, with balance."
+    },
+    {
+      "id": 29,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (Communication today and in the past):\n\nCommunication has changed a lot over the years, from meeting personally and writing letters to using instant messaging and video calls. In the past, physical borders and restrictions made it hard to reach people in remote places. Letters could take weeks or even months to arrive, and this delay often caused panic during urgent situations. Despite these challenges, people were motivated to stay connected, showing how creative and determined they could be.\nToday, technology has made communication easier and more varied. Social media platforms are now the hub of global conversations, allowing people to share ideas and updates immediately. However, this trend of being constantly connected has its disadvantages. Many people have become addicted to their devices, fearing they might miss out something important. While technology is capable of removing physical barriers, it can create emotional distance, because face-to-face interactions are often replaced by virtual ones.\nInevitably, this change in how we communicate has shaped the way we live. Technology has made life more comfortable, but it also raises questions about whether our connections are truly meaningful. Are we really closer to each other, or has the fear of being left out led to weak interactions? Looking back at the past reminds us of the importance of balance. Using today’s tools wisely can help us build better, more meaningful relationships in a fast-moving world.\n\nComplete:\n1. Communication changed from face-to-face meetings and letters to ______ and ______.\n2. In the past, it was hard to reach people in remote places because of ______ and ______.\n3. Delay in delivering letters often caused ______ in urgent situations.\n4. Social media platforms are described as the ______ of global conversations.\n5. Thinking of the past helps us understand the importance of ______.\n6. 'its' in 'this trend of being constantly connected has its disadvantages' refers to ______.",
+      "model_answer": "1. instant messaging / video calls\n2. physical borders / restrictions\n3. panic\n4. hub\n5. balance\n6. this trend of being constantly connected"
+    },
+    {
+      "id": 30,
+      "unit": "Vocabulary",
+      "text": "I wasn't able to finish my project because the computer ______ had dropped. (system of connections)",
+      "options": [
+        "inevitable",
+        "tragedies",
+        "network",
+        "routine",
+        "make a living"
+      ],
+      "answer": 2,
+      "explanation": "Answer: network."
+    },
+    {
+      "id": 31,
+      "unit": "Vocabulary",
+      "text": "Though they are often painful to hear, ______ can offer valuable insights. (sad stories)",
+      "options": [
+        "inevitable",
+        "tragedies",
+        "network",
+        "routine",
+        "make a living"
+      ],
+      "answer": 1,
+      "explanation": "Answer: tragedies."
+    },
+    {
+      "id": 32,
+      "unit": "Vocabulary",
+      "text": "Rain is ______ after a thunderstorm. (impossible to avoid)",
+      "options": [
+        "inevitable",
+        "tragedies",
+        "network",
+        "routine",
+        "make a living"
+      ],
+      "answer": 0,
+      "explanation": "Answer: inevitable."
+    },
+    {
+      "id": 33,
+      "unit": "Vocabulary",
+      "text": "Many artists struggle to ______ from their painted work. (earn enough money to survive)",
+      "options": [
+        "inevitable",
+        "tragedies",
+        "network",
+        "routine",
+        "make a living"
+      ],
+      "answer": 4,
+      "explanation": "Answer: make a living."
+    },
+    {
+      "id": 34,
+      "unit": "Vocabulary",
+      "text": "We often get bored with the same ______. (everyday things we do regularly)",
+      "options": [
+        "inevitable",
+        "tragedies",
+        "network",
+        "routine",
+        "make a living"
+      ],
+      "answer": 3,
+      "explanation": "Answer: routine."
+    },
+    {
+      "id": 35,
+      "unit": "Vocabulary",
+      "text": "It is a good idea to have a ______ plan in case the first one doesn't work.",
+      "options": [
+        "reward",
+        "bald",
+        "revealed",
+        "sector",
+        "reserve"
+      ],
+      "answer": 4,
+      "explanation": "Answer: reserve."
+    },
+    {
+      "id": 36,
+      "unit": "Vocabulary",
+      "text": "The police offered a ______ for information about the prisoner.",
+      "options": [
+        "reward",
+        "bald",
+        "revealed",
+        "sector",
+        "reserve"
+      ],
+      "answer": 0,
+      "explanation": "Answer: reward."
+    },
+    {
+      "id": 37,
+      "unit": "Vocabulary",
+      "text": "The numbers have ______ that Hebron has the least amount of annual rain.",
+      "options": [
+        "reward",
+        "bald",
+        "revealed",
+        "sector",
+        "reserve"
+      ],
+      "answer": 2,
+      "explanation": "Answer: revealed."
+    },
+    {
+      "id": 38,
+      "unit": "Vocabulary",
+      "text": "The man who caused the accident was completely ______.",
+      "options": [
+        "reward",
+        "bald",
+        "revealed",
+        "sector",
+        "reserve"
+      ],
+      "answer": 1,
+      "explanation": "Answer: bald."
+    },
+    {
+      "id": 39,
+      "unit": "Vocabulary",
+      "text": "The technology ______ is experiencing rapid growth.",
+      "options": [
+        "reward",
+        "bald",
+        "revealed",
+        "sector",
+        "reserve"
+      ],
+      "answer": 3,
+      "explanation": "Answer: sector."
+    },
+    {
+      "id": 40,
+      "unit": "Vocabulary",
+      "text": "While cleaning, I ______ a box of old toys from my childhood.",
+      "options": [
+        "cut back",
+        "broke down",
+        "handed over",
+        "kept in touch",
+        "came across"
+      ],
+      "answer": 4,
+      "explanation": "Answer: came across."
+    },
+    {
+      "id": 41,
+      "unit": "Vocabulary",
+      "text": "She resigned and ______ the responsibility to one of her younger colleagues.",
+      "options": [
+        "cut back",
+        "broke down",
+        "handed over",
+        "kept in touch",
+        "came across"
+      ],
+      "answer": 2,
+      "explanation": "Answer: handed over."
+    },
+    {
+      "id": 42,
+      "unit": "Vocabulary",
+      "text": "The old car ______ on the side of the highway, leaving us helpless.",
+      "options": [
+        "cut back",
+        "broke down",
+        "handed over",
+        "kept in touch",
+        "came across"
+      ],
+      "answer": 1,
+      "explanation": "Answer: broke down."
+    },
+    {
+      "id": 43,
+      "unit": "Vocabulary",
+      "text": "While he was away, he ______ with his family by email.",
+      "options": [
+        "cut back",
+        "broke down",
+        "handed over",
+        "kept in touch",
+        "came across"
+      ],
+      "answer": 3,
+      "explanation": "Answer: kept in touch."
+    },
+    {
+      "id": 44,
+      "unit": "Vocabulary",
+      "text": "To reduce spending, we decided to ______ our daily consumption of coffee.",
+      "options": [
+        "cut back",
+        "broke down",
+        "handed over",
+        "kept in touch",
+        "came across"
+      ],
+      "answer": 0,
+      "explanation": "Answer: cut back."
+    },
+    {
+      "id": 45,
+      "type": "written",
+      "unit": "Vocabulary",
+      "text": "Complete using the words (pilot / confident / heard / cooked) with (co- / mis- / over- / under-):\n1. The ______ player underestimated his attacker and lost the match.\n2. I ______ the instructions and ended up going to the wrong place.\n3. The ______ assisted professionally during the flight.\n4. The meat was ______ and still slightly had blood in the middle.",
+      "model_answer": "1. overconfident\n2. misheard\n3. co-pilot\n4. undercooked"
+    },
+    {
+      "id": 46,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense:\n1. She doesn't typically watch TV, but she ______ this new series and loves it. (watch)\n2. Ali ______ his leg while he was skiing in Switzerland. (break)\n3. His parents ______ to London before he joined school. (move)\n4. Although our manager ______ three cars, all of them are extremely old. (have)\n5. ______ you ever ______ sushi in a Palestinian restaurant? (try)",
+      "model_answer": "1. is watching\n2. broke\n3. had moved\n4. has\n5. Have ... tried"
+    },
+    {
+      "id": 47,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Report:\n1. \"Have they finished watching the match?\" Ali wondered ...\n2. \"What kind of sports do you play?\" The coach asked me ...\n3. \"Why didn't you take the medicine?\" The doctor asked him ...",
+      "model_answer": "1. Ali wondered if (whether) they had finished watching the match.\n2. The coach asked me what kind of sports I played.\n3. The doctor asked him why he hadn't taken the medicine."
+    },
+    {
+      "id": 48,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using the given words:\n1. He borrowed a lot of money to build the house. He wishes ...\n2. I'm sorry. I didn't contact you yesterday. I should ...",
+      "model_answer": "1. He wishes he hadn't borrowed a lot of money to build the house.\n2. I should have contacted you yesterday."
+    },
+    {
+      "id": 49,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using a causative (have/get + object + past participle):\n1. Ali took his car to the garage and asked the mechanic to mend it.\n2. You must ask someone to check the C.V. before you send it.",
+      "model_answer": "1. Ali had (got) his car mended at the garage.\n2. You must have (get) the C.V. checked before you send it."
+    },
+    {
+      "id": 50,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct form (to-infinitive / -ing):\n1. I'd hate ______ (live) in the city. It's very crowded.\n2. My friend enjoys ______ (play) online games.\n3. He decided ______ (study) medicine when he finishes school.",
+      "model_answer": "1. to live\n2. playing\n3. to study"
+    },
+    {
+      "id": 51,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Report the advice:\n1. \"Don't go so far in the sea, it's very dangerous.\" She warned me against ...\n2. \"You'd better study hard for the exams.\" The teacher advised her ...",
+      "model_answer": "1. She warned me against going so far in the sea because it was very dangerous.\n2. The teacher advised her to study hard for the exams."
+    },
+    {
+      "id": 52,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Add tag questions:\n1. She hasn't seen her friend for a long time, ...?\n2. The students answered all the questions, ...?",
+      "model_answer": "1. has she?\n2. didn't they?"
+    },
+    {
+      "id": 53,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Correct the mistake in each sentence:\n1. I am thinking that the prices of gold will fall very soon.\n2. Please, fasten your seat belts. The plane may land in a few minutes.\n3. By the time we arrived, they have been finishing the meal.\n4. I called him as soon as I was hearing the news.\n5. He regrets be late for the meeting.",
+      "model_answer": "1. am thinking → think\n2. may land → is going to land (will land)\n3. have been finishing → had finished\n4. was hearing → heard\n5. be → being"
+    },
+    {
+      "id": 54,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Write ONE of the following:\n1. You are Faris. You want to join a course in Tourism Management. Write a personal statement: why you are applying, what you have done (extra training and experience), and why you are suitable (you read a lot about travel, hotels and events).\n2. You are Yamen, 18. Write an enquiry letter asking a local company whether it offers part-time training in banking operations and customer support: introduce yourself, explain your purpose, the dates of training, what you are studying, and offer to provide more details.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing.\nEnquiry letter: Dear Sir/Madam; I am writing to enquire whether...; introduce yourself and your studies; preferred dates; polite questions; I would be happy to provide further details; Yours faithfully."
     }
   ]
 }

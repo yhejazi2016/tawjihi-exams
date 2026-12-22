@@ -5,8 +5,8 @@
   "year": 2024,
   "session": "الدورة الثانية",
   "type": "final",
-  "duration": 15,
-  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية والشرعي، اللغة الإنجليزية، الدورة الثانية 2024 - فقرات الاختيار (Circle / Choose). حُذفت فقرة (hates to cook / cooking) لأن الخيارين صحيحان، وفقرة الرحلات المخفّضة لعدم وضوحها في النص. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
+  "duration": 150,
+  "source": "امتحان شهادة الدراسة الثانوية العامة، وزارة التربية والتعليم الفلسطينية، الفروع المهنية والشرعي، اللغة الإنجليزية، الدورة الثانية 2024 - الورقة كاملة: فقرات الاختيار ثم بقية الأسئلة (يقيّم الطالب إجابته بالحل النموذجي). حُذفت فقرة (hates to cook / cooking) لأن الخيارين صحيحان، وفقرة الرحلات المخفّضة لعدم وضوحها في النص. وحُذفت فقرة (النصائح مهمة أياً كان مصدرها) لعدم وضوح المطلوب. في الكتابة يختار الطالب أحد الموضوعين. الإجابات والحلول من إعداد Claude وليست مفتاح الوزارة.",
   "questions": [
     {
       "id": 1,
@@ -226,6 +226,370 @@
       ],
       "answer": 1,
       "explanation": "should have + p.p."
+    },
+    {
+      "id": 20,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (young business people):\n\nWe asked three young business people about their experience of starting up in business. Here is what they said. Three years ago, when he was just fourteen, Pete Finn developed an app that was so popular that he sold it to a major IT company, giving him the money to spend on developing new ideas. His advice: ‘I never had any training. I just jumped straight into things. After all, you don’t want to spend a long time getting everything perfect and then find the market has disappeared. But my lack of experience meant that I made some expensive mistakes at first. In the end, someone warned me against putting all my profits into developing new ideas instead of keeping some back to pay tax. But before that I’d had some unpleasant moments.’ Seventeen-year-old Anita Simons started out making jewellery for friends and now sells it to top fashion shops and direct to the public via her online company. She says: ‘One of the most important things I’ve had to learn to do is decide the most effective way of spending money. You need to work out the financial figures and have them checked by someone who understands money. Luckily my parents are both in business themselves, so they advised me to spend more on marketing, less on product development, or whatever. Wherever it comes from, getting good advice is very important.’ Hashem Ali is the nineteen-year-old owner of a company that makes online music videos. His top tips: ‘I think initially the key thing is to understand the market. Work out who your potential customers are, who your competitors are, what they offer and how you could do it better. It’s easy these days to get professional help with this kind of market research. After that, just be determined and don’t give up if things get difficult (which they almost certainly will at some point). Starting and running a business is hard work. If you think it’s only going to be a nine-to-five job, you should go and do something else.’\n\n1. Why did Pete start his business very quickly?\n2. What did lack of experience mean to Pete Finn?\n3. What did Anita's parents advise her to do?\n4. How does Hashem describe running a business?",
+      "model_answer": "1. Because you don't want to spend a long time getting everything perfect and then find the market has disappeared.\n2. He made some expensive mistakes at first.\n3. To spend more on marketing and less on product development.\n4. It is hard work, not a nine-to-five job."
+    },
+    {
+      "id": 21,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (young business people):\n\nWe asked three young business people about their experience of starting up in business. Here is what they said. Three years ago, when he was just fourteen, Pete Finn developed an app that was so popular that he sold it to a major IT company, giving him the money to spend on developing new ideas. His advice: ‘I never had any training. I just jumped straight into things. After all, you don’t want to spend a long time getting everything perfect and then find the market has disappeared. But my lack of experience meant that I made some expensive mistakes at first. In the end, someone warned me against putting all my profits into developing new ideas instead of keeping some back to pay tax. But before that I’d had some unpleasant moments.’ Seventeen-year-old Anita Simons started out making jewellery for friends and now sells it to top fashion shops and direct to the public via her online company. She says: ‘One of the most important things I’ve had to learn to do is decide the most effective way of spending money. You need to work out the financial figures and have them checked by someone who understands money. Luckily my parents are both in business themselves, so they advised me to spend more on marketing, less on product development, or whatever. Wherever it comes from, getting good advice is very important.’ Hashem Ali is the nineteen-year-old owner of a company that makes online music videos. His top tips: ‘I think initially the key thing is to understand the market. Work out who your potential customers are, who your competitors are, what they offer and how you could do it better. It’s easy these days to get professional help with this kind of market research. After that, just be determined and don’t give up if things get difficult (which they almost certainly will at some point). Starting and running a business is hard work. If you think it’s only going to be a nine-to-five job, you should go and do something else.’\n\nComplete the diagram:\n1. Pete should divide his profits between ... and ...\n2. Anita sells her products now to ... and ...\n3. The most important thing to do in business according to Anita ... / Hashem ...\n4. When things get difficult, Hashem advised us to ... and ...",
+      "model_answer": "1. developing new ideas / keeping some back to pay tax\n2. top fashion shops / the public directly via her online company\n3. Anita: deciding the most effective way of spending money (and getting good advice). Hashem: understanding the market.\n4. be determined / not give up"
+    },
+    {
+      "id": 22,
+      "unit": "Reading",
+      "text": "Read the text (young business people):\n\nWe asked three young business people about their experience of starting up in business. Here is what they said. Three years ago, when he was just fourteen, Pete Finn developed an app that was so popular that he sold it to a major IT company, giving him the money to spend on developing new ideas. His advice: ‘I never had any training. I just jumped straight into things. After all, you don’t want to spend a long time getting everything perfect and then find the market has disappeared. But my lack of experience meant that I made some expensive mistakes at first. In the end, someone warned me against putting all my profits into developing new ideas instead of keeping some back to pay tax. But before that I’d had some unpleasant moments.’ Seventeen-year-old Anita Simons started out making jewellery for friends and now sells it to top fashion shops and direct to the public via her online company. She says: ‘One of the most important things I’ve had to learn to do is decide the most effective way of spending money. You need to work out the financial figures and have them checked by someone who understands money. Luckily my parents are both in business themselves, so they advised me to spend more on marketing, less on product development, or whatever. Wherever it comes from, getting good advice is very important.’ Hashem Ali is the nineteen-year-old owner of a company that makes online music videos. His top tips: ‘I think initially the key thing is to understand the market. Work out who your potential customers are, who your competitors are, what they offer and how you could do it better. It’s easy these days to get professional help with this kind of market research. After that, just be determined and don’t give up if things get difficult (which they almost certainly will at some point). Starting and running a business is hard work. If you think it’s only going to be a nine-to-five job, you should go and do something else.’\n\nTrue or False: Pete Finn received formal training before starting his business.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'I never had any training.'"
+    },
+    {
+      "id": 23,
+      "unit": "Reading",
+      "text": "Read the text (young business people):\n\nWe asked three young business people about their experience of starting up in business. Here is what they said. Three years ago, when he was just fourteen, Pete Finn developed an app that was so popular that he sold it to a major IT company, giving him the money to spend on developing new ideas. His advice: ‘I never had any training. I just jumped straight into things. After all, you don’t want to spend a long time getting everything perfect and then find the market has disappeared. But my lack of experience meant that I made some expensive mistakes at first. In the end, someone warned me against putting all my profits into developing new ideas instead of keeping some back to pay tax. But before that I’d had some unpleasant moments.’ Seventeen-year-old Anita Simons started out making jewellery for friends and now sells it to top fashion shops and direct to the public via her online company. She says: ‘One of the most important things I’ve had to learn to do is decide the most effective way of spending money. You need to work out the financial figures and have them checked by someone who understands money. Luckily my parents are both in business themselves, so they advised me to spend more on marketing, less on product development, or whatever. Wherever it comes from, getting good advice is very important.’ Hashem Ali is the nineteen-year-old owner of a company that makes online music videos. His top tips: ‘I think initially the key thing is to understand the market. Work out who your potential customers are, who your competitors are, what they offer and how you could do it better. It’s easy these days to get professional help with this kind of market research. After that, just be determined and don’t give up if things get difficult (which they almost certainly will at some point). Starting and running a business is hard work. If you think it’s only going to be a nine-to-five job, you should go and do something else.’\n\nTrue or False: Anita Simons' parents are not involved in any business.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'my parents are both in business themselves'."
+    },
+    {
+      "id": 24,
+      "unit": "Reading",
+      "text": "Read the text (young business people):\n\nWe asked three young business people about their experience of starting up in business. Here is what they said. Three years ago, when he was just fourteen, Pete Finn developed an app that was so popular that he sold it to a major IT company, giving him the money to spend on developing new ideas. His advice: ‘I never had any training. I just jumped straight into things. After all, you don’t want to spend a long time getting everything perfect and then find the market has disappeared. But my lack of experience meant that I made some expensive mistakes at first. In the end, someone warned me against putting all my profits into developing new ideas instead of keeping some back to pay tax. But before that I’d had some unpleasant moments.’ Seventeen-year-old Anita Simons started out making jewellery for friends and now sells it to top fashion shops and direct to the public via her online company. She says: ‘One of the most important things I’ve had to learn to do is decide the most effective way of spending money. You need to work out the financial figures and have them checked by someone who understands money. Luckily my parents are both in business themselves, so they advised me to spend more on marketing, less on product development, or whatever. Wherever it comes from, getting good advice is very important.’ Hashem Ali is the nineteen-year-old owner of a company that makes online music videos. His top tips: ‘I think initially the key thing is to understand the market. Work out who your potential customers are, who your competitors are, what they offer and how you could do it better. It’s easy these days to get professional help with this kind of market research. After that, just be determined and don’t give up if things get difficult (which they almost certainly will at some point). Starting and running a business is hard work. If you think it’s only going to be a nine-to-five job, you should go and do something else.’\n\nTrue or False: Hashem Ali owns a company that produces online music videos.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'owner of a company that makes online music videos'."
+    },
+    {
+      "id": 25,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (young business people):\n\nWe asked three young business people about their experience of starting up in business. Here is what they said. Three years ago, when he was just fourteen, Pete Finn developed an app that was so popular that he sold it to a major IT company, giving him the money to spend on developing new ideas. His advice: ‘I never had any training. I just jumped straight into things. After all, you don’t want to spend a long time getting everything perfect and then find the market has disappeared. But my lack of experience meant that I made some expensive mistakes at first. In the end, someone warned me against putting all my profits into developing new ideas instead of keeping some back to pay tax. But before that I’d had some unpleasant moments.’ Seventeen-year-old Anita Simons started out making jewellery for friends and now sells it to top fashion shops and direct to the public via her online company. She says: ‘One of the most important things I’ve had to learn to do is decide the most effective way of spending money. You need to work out the financial figures and have them checked by someone who understands money. Luckily my parents are both in business themselves, so they advised me to spend more on marketing, less on product development, or whatever. Wherever it comes from, getting good advice is very important.’ Hashem Ali is the nineteen-year-old owner of a company that makes online music videos. His top tips: ‘I think initially the key thing is to understand the market. Work out who your potential customers are, who your competitors are, what they offer and how you could do it better. It’s easy these days to get professional help with this kind of market research. After that, just be determined and don’t give up if things get difficult (which they almost certainly will at some point). Starting and running a business is hard work. If you think it’s only going to be a nine-to-five job, you should go and do something else.’\n\nWhat do these refer to?\n1. some (line 7: 'instead of keeping some back')\n2. it (line 14: 'Wherever it comes from')",
+      "model_answer": "1. some of his profits\n2. good advice"
+    },
+    {
+      "id": 26,
+      "unit": "Reading",
+      "text": "Read the text (a smaller world):\n\nThe world is getting smaller because of communications today. With advancements in technology, transportation, and communication, the world is more connected than ever before. People can easily communicate with others from different countries and cultures, either face-to-face or through electronic means. The internet, in particular, plays an essential role in keeping people connected with their loved ones, whether they are near or far. It has improved connections with friends and family for many people. Young people, especially, use the internet to keep in touch with existing friends and make new contacts.\nImprovement in transportation has also contributed to the shrinking of the world. People can now travel to different countries and explore new places more easily and with low-cost. Airlines offer discounted flights, and tour providers serve tourists and student travelers with limited funds. Additionally, agreements between countries support working holiday visas, making it easier for people to work overseas while they travel. This has opened up new opportunities for individuals to experience different cultures and learn from them.\nTechnology has played a significant role in making the world smaller. Communication tools such as the internet have increased the amount of time people spend working, whether it's from home or the office. Businesses are now operating on a global scale, and small translation businesses have the opportunity to work with people from different countries. Learning a second language and having knowledge of different cultures and languages is becoming highly desirable for potential employees. Students studying international business or learning a second language are preparing themselves for a world that is becoming more connected.\n\nTrue or False: People can communicate with others face-to-face only.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'either face-to-face or through electronic means'."
+    },
+    {
+      "id": 27,
+      "unit": "Reading",
+      "text": "Read the text (a smaller world):\n\nThe world is getting smaller because of communications today. With advancements in technology, transportation, and communication, the world is more connected than ever before. People can easily communicate with others from different countries and cultures, either face-to-face or through electronic means. The internet, in particular, plays an essential role in keeping people connected with their loved ones, whether they are near or far. It has improved connections with friends and family for many people. Young people, especially, use the internet to keep in touch with existing friends and make new contacts.\nImprovement in transportation has also contributed to the shrinking of the world. People can now travel to different countries and explore new places more easily and with low-cost. Airlines offer discounted flights, and tour providers serve tourists and student travelers with limited funds. Additionally, agreements between countries support working holiday visas, making it easier for people to work overseas while they travel. This has opened up new opportunities for individuals to experience different cultures and learn from them.\nTechnology has played a significant role in making the world smaller. Communication tools such as the internet have increased the amount of time people spend working, whether it's from home or the office. Businesses are now operating on a global scale, and small translation businesses have the opportunity to work with people from different countries. Learning a second language and having knowledge of different cultures and languages is becoming highly desirable for potential employees. Students studying international business or learning a second language are preparing themselves for a world that is becoming more connected.\n\nTrue or False: The internet is very significant in connecting friends and family for many people.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "'It has improved connections with friends and family'."
+    },
+    {
+      "id": 28,
+      "unit": "Reading",
+      "text": "Read the text (a smaller world):\n\nThe world is getting smaller because of communications today. With advancements in technology, transportation, and communication, the world is more connected than ever before. People can easily communicate with others from different countries and cultures, either face-to-face or through electronic means. The internet, in particular, plays an essential role in keeping people connected with their loved ones, whether they are near or far. It has improved connections with friends and family for many people. Young people, especially, use the internet to keep in touch with existing friends and make new contacts.\nImprovement in transportation has also contributed to the shrinking of the world. People can now travel to different countries and explore new places more easily and with low-cost. Airlines offer discounted flights, and tour providers serve tourists and student travelers with limited funds. Additionally, agreements between countries support working holiday visas, making it easier for people to work overseas while they travel. This has opened up new opportunities for individuals to experience different cultures and learn from them.\nTechnology has played a significant role in making the world smaller. Communication tools such as the internet have increased the amount of time people spend working, whether it's from home or the office. Businesses are now operating on a global scale, and small translation businesses have the opportunity to work with people from different countries. Learning a second language and having knowledge of different cultures and languages is becoming highly desirable for potential employees. Students studying international business or learning a second language are preparing themselves for a world that is becoming more connected.\n\nTrue or False: Advancements in transportation have many benefits for people.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explanation": "Easier, cheaper travel and work overseas."
+    },
+    {
+      "id": 29,
+      "unit": "Reading",
+      "text": "Read the text (a smaller world):\n\nThe world is getting smaller because of communications today. With advancements in technology, transportation, and communication, the world is more connected than ever before. People can easily communicate with others from different countries and cultures, either face-to-face or through electronic means. The internet, in particular, plays an essential role in keeping people connected with their loved ones, whether they are near or far. It has improved connections with friends and family for many people. Young people, especially, use the internet to keep in touch with existing friends and make new contacts.\nImprovement in transportation has also contributed to the shrinking of the world. People can now travel to different countries and explore new places more easily and with low-cost. Airlines offer discounted flights, and tour providers serve tourists and student travelers with limited funds. Additionally, agreements between countries support working holiday visas, making it easier for people to work overseas while they travel. This has opened up new opportunities for individuals to experience different cultures and learn from them.\nTechnology has played a significant role in making the world smaller. Communication tools such as the internet have increased the amount of time people spend working, whether it's from home or the office. Businesses are now operating on a global scale, and small translation businesses have the opportunity to work with people from different countries. Learning a second language and having knowledge of different cultures and languages is becoming highly desirable for potential employees. Students studying international business or learning a second language are preparing themselves for a world that is becoming more connected.\n\nTrue or False: Flights became more expensive than before, which affected travelling badly.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explanation": "'Airlines offer discounted flights'."
+    },
+    {
+      "id": 30,
+      "type": "written",
+      "unit": "Reading",
+      "text": "Read the text (a smaller world):\n\nThe world is getting smaller because of communications today. With advancements in technology, transportation, and communication, the world is more connected than ever before. People can easily communicate with others from different countries and cultures, either face-to-face or through electronic means. The internet, in particular, plays an essential role in keeping people connected with their loved ones, whether they are near or far. It has improved connections with friends and family for many people. Young people, especially, use the internet to keep in touch with existing friends and make new contacts.\nImprovement in transportation has also contributed to the shrinking of the world. People can now travel to different countries and explore new places more easily and with low-cost. Airlines offer discounted flights, and tour providers serve tourists and student travelers with limited funds. Additionally, agreements between countries support working holiday visas, making it easier for people to work overseas while they travel. This has opened up new opportunities for individuals to experience different cultures and learn from them.\nTechnology has played a significant role in making the world smaller. Communication tools such as the internet have increased the amount of time people spend working, whether it's from home or the office. Businesses are now operating on a global scale, and small translation businesses have the opportunity to work with people from different countries. Learning a second language and having knowledge of different cultures and languages is becoming highly desirable for potential employees. Students studying international business or learning a second language are preparing themselves for a world that is becoming more connected.\n\nComplete:\n1. Developments in ______ and ______ have made our world more connected and smaller than before.\n2. Working overseas has resulted in opening new chances for people to ______ and ______.\n3. Learning a ______ and knowing about other cultures increase job opportunities.",
+      "model_answer": "1. technology / transportation (and communication)\n2. experience different cultures / learn from them\n3. second language"
+    },
+    {
+      "id": 31,
+      "unit": "Vocabulary",
+      "text": "The website lets users post their profiles and interests, so they can form online ______. (system of connections)",
+      "options": [
+        "amateur",
+        "fees",
+        "humanitarian",
+        "networks",
+        "stuck"
+      ],
+      "answer": 3,
+      "explanation": "Answer: networks."
+    },
+    {
+      "id": 32,
+      "unit": "Vocabulary",
+      "text": "The college ______ for the upcoming semester have been increased by ten percent. (money you pay for a service)",
+      "options": [
+        "amateur",
+        "fees",
+        "humanitarian",
+        "networks",
+        "stuck"
+      ],
+      "answer": 1,
+      "explanation": "Answer: fees."
+    },
+    {
+      "id": 33,
+      "unit": "Vocabulary",
+      "text": "He will be forever ______ between the two worlds, the good and the evil. (unable to move)",
+      "options": [
+        "amateur",
+        "fees",
+        "humanitarian",
+        "networks",
+        "stuck"
+      ],
+      "answer": 4,
+      "explanation": "Answer: stuck."
+    },
+    {
+      "id": 34,
+      "unit": "Vocabulary",
+      "text": "In what way is it a ______ act to kill and wound innocent men, women and children? (connected with helping people)",
+      "options": [
+        "amateur",
+        "fees",
+        "humanitarian",
+        "networks",
+        "stuck"
+      ],
+      "answer": 2,
+      "explanation": "Answer: humanitarian."
+    },
+    {
+      "id": 35,
+      "unit": "Vocabulary",
+      "text": "The competition is open to both ______ and professional photographers. (not professional)",
+      "options": [
+        "amateur",
+        "fees",
+        "humanitarian",
+        "networks",
+        "stuck"
+      ],
+      "answer": 0,
+      "explanation": "Answer: amateur."
+    },
+    {
+      "id": 36,
+      "unit": "Vocabulary",
+      "text": "Learning history, according to our teacher, requires ______ of events.",
+      "options": [
+        "priority",
+        "on show",
+        "knowledge",
+        "remote",
+        "revealed"
+      ],
+      "answer": 2,
+      "explanation": "Answer: knowledge."
+    },
+    {
+      "id": 37,
+      "unit": "Vocabulary",
+      "text": "A survey of the Arab diet has ______ that a growing number of people are overweight.",
+      "options": [
+        "priority",
+        "on show",
+        "knowledge",
+        "remote",
+        "revealed"
+      ],
+      "answer": 4,
+      "explanation": "Answer: revealed."
+    },
+    {
+      "id": 38,
+      "unit": "Vocabulary",
+      "text": "Teenagers are forced to study subjects that seem ______ from their daily lives.",
+      "options": [
+        "priority",
+        "on show",
+        "knowledge",
+        "remote",
+        "revealed"
+      ],
+      "answer": 3,
+      "explanation": "Answer: remote."
+    },
+    {
+      "id": 39,
+      "unit": "Vocabulary",
+      "text": "The number one ______ for our family is practicing a safe and healthy eating habit.",
+      "options": [
+        "priority",
+        "on show",
+        "knowledge",
+        "remote",
+        "revealed"
+      ],
+      "answer": 0,
+      "explanation": "Answer: priority."
+    },
+    {
+      "id": 40,
+      "unit": "Vocabulary",
+      "text": "All the new products were ______ at the exhibition.",
+      "options": [
+        "priority",
+        "on show",
+        "knowledge",
+        "remote",
+        "revealed"
+      ],
+      "answer": 1,
+      "explanation": "Answer: on show."
+    },
+    {
+      "id": 41,
+      "unit": "Vocabulary",
+      "text": "Knowing that you are developing helps you feel ______ yourself.",
+      "options": [
+        "ran into",
+        "stand by",
+        "positive about",
+        "worried about",
+        "addicted to"
+      ],
+      "answer": 2,
+      "explanation": "Answer: positive about."
+    },
+    {
+      "id": 42,
+      "unit": "Vocabulary",
+      "text": "I was surprised when I ______ an old friend of mine yesterday.",
+      "options": [
+        "ran into",
+        "stand by",
+        "positive about",
+        "worried about",
+        "addicted to"
+      ],
+      "answer": 0,
+      "explanation": "Answer: ran into."
+    },
+    {
+      "id": 43,
+      "unit": "Vocabulary",
+      "text": "The soldiers were ordered to ______ until further instructions were given.",
+      "options": [
+        "ran into",
+        "stand by",
+        "positive about",
+        "worried about",
+        "addicted to"
+      ],
+      "answer": 1,
+      "explanation": "Answer: stand by."
+    },
+    {
+      "id": 44,
+      "unit": "Vocabulary",
+      "text": "Parents are ______ the negative effect communications technology is having on young people.",
+      "options": [
+        "ran into",
+        "stand by",
+        "positive about",
+        "worried about",
+        "addicted to"
+      ],
+      "answer": 3,
+      "explanation": "Answer: worried about."
+    },
+    {
+      "id": 45,
+      "unit": "Vocabulary",
+      "text": "If you are ______ something, you can't stop yourself from doing it.",
+      "options": [
+        "ran into",
+        "stand by",
+        "positive about",
+        "worried about",
+        "addicted to"
+      ],
+      "answer": 4,
+      "explanation": "Answer: addicted to."
+    },
+    {
+      "id": 46,
+      "type": "written",
+      "unit": "Vocabulary",
+      "text": "Complete using paid / behave / pilot / founder / charge with co-, mis-, over- or under-:\n1. She only gets angry when students ______ in class.\n2. I respect this man because he is the ______ of three international charities.\n3. He flew the plane alone, without a ______.\n4. Don't buy tickets from strangers outside the stadium. They often ______ you.\n5. There is a shortage of childcare places and the staff are ______ and often have few qualifications.",
+      "model_answer": "1. misbehave\n2. co-founder\n3. co-pilot\n4. overcharge\n5. underpaid"
+    },
+    {
+      "id": 47,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Complete with the correct tense:\n1. I ______ since the morning. I'm dead! (work)\n2. Our teacher is happy because we ______ better quickly in English. (get)\n3. Clubs and societies ______ a vital part of college life. (be)\n4. I went to the shop to buy the shirt that I ______ before. (see)\n5. Someone ______ the door while I was trying to sleep. (knock)",
+      "model_answer": "1. have been working\n2. are getting\n3. are\n4. had seen\n5. knocked"
+    },
+    {
+      "id": 48,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using the words in brackets:\n1. The bus arrived. The passengers rushed to board it. (as soon as)\n2. 'How long have you been working in your present job?' (The interviewer asked me)\n3. I took no notice during the lecture, so I couldn't study well for the exam. (I regret)\n4. 'Do you plan to travel during the holidays?' (The house owner asked her)\n5. 'You should get at least eight hours of sleep every night.' (The doctor advised him)",
+      "model_answer": "1. As soon as the bus arrived, the passengers rushed to board it.\n2. The interviewer asked me how long I had been working in my present job.\n3. I regret not taking (not having taken) notice during the lecture.\n4. The house owner asked her if/whether she planned to travel during the holidays.\n5. The doctor advised him to get at least eight hours of sleep every night."
+    },
+    {
+      "id": 49,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Add question tags:\n1. She's a very confident woman, ______?\n2. Sami put too much sugar in the coffee, ______?\n3. My mother's sickness wasn't very serious, ______?",
+      "model_answer": "1. isn't she?\n2. didn't he?\n3. was it?"
+    },
+    {
+      "id": 50,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Rewrite using a causative (have/get + object + p.p.):\n1. I'd better ask someone to repair my car in the garage.\n2. I phoned the secretary and asked her to type the documents before applying for the bid.",
+      "model_answer": "1. I'd better have/get my car repaired in the garage.\n2. I had/got the documents typed (by the secretary) before applying for the bid."
+    },
+    {
+      "id": 51,
+      "type": "written",
+      "unit": "Grammar",
+      "text": "Correct the mistake (one in each sentence):\n1. The computer goes off while I was writing my report.\n2. Would you like going to the theatre with us?\n3. She had her nails doing at the salon.\n4. I shouldn't buy that jacket; it was very expensive. I felt sorry for that.\n5. I'm helping you with your homework if you need assistance.",
+      "model_answer": "1. goes off → went off\n2. going → to go\n3. doing → done\n4. shouldn't buy → shouldn't have bought\n5. I'm helping → I'll help"
+    },
+    {
+      "id": 52,
+      "type": "written",
+      "unit": "Writing",
+      "text": "Choose one:\n1. You are Ghada, 18. Write an application to The Future College for Training for the course 'Healthy Cooking and Nutrition': your reasons for choosing it, your experience in the field, and how you expect your interest to develop (basic cooking skills, understanding of nutrition principles, willingness to adopt healthy eating).\n2. Write a short personal email to your friend Ameer telling him about bad news that happened to you last week: explain the event, describe your feelings, and say what is good or bad about it.",
+      "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing."
     }
   ]
 }
