@@ -6,6 +6,7 @@ import { StatsView } from './stats.js';
 import { MissedView } from './missed.js';
 import { ReportsView } from './reports.js';
 import { ReviewersView } from './reviewers.js';
+import { TelegramView } from './telegram.js';
 
 const $ = (id) => document.getElementById(id);
 const SETTINGS_KEY = 'tawjihi-admin-settings';
@@ -28,13 +29,15 @@ function toast(msg, kind = '') {
   toastTimer = setTimeout(() => (t.hidden = true), kind === 'error' ? 9000 : 4000);
 }
 
+const STEPS = ['stats', 'missed', 'reports', 'reviewers', 'upload', 'review', 'settings'];
 function show(step) {
-  for (const s of ['stats', 'missed', 'reports', 'reviewers', 'upload', 'review', 'settings']) $(`step-${s}`).hidden = s !== step;
+  for (const s of STEPS) $(`step-${s}`).hidden = s !== step;
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.step === step));
   if (step === 'stats') openStats();
   if (step === 'missed') openServerView(MissedView, 'step-missed');
   if (step === 'reports') openServerView(ReportsView, 'step-reports');
   if (step === 'reviewers') openServerView(ReviewersView, 'step-reviewers');
+  if (step === 'settings') openServerView(TelegramView, 'telegram');
 }
 
 // ---------- stats ----------
@@ -120,6 +123,7 @@ $('saveSettings').onclick = async () => {
   };
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   toast('حُفظت الإعدادات', 'ok');
+  openServerView(TelegramView, 'telegram');
   await loadIndex();
 };
 
@@ -144,6 +148,7 @@ $('clearSettings').onclick = () => {
   localStorage.removeItem(SETTINGS_KEY);
   settings = {};
   fillSettings();
+  openServerView(TelegramView, 'telegram');
   toast('مُسحت المفاتيح من هذا المتصفح');
 };
 
@@ -492,7 +497,10 @@ $('year').value = new Date().getFullYear();
 $('title').value = 'النموذج التجريبي';
 fillSettings();
 renderReview();
-if (!settings.anthropicKey || !settings.githubToken) show('settings');
+// The button under a Telegram alert opens the tab it is about.
+const linked = location.hash.slice(1);
+if (settings.githubToken && STEPS.includes(linked)) show(linked);
+else if (!settings.anthropicKey || !settings.githubToken) show('settings');
 else if (draft) show('review');
 loadIndex().then(() => draft && renderReview());
 checkJoinRequests();

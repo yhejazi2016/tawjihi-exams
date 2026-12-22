@@ -9,6 +9,7 @@
 //   /reports  mistakes students report in questions        (see reports.ts)
 //   /answers  anonymous totals of right and wrong answers  (see answers.ts)
 //   /reviewers, /reviews, /reviewer/*, /admin/*  teachers who review questions  (see reviewers.ts)
+//   /admin/telegram  alerts to the admin's phone            (see telegram.ts)
 
 import Anthropic from '@anthropic-ai/sdk';
 import type {
@@ -25,6 +26,7 @@ import { normalizeAr } from './normalize';
 import { INSTRUCTIONS } from './prompt';
 import { addReport, listReports, ReportError, requireAdmin, setStatus } from './reports';
 import { handleReviewers } from './reviewers';
+import { handleTelegram, sendAlert, type Alert } from './telegram';
 
 export interface Env {
   DB: D1Database;
@@ -39,6 +41,10 @@ export interface Env {
   /** See ReportEnv in reports.ts. */
   GITHUB_REPO: string;
   GITHUB_API?: string;
+  /** See TelegramEnv in telegram.ts. */
+  TELEGRAM_BOT_TOKEN?: string;
+  TELEGRAM_API?: string;
+  ADMIN_URL: string;
 }
 
 const MAX_MESSAGE_CHARS = 2000;
@@ -52,7 +58,9 @@ class HttpError extends Error {
 }
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    // Sent after the response, so nobody waits for Telegram.
+    const notify = (alert: Alert) => ctx.waitUntil(sendAlert(alert, env));
     const cors = corsHeaders(req, env);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const url = new URL(req.url);
@@ -70,7 +78,7 @@ export default {
         });
       }
       if (url.pathname === '/reports' && req.method === 'POST') {
-        return json(await addReport(await req.json(), env), 200, cors);
+        return json(await addReport(await req.json(), env, notify), 200, cors);
       }
       if (url.pathname === '/reports' && req.method === 'GET') {
         await requireAdmin(req, env);
@@ -87,7 +95,9 @@ export default {
         await requireAdmin(req, env);
         return json(await listAnswers(env), 200, cors);
       }
-      const reviewers = await handleReviewers(req, url, env);
+      const telegram = await handleTelegram(req, url, env);
+      if (telegram) return json(telegram, 200, cors);
+      const reviewers = await handleReviewers(req, url, env, notify);
       if (reviewers) return json(reviewers, 200, cors);
       throw new HttpError(404, 'Not found');
     } catch (e) {

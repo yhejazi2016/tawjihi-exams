@@ -23,6 +23,7 @@
 // reaches students only after the teacher agrees to it in their own page.
 
 import { ReportError, requireAdmin, STATUSES, target, type ReportEnv } from './reports.ts';
+import type { Notify } from './telegram.ts';
 
 export const MAX_REVIEW_NOTE = 1000;
 const MAX_LISTED = 1000;
@@ -97,7 +98,7 @@ async function sha256(value: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function addRequest(req: Request, env: ReportEnv) {
+async function addRequest(req: Request, env: ReportEnv, notify?: Notify) {
   const r = parseRequest(await req.json());
   const ip = await sha256(connection(req.headers.get('CF-Connecting-IP') ?? ''));
   const count = await env.DB.prepare(
@@ -115,6 +116,7 @@ async function addRequest(req: Request, env: ReportEnv) {
   )
     .bind(r.device, ip, r.name, r.school, r.subjects, r.phone, new Date().toISOString())
     .run();
+  notify?.({ type: 'join', name: r.name, school: r.school, subjects: r.subjects });
   return { ok: true };
 }
 
@@ -144,7 +146,7 @@ export async function requireReviewer(req: Request, env: ReportEnv): Promise<Rev
 }
 
 /** The body to send, or null when the path belongs to another part of the worker. */
-export async function handleReviewers(req: Request, url: URL, env: ReportEnv): Promise<unknown> {
+export async function handleReviewers(req: Request, url: URL, env: ReportEnv, notify?: Notify): Promise<unknown> {
   const db = env.DB;
   const route = `${req.method} ${url.pathname}`;
 
@@ -155,7 +157,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv): P
       .all<{ subjects: string }>();
     return { reviewers: results.map((r) => ({ ...r, subjects: r.subjects.split(',') })) };
   }
-  if (route === 'POST /reviewers/requests') return addRequest(req, env);
+  if (route === 'POST /reviewers/requests') return addRequest(req, env, notify);
   if (route === 'GET /reviews') {
     const exam = url.searchParams.get('exam') ?? '';
     if (!/^[a-z0-9-]{3,64}$/.test(exam)) throw new ReportError(400, 'النموذج غير صالح');
@@ -216,6 +218,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv): P
           .bind(me.id, v.exam, v.question, v.version, v.verdict, v.note, new Date().toISOString()),
         db.prepare('UPDATE reviewers SET reviewed = (SELECT COUNT(*) FROM reviews WHERE reviewer = ?1) WHERE id = ?1').bind(me.id),
       ]);
+      if (v.verdict === 'change') notify?.({ type: 'review', name: me.name, exam: v.exam, question: v.question, note: v.note });
       return { ok: true };
     }
     return null;
