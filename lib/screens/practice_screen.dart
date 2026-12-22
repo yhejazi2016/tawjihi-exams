@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../celebrate.dart';
 import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
@@ -25,28 +26,47 @@ class _PracticeScreenState extends State<PracticeScreen> {
   final _revealed = <int>{};
   bool _done = false;
 
+  /// Correct answers in a row in this session, and the longest run so far.
+  int _streak = 0, _bestStreak = 0;
+
+  /// Where the student last touched, so confetti starts from their answer.
+  Offset? _touch;
+
   int get _correct => _chosen.entries.where((e) => e.value == _items[e.key].question.answer).length;
 
   void _choose(int option) {
     if (_chosen.containsKey(_index)) return;
     final item = _items[_index];
-    setState(() => _chosen[_index] = option);
-    Store.instance.recordAnswer(item, option == item.question.answer);
+    final correct = option == item.question.answer;
+    setState(() {
+      _chosen[_index] = option;
+      _streak = correct ? _streak + 1 : 0;
+      if (_streak > _bestStreak) _bestStreak = _streak;
+    });
+    Store.instance.recordAnswer(item, correct);
+    if (correct) {
+      celebrate(context, origin: _touch, big: isStreakMilestone(_streak) || _leftNotebook(item));
+    }
   }
 
-  void _next() => setState(() {
-    if (_index < _items.length - 1) {
-      _index++;
-    } else {
-      _done = true;
-    }
-  });
+  void _next() {
+    setState(() {
+      if (_index < _items.length - 1) {
+        _index++;
+      } else {
+        _done = true;
+      }
+    });
+    if (_done && _correct * 100 >= _chosen.length * 80) celebrate(context, big: true);
+  }
 
   void _restart(List<PracticeItem> items) => setState(() {
     _items = items;
     _chosen.clear();
     _revealed.clear();
     _index = 0;
+    _streak = 0;
+    _bestStreak = 0;
     _done = false;
   });
 
@@ -68,16 +88,32 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 child: LinearProgressIndicator(value: (_index + 1) / _items.length, minHeight: 4),
               ),
       ),
-      body: _done ? _summary(context) : _question(context),
+      body: Listener(
+        onPointerDown: (e) => _touch = e.position,
+        child: _done ? _summary(context) : _question(context),
+      ),
       bottomNavigationBar: _done || !_chosen.containsKey(_index)
           ? null
           : SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-                child: FilledButton(
-                  style: FilledButton.styleFrom(padding: const EdgeInsets.all(14)),
-                  onPressed: _next,
-                  child: Text(_index < _items.length - 1 ? 'السؤال التالي' : 'إنهاء التدريب'),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    CheerLine(
+                      key: ValueKey(_index),
+                      correct: _chosen[_index] == _items[_index].question.answer,
+                      streak: _streak,
+                      turn: _index,
+                    ),
+                    const SizedBox(height: 8),
+                    FilledButton(
+                      style: FilledButton.styleFrom(padding: const EdgeInsets.all(14)),
+                      onPressed: _next,
+                      child: Text(_index < _items.length - 1 ? 'السؤال التالي' : 'إنهاء التدريب'),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -228,13 +264,19 @@ class _PracticeScreenState extends State<PracticeScreen> {
     ];
   }
 
+  /// Whether the answer just given was the one that cleared an old mistake.
+  bool _leftNotebook(PracticeItem item) {
+    final s = Store.instance.stats[item.key];
+    return s != null && s.wrong > 0 && s.streak == QuestionStat.masteredStreak;
+  }
+
   /// Tells the student where the question stands in the mistakes notebook.
   String? _notebookNote(PracticeItem item, bool correct) {
     final s = Store.instance.stats[item.key];
     if (s == null || s.wrong == 0) return null;
     if (!correct) return 'السؤال في دفتر أخطائك حتى تجيب عنه صحيحاً مرتين متتاليتين.';
     if (s.inNotebook) return 'أجب عنه صحيحاً مرة أخرى ليخرج من دفتر أخطائك.';
-    return s.streak == QuestionStat.masteredStreak ? 'أحسنت، خرج السؤال من دفتر أخطائك.' : null;
+    return _leftNotebook(item) ? 'أحسنت، خرج السؤال من دفتر أخطائك.' : null;
   }
 
   Widget _summary(BuildContext context) {
@@ -248,13 +290,20 @@ class _PracticeScreenState extends State<PracticeScreen> {
       padding: const EdgeInsets.all(24),
       children: [
         const SizedBox(height: 24),
-        Text(
-          '${pct.round()}%',
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.displayMedium
-              ?.copyWith(color: gradeColor(pct), fontWeight: FontWeight.bold),
+        CountUp(
+          value: pct,
+          builder: (v) => Text(
+            '${v.round()}%',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.displayMedium
+                ?.copyWith(color: gradeColor(pct), fontWeight: FontWeight.bold),
+          ),
         ),
         Text('أجبت صحيحاً عن $_correct من $total', textAlign: TextAlign.center),
+        if (_bestStreak >= 3) ...[
+          const SizedBox(height: 12),
+          Center(child: PopIn(child: StreakBadge('أطول سلسلة: ${streakLabel(_bestStreak)}'))),
+        ],
         const SizedBox(height: 32),
         if (wrong.isNotEmpty) ...[
           FilledButton.icon(

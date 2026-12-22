@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../celebrate.dart';
 import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
@@ -101,7 +102,7 @@ class _QuizScreenState extends State<QuizScreen> {
           .showSnackBar(const SnackBar(content: Text('انتهى الوقت وسُلّم الامتحان تلقائياً')));
     }
     Navigator.pushReplacement(
-        context, MaterialPageRoute(builder: (_) => ResultScreen(exam: exam, attempt: attempt)));
+        context, MaterialPageRoute(builder: (_) => ResultScreen(exam: exam, attempt: attempt, fresh: true)));
   }
 
   void _openNavigator() => showModalBottomSheet(
@@ -359,7 +360,12 @@ class _WrittenAnswerState extends State<_WrittenAnswer> {
               icon: Icons.check_circle_outline,
               color: Colors.green,
               selected: widget.mark == 1,
-              onTap: () => widget.onMark(1),
+              onTap: () {
+                // Only written questions cheer here: a multiple choice answer
+                // must not be given away before the exam is submitted.
+                if (widget.mark != 1) celebrate(context);
+                widget.onMark(1);
+              },
             ),
           ),
           const SizedBox(width: 12),

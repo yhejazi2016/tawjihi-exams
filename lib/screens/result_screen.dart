@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../celebrate.dart';
 import '../models.dart';
 import '../ui.dart';
 import 'review_screen.dart';
@@ -8,7 +9,10 @@ import 'weak_units.dart';
 class ResultScreen extends StatelessWidget {
   final Exam exam;
   final Attempt attempt;
-  const ResultScreen({super.key, required this.exam, required this.attempt});
+
+  /// True right after submitting; false when reopened from the history.
+  final bool fresh;
+  const ResultScreen({super.key, required this.exam, required this.attempt, this.fresh = false});
 
   @override
   Widget build(BuildContext context) {
@@ -27,12 +31,12 @@ class ResultScreen extends StatelessWidget {
               width: 170,
               height: 170,
               child: Stack(fit: StackFit.expand, children: [
-                CircularProgressIndicator(
-                  value: pct / 100,
+                CountUp(value: pct, builder: (v) => CircularProgressIndicator(
+                  value: v / 100,
                   strokeWidth: 12,
                   color: color,
                   backgroundColor: color.withValues(alpha: .15),
-                ),
+                )),
                 Center(
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                     Text('${pct.round()}%',
@@ -49,6 +53,7 @@ class ResultScreen extends StatelessWidget {
             textAlign: TextAlign.center,
             style: theme.textTheme.titleLarge,
           ),
+          if (fresh) ResultCheer(attempt: attempt),
           const SizedBox(height: 24),
           Card(
             child: Column(children: [
