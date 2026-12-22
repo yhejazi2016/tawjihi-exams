@@ -2,6 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { extractQuestions, checkKey, fileToBase64 } from './claude.js';
 import { GitHub } from './github.js';
 import { validate, buildFiles } from './exam.js';
+import { StatsView } from './stats.js';
 
 const $ = (id) => document.getElementById(id);
 const SETTINGS_KEY = 'tawjihi-admin-settings';
@@ -25,8 +26,22 @@ function toast(msg, kind = '') {
 }
 
 function show(step) {
-  for (const s of ['upload', 'review', 'settings']) $(`step-${s}`).hidden = s !== step;
+  for (const s of ['stats', 'upload', 'review', 'settings']) $(`step-${s}`).hidden = s !== step;
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.step === step));
+  if (step === 'stats') openStats();
+}
+
+// ---------- stats ----------
+let stats = null;
+function openStats() {
+  const repo = settings.repo || DEFAULT_REPO;
+  if (!stats || stats.repo !== repo) {
+    stats = new StatsView($('step-stats'), {
+      repo,
+      readIndex: settings.githubToken ? async () => (await github().readJson('data/index.json')).json : null,
+    });
+    stats.load();
+  }
 }
 
 function github() {
