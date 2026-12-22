@@ -92,7 +92,7 @@ class _QuizScreenState extends State<QuizScreen> {
       correct: correct,
       total: exam.questions.length,
     );
-    await Store.instance.addAttempt(attempt);
+    await Store.instance.addAttempt(attempt, exam: exam);
     await Store.instance.clearProgress(exam.id);
     if (!mounted) return;
     if (timeUp) {
