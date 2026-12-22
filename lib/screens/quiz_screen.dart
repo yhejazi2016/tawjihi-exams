@@ -194,9 +194,18 @@ class _QuizScreenState extends State<QuizScreen> {
               padding: const EdgeInsets.all(20),
               children: [
                 Row(children: [
-                  if (q.unit != null) Chip(label: Text(q.unit!), visualDensity: VisualDensity.compact),
-                  const Spacer(),
-                  ReportButton(examId: exam.id, examTitle: exam.title, question: q, compact: true),
+                  Expanded(
+                    child: q.unit == null
+                        ? const SizedBox.shrink()
+                        : Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Chip(
+                              label: Text(q.unit!, overflow: TextOverflow.ellipsis),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                          ),
+                  ),
+                  ReportButton(examId: exam.id, examTitle: exam.title, question: q),
                   IconButton.filledTonal(
                     tooltip: 'تعليم للمراجعة',
                     isSelected: _flagged.contains(i),

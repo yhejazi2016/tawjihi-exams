@@ -5,17 +5,15 @@ import '../models.dart';
 import '../report_service.dart';
 import 'about_screen.dart';
 
-/// «أبلغ عن خطأ», shown with every question. [compact] is the icon alone.
+/// «أبلغ عن خطأ», shown with every question.
 class ReportButton extends StatelessWidget {
   final String examId, examTitle;
   final Question question;
-  final bool compact;
   const ReportButton({
     super.key,
     required this.examId,
     required this.examTitle,
     required this.question,
-    this.compact = false,
   });
 
   Future<void> _open(BuildContext context) async {
@@ -31,17 +29,11 @@ class ReportButton extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => compact
-      ? IconButton(
-          tooltip: 'أبلغ عن خطأ',
-          icon: const Icon(Icons.report_outlined),
-          onPressed: () => _open(context),
-        )
-      : TextButton.icon(
-          icon: const Icon(Icons.report_outlined),
-          label: const Text('أبلغ عن خطأ'),
-          onPressed: () => _open(context),
-        );
+  Widget build(BuildContext context) => TextButton.icon(
+        icon: const Icon(Icons.report_outlined),
+        label: const Text('أبلغ عن خطأ'),
+        onPressed: () => _open(context),
+      );
 }
 
 class _ReportSheet extends StatefulWidget {
