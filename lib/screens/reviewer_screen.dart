@@ -1,0 +1,492 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../models.dart';
+import '../report_service.dart';
+import '../review_service.dart';
+import '../store.dart';
+import '../ui.dart';
+
+String _kindLabel(String kind) => ReportKind.values.asNameMap()[kind]?.label ?? kind;
+
+/// The reviewing teacher's page: sign in with a private code, then go
+/// through the questions of their subject one at a time.
+class ReviewerScreen extends StatefulWidget {
+  const ReviewerScreen({super.key});
+  @override
+  State<ReviewerScreen> createState() => _ReviewerScreenState();
+}
+
+class _ReviewerScreenState extends State<ReviewerScreen> {
+  final _code = TextEditingController(text: Store.instance.reviewerCode);
+  bool _busy = false;
+  String? _error;
+  ReviewerSession? _session;
+  List<PracticeItem> _items = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    if (_code.text.isNotEmpty) _signIn();
+  }
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
+
+  Future<void> _signIn() async {
+    final code = _code.text.trim();
+    if (code.isEmpty) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final session = await ReviewService.signIn(code, _kindLabel);
+      final catalog = await loadCatalog();
+      final items = <PracticeItem>[
+        for (final id in session.subjects)
+          if (catalog.subject(id) case final s?) ...await loadSubjectItems(s),
+      ];
+      await Store.instance.setReviewerCode(code);
+      if (!mounted) return;
+      setState(() {
+        _session = session;
+        _items = reviewOrder(items, session);
+      });
+    } on ReviewError catch (e) {
+      if (e.signedOut) await Store.instance.setReviewerCode('');
+      if (mounted) setState(() => _error = e.message);
+    } catch (_) {
+      if (mounted) setState(() => _error = 'تعذّر تحميل الأسئلة. تأكد من الإنترنت وحاول مجدداً');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _signOut() async {
+    await Store.instance.setReviewerCode('');
+    if (!mounted) return;
+    setState(() {
+      _session = null;
+      _code.clear();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final session = _session;
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('مراجعة الأسئلة'),
+        actions: [
+          if (session != null) IconButton(tooltip: 'خروج', icon: const Icon(Icons.logout), onPressed: _signOut),
+        ],
+      ),
+      body: session != null
+          ? ReviewDesk(session: session, items: _items, code: Store.instance.reviewerCode)
+          : ListView(
+              padding: const EdgeInsets.all(24),
+              children: [
+                const SizedBox(height: 24),
+                Icon(Icons.verified_outlined, size: 64, color: Theme.of(context).colorScheme.primary),
+                const SizedBox(height: 16),
+                const Text('أدخل رمز المراجعة الخاص بك', textAlign: TextAlign.center),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: _code,
+                  enabled: !_busy,
+                  textDirection: TextDirection.ltr,
+                  textAlign: TextAlign.center,
+                  textCapitalization: TextCapitalization.characters,
+                  autocorrect: false,
+                  onSubmitted: (_) => _signIn(),
+                  style: const TextStyle(fontSize: 22, letterSpacing: 2),
+                  decoration: const InputDecoration(border: OutlineInputBorder(), hintText: 'XXXXX-XXXXX'),
+                ),
+                if (_error != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    _error!,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                  ),
+                ],
+                const SizedBox(height: 16),
+                FilledButton(
+                  style: FilledButton.styleFrom(padding: const EdgeInsets.all(14)),
+                  onPressed: _busy ? null : _signIn,
+                  child: Text(_busy ? 'جارٍ تحميل أسئلة مبحثك...' : 'دخول'),
+                ),
+              ],
+            ),
+    );
+  }
+}
+
+/// Questions students reported come first, then ministry papers, newest first.
+List<PracticeItem> reviewOrder(List<PracticeItem> items, ReviewerSession session) {
+  int reports(PracticeItem i) => session.reports[reviewKey(i.exam.id, i.question.id)]?.length ?? 0;
+  final order = [for (var i = 0; i < items.length; i++) (i, items[i])];
+  order.sort((a, b) {
+    final (ia, x) = a;
+    final (ib, y) = b;
+    for (final c in [
+      reports(y).compareTo(reports(x)),
+      (x.exam.isFinal ? 0 : 1).compareTo(y.exam.isFinal ? 0 : 1),
+      y.exam.year.compareTo(x.exam.year),
+    ]) {
+      if (c != 0) return c;
+    }
+    return ia.compareTo(ib);
+  });
+  return [for (final (_, item) in order) item];
+}
+
+class ReviewDesk extends StatefulWidget {
+  final ReviewerSession session;
+  final List<PracticeItem> items;
+  final String code;
+  const ReviewDesk({super.key, required this.session, required this.items, required this.code});
+  @override
+  State<ReviewDesk> createState() => _ReviewDeskState();
+}
+
+class _ReviewDeskState extends State<ReviewDesk> {
+  final _note = TextEditingController();
+  late final Map<String, String> _versions = {for (final i in widget.items) _key(i): questionVersion(i.question)};
+  bool _showDone = false;
+  String? _subject;
+  int _pos = 0;
+  bool _writing = false, _sending = false;
+
+  ReviewerSession get _s => widget.session;
+  String _key(PracticeItem i) => reviewKey(i.exam.id, i.question.id);
+  bool _isDone(PracticeItem i) => _s.reviews[_key(i)]?.version == _versions[_key(i)];
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  void _go(int pos) => setState(() {
+    _pos = pos;
+    _writing = false;
+    _note.clear();
+  });
+
+  /// Floats above the verdict buttons, so the next question can be marked at once.
+  void _say(String text) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(text),
+        behavior: SnackBarBehavior.floating,
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 120),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+
+  Future<void> _submit(PracticeItem item, bool ok) async {
+    setState(() => _sending = true);
+    try {
+      final review = await ReviewService.submit(
+        widget.code,
+        item.exam.id,
+        item.question,
+        ok: ok,
+        note: ok ? '' : _note.text.trim(),
+      );
+      _s.reviews[_key(item)] = review;
+      if (!mounted) return;
+      _say(ok ? 'سُجّل اعتمادك للحل' : 'وصلت ملاحظتك، وسنراجعها قبل تعديل السؤال');
+      // The question leaves the waiting list, so the same position is the next one.
+      _go(_pos);
+    } on ReviewError catch (e) {
+      if (mounted) _say(e.message);
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  Future<void> _setConsent(bool consent) async {
+    try {
+      await ReviewService.setConsent(widget.code, consent);
+      if (mounted) setState(() => _s.consent = consent);
+    } on ReviewError catch (e) {
+      if (mounted) _say(e.message);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final mine = [
+      for (final i in widget.items)
+        if (_subject == null || i.exam.subjectId == _subject) i,
+    ];
+    final done = [
+      for (final i in mine)
+        if (_isDone(i)) i,
+    ];
+    final waiting = [
+      for (final i in mine)
+        if (!_isDone(i)) i,
+    ];
+    final list = _showDone ? done : waiting;
+    final item = list.isEmpty ? null : list[_pos.clamp(0, list.length - 1)];
+    return Column(
+      children: [
+        Expanded(child: _page(theme, mine.length, done.length, waiting.length, item)),
+        if (item != null) _actions(theme, item, list.length),
+      ],
+    );
+  }
+
+  Widget _page(ThemeData theme, int total, int done, int waiting, PracticeItem? item) => ListView(
+    // A new question starts at the top.
+    key: ValueKey('$_showDone$_subject${item == null ? '' : _key(item)}'),
+    padding: const EdgeInsets.all(16),
+    children: [
+      Text('أهلاً ${_s.name}', style: theme.textTheme.titleLarge),
+      Text('راجعت $done من ${questionsCount(total)}'),
+      const SizedBox(height: 8),
+      LinearProgressIndicator(value: total == 0 ? 0 : done / total, minHeight: 6),
+      const SizedBox(height: 12),
+      // The request stays on top until the teacher agrees.
+      if (!_s.consent) ...[_consentCard(theme), const SizedBox(height: 12)],
+      SegmentedButton<bool>(
+        segments: [
+          ButtonSegment(value: false, label: Text('بانتظارك ($waiting)')),
+          ButtonSegment(value: true, label: Text('راجعتها ($done)')),
+        ],
+        selected: {_showDone},
+        onSelectionChanged: _sending
+            ? null
+            : (v) {
+                _showDone = v.first;
+                _go(0);
+              },
+      ),
+      if (_s.subjects.length > 1) ...[
+        const SizedBox(height: 8),
+        FutureBuilder<Catalog>(
+          future: loadCatalog(),
+          builder: (context, snap) => Wrap(
+            spacing: 8,
+            children: [
+              for (final id in [null, ..._s.subjects])
+                ChoiceChip(
+                  label: Text(id == null ? 'كل المباحث' : _subjectLabel(snap.data, id)),
+                  selected: _subject == id,
+                  onSelected: _sending
+                      ? null
+                      : (_) {
+                          _subject = id;
+                          _go(0);
+                        },
+                ),
+            ],
+          ),
+        ),
+      ],
+      const SizedBox(height: 12),
+      if (item == null)
+        Padding(
+          padding: const EdgeInsets.only(top: 40),
+          child: EmptyState(
+            _showDone ? Icons.rate_review_outlined : Icons.task_alt,
+            _showDone ? 'لم تراجع أسئلة بعد' : 'راجعت كل الأسئلة، شكراً لك',
+          ),
+        )
+      else
+        _question(theme, item),
+      if (_s.consent) ...[const SizedBox(height: 12), _consentCard(theme)],
+    ],
+  );
+
+  /// Subjects such as math exist twice, so the streams tell them apart.
+  String _subjectLabel(Catalog? catalog, String id) {
+    final s = catalog?.subject(id);
+    if (s == null) return id;
+    if (catalog!.subjects.where((x) => x.name == s.name).length == 1) return s.name;
+    final streams = [
+      for (final b in catalog.branches)
+        if (s.branches.contains(b.id)) b.name,
+    ];
+    return '${s.name} (${streams.join('، ')})';
+  }
+
+  Widget _consentCard(ThemeData theme) => Card(
+    color: _s.consent ? null : theme.colorScheme.primaryContainer,
+    child: SwitchListTile(
+      title: const Text('أوافق على عرض اسمي للطلاب'),
+      subtitle: Text(
+        '${[_s.name, if (_s.school.isNotEmpty) _s.school].join('، ')}\n'
+        'يظهر في قائمة المعلمين المراجعين وتحت الحلول التي تعتمدها. يمكنك إيقافه في أي وقت.',
+      ),
+      value: _s.consent,
+      onChanged: _setConsent,
+    ),
+  );
+
+  Widget _question(ThemeData theme, PracticeItem item) {
+    final q = item.question;
+    final ExamSummary(:title, :year) = item.exam;
+    final exam = title.contains('$year') ? title : '$title $year';
+    final earlier = _s.reviews[_key(item)];
+    final reports = _s.reports[_key(item)] ?? const [];
+    final solution = {if (q.isWritten && q.modelAnswer != null) q.modelAnswer!, ?q.explanation}.join('\n\n');
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('$exam · سؤال ${item.index + 1}', style: theme.textTheme.titleSmall),
+            if (q.unit != null) Text(q.unit!, style: theme.textTheme.bodySmall),
+            const SizedBox(height: 12),
+            QuestionBody(q),
+            const SizedBox(height: 12),
+            for (var o = 0; o < q.options.length; o++)
+              Container(
+                margin: const EdgeInsets.only(bottom: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  color: o == q.answer ? Colors.green.withValues(alpha: .12) : null,
+                  border: Border.all(color: o == q.answer ? Colors.green : theme.colorScheme.outlineVariant),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        q.options[o],
+                        textDirection: textDirectionOf(q.options[o]),
+                        textAlign: TextAlign.right,
+                      ),
+                    ),
+                    if (o == q.answer) const Icon(Icons.check, color: Colors.green),
+                  ],
+                ),
+              ),
+            if (solution.isNotEmpty)
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.secondaryContainer,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text('الحل في التطبيق:\n${bidiProse(solution)}', style: const TextStyle(height: 1.6)),
+              ),
+            if (reports.isNotEmpty) _notice(Icons.report_outlined, 'أبلغ الطلاب عن خطأ:\n${reports.join('\n')}'),
+            if (earlier != null && !_isDone(item))
+              _notice(
+                Icons.history,
+                'عُدّل السؤال بعد مراجعتك${earlier.note.isEmpty ? '.' : '. كانت ملاحظتك: ${earlier.note}'}',
+              ),
+            if (earlier != null && _isDone(item))
+              _notice(
+                earlier.ok ? Icons.check_circle_outline : Icons.edit_note,
+                earlier.ok ? 'اعتمدت هذا الحل.' : 'طلبت تعديلاً: ${earlier.note}',
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Always in reach below the question, however long it is.
+  Widget _actions(ThemeData theme, PracticeItem item, int count) => Material(
+    elevation: 8,
+    child: SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (_writing) ...[
+              TextField(
+                controller: _note,
+                autofocus: true,
+                minLines: 2,
+                maxLines: 5,
+                maxLength: 1000,
+                onChanged: (_) => setState(() {}),
+                decoration: const InputDecoration(border: OutlineInputBorder(), hintText: 'ما الخطأ، وما الصواب؟'),
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: _sending || _note.text.trim().isEmpty ? null : () => _submit(item, false),
+                      child: Text(_sending ? 'جارٍ الإرسال...' : 'إرسال الملاحظة'),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  TextButton(onPressed: _sending ? null : () => _go(_pos), child: const Text('إلغاء')),
+                ],
+              ),
+            ] else ...[
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: Colors.green.shade700,
+                        padding: const EdgeInsets.all(14),
+                      ),
+                      onPressed: _sending ? null : () => _submit(item, true),
+                      icon: const Icon(Icons.check),
+                      label: const Text('الحل صحيح'),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(padding: const EdgeInsets.all(14)),
+                      onPressed: _sending ? null : () => setState(() => _writing = true),
+                      icon: const Icon(Icons.edit_outlined),
+                      label: const Text('يحتاج تعديلاً'),
+                    ),
+                  ),
+                ],
+              ),
+              if (count > 1)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    TextButton(
+                      onPressed: _sending ? null : () => _go((_pos.clamp(0, count - 1) - 1 + count) % count),
+                      child: const Text('السابق'),
+                    ),
+                    TextButton(
+                      onPressed: _sending ? null : () => _go((_pos.clamp(0, count - 1) + 1) % count),
+                      child: Text(_showDone ? 'التالي' : 'تخطَّ الآن'),
+                    ),
+                  ],
+                ),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Widget _notice(IconData icon, String text) => Padding(
+    padding: const EdgeInsets.only(top: 10),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 20, color: Colors.orange.shade900),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(text, style: TextStyle(color: Colors.orange.shade900, height: 1.5)),
+        ),
+      ],
+    ),
+  );
+}

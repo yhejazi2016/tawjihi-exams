@@ -4,6 +4,7 @@ import { GitHub } from './github.js';
 import { validate, buildFiles } from './exam.js';
 import { StatsView } from './stats.js';
 import { ReportsView } from './reports.js';
+import { ReviewersView } from './reviewers.js';
 
 const $ = (id) => document.getElementById(id);
 const SETTINGS_KEY = 'tawjihi-admin-settings';
@@ -27,10 +28,11 @@ function toast(msg, kind = '') {
 }
 
 function show(step) {
-  for (const s of ['stats', 'reports', 'upload', 'review', 'settings']) $(`step-${s}`).hidden = s !== step;
+  for (const s of ['stats', 'reports', 'reviewers', 'upload', 'review', 'settings']) $(`step-${s}`).hidden = s !== step;
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.step === step));
   if (step === 'stats') openStats();
   if (step === 'reports') openReports();
+  if (step === 'reviewers') openReviewers();
 }
 
 // ---------- stats ----------
@@ -54,6 +56,19 @@ function openReports() {
     token: settings.githubToken,
     openSettings: () => show('settings'),
     toast,
+  }).load();
+}
+
+// ---------- reviewing teachers ----------
+function openReviewers() {
+  new ReviewersView($('step-reviewers'), {
+    server: __TUTOR_URL__,
+    repo: settings.repo || DEFAULT_REPO,
+    token: settings.githubToken,
+    openSettings: () => show('settings'),
+    toast,
+    github,
+    errorMessage,
   }).load();
 }
 

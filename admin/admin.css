@@ -100,3 +100,13 @@ label.file-btn { display: inline-block; margin: 0; }
 .report-list p { margin: 4px 0 0; white-space: pre-wrap; }
 nav { overflow-x: auto; }
 .tab { white-space: nowrap; }
+
+/* ---------- reviewing teachers ---------- */
+.teacher { border-top: 1px solid var(--line); padding: 12px 0; }
+.teacher p { margin: 4px 0 8px; }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 12px; margin-bottom: 10px; }
+.checks label { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: 0; padding: 4px 0; }
+.checks input { width: auto; margin: 0; }
+.code { direction: ltr; unicode-bidi: isolate; font: 700 1.5rem ui-monospace, monospace; letter-spacing: 2px; user-select: all; }
+.invite { border: 2px solid var(--ok); }
+.edit-question { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
