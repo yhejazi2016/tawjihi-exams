@@ -101,6 +101,12 @@ label.file-btn { display: inline-block; margin: 0; }
 nav { overflow-x: auto; }
 .tab { white-space: nowrap; }
 
+/* ---------- most missed ---------- */
+.mt0 { margin-top: 0; }
+.wide-labels .bar-row { grid-template-columns: minmax(120px, 18em) 1fr auto; }
+.wide-labels .bar-label { white-space: normal; }
+@media (max-width: 520px) { .wide-labels .bar-row { grid-template-columns: 1fr auto; } .wide-labels .bar-track { grid-row: 2; grid-column: 1 / -1; } }
+
 /* ---------- reviewing teachers ---------- */
 .teacher { border-top: 1px solid var(--line); padding: 12px 0; }
 .teacher p { margin: 4px 0 8px; }

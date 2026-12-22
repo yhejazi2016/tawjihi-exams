@@ -3,6 +3,7 @@ import { extractQuestions, checkKey, fileToBase64 } from './claude.js';
 import { GitHub } from './github.js';
 import { validate, buildFiles } from './exam.js';
 import { StatsView } from './stats.js';
+import { MissedView } from './missed.js';
 import { ReportsView } from './reports.js';
 import { ReviewersView } from './reviewers.js';
 
@@ -28,11 +29,12 @@ function toast(msg, kind = '') {
 }
 
 function show(step) {
-  for (const s of ['stats', 'reports', 'reviewers', 'upload', 'review', 'settings']) $(`step-${s}`).hidden = s !== step;
+  for (const s of ['stats', 'missed', 'reports', 'reviewers', 'upload', 'review', 'settings']) $(`step-${s}`).hidden = s !== step;
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.step === step));
   if (step === 'stats') openStats();
-  if (step === 'reports') openReports();
-  if (step === 'reviewers') openReviewers();
+  if (step === 'missed') openServerView(MissedView, 'step-missed');
+  if (step === 'reports') openServerView(ReportsView, 'step-reports');
+  if (step === 'reviewers') openServerView(ReviewersView, 'step-reviewers');
 }
 
 // ---------- stats ----------
@@ -48,20 +50,9 @@ function openStats() {
   }
 }
 
-// ---------- reports ----------
-function openReports() {
-  new ReportsView($('step-reports'), {
-    server: __TUTOR_URL__,
-    repo: settings.repo || DEFAULT_REPO,
-    token: settings.githubToken,
-    openSettings: () => show('settings'),
-    toast,
-  }).load();
-}
-
-// ---------- reviewing teachers ----------
-function openReviewers() {
-  new ReviewersView($('step-reviewers'), {
+// ---------- most missed, reports ----------
+function openServerView(View, id) {
+  new View($(id), {
     server: __TUTOR_URL__,
     repo: settings.repo || DEFAULT_REPO,
     token: settings.githubToken,

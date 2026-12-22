@@ -2,7 +2,7 @@
 // add a teacher and send them a private code, then approve or decline the
 // changes they ask for. Approving edits the question in the repository.
 import { LETTERS, ServerView } from './server_view.js';
-import { esc, examRows } from './stats.js';
+import { esc } from './stats.js';
 
 const APP_URL = 'https://yhejazi2016.github.io/tawjihi-exams/app/';
 const day = (iso) => new Date(iso).toLocaleDateString('ar-EG', { dateStyle: 'medium' });
@@ -45,21 +45,18 @@ export class ReviewersView extends ServerView {
   }
 
   async load() {
-    if (!this.server) return this.message('خادم المراجعة غير مفعّل بعد.', 'إعادة المحاولة', () => this.load());
-    if (!this.token) return this.message('أدخل رمز GitHub في الإعدادات لتدير المعلمين المراجعين.', 'فتح الإعدادات', this.openSettings);
+    if (!this.ready('صفحة المعلمين')) return;
     this.root.innerHTML = '<p class="muted">جارٍ التحميل...</p>';
-    this.exams.clear(); // read the current text again
     try {
-      const [{ reviewers }, { reviews }, index] = await Promise.all([
+      const [{ reviewers }, { reviews }] = await Promise.all([
         this.call('admin/reviewers'),
         this.call(`admin/reviews?status=${this.closed ? 'closed' : 'open'}`),
-        this.readRepo('data/index.json'),
       ]);
       this.reviewers = reviewers;
       this.requests = reviews;
-      this.names = new Map(examRows(index).map((r) => [r.id, `${r.subjectName} · ${r.title}`]));
-      this.subjects = this.subjectLabels(index);
-      await this.loadExams(reviews.map((r) => r.exam).filter((id) => this.names.has(id)));
+      await this.loadExams(reviews.map((r) => r.exam));
+      this.index ??= await this.readRepo('data/index.json');
+      this.subjects = this.subjectLabels(this.index);
       await Promise.all(
         reviews.map(async (r) => {
           const q = this.question(r);
@@ -240,7 +237,7 @@ export class ReviewersView extends ServerView {
         <b>${esc(this.names.get(r.exam) || r.exam)} · سؤال ${r.question}</b>
         ${status ? `<span class="badge">${status}</span>` : ''}
       </div>
-      ${this.questionHtml(r)}
+      ${this.questionHtml(r.exam, r.question)}
       <ul class="report-list"><li><b>${esc(r.name)}</b> <small class="muted">${esc(day(r.created))}</small><p>${esc(r.note)}</p></li></ul>
       ${r.changed ? '<p class="muted">عُدّل السؤال بعد هذه الملاحظة، والمعروض أعلاه هو النص الحالي.</p>' : ''}
       <div class="row actions">${

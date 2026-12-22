@@ -12,6 +12,7 @@
     <h1>لوحة النماذج</h1>
     <nav>
       <button data-step="stats" class="tab">الإحصائيات</button>
+      <button data-step="missed" class="tab">الأكثر خطأً</button>
       <button data-step="reports" class="tab">البلاغات</button>
       <button data-step="reviewers" class="tab">المعلمون</button>
       <button data-step="upload" class="tab active">١. الرفع</button>
@@ -26,6 +27,9 @@
     <!-- Stats -->
     <section id="step-stats" hidden></section>
 
+    <!-- Questions and units students miss most -->
+    <section id="step-missed" hidden></section>
+
     <!-- Error reports from students -->
     <section id="step-reports" hidden></section>
 
@@ -36,7 +40,7 @@
     <section id="step-settings" hidden>
       <div class="card">
         <h2>المفاتيح</h2>
-        <p class="muted">تُحفظ المفاتيح في هذا المتصفح فقط، ولا تُرسل إلا إلى Anthropic وGitHub. ويُرسل رمز GitHub أيضاً إلى خادم التطبيق عند فتح البلاغات أو المعلمين ليتحقق من هويتك، ولا يحفظه. لا تفتح اللوحة على جهاز مشترك.</p>
+        <p class="muted">تُحفظ المفاتيح في هذا المتصفح فقط، ولا تُرسل إلا إلى Anthropic وGitHub. ويُرسل رمز GitHub أيضاً إلى خادم التطبيق عند فتح البلاغات والمعلمين وصفحة «الأكثر خطأً» ليتحقق من هويتك، ولا يحفظه. لا تفتح اللوحة على جهاز مشترك.</p>
         <label>مفتاح Claude API
           <input id="anthropicKey" type="password" autocomplete="off" placeholder="sk-ant-...">
         </label>

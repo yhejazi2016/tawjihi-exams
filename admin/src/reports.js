@@ -2,7 +2,7 @@
 // live in the worker's database (worker/src/reports.ts); the question itself
 // is read from the repository, so it always shows the current version.
 import { ServerView } from './server_view.js';
-import { esc, examRows } from './stats.js';
+import { esc } from './stats.js';
 
 const KINDS = {
   answer: 'الإجابة المعتمدة خاطئة',
@@ -29,26 +29,16 @@ export function groupReports(reports) {
 }
 
 export class ReportsView extends ServerView {
-  constructor(root, options) {
-    super(root, options);
-    this.closed = false;
-  }
+  closed = false;
 
   async load() {
-    if (!this.server) return this.message('خادم البلاغات غير مفعّل بعد.', 'إعادة المحاولة', () => this.load());
-    if (!this.token) return this.message('أدخل رمز GitHub في الإعدادات لتظهر لك البلاغات.', 'فتح الإعدادات', this.openSettings);
+    if (!this.ready('البلاغات')) return;
     this.root.innerHTML = '<p class="muted">جارٍ تحميل البلاغات...</p>';
-    this.exams.clear(); // read the current text again
     try {
       const { reports } = await this.call(`reports?status=${this.closed ? 'closed' : 'open'}`);
       this.groups = groupReports(reports);
       this.total = reports.length;
-      this.names = new Map();
-      if (this.groups.length) {
-        const index = await this.readRepo('data/index.json');
-        for (const r of examRows(index)) this.names.set(r.id, `${r.subjectName} · ${r.title}`);
-        await this.loadExams(this.groups.map((g) => g.exam).filter((id) => this.names.has(id)));
-      }
+      await this.loadExams(this.groups.map((g) => g.exam));
       this.render();
     } catch (e) {
       this.message(`تعذر تحميل البلاغات: ${e.message}`, 'إعادة المحاولة', () => this.load());
@@ -86,7 +76,7 @@ export class ReportsView extends ServerView {
         <b>${esc(this.names.get(g.exam) || g.exam)} · سؤال ${g.question}</b>
         ${g.reports.length > 1 ? `<span class="badge low">البلاغات: ${g.reports.length}</span>` : ''}
       </div>
-      ${this.questionHtml(g)}
+      ${this.questionHtml(g.exam, g.question)}
       <ul class="report-list">${g.reports
         .map(
           (r) => `<li><b>${esc(KINDS[r.kind] || r.kind)}</b>${this.closed ? ` <span class="badge">${esc(STATUS[r.status] || r.status)}</span>` : ''}
