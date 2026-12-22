@@ -675,8 +675,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 20,
-          "count": 11
+          "duration": 180,
+          "count": 27
         },
         {
           "id": "arabic-2022-s1-p1",
@@ -908,8 +908,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 21
+          "duration": 165,
+          "count": 60
         },
         {
           "id": "english-2022-s1",
@@ -1042,8 +1042,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 8
+          "duration": 150,
+          "count": 31
         },
         {
           "id": "islamic-2022-s1",
@@ -1130,8 +1130,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 25,
-          "count": 8
+          "duration": 150,
+          "count": 27
         },
         {
           "id": "christian-2022-s1",
@@ -1402,8 +1402,8 @@
           "year": 2023,
           "session": "الدورة الأولى",
           "type": "final",
-          "duration": 30,
-          "count": 10
+          "duration": 150,
+          "count": 28
         },
         {
           "id": "it-2022-s1",
