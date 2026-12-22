@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'answer_stats.dart';
 import 'daily_goal.dart';
 import 'models.dart';
 
@@ -28,11 +29,16 @@ class Store extends ChangeNotifier {
   /// True until attempts made before [stats] existed have been replayed.
   bool needsBackfill = false;
 
+  /// First answers waiting to be counted, with no name or id, in the totals
+  /// of most-missed questions.
+  late AnswerQueue answerQueue;
+
   /// Random id that lets the tutor server count daily questions per device.
   late String deviceId;
 
   Future<void> init() async {
     _p = await SharedPreferences.getInstance();
+    answerQueue = AnswerQueue(_p);
     branch = _p.getString('branch');
     favorites = _p.getStringList('favorites') ?? [];
     deviceId = _p.getString('deviceId') ?? '';
@@ -81,6 +87,7 @@ class Store extends ChangeNotifier {
 
   /// Records one answer given in practice mode.
   Future<void> recordAnswer(PracticeItem item, bool correct) async {
+    if (!stats.containsKey(item.key)) await answerQueue.add([(item.exam.id, item.question.id, correct)]);
     _record(item.key, item.exam.subjectId, item.question.unit, correct);
     dailyGoal.add(1, DateTime.now());
     await _saveDailyGoal();
@@ -135,7 +142,15 @@ class Store extends ChangeNotifier {
 
   Future<void> addAttempt(Attempt a, {Exam? exam}) async {
     attempts.insert(0, a);
-    if (exam != null) await recordExam(exam, a.answers);
+    if (exam != null) {
+      final first = [
+        for (final MapEntry(key: i, value: chosen) in a.answers.entries)
+          if (i < exam.questions.length && !stats.containsKey(questionKey(exam.id, i)))
+            (exam.id, exam.questions[i].id, chosen == exam.questions[i].answer),
+      ];
+      await answerQueue.add(first, sendNow: true);
+      await recordExam(exam, a.answers);
+    }
     await _p.setStringList('attempts', [for (final x in attempts) jsonEncode(x.toJson())]);
     notifyListeners();
   }

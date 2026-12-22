@@ -7,6 +7,7 @@
 //   GET  /books[?subject=physics]                          ->  {books}
 //   POST /mindmap {device, subject?, text?, file?}         ->  {title, root}   (see mindmap.ts)
 //   /reports  mistakes students report in questions        (see reports.ts)
+//   /answers  anonymous totals of right and wrong answers  (see answers.ts)
 
 import Anthropic from '@anthropic-ai/sdk';
 import type {
@@ -17,6 +18,7 @@ import type {
   BetaToolResultBlockParam,
 } from '@anthropic-ai/sdk/resources/beta/messages/messages';
 
+import { addAnswers, listAnswers } from './answers';
 import { buildTree, InputError, MINDMAP_INSTRUCTIONS, MINDMAP_SCHEMA, mindmapContent } from './mindmap';
 import { normalizeAr } from './normalize';
 import { INSTRUCTIONS } from './prompt';
@@ -75,6 +77,13 @@ export default {
       if (url.pathname === '/reports/status' && req.method === 'POST') {
         await requireAdmin(req, env);
         return json(await setStatus(await req.json(), env), 200, cors);
+      }
+      if (url.pathname === '/answers' && req.method === 'POST') {
+        return json(await addAnswers(await req.json(), env), 200, cors);
+      }
+      if (url.pathname === '/answers' && req.method === 'GET') {
+        await requireAdmin(req, env);
+        return json(await listAnswers(env), 200, cors);
       }
       throw new HttpError(404, 'Not found');
     } catch (e) {

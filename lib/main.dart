@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/branch_screen.dart';
@@ -7,6 +9,7 @@ import 'store.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Store.instance.init();
+  unawaited(Store.instance.answerQueue.send());
   runApp(const TawjihiApp());
 }
 

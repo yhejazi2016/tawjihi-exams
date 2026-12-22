@@ -72,6 +72,14 @@ class AboutScreen extends StatelessWidget {
               ),
             ]),
           ),
+          const SizedBox(height: 24),
+          Text('الخصوصية', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Text(
+            'يرسل التطبيق نتيجة أول إجابة لك عن كل سؤال (صحيحة أو خاطئة)، دون اسمك أو أي معرّف لجهازك، '
+            'لنعرف الأسئلة والوحدات التي يصعب فهمها على الطلاب.',
+            style: theme.textTheme.bodyMedium,
+          ),
         ],
       ),
     );
