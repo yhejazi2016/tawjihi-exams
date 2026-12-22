@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models.dart';
 import '../ui.dart';
 import 'review_screen.dart';
+import 'weak_units.dart';
 
 class ResultScreen extends StatelessWidget {
   final Exam exam;
@@ -57,6 +58,8 @@ class ResultScreen extends StatelessWidget {
               ListTile(leading: const Icon(Icons.timer_outlined), title: const Text('الوقت المستغرق'), trailing: Text(formatDuration(attempt.seconds))),
             ]),
           ),
+          const SizedBox(height: 16),
+          WeakUnitsCard(exam: exam, attempt: attempt),
           const SizedBox(height: 24),
           FilledButton.icon(
             style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
