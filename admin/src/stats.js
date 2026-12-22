@@ -232,13 +232,14 @@ export class StatsView {
 
   unitsHtml(subjects, rows) {
     if (!this.units) {
-      return `<p class="muted">يقرأ كل ملفات النماذج (${nf.format(examRows(this.index).length)} ملف) ليعدّ الأسئلة في كل وحدة، والأسئلة التي فيها صورة أو شرح.</p>`;
+      return `<p class="muted">يقرأ كل ملفات النماذج (${nf.format(examRows(this.index).length)} ملف) ليعدّ الأسئلة في كل وحدة، والمقالي مقابل الاختيار من متعدد، والأسئلة التي فيها صورة أو شرح.</p>`;
     }
     const ids = new Set(rows.map((r) => r.id));
-    const extra = { images: 0, explained: 0, total: 0, failed: this.failed || [] };
+    const extra = { images: 0, explained: 0, written: 0, total: 0, failed: this.failed || [] };
     const perSubject = subjects
       .map((s) => {
         const m = new Map();
+        let written = 0;
         for (const [examId, list] of this.units) {
           if (!ids.has(examId) || list.subject !== s.id) continue;
           for (const q of list.questions) {
@@ -246,23 +247,29 @@ export class StatsView {
             m.set(u, (m.get(u) || 0) + 1);
             extra.total += 1;
             if (q.image) extra.images += 1;
-            if ((q.explanation || '').trim()) extra.explained += 1;
+            if (q.type === 'written') {
+              written += 1;
+              extra.written += 1;
+            }
+            if ((q.explanation || q.model_answer || '').trim()) extra.explained += 1;
           }
         }
-        return { s, m };
+        return { s, m, written };
       })
       .filter((x) => x.m.size);
     const pct = (n) => (extra.total ? Math.round((n / extra.total) * 100) : 0);
     return `
       <div class="tiles small-tiles">
         ${tile(nf.format(extra.total), 'سؤال مقروء')}
-        ${tile(`${nf.format(pct(extra.explained))}٪`, 'لها شرح', `${nf.format(extra.explained)} سؤال`)}
+        ${tile(nf.format(extra.total - extra.written), 'اختيار من متعدد')}
+        ${tile(nf.format(extra.written), 'سؤال مقالي')}
+        ${tile(`${nf.format(pct(extra.explained))}٪`, 'لها شرح أو إجابة نموذجية', `${nf.format(extra.explained)} سؤال`)}
         ${tile(nf.format(extra.images), 'سؤال بصورة')}
       </div>
       ${extra.failed.length ? `<p class="notes">تعذرت قراءة: ${extra.failed.map(esc).join('، ')}</p>` : ''}
       ${perSubject
         .map(
-          ({ s, m }) => `<details><summary><b>${esc(s.name)}</b> <span class="muted">(${nf.format(m.size)} وحدة)</span></summary>
+          ({ s, m, written }) => `<details><summary><b>${esc(s.name)}</b> <span class="muted">(${nf.format(m.size)} وحدة${written ? `، ${nf.format(written)} مقالي` : ''})</span></summary>
           ${barList(
             [...m.entries()].sort((a, b) => b[1] - a[1]).map(([label, q]) => ({ label, questions: q, exams: 0 })),
             { showExams: false },
