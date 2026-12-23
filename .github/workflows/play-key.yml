@@ -1,0 +1,62 @@
+name: Export signing key for Google Play
+
+# Run once, before the first release on Google Play. Encrypts the app's signing
+# key with the public key Play Console gives, using Google's own tool (PEPK), so
+# that Google Play signs with the same key as the APK on the site. Only Google
+# can open the result, so it is safe as an artifact of a public repository.
+on:
+  workflow_dispatch:
+    inputs:
+      encryption_key:
+        description: 'محتوى الملف encryption_public_key.pem كاملاً'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Encrypt the key
+        env:
+          SIGNING_KEY: ${{ secrets.ANDROID_SIGNING_KEY }}
+          ENCRYPTION_KEY: ${{ inputs.encryption_key }}
+          PEPK_SHA256: aaccc0774b240aa5304bdad2a49865e92f229ca73209ecb6eaafe75dc858e24e
+        run: |
+          cd "$RUNNER_TEMP"
+          umask 077
+
+          key=$(printf '%s' "$SIGNING_KEY" | tr -d '[:space:]')
+          test -n "$key" || { echo "::error::ANDROID_SIGNING_KEY is not set."; exit 1; }
+          password=${key%%:*}
+          echo "::add-mask::$password"
+          printf '%s' "${key#*:}" | base64 -d > release.p12
+
+          # The form's single-line field drops the line breaks of the file.
+          body=$(printf '%s' "$ENCRYPTION_KEY" | tr -d '[:space:]' | sed 's/-----[A-Z]*-----//g')
+          { echo '-----BEGIN PUBLIC KEY-----'; printf '%s\n' "$body" | fold -w 64; echo '-----END PUBLIC KEY-----'; } > google.pem
+          openssl pkey -pubin -in google.pem -noout \
+            || { echo "::error::This is not the content of encryption_public_key.pem. Copy the whole file, including the BEGIN and END lines."; exit 1; }
+
+          curl -fsSL -o pepk.jar https://www.gstatic.com/play-apps-publisher-rapid/signing-tool/prod/pepk.jar
+          echo "$PEPK_SHA256  pepk.jar" | sha256sum -c -
+
+          # PEPK can only ask for the passwords on a terminal, which CI lacks.
+          java -jar pepk.jar --keystore=release.p12 --alias=murshid --keystore-pass="$password" --key-pass="$password" \
+            --output=play-signing-key.zip --include-cert --rsa-aes-encryption --encryption-key-path=google.pem
+          unzip -l play-signing-key.zip
+          rm -f release.p12
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: play-signing-key
+          path: ${{ runner.temp }}/play-signing-key.zip
+          if-no-files-found: error
+          retention-days: 7
