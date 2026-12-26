@@ -32,6 +32,7 @@ import { diagnose, STOPPED_MESSAGE, TEMPORARY_MESSAGE, tutorDown, tutorUp } from
 import { INSTRUCTIONS } from './prompt';
 import { addReport, deleteDevice, listReports, ReportError, requireAdmin, setStatus } from './reports';
 import { handleReviewers } from './reviewers';
+import { listSources, type Source } from './sources';
 import { handleTelegram, sendAlert, type Alert } from './telegram';
 import { handleTutorSwitch, tutorOn } from './tutor_switch';
 
@@ -272,7 +273,8 @@ async function mindmap(body: any, env: Env) {
     max_tokens: 16000,
     system,
     messages: [{ role: 'user', content }],
-    output_config: { effort: env.EFFORT, format: { type: 'json_schema', schema: MINDMAP_SCHEMA } },
+    // Medium is enough for a map, and leaves room for a long one.
+    output_config: { effort: 'medium', format: { type: 'json_schema', schema: MINDMAP_SCHEMA } },
     ...fallback(env),
   });
   const u = response.usage;
@@ -356,7 +358,7 @@ async function chat(body: any, env: Env) {
   if (context.length) system.push({ type: 'text', text: context.join('\n\n') });
 
   const client = claude(env);
-  const sources = new Map<string, { title: string; page: number }>();
+  const sources = new Map<string, Source>();
   let inTokens = 0;
   let outTokens = 0;
   let content: BetaContentBlock[] = [];
@@ -365,7 +367,7 @@ async function chat(body: any, env: Env) {
   for (let round = 0; round < 5; round++) {
     const response = await client.beta.messages.create({
       model: env.MODEL,
-      max_tokens: 8000,
+      max_tokens: 16000, // thinking counts too
       system,
       messages,
       tools: TOOLS,
@@ -414,6 +416,6 @@ async function chat(body: any, env: Env) {
     .trim();
   return {
     reply: reply || 'عذراً، لم أتمكن من إكمال الإجابة. أعد صياغة سؤالك من فضلك.',
-    sources: [...sources.values()],
+    sources: listSources(sources.values(), reply),
   };
 }
