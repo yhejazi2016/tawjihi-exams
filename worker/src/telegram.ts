@@ -1,6 +1,6 @@
 // Telegram alerts to the admin: a teacher asks to join, a student reports a
-// mistake or flags a reply of the AI tutor, or a teacher asks for a change in a
-// question.
+// mistake or flags a reply of the AI tutor, a teacher asks for a change in a
+// question, or the AI tutor stops or comes back (see outage.ts).
 //
 //   GET  /admin/telegram                  ->  {configured, bot?, linked?}
 //   POST /admin/telegram/link {code}      ->  {ok}   (after the admin sent the code to the bot)
@@ -25,12 +25,14 @@ export type Alert =
   | { type: 'report'; exam: string; question: number; kind: string; note: string }
   | { type: 'ai'; kind: string; note: string }
   | { type: 'join'; name: string; school: string; subjects: string }
-  | { type: 'review'; name: string; exam: string; question: number; note: string };
+  | { type: 'review'; name: string; exam: string; question: number; note: string }
+  | { type: 'tutor'; state: 'down'; cause: keyof typeof CAUSES; detail: string; since: string; reminder: boolean }
+  | { type: 'tutor'; state: 'up'; since: string };
 
 export type Notify = (alert: Alert) => void;
 
 export const MAX_ALERTS_PER_DAY = 50; // of each type
-const TABS = { report: 'reports', ai: 'reports', join: 'reviewers', review: 'reviewers' } as const;
+const TABS = { report: 'reports', ai: 'reports', join: 'reviewers', review: 'reviewers', tutor: 'settings' } as const;
 const KINDS: Record<string, string> = {
   answer: 'الإجابة المعتمدة خاطئة',
   solution: 'خطأ في الحل أو الشرح',
@@ -45,6 +47,33 @@ const AI_KINDS: Record<string, string> = {
   other: 'سبب آخر',
 };
 
+/** Why the tutor stopped, what to do about it, and where. */
+const CAUSES = {
+  billing: {
+    why: 'نفد رصيد Claude API أو بلغتَ حد الإنفاق.',
+    fix: 'اشحن الرصيد أو ارفع الحد، ويعود المعلم وحده.',
+    button: { text: 'فتح صفحة الفوترة', url: 'https://platform.claude.com/settings/billing' },
+  },
+  key: {
+    why: 'مفتاح Claude API مرفوض: أُلغي أو انتهى، أو الحساب موقوف.',
+    fix: 'أنشئ مفتاحاً جديداً، وضعه في أسرار GitHub باسم ANTHROPIC_API_KEY، ثم شغّل Deploy AI tutor.',
+    button: { text: 'فتح صفحة المفاتيح', url: 'https://platform.claude.com/settings/keys' },
+  },
+  model: {
+    why: 'نموذج Claude المستخدم لم يعد متاحاً للحساب.',
+    fix: 'غيّر MODEL في worker/wrangler.toml إلى نموذج متاح.',
+    button: { text: 'فتح قائمة النماذج', url: 'https://platform.claude.com/docs/en/about-claude/models/overview' },
+  },
+  temporary: {
+    why: 'عطل مؤقت أو ضغط على خدمة Claude، مستمر منذ 10 دقائق على الأقل.',
+    fix: 'لا يلزمك شيء الآن، ويعود المعلم وحده عند انتهاء العطل.',
+    button: { text: 'حالة خدمة Claude', url: 'https://status.anthropic.com' },
+  },
+};
+
+const time = (iso: string) =>
+  new Date(iso).toLocaleString('ar', { timeZone: 'Asia/Hebron', numberingSystem: 'latn', dateStyle: 'medium', timeStyle: 'short' });
+
 interface Index {
   subjects: { id: string; name: string; exams: { id: string; title: string }[] }[];
 }
@@ -52,7 +81,15 @@ interface Index {
 /** Plain text, so nothing a student or teacher writes is read as formatting. */
 export function alertText(a: Alert, index: Index | null, last = false): string {
   const lines: string[] = [];
-  if (a.type === 'join') {
+  if (a.type === 'tutor') {
+    if (a.state === 'up') {
+      lines.push('✅ عاد المعلم الذكي إلى العمل', `كان متوقفاً منذ: ${time(a.since)}`);
+    } else {
+      const { why, fix } = CAUSES[a.cause];
+      lines.push(a.reminder ? '🔴 المعلم الذكي ما زال متوقفاً' : '🔴 توقف المعلم الذكي', `السبب: ${why}`, `منذ: ${time(a.since)}`);
+      lines.push('', fix, '', `رد Claude: ${a.detail}`);
+    }
+  } else if (a.type === 'join') {
     const names = a.subjects.split(',').map((id) => index?.subjects.find((s) => s.id === id)?.name ?? id);
     lines.push('👤 طلب انضمام معلم', `الاسم: ${a.name}`);
     if (a.school) lines.push(`المدرسة: ${a.school}`);
@@ -97,7 +134,14 @@ async function call(env: TelegramEnv, method: string, body: object, fetcher: typ
 const chatId = (env: TelegramEnv) =>
   env.DB.prepare("SELECT value FROM settings WHERE key = 'telegram_chat'").first<string>('value');
 
-function send(env: TelegramEnv, chat: string, text: string, tab: string, fetcher: typeof fetch) {
+function send(
+  env: TelegramEnv,
+  chat: string,
+  text: string,
+  tab: string,
+  fetcher: typeof fetch,
+  button = { text: 'فتح لوحة الإدارة', url: `${env.ADMIN_URL}#${tab}` },
+) {
   return call(
     env,
     'sendMessage',
@@ -105,34 +149,37 @@ function send(env: TelegramEnv, chat: string, text: string, tab: string, fetcher
       chat_id: chat,
       text,
       link_preview_options: { is_disabled: true },
-      reply_markup: { inline_keyboard: [[{ text: 'فتح لوحة الإدارة', url: `${env.ADMIN_URL}#${tab}` }]] },
+      reply_markup: { inline_keyboard: [[button]] },
     },
     fetcher,
   );
 }
 
-/** Never throws: an alert that fails must not affect the student or teacher. */
-export async function sendAlert(alert: Alert, env: TelegramEnv, fetcher: typeof fetch = fetch): Promise<void> {
+/** Whether it was sent. Never throws: an alert that fails must not affect the student or teacher. */
+export async function sendAlert(alert: Alert, env: TelegramEnv, fetcher: typeof fetch = fetch): Promise<boolean> {
   try {
-    if (!env.TELEGRAM_BOT_TOKEN) return;
+    if (!env.TELEGRAM_BOT_TOKEN) return false;
     const chat = await chatId(env);
-    if (!chat) return;
+    if (!chat) return false;
     const n = await env.DB.prepare(
       `INSERT INTO alerts_daily (day, kind, n) VALUES (?1, ?2, 1)
        ON CONFLICT (day, kind) DO UPDATE SET n = n + 1 RETURNING n`,
     )
       .bind(new Date().toISOString().slice(0, 10), alert.type)
       .first<number>('n');
-    if (n! > MAX_ALERTS_PER_DAY) return;
+    if (n! > MAX_ALERTS_PER_DAY) return false;
     // Only for the names of the subject and exam; without it the ids are shown.
     const index = await fetcher(`https://raw.githubusercontent.com/${env.GITHUB_REPO}/main/data/index.json`, {
       signal: AbortSignal.timeout(5_000),
     })
       .then((r) => (r.ok ? (r.json() as Promise<Index>) : null))
       .catch(() => null);
-    await send(env, chat, alertText(alert, index, n === MAX_ALERTS_PER_DAY), TABS[alert.type], fetcher);
+    const button = alert.type === 'tutor' && alert.state === 'down' ? CAUSES[alert.cause].button : undefined;
+    await send(env, chat, alertText(alert, index, n === MAX_ALERTS_PER_DAY), TABS[alert.type], fetcher, button);
+    return true;
   } catch (e) {
     console.error('telegram', e instanceof Error ? e.message : e);
+    return false;
   }
 }
 
@@ -171,7 +218,7 @@ export async function handleTelegram(req: Request, url: URL, env: TelegramEnv, f
     const updates = await call(env, 'getUpdates', { offset: -100, limit: 100, allowed_updates: ['message'] }, fetcher);
     const chat = findChat(updates, code);
     if (!chat) throw new ReportError(404, 'لم تصل رسالتك إلى البوت بعد. افتح البوت واضغط Start ثم أعد المحاولة');
-    await send(env, chat, '✅ تم الربط. ستصلك هنا طلبات انضمام المعلمين وبلاغات الأخطاء والتعديلات التي يطلبها المعلمون.', 'settings', fetcher);
+    await send(env, chat, '✅ تم الربط. ستصلك هنا طلبات انضمام المعلمين وبلاغات الأخطاء والتعديلات التي يطلبها المعلمون، وتنبيه إن توقف المعلم الذكي.', 'settings', fetcher);
     await env.DB.prepare(
       "INSERT INTO settings (key, value) VALUES ('telegram_chat', ?1) ON CONFLICT (key) DO UPDATE SET value = excluded.value",
     )
