@@ -12,8 +12,9 @@ database_id = "__D1_DATABASE_ID__"
 migrations_dir = "migrations"
 
 [vars]
-# claude-opus-5-5 is the most accurate; claude-haiku-5-5 is much cheaper.
-MODEL = "claude-opus-5-5"
+# Used by the tutor and the mind maps. claude-haiku-5-5 is much cheaper;
+# claude-opus-5-5 is the most accurate. Changing this line is enough to switch.
+MODEL = "claude-haiku-5-5"
 EFFORT = "medium"
 MAX_PER_DEVICE_PER_DAY = "30"
 MAX_PER_DAY_TOTAL = "2000"

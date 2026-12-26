@@ -158,6 +158,12 @@ function json(body: unknown, status: number, headers: Record<string, string> = {
 
 const claude = (env: Env) => new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined });
 
+/** Has another model answer what a safety check declined. Haiku has no such fallback, so it gets none. */
+const fallback = (env: Env) =>
+  env.MODEL.startsWith('claude-haiku')
+    ? {}
+    : { fallbacks: 'default' as const, betas: ['server-side-fallback-2026-07-01' as const] };
+
 /** The smallest request the tutor's model accepts; see diagnose() in outage.ts. */
 const probe = (env: Env) =>
   claude(env).messages.create(
@@ -260,8 +266,7 @@ async function mindmap(body: any, env: Env) {
     system,
     messages: [{ role: 'user', content }],
     output_config: { effort: env.EFFORT, format: { type: 'json_schema', schema: MINDMAP_SCHEMA } },
-    fallbacks: 'default',
-    betas: ['server-side-fallback-2026-07-01'],
+    ...fallback(env),
   });
   const u = response.usage;
   await recordUsage(
@@ -358,8 +363,7 @@ async function chat(body: any, env: Env) {
       messages,
       tools: TOOLS,
       output_config: { effort: env.EFFORT },
-      fallbacks: 'default',
-      betas: ['server-side-fallback-2026-07-01'],
+      ...fallback(env),
     });
     const u = response.usage;
     inTokens += u.input_tokens + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0);
