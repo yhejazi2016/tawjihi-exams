@@ -138,17 +138,23 @@ class Question {
 
   bool get isWritten => type == 'written';
 
-  factory Question.fromJson(Map<String, dynamic> j) => Question(
-        id: j['id'],
-        type: j['type'] ?? 'mcq',
-        modelAnswer: j['model_answer'],
-        text: j['text'],
-        image: j['image'],
-        unit: j['unit'],
-        options: List<String>.from(j['options'] ?? const []),
-        answer: j['answer'] ?? 1,
-        explanation: j['explanation'],
-      );
+  /// Math questions may carry an "ar" copy of their texts in the notation of
+  /// the Arabic textbooks (see math_text.dart). It is shown instead of the
+  /// Latin one, which stays in the file for versions that cannot draw it.
+  factory Question.fromJson(Map<String, dynamic> j) {
+    final t = {...j, ...?(j['ar'] as Map<String, dynamic>?)};
+    return Question(
+      id: j['id'],
+      type: j['type'] ?? 'mcq',
+      modelAnswer: t['model_answer'],
+      text: t['text'],
+      image: j['image'],
+      unit: j['unit'],
+      options: List<String>.from(t['options'] ?? const []),
+      answer: j['answer'] ?? 1,
+      explanation: t['explanation'],
+    );
+  }
 }
 
 class Exam {

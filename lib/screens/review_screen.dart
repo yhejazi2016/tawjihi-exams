@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../math_text.dart';
 import '../models.dart';
 import '../tutor_service.dart';
 import '../ui.dart';
@@ -83,7 +84,7 @@ class _ReviewCard extends StatelessWidget {
             if (chosen == null) const Text('بدون إجابة', style: TextStyle(color: Colors.grey)),
           ]),
           const SizedBox(height: 8),
-          Text(bidi(q.text), style: theme.textTheme.bodyLarge?.copyWith(height: 1.6)),
+          MathText(q.text, style: theme.textTheme.bodyLarge?.copyWith(height: 1.6)),
           const SizedBox(height: 10),
           for (var o = 0; o < q.options.length; o++)
             Container(
@@ -101,7 +102,7 @@ class _ReviewCard extends StatelessWidget {
                 ),
               ),
               child: Row(children: [
-                Expanded(child: Text(q.options[o], textDirection: textDirectionOf(q.options[o]), textAlign: TextAlign.right)),
+                Expanded(child: MathText(q.options[o], plain: (s) => s, plainDirection: textDirectionOf(q.options[o]), textAlign: TextAlign.right)),
                 if (o == q.answer) const Text('الصحيحة', style: TextStyle(color: Colors.green)),
                 if (o == chosen && o != q.answer) const Text('إجابتك', style: TextStyle(color: Colors.red)),
               ]),
@@ -114,7 +115,7 @@ class _ReviewCard extends StatelessWidget {
                 color: theme.colorScheme.secondaryContainer,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Text('الحل النموذجي:\n${bidiProse(q.modelAnswer ?? '')}', style: const TextStyle(height: 1.6)),
+              child: MathText('الحل النموذجي:\n${q.modelAnswer ?? ''}', plain: bidiProse, style: const TextStyle(height: 1.6)),
             ),
             if (chosen != null)
               Padding(
@@ -132,7 +133,7 @@ class _ReviewCard extends StatelessWidget {
                 color: theme.colorScheme.secondaryContainer,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Text('الحل: ${bidi(q.explanation!)}'),
+              child: MathText('الحل: ${q.explanation!}'),
             ),
           ],
           ReviewedBy(examId: exam.id, question: q),

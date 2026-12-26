@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../celebrate.dart';
+import '../math_text.dart';
 import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
@@ -188,7 +189,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 if (q.explanation != null &&
                     !(q.isWritten && (q.modelAnswer == null || q.explanation == q.modelAnswer))) ...[
                   const SizedBox(height: 8),
-                  Text('الحل: ${bidi(q.explanation!)}', style: const TextStyle(height: 1.6)),
+                  MathText('الحل: ${q.explanation!}', style: const TextStyle(height: 1.6)),
                 ],
               ],
             ),
@@ -233,7 +234,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
           children: [
             Text('الحل النموذجي', style: theme.textTheme.titleSmall),
             const SizedBox(height: 6),
-            Text(bidiProse(model), style: const TextStyle(fontSize: 16, height: 1.6)),
+            MathText(model, plain: bidiProse, style: const TextStyle(fontSize: 16, height: 1.6)),
           ],
         ),
       ),
@@ -360,9 +361,10 @@ class _Option extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(
+                child: MathText(
                   text,
-                  textDirection: textDirectionOf(text),
+                  plain: (s) => s,
+                  plainDirection: textDirectionOf(text),
                   textAlign: TextAlign.right,
                   style: const TextStyle(fontSize: 17),
                 ),

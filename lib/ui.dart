@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'data_service.dart';
+import 'math_text.dart';
 import 'models.dart';
 import 'store.dart';
 
@@ -195,7 +196,7 @@ class QuestionBody extends StatelessWidget {
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(bidi(question.text), style: Theme.of(context).textTheme.titleLarge?.copyWith(height: 1.6)),
+          MathText(question.text, style: Theme.of(context).textTheme.titleLarge?.copyWith(height: 1.6)),
           if (question.image != null) ...[
             const SizedBox(height: 12),
             Image.network(question.image!, errorBuilder: (_, _, _) => const SizedBox.shrink()),
