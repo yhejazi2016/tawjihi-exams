@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../math_text.dart';
 import '../models.dart';
 import '../tutor_service.dart';
 import '../ui.dart';
@@ -204,11 +205,11 @@ class _QuestionCard extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(q.exam, style: theme.textTheme.labelMedium),
           const SizedBox(height: 4),
-          Text(bidi(q.question.text), style: theme.textTheme.bodyLarge?.copyWith(height: 1.5)),
+          MathText(q.question.text, style: theme.textTheme.bodyLarge?.copyWith(height: 1.5)),
           const SizedBox(height: 6),
           for (var i = 0; i < q.question.options.length && i < letters.length; i++)
-            Text(
-              '${letters[i]}) ${bidi(q.question.options[i])}',
+            MathText(
+              '${letters[i]}) ${q.question.options[i]}',
               style: TextStyle(
                 color: i == q.question.answer ? Colors.green.shade800 : i == q.chosen ? Colors.red.shade700 : null,
                 fontWeight: i == q.question.answer ? FontWeight.bold : null,
@@ -243,7 +244,11 @@ class _Bubble extends StatelessWidget {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           SelectableText(
-            bidiProse(m.text.replaceAll('**', '')),
+            // The tutor writes powers in Arabic formulas as س^٢.
+            bidiProse(m.text.replaceAll('**', '')).replaceAllMapped(
+              RegExp(r'\^([٢٣])(?![٠-٩٫])'),
+              (p) => p[1] == '٢' ? '²' : '³',
+            ),
             style: TextStyle(color: m.fromStudent ? scheme.onPrimary : null, height: 1.6),
           ),
           if (m.sources.isNotEmpty) ...[

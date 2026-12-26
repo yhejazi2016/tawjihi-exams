@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../celebrate.dart';
+import '../math_text.dart';
 import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
@@ -218,7 +219,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   ),
                 ]),
                 const SizedBox(height: 8),
-                Text(bidi(q.text), style: theme.textTheme.titleLarge?.copyWith(height: 1.6)),
+                MathText(q.text, style: theme.textTheme.titleLarge?.copyWith(height: 1.6)),
                 if (q.image != null) ...[
                   const SizedBox(height: 12),
                   Image.network(q.image!, errorBuilder: (_, _, _) => const SizedBox.shrink()),
@@ -304,7 +305,7 @@ class _OptionTile extends StatelessWidget {
               child: Text(letter, style: TextStyle(color: selected ? scheme.onPrimary : scheme.onSurface)),
             ),
             const SizedBox(width: 12),
-            Expanded(child: Text(text, textDirection: textDirectionOf(text), textAlign: TextAlign.right, style: const TextStyle(fontSize: 17))),
+            Expanded(child: MathText(text, plain: (s) => s, plainDirection: textDirectionOf(text), textAlign: TextAlign.right, style: const TextStyle(fontSize: 17))),
           ]),
         ),
       ),
@@ -356,7 +357,7 @@ class _WrittenAnswerState extends State<_WrittenAnswer> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('الحل النموذجي', style: theme.textTheme.titleSmall),
             const SizedBox(height: 6),
-            Text(bidiProse(model), style: const TextStyle(fontSize: 16, height: 1.6)),
+            MathText(model, plain: bidiProse, style: const TextStyle(fontSize: 16, height: 1.6)),
           ]),
         ),
         const SizedBox(height: 12),

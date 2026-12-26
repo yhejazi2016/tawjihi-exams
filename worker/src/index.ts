@@ -315,7 +315,7 @@ async function chat(body: any, env: Env) {
     if ('chosen' in q) {
       lines.push(Number.isInteger(q.chosen) && LETTERS[q.chosen] ? `إجابة الطالب: ${LETTERS[q.chosen]}` : 'الطالب لم يُجب عن السؤال');
     }
-    if (q.explanation) lines.push(`الحل المختصر في التطبيق: ${str(q.explanation, 2000)}`);
+    if (q.explanation) lines.push(`الحل المختصر في التطبيق: ${str(q.explanation, 4000)}`);
     context.push(lines.join('\n'));
   }
 

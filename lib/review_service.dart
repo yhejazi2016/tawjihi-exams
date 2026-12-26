@@ -60,8 +60,10 @@ String reviewKey(String examId, int questionId) => '$examId/$questionId';
 
 /// Fingerprint of what a teacher reviews. When the question or its solution
 /// is edited it changes, so an old review no longer counts for the new text.
-/// admin/src/reviewers.js computes the same value.
-String questionVersion(Question q) {
+/// admin/src/reviewers.js computes the same value. The "ar" copy of a math
+/// question is only another way to write it, so it does not count.
+String questionVersion(Question question) {
+  final q = question.original ?? question;
   final parts = [q.text, q.image ?? '', ...q.options, '${q.answer}', q.modelAnswer ?? '', q.explanation ?? ''];
   return sha256.convert(utf8.encode(parts.join('\u0001'))).toString().substring(0, 16);
 }

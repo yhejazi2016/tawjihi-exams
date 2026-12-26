@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'data_service.dart';
+import 'math_text.dart';
 import 'models.dart';
 import 'store.dart';
 
@@ -195,7 +196,7 @@ class QuestionBody extends StatelessWidget {
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(bidi(question.text), style: Theme.of(context).textTheme.titleLarge?.copyWith(height: 1.6)),
+          MathText(question.text, style: Theme.of(context).textTheme.titleLarge?.copyWith(height: 1.6)),
           if (question.image != null) ...[
             const SizedBox(height: 12),
             Image.network(question.image!, errorBuilder: (_, _, _) => const SizedBox.shrink()),
@@ -213,7 +214,8 @@ String questionsCount(int n) => switch (n) {
     };
 
 final _proseRun = RegExp(r'[^\u0600-\u06FF\s][^\u0600-\u06FF\n]*[^\u0600-\u06FF\s]|[^\u0600-\u06FF\s]');
-final _hasLetterOrDigit = RegExp(r'[\p{L}\p{N}]', unicode: true);
+// Greek letters and signs alone, as in جا(π ÷ ٦), belong to an Arabic formula.
+final _hasLatin = RegExp('[A-Za-z0-9]');
 const _edgePunct = ' ().,،؛:!?؟«»"\'-';
 
 /// Like [bidi], for longer prose such as the tutor's replies: punctuation
@@ -232,6 +234,6 @@ String bidiProse(String text) => text.replaceAllMapped(_proseRun, (m) {
         end--;
       }
       final core = s.substring(start, end);
-      if (!_hasLetterOrDigit.hasMatch(core)) return s;
+      if (!_hasLatin.hasMatch(core)) return s;
       return '${s.substring(0, start)}\u202A$core\u202C${s.substring(end)}';
     });
