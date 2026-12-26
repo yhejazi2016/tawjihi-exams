@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'models.dart';
 import 'store.dart';
@@ -11,6 +14,36 @@ import 'store.dart';
 class TutorService {
   static const base = String.fromEnvironment('TUTOR_URL');
   static const _notReady = 'المعلم الذكي غير مفعّل بعد. سيكون متاحاً قريباً إن شاء الله';
+
+  /// False while the admin hides the tutor from the panel. The last known
+  /// value is kept on the device, so the tutor does not flash up at each start.
+  static final available = ValueNotifier(true);
+  static const _hiddenKey = 'tutorHidden';
+
+  static Future<void> loadAvailable() async {
+    available.value = !((await SharedPreferences.getInstance()).getBool(_hiddenKey) ?? false);
+  }
+
+  static Future<void> _setAvailable(bool on) async {
+    available.value = on;
+    await (await SharedPreferences.getInstance()).setBool(_hiddenKey, !on);
+  }
+
+  /// Asks the server whether the tutor is hidden. Keeps the last known value
+  /// when there is no answer.
+  static Future<void> refreshAvailable({http.Client? client}) async {
+    if (base.isEmpty && client == null) return;
+    try {
+      final res = await (client?.get ?? http.get)(Uri.parse('${base}status')).timeout(const Duration(seconds: 10));
+      if (res.statusCode != 200) return;
+      if (jsonDecode(res.body) case {'tutor': final bool on}) await _setAvailable(on);
+    } catch (_) {}
+  }
+
+  /// Hides the tutor as soon as the server refuses a request because of it.
+  static void checkHidden(Map<String, dynamic>? body) {
+    if (body?['hidden'] == true) unawaited(_setAvailable(false));
+  }
 
   static Future<TutorReply> ask({
     required List<ChatMessage> messages,
@@ -40,6 +73,7 @@ class TutorService {
       body = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
     } catch (_) {}
     if (res.statusCode != 200 || body == null || body['reply'] is! String) {
+      checkHidden(body);
       throw TutorError(body?['error'] as String? ?? 'المعلم غير متاح حالياً. حاول لاحقاً');
     }
     return TutorReply(

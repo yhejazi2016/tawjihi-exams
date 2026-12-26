@@ -24,7 +24,8 @@ class MindMapsScreen extends StatelessWidget {
     final store = MindMapStore.instance;
     return Scaffold(
       appBar: AppBar(title: const Text('الخرائط المفاهيمية')),
-      floatingActionButton: FloatingActionButton.extended(
+      // Without the tutor the saved maps stay, but there are no new ones.
+      floatingActionButton: !TutorService.available.value ? null : FloatingActionButton.extended(
         onPressed: () => Navigator.push(
             context, MaterialPageRoute(builder: (_) => NewMindMapScreen(catalog: catalog, subjects: subjects))),
         icon: const Icon(Icons.add),
@@ -309,7 +310,7 @@ class _MindMapScreenState extends State<MindMapScreen> {
                   style: Theme.of(context).textTheme.bodySmall),
             ],
             const SizedBox(height: 16),
-            FilledButton.tonalIcon(
+            if (TutorService.available.value) FilledButton.tonalIcon(
               onPressed: () {
                 Navigator.pop(context);
                 _ask('اشرح لي «${n.label}» ضمن درس «${widget.map.title}»');
@@ -348,10 +349,11 @@ class _MindMapScreenState extends State<MindMapScreen> {
                 _ask('اختبرني بثلاثة أسئلة قصيرة على درس «${map.title}» بأفكاره هذه:\n${map.toOutline()}');
               }
             },
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'copy', child: Text('نسخ كنص')),
-              PopupMenuItem(value: 'quiz', child: Text('اختبرني على هذا الدرس')),
-              PopupMenuItem(value: 'report', child: Text('أبلغ عن الخارطة')),
+            itemBuilder: (_) => [
+              const PopupMenuItem(value: 'copy', child: Text('نسخ كنص')),
+              if (TutorService.available.value)
+                const PopupMenuItem(value: 'quiz', child: Text('اختبرني على هذا الدرس')),
+              const PopupMenuItem(value: 'report', child: Text('أبلغ عن الخارطة')),
             ],
           ),
         ],
