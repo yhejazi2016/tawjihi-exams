@@ -11,6 +11,8 @@
 //   /answers  anonymous totals of right and wrong answers  (see answers.ts)
 //   /reviewers, /reviews, /reviewer/*, /admin/*  teachers who review questions  (see reviewers.ts)
 //   /admin/telegram  alerts to the admin's phone            (see telegram.ts)
+//
+// When Claude cannot be reached, outage.ts finds out why and alerts the admin.
 
 import Anthropic from '@anthropic-ai/sdk';
 import type {
@@ -25,6 +27,7 @@ import { addAiReport, listAiReports, setAiReportStatus } from './ai_reports';
 import { addAnswers, listAnswers } from './answers';
 import { buildTree, InputError, MINDMAP_INSTRUCTIONS, MINDMAP_SCHEMA, mindmapContent } from './mindmap';
 import { normalizeAr } from './normalize';
+import { diagnose, STOPPED_MESSAGE, TEMPORARY_MESSAGE, tutorDown, tutorUp } from './outage';
 import { INSTRUCTIONS } from './prompt';
 import { addReport, deleteDevice, listReports, ReportError, requireAdmin, setStatus } from './reports';
 import { handleReviewers } from './reviewers';
@@ -63,15 +66,20 @@ export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     // Sent after the response, so nobody waits for Telegram.
     const notify = (alert: Alert) => ctx.waitUntil(sendAlert(alert, env));
+    const started = Date.now();
     const cors = corsHeaders(req, env);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const url = new URL(req.url);
     try {
       if (url.pathname === '/chat' && req.method === 'POST') {
-        return json(await chat(await req.json(), env), 200, cors);
+        const reply = await chat(await req.json(), env);
+        ctx.waitUntil(tutorUp(started, env));
+        return json(reply, 200, cors);
       }
       if (url.pathname === '/mindmap' && req.method === 'POST') {
-        return json(await mindmap(await req.json(), env), 200, cors);
+        const reply = await mindmap(await req.json(), env);
+        ctx.waitUntil(tutorUp(started, env));
+        return json(reply, 200, cors);
       }
       if (url.pathname === '/books' && req.method === 'GET') {
         return json(await books(url.searchParams.get('subject'), env), 200, {
@@ -120,7 +128,10 @@ export default {
     } catch (e) {
       if (e instanceof HttpError || e instanceof InputError || e instanceof ReportError) return json({ error: e.message }, e.status, cors);
       console.error('tutor', e);
-      return json({ error: 'تعذّر الوصول إلى المعلم الآن. حاول بعد قليل' }, 502, cors);
+      const failure = await diagnose(e, () => probe(env));
+      if (failure) ctx.waitUntil(tutorDown(failure, env));
+      if (failure && failure.cause !== 'temporary') return json({ error: STOPPED_MESSAGE }, 503, cors);
+      return json({ error: TEMPORARY_MESSAGE }, 502, cors);
     }
   },
 } satisfies ExportedHandler<Env>;
@@ -144,6 +155,15 @@ function json(body: unknown, status: number, headers: Record<string, string> = {
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers },
   });
 }
+
+const claude = (env: Env) => new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined });
+
+/** The smallest request the tutor's model accepts; see diagnose() in outage.ts. */
+const probe = (env: Env) =>
+  claude(env).messages.create(
+    { model: env.MODEL, max_tokens: 1, messages: [{ role: 'user', content: 'hi' }] },
+    { maxRetries: 0, timeout: 15_000 },
+  );
 
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
@@ -233,7 +253,7 @@ async function mindmap(body: any, env: Env) {
   ];
   if (subjectName) system.push({ type: 'text', text: `المادة: ${subjectName}` });
 
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined });
+  const client = claude(env);
   const response = await client.beta.messages.create({
     model: env.MODEL,
     max_tokens: 16000,
@@ -323,7 +343,7 @@ async function chat(body: any, env: Env) {
   const system: BetaTextBlockParam[] = [{ type: 'text', text: INSTRUCTIONS, cache_control: { type: 'ephemeral' } }];
   if (context.length) system.push({ type: 'text', text: context.join('\n\n') });
 
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL || undefined });
+  const client = claude(env);
   const sources = new Map<string, { title: string; page: number }>();
   let inTokens = 0;
   let outTokens = 0;
