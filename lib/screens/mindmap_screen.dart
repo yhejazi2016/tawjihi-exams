@@ -1,10 +1,13 @@
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../mindmap.dart';
 import '../models.dart';
@@ -285,7 +288,67 @@ class MindMapScreen extends StatefulWidget {
 }
 
 class _MindMapScreenState extends State<MindMapScreen> {
-  bool _outline = false;
+  bool _outline = false, _exporting = false;
+
+  void _message(String text) {
+    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  /// Draws the map as a picture and hands it to [use].
+  Future<void> _export(Future<void> Function(Uint8List png) use, String failure) async {
+    setState(() => _exporting = true);
+    try {
+      await use(await renderMindMap(widget.map,
+          subject: widget.subject?.name, primary: Theme.of(context).colorScheme.primary));
+    } catch (_) {
+      _message(failure);
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
+  Future<void> _shareImage() => _export((png) async {
+        await SharePlus.instance.share(ShareParams(
+          files: [XFile.fromData(png, mimeType: 'image/png')],
+          fileNameOverrides: [mindMapFileName(widget.map.title)],
+          text: 'خارطة مفاهيمية: ${widget.map.title}\nمن تطبيق مُرشِد',
+        ));
+      }, 'تعذّرت مشاركة الخارطة. حاول مجدداً');
+
+  Future<void> _saveImage() => _export((png) async {
+        final saved = await FilePicker.saveFile(
+          fileName: mindMapFileName(widget.map.title),
+          bytes: png,
+          mimeType: 'image/png',
+        );
+        // A browser only starts a download, and returns nothing.
+        if (saved != null || kIsWeb) _message('حُفظت الخارطة كصورة على جهازك');
+      }, 'تعذّر حفظ الخارطة. حاول مجدداً');
+
+  void _showExport() {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) {
+        Widget option(IconData icon, String title, String subtitle, VoidCallback run) => ListTile(
+              leading: Icon(icon),
+              title: Text(title),
+              subtitle: Text(subtitle),
+              onTap: () {
+                Navigator.pop(context);
+                run();
+              },
+            );
+        return SafeArea(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            option(Icons.share_outlined, 'مشاركة مع الطلاب', 'أرسل الخارطة كصورة عبر واتساب أو أي تطبيق آخر', _shareImage),
+            option(Icons.download_outlined, 'حفظ على الجهاز', 'صورة واضحة تفتحها دون إنترنت أو تطبعها', _saveImage),
+            const SizedBox(height: 8),
+          ]),
+        );
+      },
+    );
+  }
 
   void _ask(String text) => Navigator.push(
       context, MaterialPageRoute(builder: (_) => TutorScreen(subject: widget.subject, initialMessage: text)));
@@ -331,6 +394,16 @@ class _MindMapScreenState extends State<MindMapScreen> {
       appBar: AppBar(
         title: Text(bidi(map.title)),
         actions: [
+          IconButton(
+            tooltip: 'مشاركة أو حفظ',
+            icon: _exporting
+                ? SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2, color: Theme.of(context).colorScheme.onPrimary))
+                : const Icon(Icons.share_outlined),
+            onPressed: _exporting ? null : _showExport,
+          ),
           IconButton(
             tooltip: _outline ? 'عرض كخارطة' : 'عرض كقائمة',
             icon: Icon(_outline ? Icons.account_tree_outlined : Icons.format_list_bulleted),
@@ -447,7 +520,8 @@ class _Layout {
   final List<_Box> boxes = [];
   late final Size size;
 
-  _Layout(MindNode root, TextScaler scaler, Color primary) {
+  /// [noteLines] cuts long notes; null shows them in full.
+  _Layout(MindNode root, TextScaler scaler, Color primary, {int? noteLines = 4}) {
     _Box make(MindNode n, int depth, Color color, _Box? parent) {
       final maxW = depth == 0 ? 220.0 : depth == 1 ? 190.0 : 170.0;
       final label = TextPainter(
@@ -478,8 +552,8 @@ class _Layout {
               textDirection: TextDirection.rtl,
               textAlign: TextAlign.center,
               textScaler: scaler,
-              maxLines: 4,
-              ellipsis: '…',
+              maxLines: noteLines,
+              ellipsis: noteLines == null ? null : '…',
             )..layout(maxWidth: maxW));
       final w = math.max(label.width, note?.width ?? 0) + 2 * _padH;
       final h = label.height + (note == null ? 0 : note.height + 4) + 2 * _padV;
@@ -694,5 +768,67 @@ class _MindMapViewState extends State<MindMapView> {
         ),
       );
     });
+  }
+}
+
+// ---------------------------------------------------------------- picture
+
+/// A file name made from the title, without characters that file systems refuse.
+String mindMapFileName(String title) {
+  final name = title
+      .replaceAll(RegExp(r'[\\/:*?"<>|\x00-\x1F\u200E\u200F\u202A-\u202E]'), ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .replaceAll(RegExp(r'^[. ]+|[. ]+$'), '');
+  // Android allows 255 bytes, and an Arabic letter takes two.
+  final short = String.fromCharCodes(name.runes.take(60)).trim();
+  return '${short.isEmpty ? 'خارطة مفاهيمية' : short}.png';
+}
+
+/// The whole map as a PNG, with its title above and the app's name below.
+/// Notes are written in full, because a picture cannot be tapped to read more.
+Future<Uint8List> renderMindMap(MindMap map, {String? subject, required Color primary}) async {
+  final layout = _Layout(map.root, TextScaler.noScaling, primary, noteLines: null);
+  final width = math.max(layout.size.width, 480.0);
+
+  TextPainter text(String s, double size, Color color, [FontWeight weight = FontWeight.normal]) => TextPainter(
+        text: TextSpan(text: s, style: TextStyle(fontSize: size, color: color, fontWeight: weight, height: 1.35)),
+        textDirection: TextDirection.rtl,
+        textAlign: TextAlign.center,
+      )..layout(maxWidth: width - 48);
+
+  final title = text(bidiProse(map.title), 26, primary, FontWeight.bold);
+  final under = subject == null ? null : text(subject, 16, const Color(0xFF616161));
+  final brand = text('مُرشِد · رفيقك نحو التوجيهي', 15, primary, FontWeight.bold);
+  final note = text('أُعدّت هذه الخارطة بالذكاء الاصطناعي، فراجعها مع كتابك', 12, const Color(0xFF616161));
+
+  final header = 24 + title.height + (under?.height ?? 0);
+  final footer = 12 + brand.height + note.height + 20;
+  final size = Size(width, header + layout.size.height + footer);
+  // Sharp enough to zoom into, within what older phones can draw in one piece.
+  final scale = math.min(3.0, 4096 / size.longestSide);
+
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder)..scale(scale);
+  canvas.drawRect(Offset.zero & size, Paint()..color = Colors.white);
+  void centred(TextPainter t, double y) => t.paint(canvas, Offset((width - t.width) / 2, y));
+  centred(title, 24);
+  if (under != null) centred(under, 24 + title.height);
+  canvas
+    ..save()
+    ..translate((width - layout.size.width) / 2, header);
+  _MapPainter(layout).paint(canvas, layout.size);
+  canvas.restore();
+  final bottom = header + layout.size.height + 12;
+  centred(brand, bottom);
+  centred(note, bottom + brand.height);
+
+  final picture = recorder.endRecording();
+  final image = await picture.toImage((size.width * scale).floor(), (size.height * scale).floor());
+  picture.dispose();
+  try {
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    return Uint8List.fromList(data!.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
+  } finally {
+    image.dispose();
   }
 }
