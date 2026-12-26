@@ -52,7 +52,7 @@ class _BooksScreenState extends State<BooksScreen> {
                   subtitle: Text([
                     ?b.part,
                     if (b.pages > 0) '${b.pages} صفحة',
-                    if (b.searchable) 'المعلم يجيب منه',
+                    if (b.searchable && TutorService.available.value) 'المعلم يجيب منه',
                   ].join(' · ')),
                   trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                     if (bookDownloads && b.pdfUrl != null)
@@ -61,7 +61,7 @@ class _BooksScreenState extends State<BooksScreen> {
                         icon: const Icon(Icons.download),
                         onPressed: () => launchUrl(Uri.parse(b.pdfUrl!), mode: LaunchMode.externalApplication),
                       ),
-                    if (subject != null)
+                    if (subject != null && TutorService.available.value)
                       IconButton(
                         tooltip: 'اسأل المعلم',
                         icon: const Icon(Icons.forum_outlined),

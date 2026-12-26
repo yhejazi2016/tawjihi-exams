@@ -119,6 +119,7 @@ class MindMapService {
       body = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
     } catch (_) {}
     if (res.statusCode != 200 || body == null || body['root'] is! Map) {
+      TutorService.checkHidden(body);
       throw TutorError(body?['error'] as String? ?? 'تعذّر إنشاء الخارطة. حاول لاحقاً');
     }
     final map = MindMap(

@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
+import '../mindmap.dart';
 import '../models.dart';
 import '../store.dart';
+import '../tutor_service.dart';
 import '../ui.dart';
 import 'about_screen.dart';
 import 'branch_screen.dart';
@@ -24,21 +28,48 @@ class Shell extends StatefulWidget {
   State<Shell> createState() => _ShellState();
 }
 
+enum _Tab {
+  home('مُرشِد'),
+  tutor('المعلم الذكي'),
+  mistakes('دفتر الأخطاء'),
+  favorites('المفضلة'),
+  history('سجل محاولاتي');
+
+  final String title;
+  const _Tab(this.title);
+}
+
 class _ShellState extends State<Shell> {
-  int _tab = 0;
+  _Tab _selected = _Tab.home;
+
+  // The admin may have hidden the tutor, or brought it back, in the meantime.
+  late final _lifecycle = AppLifecycleListener(onResume: TutorService.refreshAvailable);
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle;
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    const titles = ['مُرشِد', 'المعلم الذكي', 'دفتر الأخطاء', 'المفضلة', 'سجل محاولاتي'];
     return ListenableBuilder(
-      listenable: Store.instance,
-      builder: (context, _) => _scaffold(titles, Store.instance.notebook().length),
+      listenable: Listenable.merge([Store.instance, TutorService.available]),
+      builder: (context, _) => _scaffold(Store.instance.notebook().length),
     );
   }
 
-  Widget _scaffold(List<String> titles, int mistakes) {
+  Widget _scaffold(int mistakes) {
+    final tabs = [for (final t in _Tab.values) if (t != _Tab.tutor || TutorService.available.value) t];
+    final tab = tabs.contains(_selected) ? _selected : _Tab.home;
     return Scaffold(
-      appBar: AppBar(title: Text(titles[_tab]), actions: [
+      appBar: AppBar(title: Text(tab.title), actions: [
         IconButton(
           tooltip: 'المعلمون المراجعون',
           icon: const Icon(Icons.verified_outlined),
@@ -61,19 +92,27 @@ class _ShellState extends State<Shell> {
             return RefreshIndicator(
             onRefresh: () async {
               setState(() => loadCatalog(refresh: true));
+              unawaited(TutorService.refreshAvailable());
               await loadCatalog();
             },
-            child: [_Home(catalog), _Tutor(catalog), NotebookView(catalog), _Favorites(catalog), _History(catalog)][_tab],
+            child: switch (tab) {
+              _Tab.home => _Home(catalog),
+              _Tab.tutor => _Tutor(catalog),
+              _Tab.mistakes => NotebookView(catalog),
+              _Tab.favorites => _Favorites(catalog),
+              _Tab.history => _History(catalog),
+            },
           );
           },
         ),
       ),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
+        selectedIndex: tabs.indexOf(tab),
+        onDestinationSelected: (i) => setState(() => _selected = tabs[i]),
         destinations: [
           const NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'الرئيسية'),
-          const NavigationDestination(icon: Icon(Icons.school_outlined), selectedIcon: Icon(Icons.school), label: 'المعلم'),
+          if (tabs.contains(_Tab.tutor))
+            const NavigationDestination(icon: Icon(Icons.school_outlined), selectedIcon: Icon(Icons.school), label: 'المعلم'),
           NavigationDestination(
             icon: Badge(
               isLabelVisible: mistakes > 0,
@@ -130,6 +169,7 @@ class _Home extends StatelessWidget {
           childAspectRatio: 1.3,
           children: [for (final s in subjects) _SubjectCard(s)],
         ),
+        if (!TutorService.available.value) _WithoutTutor(catalog, subjects),
         if (recent.isNotEmpty) ...[
           const SizedBox(height: 24),
           Text('آخر ما حللت', style: theme.textTheme.titleLarge),
@@ -147,6 +187,53 @@ class _Home extends StatelessWidget {
         ],
       ],
     );
+  }
+}
+
+/// What the tutor tab holds that works without the tutor: the textbooks and
+/// the student's saved concept maps. On the home tab while the tutor is hidden.
+class _WithoutTutor extends StatelessWidget {
+  final Catalog catalog;
+  final List<Subject> subjects;
+  const _WithoutTutor(this.catalog, this.subjects);
+
+  @override
+  Widget build(BuildContext context) {
+    void open(Widget screen) => Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+    return Column(children: [
+      if (bookDownloads) ...[
+        const SizedBox(height: 16),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.menu_book),
+            title: const Text('الكتب المدرسية'),
+            subtitle: const Text('حمّل كتب موادّك'),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => open(BooksScreen(catalog: catalog, subjects: subjects)),
+          ),
+        ),
+      ],
+      ListenableBuilder(
+        listenable: MindMapStore.instance,
+        builder: (context, _) => FutureBuilder(
+          future: MindMapStore.instance.all(),
+          builder: (context, maps) => maps.data?.isNotEmpty != true
+              ? const SizedBox.shrink()
+              : Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.account_tree_outlined),
+                      title: const Text('خرائطي المفاهيمية'),
+                      subtitle: const Text('الخرائط التي حفظتها'),
+                      trailing: const Icon(Icons.chevron_left),
+                      onTap: () => open(MindMapsScreen(catalog: catalog, subjects: subjects)),
+                    ),
+                  ),
+                ),
+        ),
+      ),
+    ]);
   }
 }
 

@@ -5,10 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/branch_screen.dart';
 import 'screens/shell.dart';
 import 'store.dart';
+import 'tutor_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Store.instance.init();
+  await TutorService.loadAvailable();
+  unawaited(TutorService.refreshAvailable());
   unawaited(Store.instance.answerQueue.send());
   runApp(const TawjihiApp());
 }

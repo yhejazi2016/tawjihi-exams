@@ -9,6 +9,7 @@ import { ReviewersView } from './reviewers.js';
 import { DeviceDataView } from './device_data.js';
 import { SigningView } from './signing.js';
 import { TelegramView } from './telegram.js';
+import { TutorSwitchView } from './tutor_switch.js';
 
 const $ = (id) => document.getElementById(id);
 const SETTINGS_KEY = 'tawjihi-admin-settings';
@@ -40,6 +41,7 @@ function show(step) {
   if (step === 'reports') openServerView(ReportsView, 'step-reports');
   if (step === 'reviewers') openServerView(ReviewersView, 'step-reviewers');
   if (step === 'settings') {
+    openServerView(TutorSwitchView, 'tutorSwitch');
     openServerView(TelegramView, 'telegram');
     openServerView(DeviceDataView, 'deviceData');
     new SigningView($('signing'), settings.repo || DEFAULT_REPO).load();
@@ -129,6 +131,7 @@ $('saveSettings').onclick = async () => {
   };
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   toast('حُفظت الإعدادات', 'ok');
+  openServerView(TutorSwitchView, 'tutorSwitch');
   openServerView(TelegramView, 'telegram');
   await loadIndex();
 };
@@ -154,6 +157,7 @@ $('clearSettings').onclick = () => {
   localStorage.removeItem(SETTINGS_KEY);
   settings = {};
   fillSettings();
+  openServerView(TutorSwitchView, 'tutorSwitch');
   openServerView(TelegramView, 'telegram');
   toast('مُسحت المفاتيح من هذا المتصفح');
 };

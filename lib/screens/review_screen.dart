@@ -139,10 +139,15 @@ class _ReviewCard extends StatelessWidget {
           ReviewedBy(examId: exam.id, question: q),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             ReportButton(examId: exam.id, examTitle: exam.title, question: q),
-            TextButton.icon(
-              icon: const Icon(Icons.school_outlined),
-              label: const Text('اشرح لي'),
-              onPressed: () => _explain(context),
+            ValueListenableBuilder(
+              valueListenable: TutorService.available,
+              builder: (context, on, _) => on
+                  ? TextButton.icon(
+                      icon: const Icon(Icons.school_outlined),
+                      label: const Text('اشرح لي'),
+                      onPressed: () => _explain(context),
+                    )
+                  : const SizedBox.shrink(),
             ),
           ]),
         ]),

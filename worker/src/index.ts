@@ -11,6 +11,7 @@
 //   /answers  anonymous totals of right and wrong answers  (see answers.ts)
 //   /reviewers, /reviews, /reviewer/*, /admin/*  teachers who review questions  (see reviewers.ts)
 //   /admin/telegram  alerts to the admin's phone            (see telegram.ts)
+//   /status, /admin/tutor  the switch that hides the tutor  (see tutor_switch.ts)
 //
 // When Claude cannot be reached, outage.ts finds out why and alerts the admin.
 
@@ -32,6 +33,7 @@ import { INSTRUCTIONS } from './prompt';
 import { addReport, deleteDevice, listReports, ReportError, requireAdmin, setStatus } from './reports';
 import { handleReviewers } from './reviewers';
 import { handleTelegram, sendAlert, type Alert } from './telegram';
+import { handleTutorSwitch, tutorOn } from './tutor_switch';
 
 export interface Env {
   DB: D1Database;
@@ -71,6 +73,9 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const url = new URL(req.url);
     try {
+      if (req.method === 'POST' && (url.pathname === '/chat' || url.pathname === '/mindmap') && !(await tutorOn(env))) {
+        return json({ error: STOPPED_MESSAGE, hidden: true }, 503, cors);
+      }
       if (url.pathname === '/chat' && req.method === 'POST') {
         const reply = await chat(await req.json(), env);
         ctx.waitUntil(tutorUp(started, env));
@@ -120,6 +125,8 @@ export default {
         await requireAdmin(req, env);
         return json(await listAnswers(env), 200, cors);
       }
+      const tutorSwitch = await handleTutorSwitch(req, url, env);
+      if (tutorSwitch) return json(tutorSwitch, 200, cors);
       const telegram = await handleTelegram(req, url, env);
       if (telegram) return json(telegram, 200, cors);
       const reviewers = await handleReviewers(req, url, env, notify);
