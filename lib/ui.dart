@@ -214,7 +214,8 @@ String questionsCount(int n) => switch (n) {
     };
 
 final _proseRun = RegExp(r'[^\u0600-\u06FF\s][^\u0600-\u06FF\n]*[^\u0600-\u06FF\s]|[^\u0600-\u06FF\s]');
-final _hasLetterOrDigit = RegExp(r'[\p{L}\p{N}]', unicode: true);
+// Greek letters and signs alone, as in جا(π ÷ ٦), belong to an Arabic formula.
+final _hasLatin = RegExp('[A-Za-z0-9]');
 const _edgePunct = ' ().,،؛:!?؟«»"\'-';
 
 /// Like [bidi], for longer prose such as the tutor's replies: punctuation
@@ -233,6 +234,6 @@ String bidiProse(String text) => text.replaceAllMapped(_proseRun, (m) {
         end--;
       }
       final core = s.substring(start, end);
-      if (!_hasLetterOrDigit.hasMatch(core)) return s;
+      if (!_hasLatin.hasMatch(core)) return s;
       return '${s.substring(0, start)}\u202A$core\u202C${s.substring(end)}';
     });

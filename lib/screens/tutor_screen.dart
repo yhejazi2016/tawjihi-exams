@@ -244,7 +244,11 @@ class _Bubble extends StatelessWidget {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           SelectableText(
-            bidiProse(m.text.replaceAll('**', '')),
+            // The tutor writes powers in Arabic formulas as س^٢.
+            bidiProse(m.text.replaceAll('**', '')).replaceAllMapped(
+              RegExp(r'\^([٢٣])(?![٠-٩٫])'),
+              (p) => p[1] == '٢' ? '²' : '³',
+            ),
             style: TextStyle(color: m.fromStudent ? scheme.onPrimary : null, height: 1.6),
           ),
           if (m.sources.isNotEmpty) ...[

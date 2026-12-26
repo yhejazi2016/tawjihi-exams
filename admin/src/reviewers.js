@@ -24,6 +24,16 @@ export async function questionVersion(q) {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
 }
 
+/**
+ * Math questions carry an "ar" copy in Arabic symbols, which the app shows
+ * instead of these fields. An edit to them would stay invisible, so the copy
+ * goes and the app shows the edited text. A new right answer alone keeps it.
+ */
+export function dropStaleArabic(before, next) {
+  const texts = (q) => JSON.stringify([q.text, q.options, q.explanation, q.model_answer]);
+  if (next.ar && texts(before) !== texts(next)) delete next.ar;
+}
+
 /** What stops an edited question from being published, as in tool/validate_data.py. */
 export function questionError(q) {
   if (!q.text) return 'نص السؤال فارغ';
@@ -333,6 +343,7 @@ export class ReviewersView extends ServerView {
       }
       <label>الشرح (اختياري) <textarea name="explanation" rows="4"></textarea></label>
       <div class="row"><button class="primary">حفظ ونشر</button><button type="button" class="cancel">إلغاء</button></div>
+      ${q.ar ? '<p class="muted">يظهر هذا السؤال في التطبيق بالرموز العربية. إذا عدّلت نصه فسيظهر بالصيغة المكتوبة هنا إلى أن تُجهَّز صيغته العربية من جديد.</p>' : ''}
       <p class="muted">بعد النشر يعود السؤال إلى المعلم ليعتمد نصه الجديد. ويظهر التعديل في التطبيق خلال 10 دقائق تقريباً.</p>`;
     const options = [...el.querySelectorAll('[name=option]')];
     const answers = [...el.querySelectorAll('[name=answer]')];
@@ -355,6 +366,7 @@ export class ReviewersView extends ServerView {
       const error = questionError(next);
       if (error) return this.toast(error, 'error');
       if (JSON.stringify(next) === JSON.stringify(q)) return this.toast('لم تغيّر شيئاً في السؤال', 'error');
+      dropStaleArabic(q, next);
       this.busy(el.querySelector('.primary'), () => this.publish(r, q, next));
     };
     return el;

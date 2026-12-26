@@ -124,6 +124,10 @@ class Question {
   final int answer;
   final String? explanation;
 
+  /// The question as written in the file, when the texts above are its "ar"
+  /// copy. Teachers' approvals are tied to it (see questionVersion).
+  final Question? original;
+
   Question({
     required this.id,
     this.type = 'mcq',
@@ -134,6 +138,7 @@ class Question {
     required this.options,
     required this.answer,
     this.explanation,
+    this.original,
   });
 
   bool get isWritten => type == 'written';
@@ -142,7 +147,8 @@ class Question {
   /// the Arabic textbooks (see math_text.dart). It is shown instead of the
   /// Latin one, which stays in the file for versions that cannot draw it.
   factory Question.fromJson(Map<String, dynamic> j) {
-    final t = {...j, ...?(j['ar'] as Map<String, dynamic>?)};
+    final ar = j['ar'] as Map<String, dynamic>?;
+    final t = {...j, ...?ar};
     return Question(
       id: j['id'],
       type: j['type'] ?? 'mcq',
@@ -153,6 +159,7 @@ class Question {
       options: List<String>.from(t['options'] ?? const []),
       answer: j['answer'] ?? 1,
       explanation: t['explanation'],
+      original: ar == null ? null : Question.fromJson({...j}..remove('ar')),
     );
   }
 }

@@ -21,6 +21,17 @@ void main() {
     expect(questionVersion(_q(1, text: 'سؤال آخر')), isNot(v));
   });
 
+  test('the Arabic copy of a math question keeps earlier approvals', () {
+    final json = {'id': 1, 'text': 'f(x)', 'options': ['1', '2'], 'answer': 1};
+    final v = questionVersion(Question.fromJson(json));
+    final q = Question.fromJson({
+      ...json,
+      'ar': {'text': r'$ق(س)$', 'options': ['١', '٢']},
+    });
+    expect(q.text, r'$ق(س)$');
+    expect(questionVersion(q), v);
+  });
+
   test('reported questions come first, then ministry papers from the newest', () {
     final session = ReviewerSession.fromJson({
       'reviewer': {

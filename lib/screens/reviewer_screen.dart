@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../math_text.dart';
 import '../models.dart';
 import '../report_service.dart';
 import '../review_service.dart';
@@ -350,9 +351,10 @@ class _ReviewDeskState extends State<ReviewDesk> {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Text(
+                      child: MathText(
                         q.options[o],
-                        textDirection: textDirectionOf(q.options[o]),
+                        plain: (s) => s,
+                        plainDirection: textDirectionOf(q.options[o]),
                         textAlign: TextAlign.right,
                       ),
                     ),
@@ -367,7 +369,7 @@ class _ReviewDeskState extends State<ReviewDesk> {
                   color: theme.colorScheme.secondaryContainer,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text('الحل في التطبيق:\n${bidiProse(solution)}', style: const TextStyle(height: 1.6)),
+                child: MathText('الحل في التطبيق:\n$solution', plain: bidiProse, style: const TextStyle(height: 1.6)),
               ),
             if (reports.isNotEmpty) _notice(Icons.report_outlined, 'أبلغ الطلاب عن خطأ:\n${reports.join('\n')}'),
             if (earlier != null && !_isDone(item))

@@ -30,7 +30,7 @@ Build the map:
 - Give the centre 3 to 7 main branches (the main ideas or sections), then sub-branches for the key concepts, types, laws, causes and results, steps, examples. Go at most 4 levels deep below the centre and use at most ${MAX_NODES} nodes in total. Cover everything important in the material, and nothing that is not in it.
 - label: the concept itself in 1 to 6 words, as a student would write on a mind map, never a full sentence.
 - note: optional, one short line that helps revision: a definition, a formula, a unit, or a short example. Leave it empty when the label says enough.
-- Write in clear Modern Standard Arabic, using the terms of the Palestinian textbooks, even if the material is in English (keep English only for English-language lessons). Write math, physics and chemistry in Latin notation (F = m a, H2O, f(x), ln x). Plain text only, no Markdown.
+- Write in clear Modern Standard Arabic, using the terms of the Palestinian textbooks, even if the material is in English (keep English only for English-language lessons). Write physics and chemistry in Latin notation (F = m a, H2O). Write math in the Arabic symbols of the Palestinian math textbooks with the digits ٠-٩ (ق(س) = س^٢، ق′(س)، ∫ ق(س) دس، نها، جا، جتا، لو هـ س), never in Latin letters. Plain text only, no Markdown.
 - title: a short title for the whole map, usually the central topic.
 
 If the material is not study material at all, or is unreadable, return an empty title and no nodes.`;
