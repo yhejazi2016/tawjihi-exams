@@ -15,7 +15,8 @@ migrations_dir = "migrations"
 # Used by the tutor and the mind maps. claude-haiku-5-5 is much cheaper;
 # claude-opus-5-5 is the most accurate. Changing this line is enough to switch.
 MODEL = "claude-haiku-5-5"
-EFFORT = "medium"
+# How much the tutor thinks: low, medium or high. At medium, Haiku made a mistake in math.
+EFFORT = "high"
 MAX_PER_DEVICE_PER_DAY = "30"
 MAX_PER_DAY_TOTAL = "2000"
 ALLOWED_ORIGINS = "https://yhejazi2016.github.io"
