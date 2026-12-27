@@ -135,7 +135,10 @@ String bidi(String text) =>
 final _exams = <String, Future<Exam>>{};
 Future<Exam> loadExam(String id) => _exams.putIfAbsent(
     id,
-    () => data.exam(id).catchError((Object e, StackTrace st) {
+    () => data.exam(id).then((exam) async {
+          await Store.instance.syncUnits(exam);
+          return exam;
+        }).catchError((Object e, StackTrace st) {
           _exams.remove(id); // try again next time
           Error.throwWithStackTrace(e, st);
         }));

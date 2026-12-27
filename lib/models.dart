@@ -253,7 +253,9 @@ String questionKey(String examId, int index) => '$examId#$index';
 /// What the student has done with one question, from exams and practice.
 class QuestionStat {
   final String subjectId;
-  final String? unit;
+
+  /// The question's unit when last seen; see [Store.syncUnits].
+  String? unit;
   int correct;
   int wrong;
 

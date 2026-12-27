@@ -17,7 +17,7 @@ const QUESTION_SCHEMA = {
         required: ['number', 'unit', 'text', 'options', 'answer', 'answer_source', 'confidence', 'explanation', 'has_figure', 'figure_description'],
         properties: {
           number: { type: 'integer', description: 'Question number as printed on the paper' },
-          unit: { type: 'string', description: 'Curriculum unit or topic in Arabic as named in the Palestinian curriculum, e.g. التكامل' },
+          unit: { type: 'string', description: 'Unit title in Arabic exactly as in the contents page of the Palestinian textbook, e.g. التكامل المحدود وتطبيقاته' },
           text: { type: 'string', description: 'Question stem, exactly as printed' },
           options: { type: 'array', items: { type: 'string' }, description: 'Answer choices in printed order, without the letter labels' },
           answer: { type: 'integer', description: 'Zero-based index of the correct option' },
