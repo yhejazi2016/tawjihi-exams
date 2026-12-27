@@ -1,10 +1,14 @@
 # Menu that builds the Android app on Windows. Started by build-android.bat.
 # Mirrors the build steps in .github/workflows/deploy.yml: keep the two in line.
 # Must stay plain ASCII and work in Windows PowerShell 5.1.
-param([string]$Choice)
+# -Menu opens the menu again after running $Choice.
+param([string]$Choice, [switch]$Menu)
 
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+
+# Flutter prints UTF-8. Without this its check marks and frames come out as garbage.
+try { [Console]::OutputEncoding = New-Object Text.UTF8Encoding $false } catch { Write-Verbose 'No console.' }
 
 $Repo = Split-Path -Parent $PSScriptRoot
 $Output = Join-Path $Repo 'output'
@@ -39,23 +43,88 @@ function Read-Path([string]$prompt) {
     return ([string](Read-Host $prompt)).Trim().Trim('"').Trim()
 }
 
+# The Dart version in "environment: sdk: ^x.y.z" of pubspec.yaml.
+function Get-NeededDart {
+    $text = [IO.File]::ReadAllText((Join-Path $Repo 'pubspec.yaml'))
+    if ($text -notmatch '(?m)^\s+sdk:\s*\D*(\d+\.\d+\.\d+)') { throw 'pubspec.yaml does not say which Dart version the project needs.' }
+    return [version]$Matches[1]
+}
+
+# $null when the copy has not downloaded its Dart yet, or is not laid out as usual.
+function Get-DartVersion([string]$flutterBat) {
+    $file = Join-Path (Split-Path -Parent $flutterBat) 'cache/dart-sdk/version'
+    if ((Test-Path -LiteralPath $file) -and [IO.File]::ReadAllText($file) -match '^\s*(\d+\.\d+\.\d+)') { return [version]$Matches[1] }
+    return $null
+}
+
+function Find-FlutterBat([string]$folder) {
+    foreach ($path in "$folder\bin\flutter.bat", "$folder\flutter\bin\flutter.bat", "$folder\flutter.bat") {
+        if ([IO.File]::Exists($path)) { return $path }
+    }
+    return $null
+}
+
+# Every Flutter on this computer that is in a usual place, the preferred ones first.
+function Get-FlutterCopies {
+    if ($Settings.flutter) { Find-FlutterBat $Settings.flutter }
+    Get-Command flutter -CommandType Application -ErrorAction SilentlyContinue | ForEach-Object { $_.Source }
+    $parents = @([IO.DriveInfo]::GetDrives() | Where-Object { $_.DriveType -eq 'Fixed' -and $_.IsReady } | ForEach-Object {
+        $root = $_.RootDirectory.FullName
+        $root; "${root}src"; "${root}dev"; "${root}tools"
+    })
+    if ($env:USERPROFILE) { $parents += $env:USERPROFILE, "$env:USERPROFILE\develop", "$env:USERPROFILE\dev" }
+    foreach ($parent in $parents) {
+        Get-ChildItem -LiteralPath $parent -Directory -Filter 'flutter*' -ErrorAction SilentlyContinue |
+            Sort-Object Name -Descending | ForEach-Object { Find-FlutterBat $_.FullName }
+    }
+}
+
+# Puts the current stable Flutter in its own folder, so other projects keep their version.
+function Install-Flutter([string]$drive) {
+    if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'Git is needed to download Flutter: https://git-scm.com/download/win' }
+    $list = Invoke-RestMethod -Uri 'https://storage.googleapis.com/flutter_infra_release/releases/releases_windows.json' -UseBasicParsing
+    $release = $list.releases | Where-Object { $_.hash -eq $list.current_release.stable } | Select-Object -First 1
+    $folder = Join-Path $drive "flutter_$($release.version)"
+    if (Test-Path -LiteralPath $folder) { throw "$folder already exists but has no usable Flutter. Rename or delete it, then try again." }
+    Write-Host "Downloading Flutter $($release.version) to $folder ..."
+    git -c advice.detachedHead=false clone --depth 1 --branch $release.version https://github.com/flutter/flutter.git $folder | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw 'Could not download Flutter.' }
+    return $folder
+}
+
+# Finds a Flutter that is new enough for the project. The one other projects use is never changed.
 function Get-Flutter {
-    $found = Get-Command flutter -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($found) { return $found.Source }
-    $folders = @($Settings.flutter, 'C:\flutter', 'C:\src\flutter', 'C:\dev\flutter', 'C:\tools\flutter', 'D:\flutter', 'D:\src\flutter', 'E:\flutter')
-    if ($env:USERPROFILE) {
-        $folders += "$env:USERPROFILE\flutter", "$env:USERPROFILE\develop\flutter", "$env:USERPROFILE\dev\flutter"
+    $needed = Get-NeededDart
+    $old = $null
+    foreach ($bat in @(Get-FlutterCopies)) {
+        if (-not $bat) { continue }
+        $dart = Get-DartVersion $bat
+        if (-not $dart -or $dart -ge $needed) { return $bat }
+        if (-not $old) {
+            $old = $bat
+            Write-Host "Too old for this project: $bat (Dart $dart, needs $needed or newer)" -ForegroundColor Yellow
+        }
     }
-    foreach ($folder in $folders) {
-        if ($folder -and [IO.File]::Exists("$folder\bin\flutter.bat")) { return "$folder\bin\flutter.bat" }
+    if ($old) {
+        Write-Host 'Do not upgrade it if other projects use it. A second copy in its own folder is safe.'
+    } else {
+        Write-Host 'Flutter was not found.'
     }
-    Write-Host 'Flutter was not found. If it is not installed: https://docs.flutter.dev/get-started/install/windows'
-    $folder = Read-Path 'Path of the flutter folder (Enter to cancel)'
-    if (-not $folder) { throw 'Flutter is needed to build the app.' }
-    if (-not [IO.File]::Exists("$folder\bin\flutter.bat")) { throw "There is no bin\flutter.bat in $folder" }
+    $drive = [IO.Path]::GetPathRoot($(if ($old) { $old } else { $Repo }))
+    $folder = Read-Path "Path of a newer flutter folder (Enter to download one to $drive)"
+    if (-not $folder) { $folder = Install-Flutter $drive }
+    $bat = Find-FlutterBat $folder
+    if (-not $bat) { throw "There is no bin\flutter.bat in $folder" }
+    if (-not (Get-DartVersion $bat)) {
+        Write-Host 'Preparing Flutter for its first use...'
+        & $bat --version | Out-Host
+    }
+    $dart = Get-DartVersion $bat
+    if (-not $dart) { throw "Flutter in $folder does not start. The reason is in the lines above." }
+    if ($dart -lt $needed) { throw "This Flutter is also too old: Dart $dart, and the project needs $needed or newer." }
     $Settings.flutter = $folder
     Save-Settings
-    return "$folder\bin\flutter.bat"
+    return $bat
 }
 
 function Invoke-Flutter([string[]]$arguments) {
@@ -65,7 +134,7 @@ function Invoke-Flutter([string[]]$arguments) {
     if ($LASTEXITCODE -ne 0) { throw "flutter $($arguments[0]) failed (exit code $LASTEXITCODE). The reason is in the lines above." }
 }
 
-function Update-Source {
+function Update-Source([string]$option) {
     if (-not (Get-Command git -ErrorAction SilentlyContinue) -or -not (Test-Path -LiteralPath (Join-Path $Repo '.git'))) {
         Write-Host 'Not a git copy of the project: cannot check for a newer version.' -ForegroundColor Yellow
         return
@@ -80,8 +149,16 @@ function Update-Source {
     if ($behind -gt 0) {
         $answer = Read-Host "This copy is missing $behind newer change(s). Get them now? [Y/n]"
         if ($answer -notmatch '^\s*n') {
+            $before = [IO.File]::ReadAllText($PSCommandPath)
             git merge --ff-only FETCH_HEAD | Out-Host
             if ($LASTEXITCODE -ne 0) { throw 'Could not update: this copy has its own changes. Nothing was lost or overwritten.' }
+            if ([IO.File]::ReadAllText($PSCommandPath) -ne $before) {
+                Write-Host 'This menu was updated too: continuing with the new version.'
+                $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath, $option)
+                if (-not $Choice -or $Menu) { $arguments += '-Menu' }
+                & (Get-Process -Id $PID).Path @arguments
+                exit $LASTEXITCODE
+            }
         }
     }
     $edited = @(git status --porcelain --untracked-files=no)
@@ -248,8 +325,8 @@ function Start-Build([string]$option) {
     if ($Repo -match '[^\x00-\x7F]') {
         throw "Android builds fail in a folder whose path is not in English letters: $Repo`nMove the project, for example to D:\murshid"
     }
+    Update-Source $option
     $script:Flutter = Get-Flutter
-    Update-Source
     $key = Get-Key ($option -in '3', '4', '5')
     $run = Get-RunNumber
     if ($option -in '4', '5') { $code = Read-PlayCode $run }
@@ -257,7 +334,7 @@ function Start-Build([string]$option) {
     $script:Built = @()
     $started = Get-Date
     try { Invoke-Flutter @('pub', 'get') } catch {
-        throw "Could not get the packages. If the lines above ask for a newer Dart SDK, run: flutter upgrade"
+        throw 'Could not get the packages. The reason is in the lines above.'
     }
     Write-Host 'Building. The first time can take long, because Android tools are downloaded.'
     switch ($option) {
@@ -280,8 +357,11 @@ function Start-Build([string]$option) {
 }
 
 function Test-Tools {
+    Update-Source '6'
     $script:Flutter = Get-Flutter
     Write-Host "Flutter: $script:Flutter"
+    $dart = Get-DartVersion $script:Flutter
+    if ($dart) { Write-Host "Dart $dart is new enough for this project." -ForegroundColor Green }
     Invoke-Flutter @('doctor')
     Get-Key $false | ForEach-Object { if ($_) { Write-Host 'Signing key: correct' -ForegroundColor Green } }
 }
@@ -306,7 +386,8 @@ Set-Location -LiteralPath $Repo
 Read-Settings
 
 if ($Choice) {
-    if (Invoke-Option $Choice) { exit 0 } else { exit 1 }
+    $done = Invoke-Option $Choice
+    if (-not $Menu) { if ($done) { exit 0 } else { exit 1 } }
 }
 while ($true) {
     Write-Host ''
