@@ -85,6 +85,10 @@ class _ReviewCard extends StatelessWidget {
           ]),
           const SizedBox(height: 8),
           MathText(q.text, style: theme.textTheme.bodyLarge?.copyWith(height: 1.6)),
+          if (q.image != null) ...[
+            const SizedBox(height: 10),
+            Center(child: QuestionImage(q.image!)),
+          ],
           const SizedBox(height: 10),
           for (var o = 0; o < q.options.length; o++)
             Container(

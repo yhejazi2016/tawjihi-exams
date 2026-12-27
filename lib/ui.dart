@@ -207,9 +207,57 @@ class QuestionBody extends StatelessWidget {
           MathText(question.text, style: Theme.of(context).textTheme.titleLarge?.copyWith(height: 1.6)),
           if (question.image != null) ...[
             const SizedBox(height: 12),
-            Image.network(question.image!, errorBuilder: (_, _, _) => const SizedBox.shrink()),
+            QuestionImage(question.image!),
           ],
         ],
+      );
+}
+
+/// A question's figure. Figures come from the network even though the
+/// question itself may come from the bundled copy, so a failed download says
+/// so and offers a retry instead of leaving a question about a missing picture.
+class QuestionImage extends StatefulWidget {
+  final String url;
+  const QuestionImage(this.url, {super.key});
+  @override
+  State<QuestionImage> createState() => _QuestionImageState();
+}
+
+class _QuestionImageState extends State<QuestionImage> {
+  int _attempt = 0;
+
+  @override
+  Widget build(BuildContext context) => Image.network(
+        widget.url,
+        // A new key makes Flutter download the picture again.
+        key: ValueKey((widget.url, _attempt)),
+        semanticLabel: 'صورة السؤال',
+        loadingBuilder: (_, child, progress) => progress == null
+            ? child
+            : const SizedBox(height: 160, child: Center(child: CircularProgressIndicator())),
+        errorBuilder: (context, _, _) {
+          final scheme = Theme.of(context).colorScheme;
+          return Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: scheme.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Icon(Icons.image_not_supported_outlined, size: 32, color: scheme.onSurfaceVariant),
+              const SizedBox(height: 8),
+              const Text(
+                'لهذا السؤال صورة لم تُحمَّل. تأكّد من اتصالك بالإنترنت ثم أعد المحاولة.',
+                textAlign: TextAlign.center,
+              ),
+              TextButton.icon(
+                onPressed: () => setState(() => _attempt++),
+                icon: const Icon(Icons.refresh),
+                label: const Text('إعادة المحاولة'),
+              ),
+            ]),
+          );
+        },
       );
 }
 
