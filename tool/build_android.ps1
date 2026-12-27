@@ -366,6 +366,8 @@ function Test-Tools {
     Get-Key $false | ForEach-Object { if ($_) { Write-Host 'Signing key: correct' -ForegroundColor Green } }
 }
 
+# Sets $Succeeded. Never pipe or assign a call to this: an updated menu runs
+# inside it, and its window output would be swallowed.
 function Invoke-Option([string]$option) {
     try {
         switch ($option) {
@@ -374,11 +376,11 @@ function Invoke-Option([string]$option) {
             '7' { $script:Flutter = Get-Flutter; Invoke-Flutter @('clean') }
             default { Write-Host 'Type a number from the list.' -ForegroundColor Yellow }
         }
-        return $true
+        $script:Succeeded = $true
     } catch {
         Write-Host ''
         Write-Host "Stopped: $($_.Exception.Message)" -ForegroundColor Red
-        return $false
+        $script:Succeeded = $false
     }
 }
 
@@ -386,8 +388,8 @@ Set-Location -LiteralPath $Repo
 Read-Settings
 
 if ($Choice) {
-    $done = Invoke-Option $Choice
-    if (-not $Menu) { if ($done) { exit 0 } else { exit 1 } }
+    Invoke-Option $Choice
+    if (-not $Menu) { if ($Succeeded) { exit 0 } else { exit 1 } }
 }
 while ($true) {
     Write-Host ''
@@ -402,5 +404,5 @@ while ($true) {
     Write-Host '  0  Exit'
     $option = ([string](Read-Host 'Choose')).Trim()
     if ($option -eq '0') { break }
-    Invoke-Option $option | Out-Null
+    Invoke-Option $option
 }
