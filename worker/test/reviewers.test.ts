@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { connection, coversExam, hashCode, MAX_REVIEW_NOTE, newCode, parseRequest, parseReview, parseReviewer } from '../src/reviewers.ts';
+import { connection, coversExam, hashCode, isSignInCode, MAX_REVIEW_NOTE, newCode, parseRequest, parseReview, parseReviewer } from '../src/reviewers.ts';
 
 const good = { exam: 'physics-2025-s1', question: 3, version: '0123456789abcdef', verdict: 'change', note: ' الإجابة ب ' };
 
@@ -13,6 +13,29 @@ test('codes are random and typed forgivingly', async () => {
   assert.match(hash!, /^[0-9a-f]{64}$/);
   assert.equal(await hashCode(` ${code.toLowerCase().replace('-', ' ')} `), hash);
   for (const bad of ['', 'ABCDE', 'ABCDE-FGHJ0', 'ABCDE-FGHJKL']) assert.equal(await hashCode(bad), null);
+});
+
+test('only a real sign-in code alone marks a report as empty', async () => {
+  const code = newCode();
+  const known = await hashCode(code);
+  let lookups = 0;
+  const DB = {
+    prepare: () => ({
+      bind: (hash: string) => ({
+        first: async () => {
+          lookups++;
+          return hash === known ? { 1: 1 } : null;
+        },
+      }),
+    }),
+  } as unknown as D1Database;
+  assert.equal(await isSignInCode(` ${code} `, { DB }), true);
+  assert.equal(await isSignInCode(newCode(), { DB }), false);
+  assert.equal(lookups, 2);
+  for (const note of [undefined, null, 5, '', 'الإجابة ب', `${code} الإجابة ب`, 'x'.repeat(500)]) {
+    assert.equal(await isSignInCode(note, { DB }), false);
+  }
+  assert.equal(lookups, 2, 'ordinary notes never reach the database');
 });
 
 test('a teacher covers only their own subjects', () => {
