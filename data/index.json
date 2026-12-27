@@ -332,15 +332,6 @@
           "type": "final",
           "duration": 120,
           "count": 17
-        },
-        {
-          "id": "physics-2026-trial-1",
-          "title": "النموذج التجريبي الأول",
-          "year": 2026,
-          "session": "الدورة الأولى",
-          "type": "trial",
-          "duration": 20,
-          "count": 10
         }
       ]
     },
