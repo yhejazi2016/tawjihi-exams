@@ -1,0 +1,2 @@
+# cmd needs CRLF line endings, also when the file is downloaded on its own.
+*.bat -text
