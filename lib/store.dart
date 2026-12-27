@@ -23,6 +23,18 @@ class Store extends ChangeNotifier {
   /// notebook and the mastery map.
   Map<String, QuestionStat> stats = {};
 
+  /// Ids of the exams in the catalog, once it has loaded. Answers to an exam
+  /// that was taken down stay on the device, but no longer ask for revision.
+  Set<String>? _published;
+
+  void setPublished(Set<String> examIds) {
+    if (setEquals(_published, examIds)) return;
+    _published = examIds;
+    notifyListeners();
+  }
+
+  bool _isPublished(String key) => _published?.contains(key.split('#').first) ?? true;
+
   /// Questions to answer each day, and the days-in-a-row counter.
   DailyGoal dailyGoal = DailyGoal();
 
@@ -130,7 +142,7 @@ class Store extends ChangeNotifier {
   List<String> notebook({String? subjectId}) {
     final keys = [
       for (final e in stats.entries)
-        if (e.value.inNotebook && (subjectId == null || e.value.subjectId == subjectId)) e.key,
+        if (e.value.inNotebook && _isPublished(e.key) && (subjectId == null || e.value.subjectId == subjectId)) e.key,
     ];
     keys.sort((a, b) => stats[b]!.last.compareTo(stats[a]!.last));
     return keys;

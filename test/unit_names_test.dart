@@ -51,4 +51,18 @@ void main() {
     await store.syncUnits(renamed);
     expect(notified, 1); // nothing left to change
   });
+
+  test('mistakes from an exam taken down leave the notebook', () async {
+    SharedPreferences.setMockInitialValues({});
+    final store = Store.instance;
+    await store.init();
+    store.stats = {};
+    await store.recordExam(exam(['التكامل']), {0: 1});
+    expect(store.notebook(), ['e#0']);
+    store.setPublished({'other'});
+    expect(store.notebook(), isEmpty);
+    expect(store.stats, contains('e#0')); // back if the exam returns
+    store.setPublished({'e'});
+    expect(store.notebook(), ['e#0']);
+  });
 }

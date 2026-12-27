@@ -395,7 +395,10 @@ class _History extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final attempts = Store.instance.attempts;
+    final attempts = [
+      for (final a in Store.instance.attempts)
+        if (catalog.exam(a.examId) != null) a,
+    ];
     if (attempts.isEmpty) {
       return ListView(children: const [
         SizedBox(height: 80),
@@ -412,7 +415,7 @@ class _History extends StatelessWidget {
             child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
               _Stat('${attempts.length}', 'محاولة'),
               _Stat('${avg.round()}%', 'المعدل'),
-              _Stat('${Store.instance.recentExamIds.length}', 'نموذج مختلف'),
+              _Stat('${{for (final a in attempts) a.examId}.length}', 'نموذج مختلف'),
             ]),
           ),
         ),
