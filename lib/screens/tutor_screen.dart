@@ -206,6 +206,10 @@ class _QuestionCard extends StatelessWidget {
           Text(q.exam, style: theme.textTheme.labelMedium),
           const SizedBox(height: 4),
           MathText(q.question.text, style: theme.textTheme.bodyLarge?.copyWith(height: 1.5)),
+          if (q.question.image != null) ...[
+            const SizedBox(height: 8),
+            Center(child: QuestionImage(q.question.image!)),
+          ],
           const SizedBox(height: 6),
           for (var i = 0; i < q.question.options.length && i < letters.length; i++)
             MathText(

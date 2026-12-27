@@ -222,7 +222,7 @@ class _QuizScreenState extends State<QuizScreen> {
                 MathText(q.text, style: theme.textTheme.titleLarge?.copyWith(height: 1.6)),
                 if (q.image != null) ...[
                   const SizedBox(height: 12),
-                  Image.network(q.image!, errorBuilder: (_, _, _) => const SizedBox.shrink()),
+                  QuestionImage(q.image!),
                 ],
                 const SizedBox(height: 20),
                 if (q.isWritten)
