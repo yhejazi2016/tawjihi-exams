@@ -51,3 +51,7 @@ app.*.map.json
 worker/node_modules/
 worker/.wrangler/
 worker/.dev.vars
+
+# build-android.bat
+/output/
+murshid-signing-key*
