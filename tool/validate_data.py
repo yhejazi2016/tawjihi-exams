@@ -2,10 +2,13 @@
 so a typo in a new exam fails the build instead of the app."""
 import json
 import pathlib
+import re
 import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent / "data"
 errors = []
+# Wording that sends the student to a picture, not to a table typed in the text.
+FIGURE = re.compile("(الشكل|الرسم|الصورة) (المجاور|المجاورة|المرفق|المرفقة|الآتي الذي|في الورقة)|كما في الشكل")
 index = json.loads((root / "index.json").read_text(encoding="utf-8"))
 branches = {b["id"] for b in index["branches"]}
 
@@ -27,6 +30,11 @@ for subject in index["subjects"]:
         if summary.get("count") != len(qs):
             errors.append(f"{summary['id']}: index says {summary.get('count')} questions, file has {len(qs)}")
         for n, q in enumerate(qs, 1):
+            image = q.get("image")
+            if image and "/data/images/" in image and not (root / "images" / image.rsplit("/", 1)[1]).exists():
+                errors.append(f"{summary['id']} Q{n}: missing image {image}")
+            if not image and FIGURE.search(q["text"]):
+                print(f"Warning: {summary['id']} Q{n} refers to a figure but has no image")
             kind = q.get("type", "mcq")
             if kind == "written":
                 if not str(q.get("model_answer", "")).strip():
