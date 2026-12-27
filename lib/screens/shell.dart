@@ -276,7 +276,7 @@ class _Tutor extends StatelessWidget {
           child: ListTile(
             leading: const Icon(Icons.account_tree_outlined),
             title: const Text('الخرائط المفاهيمية'),
-            subtitle: const Text('حوّل صورة درس أو ملف شرح إلى خارطة ذهنية للمراجعة'),
+            subtitle: const Text('حوّل صورة درس أو ملف شرح إلى خارطة ذهنية أو ملخص ملوّن'),
             trailing: const Icon(Icons.chevron_left),
             onTap: () => Navigator.push(context,
                 MaterialPageRoute(builder: (_) => MindMapsScreen(catalog: catalog, subjects: subjects))),
