@@ -30,13 +30,26 @@ class MindNode {
   int get count => 1 + children.fold(0, (n, c) => n + c.count);
 }
 
+/// How a map is shown: drawn as a tree, as coloured rows, or as a plain list.
+enum MindMapStyle { map, summary, outline }
+
 /// A concept map (خارطة مفاهيمية) made from a photo, a file or pasted text.
 class MindMap {
   final String id, title;
   final String? subjectId;
   final DateTime createdAt;
   final MindNode root;
-  const MindMap({required this.id, required this.title, required this.root, required this.createdAt, this.subjectId});
+
+  /// The look the student asked for, which opens first.
+  final MindMapStyle style;
+  const MindMap({
+    required this.id,
+    required this.title,
+    required this.root,
+    required this.createdAt,
+    this.subjectId,
+    this.style = MindMapStyle.map,
+  });
 
   factory MindMap.fromJson(Map<String, dynamic> j) => MindMap(
         id: j['id'] as String,
@@ -44,6 +57,7 @@ class MindMap {
         subjectId: j['subject'] as String?,
         createdAt: DateTime.parse(j['createdAt'] as String),
         root: MindNode.fromJson(j['root']),
+        style: MindMapStyle.values.asNameMap()[j['style']] ?? MindMapStyle.map,
       );
 
   Map<String, dynamic> toJson() => {
@@ -52,6 +66,7 @@ class MindMap {
         'subject': ?subjectId,
         'createdAt': createdAt.toIso8601String(),
         'root': root.toJson(),
+        if (style != MindMapStyle.map) 'style': style.name,
       };
 
   /// The map as an indented outline, for copying into notes.
@@ -95,7 +110,8 @@ class MindMapFile {
 
 class MindMapService {
   /// Sends the material to the tutor server and returns the map it makes.
-  static Future<MindMap> create({String? text, MindMapFile? file, Subject? subject}) async {
+  static Future<MindMap> create(
+      {String? text, MindMapFile? file, Subject? subject, MindMapStyle style = MindMapStyle.map}) async {
     if (TutorService.base.isEmpty) throw TutorError('الخرائط المفاهيمية تعمل مع المعلم الذكي، وهو غير مفعّل بعد');
     final http.Response res;
     try {
@@ -128,6 +144,7 @@ class MindMapService {
       subjectId: subject?.id,
       createdAt: DateTime.now(),
       root: MindNode.fromJson(body['root'] as Map<String, dynamic>),
+      style: style,
     );
     await MindMapStore.instance.add(map);
     return map;

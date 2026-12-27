@@ -14,6 +14,7 @@ import '../models.dart';
 import '../tutor_service.dart';
 import '../ui.dart';
 import 'ai_report_sheet.dart';
+import 'mindmap_summary.dart';
 import 'tutor_screen.dart';
 
 /// The student's saved concept maps, and the way to make a new one.
@@ -55,7 +56,7 @@ class MindMapsScreen extends StatelessWidget {
                   child: ListTile(
                     leading: CircleAvatar(
                       backgroundColor: subject == null ? null : Color(subject.color),
-                      child: Icon(Icons.account_tree, color: subject == null ? null : Colors.white),
+                      child: Icon(m.style.icon, color: subject == null ? null : Colors.white),
                     ),
                     title: Text(bidi(m.title)),
                     subtitle: Text([?subject?.name, formatDate(m.createdAt), '${m.root.count - 1} فكرة'].join(' · ')),
@@ -105,6 +106,7 @@ class _NewMindMapScreenState extends State<NewMindMapScreen> {
   final _text = TextEditingController();
   late Subject? _subject = widget.subject;
   MindMapFile? _file;
+  MindMapStyle _style = MindMapStyle.map;
   bool _busy = false;
   String? _error;
 
@@ -165,7 +167,7 @@ class _NewMindMapScreenState extends State<NewMindMapScreen> {
       _error = null;
     });
     try {
-      final map = await MindMapService.create(text: _text.text, file: _file, subject: _subject);
+      final map = await MindMapService.create(text: _text.text, file: _file, subject: _subject, style: _style);
       if (!mounted) return;
       Navigator.pushReplacement(
           context, MaterialPageRoute(builder: (_) => MindMapScreen(map: map, subject: _subject)));
@@ -256,6 +258,20 @@ class _NewMindMapScreenState extends State<NewMindMapScreen> {
                     : 'مثلاً: ركّز على القوانين، أو هذه صفحات الوحدة الثانية',
               ),
             ),
+            const SizedBox(height: 8),
+            Text('4. شكل النتيجة', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            SegmentedButton<MindMapStyle>(
+              segments: [
+                for (final s in [MindMapStyle.map, MindMapStyle.summary])
+                  ButtonSegment(value: s, icon: Icon(s.icon), label: Text(s.label)),
+              ],
+              selected: {_style},
+              showSelectedIcon: false,
+              onSelectionChanged: (s) => setState(() => _style = s.single),
+            ),
+            const SizedBox(height: 6),
+            Text('تستطيع التبديل بينهما لاحقاً في أي وقت', style: theme.textTheme.bodySmall),
             if (_error != null)
               Card(
                 color: theme.colorScheme.errorContainer,
@@ -267,8 +283,10 @@ class _NewMindMapScreenState extends State<NewMindMapScreen> {
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
               icon: _busy
                   ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.account_tree),
-              label: Text(_busy ? 'أقرأ المادة وأرسم الخارطة… قد يستغرق دقيقة' : 'حوّلها إلى خارطة مفاهيمية'),
+                  : Icon(_style.icon),
+              label: Text(_busy
+                  ? 'أقرأ المادة وأرسمها… قد يستغرق دقيقة'
+                  : _style == MindMapStyle.summary ? 'حوّلها إلى ملخص ملوّن' : 'حوّلها إلى خارطة مفاهيمية'),
             ),
           ],
         ),
@@ -277,7 +295,21 @@ class _NewMindMapScreenState extends State<NewMindMapScreen> {
   }
 }
 
-/// Shows one map, as a drawn mind map or as an outline.
+extension on MindMapStyle {
+  String get label => switch (this) {
+        MindMapStyle.map => 'خارطة',
+        MindMapStyle.summary => 'ملخص ملوّن',
+        MindMapStyle.outline => 'قائمة',
+      };
+
+  IconData get icon => switch (this) {
+        MindMapStyle.map => Icons.account_tree,
+        MindMapStyle.summary => Icons.view_agenda_outlined,
+        MindMapStyle.outline => Icons.format_list_bulleted,
+      };
+}
+
+/// Shows one map, as a drawn mind map, a coloured summary or an outline.
 class MindMapScreen extends StatefulWidget {
   final MindMap map;
   final Subject? subject;
@@ -288,18 +320,22 @@ class MindMapScreen extends StatefulWidget {
 }
 
 class _MindMapScreenState extends State<MindMapScreen> {
-  bool _outline = false, _exporting = false;
+  late MindMapStyle _style = widget.map.style;
+  bool _exporting = false;
+
+  bool get _summary => _style == MindMapStyle.summary;
+  String get _name => _summary ? 'الملخص' : 'الخارطة';
 
   void _message(String text) {
     if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
 
-  /// Draws the map as a picture and hands it to [use].
+  /// Draws the map, or the summary when that is on screen, and hands it to [use].
   Future<void> _export(Future<void> Function(Uint8List png) use, String failure) async {
     setState(() => _exporting = true);
     try {
       await use(await renderMindMap(widget.map,
-          subject: widget.subject?.name, primary: Theme.of(context).colorScheme.primary));
+          subject: widget.subject?.name, primary: Theme.of(context).colorScheme.primary, summary: _summary));
     } catch (_) {
       _message(failure);
     } finally {
@@ -311,9 +347,9 @@ class _MindMapScreenState extends State<MindMapScreen> {
         await SharePlus.instance.share(ShareParams(
           files: [XFile.fromData(png, mimeType: 'image/png')],
           fileNameOverrides: [mindMapFileName(widget.map.title)],
-          text: 'خارطة مفاهيمية: ${widget.map.title}\nمن تطبيق مُرشِد',
+          text: '${_summary ? 'ملخص' : 'خارطة مفاهيمية'}: ${widget.map.title}\nمن تطبيق مُرشِد',
         ));
-      }, 'تعذّرت مشاركة الخارطة. حاول مجدداً');
+      }, 'تعذّرت مشاركة $_name. حاول مجدداً');
 
   Future<void> _saveImage() => _export((png) async {
         final saved = await FilePicker.saveFile(
@@ -322,8 +358,8 @@ class _MindMapScreenState extends State<MindMapScreen> {
           mimeType: 'image/png',
         );
         // A browser only starts a download, and returns nothing.
-        if (saved != null || kIsWeb) _message('حُفظت الخارطة كصورة على جهازك');
-      }, 'تعذّر حفظ الخارطة. حاول مجدداً');
+        if (saved != null || kIsWeb) _message(_summary ? 'حُفظ الملخص كصورة على جهازك' : 'حُفظت الخارطة كصورة على جهازك');
+      }, 'تعذّر حفظ $_name. حاول مجدداً');
 
   void _showExport() {
     showModalBottomSheet<void>(
@@ -341,7 +377,7 @@ class _MindMapScreenState extends State<MindMapScreen> {
             );
         return SafeArea(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            option(Icons.share_outlined, 'مشاركة مع الطلاب', 'أرسل الخارطة كصورة عبر واتساب أو أي تطبيق آخر', _shareImage),
+            option(Icons.share_outlined, 'مشاركة مع الطلاب', 'أرسل $_name كصورة عبر واتساب أو أي تطبيق آخر', _shareImage),
             option(Icons.download_outlined, 'حفظ على الجهاز', 'صورة واضحة تفتحها دون إنترنت أو تطبعها', _saveImage),
             const SizedBox(height: 8),
           ]),
@@ -404,11 +440,6 @@ class _MindMapScreenState extends State<MindMapScreen> {
                 : const Icon(Icons.share_outlined),
             onPressed: _exporting ? null : _showExport,
           ),
-          IconButton(
-            tooltip: _outline ? 'عرض كخارطة' : 'عرض كقائمة',
-            icon: Icon(_outline ? Icons.account_tree_outlined : Icons.format_list_bulleted),
-            onPressed: () => setState(() => _outline = !_outline),
-          ),
           PopupMenuButton<String>(
             onSelected: (v) async {
               if (v == 'copy') {
@@ -431,9 +462,26 @@ class _MindMapScreenState extends State<MindMapScreen> {
           ),
         ],
       ),
-      body: _outline
-          ? _Outline(map.root, onTap: _showNode)
-          : MindMapView(map: map, onTap: _showNode),
+      body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+          child: SegmentedButton<MindMapStyle>(
+            segments: [
+              for (final s in MindMapStyle.values) ButtonSegment(value: s, label: Text(s.label)),
+            ],
+            selected: {_style},
+            showSelectedIcon: false,
+            onSelectionChanged: (s) => setState(() => _style = s.single),
+          ),
+        ),
+        Expanded(
+          child: switch (_style) {
+            MindMapStyle.map => MindMapView(map: map, onTap: _showNode),
+            MindMapStyle.summary => SummaryView(map: map, onTap: _showNode),
+            MindMapStyle.outline => _Outline(map.root, onTap: _showNode),
+          },
+        ),
+      ]),
     );
   }
 }
@@ -786,9 +834,20 @@ String mindMapFileName(String title) {
 
 /// The whole map as a PNG, with its title above and the app's name below.
 /// Notes are written in full, because a picture cannot be tapped to read more.
-Future<Uint8List> renderMindMap(MindMap map, {String? subject, required Color primary}) async {
-  final layout = _Layout(map.root, TextScaler.noScaling, primary, noteLines: null);
-  final width = math.max(layout.size.width, 480.0);
+/// [summary] draws the coloured summary instead of the tree.
+Future<Uint8List> renderMindMap(MindMap map, {String? subject, required Color primary, bool summary = false}) async {
+  final Size body;
+  final void Function(Canvas) paintBody;
+  if (summary) {
+    final layout = SummaryColumns(map.root);
+    body = layout.size;
+    paintBody = layout.paint;
+  } else {
+    final layout = _Layout(map.root, TextScaler.noScaling, primary, noteLines: null);
+    body = layout.size;
+    paintBody = (canvas) => _MapPainter(layout).paint(canvas, layout.size);
+  }
+  final width = math.max(body.width, 480.0);
 
   TextPainter text(String s, double size, Color color, [FontWeight weight = FontWeight.normal]) => TextPainter(
         text: TextSpan(text: s, style: TextStyle(fontSize: size, color: color, fontWeight: weight, height: 1.35)),
@@ -798,12 +857,18 @@ Future<Uint8List> renderMindMap(MindMap map, {String? subject, required Color pr
 
   final title = text(bidiProse(map.title), 26, primary, FontWeight.bold);
   final under = subject == null ? null : text(subject, 16, const Color(0xFF616161));
+  // The tree shows this note in its centre.
+  final intro = summary && map.root.note != null ? text(bidiProse(map.root.note!), 15, const Color(0xFF616161)) : null;
   final brand = text('مُرشِد · رفيقك نحو التوجيهي', 15, primary, FontWeight.bold);
-  final note = text('أُعدّت هذه الخارطة بالذكاء الاصطناعي، فراجعها مع كتابك', 12, const Color(0xFF616161));
+  final note = text(
+      summary
+          ? 'أُعدّ هذا الملخص بالذكاء الاصطناعي، فراجعه مع كتابك'
+          : 'أُعدّت هذه الخارطة بالذكاء الاصطناعي، فراجعها مع كتابك',
+      12, const Color(0xFF616161));
 
-  final header = 24 + title.height + (under?.height ?? 0);
+  final header = 24 + title.height + (under?.height ?? 0) + (intro?.height ?? 0);
   final footer = 12 + brand.height + note.height + 20;
-  final size = Size(width, header + layout.size.height + footer);
+  final size = Size(width, header + body.height + footer);
   // Sharp enough to zoom into, within what older phones can draw in one piece.
   final scale = math.min(3.0, 4096 / size.longestSide);
 
@@ -813,12 +878,13 @@ Future<Uint8List> renderMindMap(MindMap map, {String? subject, required Color pr
   void centred(TextPainter t, double y) => t.paint(canvas, Offset((width - t.width) / 2, y));
   centred(title, 24);
   if (under != null) centred(under, 24 + title.height);
+  if (intro != null) centred(intro, header - intro.height);
   canvas
     ..save()
-    ..translate((width - layout.size.width) / 2, header);
-  _MapPainter(layout).paint(canvas, layout.size);
+    ..translate((width - body.width) / 2, header);
+  paintBody(canvas);
   canvas.restore();
-  final bottom = header + layout.size.height + 12;
+  final bottom = header + body.height + 12;
   centred(brand, bottom);
   centred(note, bottom + brand.height);
 

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus_platform_interface/share_plus_platform_interface.dart';
 import 'package:tawjihi_exams/mindmap.dart';
 import 'package:tawjihi_exams/screens/mindmap_screen.dart';
+import 'package:tawjihi_exams/screens/mindmap_summary.dart';
 
 MindMap sample(int branches, int leaves) => MindMap(
       id: 'm',
@@ -68,20 +69,51 @@ void main() {
   testWidgets('pictures stay within the size old phones can draw', (tester) async {
     await tester.runAsync(() async {
       for (final m in [sample(0, 0), sample(3, 2), sample(8, 7)]) {
-        final bytes = await renderMindMap(m, subject: 'الفيزياء', primary: Colors.blue);
-        final image = (await (await ui.instantiateImageCodec(bytes)).getNextFrame()).image;
-        expect(image.width, lessThanOrEqualTo(4096));
-        expect(image.height, lessThanOrEqualTo(4096));
-        expect(image.width, greaterThan(400));
+        for (final summary in [false, true]) {
+          final bytes = await renderMindMap(m, subject: 'الفيزياء', primary: Colors.blue, summary: summary);
+          final image = (await (await ui.instantiateImageCodec(bytes)).getNextFrame()).image;
+          expect(image.width, lessThanOrEqualTo(4096));
+          expect(image.height, lessThanOrEqualTo(4096));
+          expect(image.width, greaterThan(400));
+        }
       }
     });
   });
 
+  test('the chosen look is saved, and older maps open as a map', () {
+    final json = sample(3, 2).toJson();
+    expect(json.containsKey('style'), isFalse);
+    expect(MindMap.fromJson(json).style, MindMapStyle.map);
+    expect(MindMap.fromJson({...json, 'style': 'summary'}).style, MindMapStyle.summary);
+    expect(MindMap.fromJson({...json, 'style': 'summary'}).toJson()['style'], 'summary');
+    expect(MindMap.fromJson({...json, 'style': 'later'}).style, MindMapStyle.map);
+  });
+
+  testWidgets('any saved map can be shown as a coloured summary', (tester) async {
+    await tester.pumpWidget(MaterialApp(home: MindMapScreen(map: sample(3, 2))));
+    expect(find.byType(MindMapView), findsOneWidget);
+    await tester.tap(find.text('ملخص ملوّن'));
+    await tester.pumpAndSettle();
+    final view = find.byType(SummaryView);
+    expect(view, findsOneWidget);
+    // The first heading is at the top right, and its ideas are on the left.
+    final drawing = tester.getRect(find.descendant(of: view, matching: find.byType(GestureDetector)).last);
+    await tester.tapAt(drawing.topRight + const Offset(-60, 60));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('فرع'), findsOneWidget);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    await tester.tapAt(drawing.topLeft + const Offset(80, 40));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('شرح طويل'), findsOneWidget);
+  });
+
   group('the share button', () {
-    late FakeShare share;
+    // SharePlus keeps the first platform it sees, so all tests share one.
+    final share = FakeShare();
     late FakePicker picker;
     setUp(() {
-      SharePlatform.instance = share = FakeShare();
+      SharePlatform.instance = share..params = null;
       FilePickerPlatform.instance = picker = FakePicker();
     });
 
@@ -111,6 +143,14 @@ void main() {
       expect(picker.name, 'قانون أوم V I.png');
       expect(picker.bytes!.sublist(0, 4), png);
       expect(find.text('حُفظت الخارطة كصورة على جهازك'), findsOneWidget);
+    });
+
+    testWidgets('shares the summary when that is on screen', (tester) async {
+      await tester.pumpWidget(MaterialApp(home: MindMapScreen(map: sample(3, 2))));
+      await tester.tap(find.text('ملخص ملوّن'));
+      await tester.pumpAndSettle();
+      await choose(tester, 'مشاركة مع الطلاب');
+      expect(share.params!.text, startsWith('ملخص: '));
     });
 
     testWidgets('says nothing when the student cancels', (tester) async {
