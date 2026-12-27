@@ -7,9 +7,23 @@ import 'units_screen.dart';
 
 /// The mistakes notebook: every question the student got wrong, in exams
 /// or practice, until they answer it right twice in a row.
-class NotebookView extends StatelessWidget {
+class NotebookView extends StatefulWidget {
   final Catalog catalog;
   const NotebookView(this.catalog, {super.key});
+  @override
+  State<NotebookView> createState() => _NotebookViewState();
+}
+
+class _NotebookViewState extends State<NotebookView> {
+  Catalog get catalog => widget.catalog;
+
+  @override
+  void initState() {
+    super.initState();
+    // Loading the exams brings the unit names below up to date. Offline, the
+    // names already on the device stay.
+    loadItems(catalog, Store.instance.notebook()).ignore();
+  }
 
   Future<void> _review(BuildContext context, String title, List<String> keys) async {
     final items = await loadItems(catalog, keys.take(sessionSize * 2).toList());

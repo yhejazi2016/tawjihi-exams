@@ -10,7 +10,12 @@ final data = DataService();
 /// The catalogue is loaded once and shared by every screen.
 Future<Catalog>? _catalog;
 Future<Catalog> loadCatalog({bool refresh = false}) {
-  if (refresh || _catalog == null) _catalog = data.catalog();
+  if (refresh || _catalog == null) {
+    _catalog = data.catalog().then((c) {
+      Store.instance.setPublished({for (final s in c.subjects) for (final e in s.exams) e.id});
+      return c;
+    });
+  }
   return _catalog!;
 }
 
@@ -135,7 +140,10 @@ String bidi(String text) =>
 final _exams = <String, Future<Exam>>{};
 Future<Exam> loadExam(String id) => _exams.putIfAbsent(
     id,
-    () => data.exam(id).catchError((Object e, StackTrace st) {
+    () => data.exam(id).then((exam) async {
+          await Store.instance.syncUnits(exam);
+          return exam;
+        }).catchError((Object e, StackTrace st) {
           _exams.remove(id); // try again next time
           Error.throwWithStackTrace(e, st);
         }));
