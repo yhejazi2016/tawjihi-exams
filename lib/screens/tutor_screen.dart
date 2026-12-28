@@ -11,15 +11,19 @@ class TutorScreen extends StatefulWidget {
   final Subject? subject;
   final TutorQuestion? question;
 
+  /// Offered when a ready-made question needs a subject and none was chosen.
+  final List<Subject> subjects;
+
   /// Sent as the student's first message, e.g. from a concept map.
   final String? initialMessage;
-  const TutorScreen({super.key, this.subject, this.question, this.initialMessage});
+  const TutorScreen({super.key, this.subject, this.question, this.subjects = const [], this.initialMessage});
 
   @override
   State<TutorScreen> createState() => _TutorScreenState();
 }
 
 class _TutorScreenState extends State<TutorScreen> {
+  late Subject? _subject = widget.subject;
   final _messages = <ChatMessage>[];
   final _input = TextEditingController();
   final _scroll = ScrollController();
@@ -59,11 +63,41 @@ class _TutorScreenState extends State<TutorScreen> {
     await _ask();
   }
 
+  /// Sends a ready-made question about a subject, asking first which one is meant.
+  Future<void> _sendAboutSubject(String text) async {
+    if (_subject == null && widget.subjects.isNotEmpty) {
+      final picked = await showModalBottomSheet<Subject>(
+        context: context,
+        showDragHandle: true,
+        builder: (context) => SafeArea(
+          child: ListView(shrinkWrap: true, children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text('عن أي مادة تسأل؟', style: Theme.of(context).textTheme.titleLarge),
+            ),
+            for (final s in widget.subjects)
+              ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: Color(s.color),
+                  child: Icon(subjectIcon(s.icon), color: Colors.white),
+                ),
+                title: Text(s.name),
+                onTap: () => Navigator.pop(context, s),
+              ),
+          ]),
+        ),
+      );
+      if (picked == null || !mounted) return;
+      setState(() => _subject = picked);
+    }
+    await _send(text);
+  }
+
   Future<void> _ask() async {
     try {
       final reply = await TutorService.ask(
         messages: _messages,
-        subject: widget.subject,
+        subject: _subject,
         question: widget.question,
       );
       if (!mounted) return;
@@ -95,13 +129,14 @@ class _TutorScreenState extends State<TutorScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final subject = widget.subject;
-    final suggestions = [
-      'لخّص لي أهم أفكار الوحدة الأولى',
-      'ما الفرق بين مفهومين يختلطان عليّ؟',
-      'أعطني سؤالاً تدريبياً وصحّح إجابتي',
-      'كيف أنظّم دراستي لهذه المادة؟',
-    ];
+    final subject = _subject;
+    // The true ones mean nothing to the tutor until it knows the subject.
+    const suggestions = {
+      'لخّص لي أهم أفكار الوحدة الأولى': true,
+      'ما الفرق بين مفهومين يختلطان عليّ؟': false,
+      'أعطني سؤالاً تدريبياً وصحّح إجابتي': true,
+      'كيف أنظّم دراستي لهذه المادة؟': true,
+    };
     return Scaffold(
       appBar: AppBar(
         title: Text(subject == null ? 'المعلم الذكي' : 'المعلم الذكي · ${subject.name}'),
@@ -128,7 +163,8 @@ class _TutorScreenState extends State<TutorScreen> {
                   runSpacing: 8,
                   alignment: WrapAlignment.center,
                   children: [
-                    for (final s in suggestions) ActionChip(label: Text(s), onPressed: () => _send(s)),
+                    for (final MapEntry(key: s, value: needsSubject) in suggestions.entries)
+                      ActionChip(label: Text(s), onPressed: () => needsSubject ? _sendAboutSubject(s) : _send(s)),
                   ],
                 ),
               ],

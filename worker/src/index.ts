@@ -31,7 +31,7 @@ import { normalizeAr } from './normalize';
 import { diagnose, STOPPED_MESSAGE, TEMPORARY_MESSAGE, tutorDown, tutorUp } from './outage';
 import { INSTRUCTIONS } from './prompt';
 import { addReport, deleteDevice, listReports, ReportError, requireAdmin, setStatus } from './reports';
-import { handleReviewers } from './reviewers';
+import { handleReviewers, isSignInCode } from './reviewers';
 import { listSources, type Source } from './sources';
 import { handleTelegram, sendAlert, type Alert } from './telegram';
 import { handleTutorSwitch, tutorOn } from './tutor_switch';
@@ -94,7 +94,9 @@ export default {
         });
       }
       if (url.pathname === '/reports' && req.method === 'POST') {
-        return json(await addReport(await req.json(), env, notify), 200, cors);
+        const body: any = await req.json();
+        if (await isSignInCode(body?.note, env)) return json({ ok: true }, 200, cors);
+        return json(await addReport(body, env, notify), 200, cors);
       }
       if (url.pathname === '/reports' && req.method === 'GET') {
         await requireAdmin(req, env);
@@ -109,7 +111,9 @@ export default {
         return json(await deleteDevice(await req.json(), env), 200, cors);
       }
       if (url.pathname === '/ai-reports' && req.method === 'POST') {
-        return json(await addAiReport(await req.json(), env, notify), 200, cors);
+        const body: any = await req.json();
+        if (await isSignInCode(body?.note, env)) return json({ ok: true }, 200, cors);
+        return json(await addAiReport(body, env, notify), 200, cors);
       }
       if (url.pathname === '/ai-reports' && req.method === 'GET') {
         await requireAdmin(req, env);

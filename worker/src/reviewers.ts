@@ -49,6 +49,17 @@ export async function hashCode(code: string): Promise<string | null> {
   return sha256(clean);
 }
 
+/**
+ * True when a report's note is nothing but a teacher's sign-in code. Google
+ * Play's automatic review types the test code it was given into every field of
+ * the app, so such a report says nothing and must not reach the admin.
+ */
+export async function isSignInCode(note: unknown, env: Pick<ReportEnv, 'DB'>): Promise<boolean> {
+  const hash = typeof note === 'string' && note.length <= 40 ? await hashCode(note) : null;
+  if (!hash) return false;
+  return (await env.DB.prepare('SELECT 1 FROM reviewers WHERE code_hash = ?1').bind(hash).first()) !== null;
+}
+
 /** Exam ids start with their subject id: "mathlit-2025-s1" is not "math". */
 export function coversExam(subjects: string, exam: string): boolean {
   return subjects.split(',').includes(exam.split('-')[0]);

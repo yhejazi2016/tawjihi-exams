@@ -247,7 +247,7 @@ class _Tutor extends StatelessWidget {
     final subjects = catalog.subjects.where((s) => s.branches.contains(Store.instance.branch)).toList();
     final theme = Theme.of(context);
     void chat([Subject? s]) =>
-        Navigator.push(context, MaterialPageRoute(builder: (_) => TutorScreen(subject: s)));
+        Navigator.push(context, MaterialPageRoute(builder: (_) => TutorScreen(subject: s, subjects: subjects)));
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
