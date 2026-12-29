@@ -122,7 +122,7 @@ class ExamTile extends StatelessWidget {
               : Text('${exam.year % 100}', style: TextStyle(color: color, fontWeight: FontWeight.bold)),
         ),
         title: Text(subject == null ? exam.title : '${subject!.name} · ${exam.title}'),
-        subtitle: Text('${exam.typeLabel}$when · ${exam.count} سؤال · ${exam.duration} دقيقة'),
+        subtitle: Text('${exam.label}$when · ${exam.count} سؤال · ${exam.duration} دقيقة'),
         trailing: trailing,
       ),
     );

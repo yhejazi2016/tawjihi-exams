@@ -46,7 +46,7 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
                     Text(s.isCustom ? exam.title : '${exam.title} · ${s.year} ${s.session}',
                         textAlign: TextAlign.center, style: theme.textTheme.titleLarge),
                     const SizedBox(height: 4),
-                    Chip(label: Text(s.typeLabel)),
+                    Chip(label: Text(s.label)),
                     const Divider(height: 32),
                     Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
                       _Info(Icons.help_outline, '${exam.questions.length}', 'سؤال'),

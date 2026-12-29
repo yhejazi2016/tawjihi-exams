@@ -27,8 +27,7 @@ class ExamSummary {
   });
 
   bool get isFinal => type == 'final';
-  bool get isCustom => type == 'custom';
-  String get typeLabel => isCustom ? 'مخصّص' : isFinal ? 'وزاري' : 'تجريبي';
+  String get typeLabel => isFinal ? 'وزاري' : 'تجريبي';
 
   factory ExamSummary.fromJson(Map<String, dynamic> j, String subjectId) => ExamSummary(
         id: j['id'],
@@ -40,6 +39,10 @@ class ExamSummary {
         duration: j['duration'] ?? 30,
         count: j['count'] ?? 0,
       );
+
+  /// Put together by the student.
+  bool get isCustom => type == 'custom';
+  String get label => isCustom ? 'مخصّص' : typeLabel;
 }
 
 class Subject {
