@@ -49,7 +49,7 @@ class _MyQuestionsScreenState extends State<MyQuestionsScreen> {
       ),
     );
     if (sent != true || !mounted) return;
-    _say('وصل سؤالك، شكراً لك. سيظهر للطلاب بعد مراجعته والموافقة عليه.');
+    _say('وصل سؤالك، شكراً لك. سيظهر للطلاب بعد نشره.');
     await _reload();
   }
 
@@ -93,7 +93,7 @@ class _MyQuestionsScreenState extends State<MyQuestionsScreen> {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
         children: [
           Text(
-            'اكتب أسئلة لطلاب مبحثك. نراجع كل سؤال قبل نشره، ثم يظهر في التدريب مع بقية أسئلة الوحدة.',
+            'اكتب أسئلة لطلاب مبحثك. بعد نشرها تظهر في التدريب مع بقية أسئلة الوحدة. وهنا أيضاً تصحيحاتك لأسئلة التطبيق.',
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.6),
           ),
           const SizedBox(height: 12),
@@ -116,7 +116,7 @@ class _MyQuestionsScreenState extends State<MyQuestionsScreen> {
     final (icon, color, label) = switch (q.status) {
       'published' => (Icons.check_circle, Colors.green.shade700, 'منشور للطلاب'),
       'returned' => (Icons.reply, Colors.orange.shade900, 'أُعيد إليك للتعديل'),
-      _ => (Icons.schedule, theme.colorScheme.outline, 'بانتظار الموافقة'),
+      _ => (Icons.schedule, theme.colorScheme.outline, 'بانتظار النشر'),
     };
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
@@ -135,6 +135,7 @@ class _MyQuestionsScreenState extends State<MyQuestionsScreen> {
             const SizedBox(height: 4),
             Text(
               [
+                if (q.corrects != null) 'تصحيح لسؤال في التطبيق',
                 if (widget.session.subjects.length > 1) catalog?.subjectLabel(q.subject) ?? q.subject,
                 if (q.unit.isNotEmpty) q.unit,
                 if (q.hasImage) 'مع صورة',

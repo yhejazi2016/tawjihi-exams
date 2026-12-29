@@ -17,7 +17,7 @@ const WEBP = Buffer.from('RIFF1234WEBPVP8 ').toString('base64');
 test('a question is stored in the format of the exam files', () => {
   assert.deepEqual(parseQuestion(mcq), {
     subject: 'math', unit: 'التكامل المحدود', type: 'mcq', text: 'كم؟', options: ['1', '2'], answer: 0,
-    model_answer: '', explanation: '', image: undefined,
+    model_answer: '', explanation: '', image: undefined, edit: null,
   });
   const w = parseQuestion({ ...written, options: ['x'], answer: 0 });
   assert.deepEqual([w.options, w.answer, w.model_answer], [[], 1, 'الحل']);
@@ -54,7 +54,7 @@ test('only pictures are accepted, and leaving them out keeps the earlier one', (
 
 test('the alert names the teacher and subject and shortens the text', () => {
   const index = { subjects: [{ id: 'math', name: 'الرياضيات', exams: [] }] };
-  const text = alertText({ type: 'question', name: 'أحمد', subject: 'math', text: 'س'.repeat(400) }, index);
+  const text = alertText({ type: 'question', name: 'أحمد', subject: 'math', edit: false, text: 'س'.repeat(400) }, index);
   assert.match(text, /سؤال جديد من المعلم أحمد\nالمبحث: الرياضيات\n\nس{300}…$/);
 });
 
@@ -82,7 +82,7 @@ function database() {
   return { prepare: statement, batch: (s: any[]) => Promise.all(s.map((x) => x.run())) };
 }
 
-test('students see nothing of a question until it is published, nor a name without consent', async (t) => {
+function setup(t: any) {
   const env = { DB: database(), GITHUB_REPO: 'a/b' } as any;
   t.mock.method(globalThis, 'fetch', async () => Response.json({ permissions: { push: true } }));
   const alerts: any[] = [];
@@ -91,6 +91,11 @@ test('students see nothing of a question until it is published, nor a name witho
     const req = new Request(url, { method, headers: { Authorization: `Bearer ${token}` }, body: body ? JSON.stringify(body) : undefined });
     return handleReviewers(req, url, env, (a) => alerts.push(a));
   };
+  return { call, alerts };
+}
+
+test('students see nothing of a question until it is published, nor a name without consent', async (t) => {
+  const { call, alerts } = setup(t);
   const admin = 't'.repeat(30);
   const student = () => call('', 'GET', '/reviews?exam=math-2026-teachers-1');
   const add = async (name: string, subjects: string[]) => (await call(admin, 'POST', '/admin/reviewers', { name, subjects })).code;
@@ -117,7 +122,7 @@ test('students see nothing of a question until it is published, nor a name witho
   assert.deepEqual([open.text, open.name, open.note, open.has_image], ['كم الناتج؟', 'أحمد', '', true]);
   assert.equal((await call(admin, 'GET', `/admin/questions/image?id=${id}`)).image, `data:image/jpeg;base64,${JPEG}`);
 
-  await call(admin, 'POST', '/admin/questions/published', { id, exam: 'math-2026-teachers-1', question: 1 });
+  await call(admin, 'POST', '/admin/questions/published', { items: [{ id, exam: 'math-2026-teachers-1', question: 1 }] });
   assert.deepEqual((await student()).authors, []);
   await call(ahmad, 'POST', '/reviewer/consent', { consent: true });
   assert.deepEqual((await student()).authors, [{ question: 1, name: 'أحمد' }]);
@@ -132,4 +137,28 @@ test('students see nothing of a question until it is published, nor a name witho
   assert.deepEqual([mine.status, mine.exam, mine.question, mine.has_image], ['published', 'math-2026-teachers-1', 1, false]);
   await assert.rejects(call(ahmad, 'POST', '/reviewer/questions', { ...mcq, id }), { status: 409 });
   await assert.rejects(call(ahmad, 'POST', '/reviewer/questions/delete', { id }), { status: 409 });
+});
+
+test('a correction replaces the one waiting, and once published counts as the teacher\'s review', async (t) => {
+  const { call, alerts } = setup(t);
+  const admin = 't'.repeat(30);
+  const { code } = await call(admin, 'POST', '/admin/reviewers', { name: 'أحمد', subjects: ['math'] });
+  await call(code, 'POST', '/reviewer/consent', { consent: true });
+  const edit = { exam: 'math-2025-s1', question: 4, version: '0123456789abcdef' };
+  const { id } = await call(code, 'POST', '/reviewer/questions', { ...mcq, edit });
+  assert.equal((await call(code, 'POST', '/reviewer/questions', { ...mcq, text: 'أصح', image: null, edit })).id, id);
+  assert.deepEqual(alerts.map((a) => a.edit), [true]);
+  for (const bad of [{ ...edit, exam: 'mathlit-2025-s1' }, { ...edit, version: 'x' }, { ...edit, question: 0 }]) {
+    await assert.rejects(call(code, 'POST', '/reviewer/questions', { ...mcq, edit: bad }), { status: 400 });
+  }
+  const { questions } = await call(admin, 'GET', '/admin/questions');
+  assert.equal(questions.length, 1);
+  assert.deepEqual(
+    [questions[0].text, questions[0].edit_exam, questions[0].edit_question, questions[0].edit_version, questions[0].image_removed],
+    ['أصح', edit.exam, 4, edit.version, true],
+  );
+  const version = 'f'.repeat(16);
+  await call(admin, 'POST', '/admin/questions/published', { items: [{ id, exam: edit.exam, question: 4, version }] });
+  // Credited as the reviewer, not as the author of a ministry question.
+  assert.deepEqual(await call('', 'GET', `/reviews?exam=${edit.exam}`), { reviews: [{ question: 4, version, name: 'أحمد' }], authors: [] });
 });

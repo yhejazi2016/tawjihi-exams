@@ -15,19 +15,23 @@ const _maxImageBytes = 1000 * 1000;
 /// Subjects whose formulas are drawn by [MathText].
 const _mathSubjects = {'math', 'mathlit'};
 
-/// Where a teacher writes a question, or edits one that is not published
-/// yet. Pops true once it is sent.
+/// Where a teacher writes a question, edits one that is not published yet,
+/// or corrects one in the app. Pops true once it is sent.
 class QuestionFormScreen extends StatefulWidget {
   final ReviewerSession session;
   final String code;
   final Map<String, List<String>> units;
   final MyQuestion? question;
+
+  /// A question in the app to correct.
+  final PracticeItem? corrects;
   const QuestionFormScreen({
     super.key,
     required this.session,
     required this.code,
     required this.units,
     this.question,
+    this.corrects,
   });
   @override
   State<QuestionFormScreen> createState() => _QuestionFormScreenState();
@@ -35,20 +39,24 @@ class QuestionFormScreen extends StatefulWidget {
 
 class _QuestionFormScreenState extends State<QuestionFormScreen> {
   late final MyQuestion? _old = widget.question;
-  late String? _subject = _old?.subject ?? (widget.session.subjects.length == 1 ? widget.session.subjects.first : null);
-  late String _unit = _old?.unit ?? '';
-  late bool _written = _old?.question.isWritten ?? false;
-  late final _text = _controller(_old?.question.text);
-  late final _solution = _controller(_old?.question.modelAnswer);
-  late final _explanation = _controller(_old?.question.explanation);
+  late final PracticeItem? _corrects = widget.corrects;
+  late final Question? _start = _old?.question ?? _corrects?.question;
+  late String? _subject =
+      _old?.subject ?? _corrects?.exam.subjectId ?? (widget.session.subjects.length == 1 ? widget.session.subjects.first : null);
+  late String _unit = _old?.unit ?? _start?.unit ?? '';
+  late bool _written = _start?.isWritten ?? false;
+  late final _text = _controller(_start?.text);
+  late final _solution = _controller(_start?.modelAnswer);
+  late final _explanation = _controller(_start?.explanation);
   late final List<TextEditingController> _options = [
-    for (final o in _written || _old == null ? const ['', '', '', ''] : _old.question.options) _controller(o),
+    for (final o in _written || _start == null ? const ['', '', '', ''] : _start.options) _controller(o),
   ];
 
   /// Index of the right option, or null until it is chosen.
-  late int? _answer = _old == null || _written ? null : _old.question.answer;
+  late int? _answer = _start == null || _written ? null : _start.answer;
   Uint8List? _image;
-  late bool _keepsImage = _old?.hasImage ?? false;
+  late final bool _hadImage = _old?.hasImage ?? _start?.image != null;
+  late bool _keepsImage = _hadImage;
   bool _changed = false, _sending = false;
   String? _error;
 
@@ -91,6 +99,7 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
     id: 0,
     type: _written ? 'written' : 'mcq',
     text: _text.text.trim(),
+    image: _keepsImage ? _start?.image : null,
     options: _written ? const [] : [for (final o in _options) o.text.trim()],
     answer: _written ? 1 : _answer ?? -1,
     modelAnswer: _written ? _solution.text.trim() : null,
@@ -120,7 +129,10 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
         setState(() => _error = 'الصورة كبيرة. قصّها أو اختر صورة أصغر');
         return;
       }
-      _set(() => _image = bytes);
+      _set(() {
+        _image = bytes;
+        _keepsImage = false;
+      });
     } catch (_) {
       if (mounted) setState(() => _error = source == ImageSource.camera ? 'تعذّر فتح الكاميرا' : 'تعذّر فتح الصور');
     }
@@ -144,7 +156,8 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
         unit: _unit,
         question: _question,
         image: _image,
-        removeImage: (_old?.hasImage ?? false) && !_keepsImage,
+        corrects: _corrects,
+        removeImage: _hadImage && !_keepsImage,
       );
       if (mounted) Navigator.pop(context, true);
     } on ReviewError catch (e) {
@@ -178,7 +191,7 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
         if (!popped && !_sending) _leave();
       },
       child: Scaffold(
-        appBar: AppBar(title: Text(_old == null ? 'سؤال جديد' : 'تعديل السؤال')),
+        appBar: AppBar(title: Text(_corrects != null ? 'تصحيح السؤال' : _old == null ? 'سؤال جديد' : 'تعديل السؤال')),
         body: AbsorbPointer(
           absorbing: _sending,
           child: SingleChildScrollView(
@@ -214,8 +227,14 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
                 const SizedBox(height: 8),
                 if (_text.text.trim().isNotEmpty) _preview(theme),
                 const SizedBox(height: 12),
+                const Text('يُنشر ما تكتبه كما هو، فتأكد من نص السؤال وإجابته قبل الإرسال.'),
+                const SizedBox(height: 4),
                 Text(
-                  widget.session.consent
+                  _corrects != null || _old?.corrects != null
+                      ? widget.session.consent
+                            ? 'بعد نشر التصحيح يظهر اسمك تحت السؤال بصفتك من راجع الحل واعتمده.'
+                            : 'لن يظهر اسمك تحت السؤال.'
+                      : widget.session.consent
                       ? 'بعد نشر السؤال يظهر تحته «كتب السؤال: ${widget.session.name}». ويمكنك إخفاء اسمك من صفحة المراجعة في أي وقت.'
                       : 'لن يظهر اسمك تحت السؤال. إذا أردت إظهاره فوافق على ذلك من صفحة المراجعة.',
                   style: theme.textTheme.bodySmall,
@@ -239,7 +258,7 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
                 FilledButton(
                   style: FilledButton.styleFrom(padding: const EdgeInsets.all(14)),
                   onPressed: _sending ? null : _send,
-                  child: Text(_sending ? 'جارٍ الإرسال...' : 'إرسال للمراجعة'),
+                  child: Text(_sending ? 'جارٍ الإرسال...' : 'إرسال للنشر'),
                 ),
               ],
             ),
@@ -263,7 +282,7 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
   List<Widget> _place() {
     final units = widget.units[_subject] ?? const <String>[];
     return [
-      if (widget.session.subjects.length > 1) ...[
+      if (widget.session.subjects.length > 1 && _corrects == null && _old?.corrects == null) ...[
         FutureBuilder<Catalog>(
           future: loadCatalog(),
           builder: (context, snap) => DropdownButtonFormField<String>(

@@ -20,8 +20,8 @@ class Reviewer {
       reviewed = j['reviewed'] ?? 0;
 }
 
-/// A question a teacher wrote for their own subject. Students see it only
-/// after the admin publishes it.
+/// A question a teacher wrote for their own subject, or their correction of
+/// one in the app. Students see it only after the admin publishes it.
 class MyQuestion {
   /// Null until the server has it.
   final int? id;
@@ -41,6 +41,9 @@ class MyQuestion {
   final String? exam;
   final int? number;
 
+  /// [reviewKey] of the question this corrects, or null for a new question.
+  final String? corrects;
+
   MyQuestion.fromJson(Map<String, dynamic> j)
     : id = j['id'],
       subject = j['subject'],
@@ -58,7 +61,8 @@ class MyQuestion {
       status = j['status'],
       note = j['note'] ?? '',
       exam = j['exam'],
-      number = j['question'];
+      number = j['question'],
+      corrects = j['edit_exam'] == null ? null : reviewKey(j['edit_exam'], j['edit_question']);
 
   bool get isPublished => status == 'published';
   bool get isReturned => status == 'returned';
@@ -100,10 +104,17 @@ class ReviewerSession {
     for (final q in j['questions'] as List? ?? const []) MyQuestion.fromJson(q),
   ];
 
+  /// Keys of the questions whose correction by this teacher waits to be
+  /// published. One that was returned goes back to the list to review.
+  Set<String> get correcting => {
+    for (final q in questions)
+      if (!q.isPublished && !q.isReturned) ?q.corrects,
+  };
+
   /// Keys of the published questions this teacher wrote.
   Set<String> get written => {
     for (final q in questions)
-      if (q.exam != null && q.number != null) reviewKey(q.exam!, q.number!),
+      if (q.corrects == null && q.exam != null && q.number != null) reviewKey(q.exam!, q.number!),
   };
 }
 
@@ -244,10 +255,12 @@ class ReviewService {
   }
 
   /// Sends a question the teacher wrote, or the new text of [id]. [image] is
-  /// a new picture; [removeImage] drops the earlier one.
+  /// a new picture; [removeImage] drops the earlier one. [corrects] is the
+  /// question in the app that this one replaces.
   static Future<void> sendQuestion(
     String code, {
     int? id,
+    PracticeItem? corrects,
     required String subject,
     required String unit,
     required Question question,
@@ -260,6 +273,12 @@ class ReviewService {
     timeout: const Duration(seconds: 90),
     body: {
       'id': ?id,
+      if (corrects != null)
+        'edit': {
+          'exam': corrects.exam.id,
+          'question': corrects.question.id,
+          'version': questionVersion(corrects.question),
+        },
       'subject': subject,
       'unit': unit,
       'type': question.type,
