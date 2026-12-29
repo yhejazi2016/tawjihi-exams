@@ -152,7 +152,9 @@ class _QuizScreenState extends State<QuizScreen> {
           context: context,
           builder: (c) => AlertDialog(
             title: const Text('الخروج من الامتحان؟'),
-            content: const Text('تُحفظ إجاباتك والوقت المتبقي، وتستطيع المتابعة لاحقاً.'),
+            content: Text(Store.instance.customExam(exam.id) == null
+                ? 'تُحفظ إجاباتك والوقت المتبقي، وتستطيع المتابعة لاحقاً.'
+                : 'تُحفظ إجاباتك والوقت المتبقي، وتستطيع المتابعة لاحقاً من «اختباراتي» في صفحة المادة.'),
             actions: [
               TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('البقاء')),
               FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('خروج')),
@@ -206,7 +208,7 @@ class _QuizScreenState extends State<QuizScreen> {
                             ),
                           ),
                   ),
-                  ReportButton(examId: exam.id, examTitle: exam.title, question: q),
+                  ReportButton(examId: exam.examIdOf(i), examTitle: exam.examTitleOf(i), question: q),
                   IconButton.filledTonal(
                     tooltip: 'تعليم للمراجعة',
                     isSelected: _flagged.contains(i),

@@ -84,6 +84,10 @@ class _ReviewCard extends StatelessWidget {
             if (chosen == null) const Text('بدون إجابة', style: TextStyle(color: Colors.grey)),
           ]),
           const SizedBox(height: 8),
+          if (exam.origins?[index] case final from?) ...[
+            Text('من ${from.exam.title}', style: theme.textTheme.bodySmall),
+            const SizedBox(height: 4),
+          ],
           MathText(q.text, style: theme.textTheme.bodyLarge?.copyWith(height: 1.6)),
           if (q.image != null) ...[
             const SizedBox(height: 10),
@@ -140,9 +144,9 @@ class _ReviewCard extends StatelessWidget {
               child: MathText('الحل: ${q.explanation!}'),
             ),
           ],
-          ReviewedBy(examId: exam.id, question: q),
+          ReviewedBy(examId: exam.examIdOf(index), question: q),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            ReportButton(examId: exam.id, examTitle: exam.title, question: q),
+            ReportButton(examId: exam.examIdOf(index), examTitle: exam.examTitleOf(index), question: q),
             ValueListenableBuilder(
               valueListenable: TutorService.available,
               builder: (context, on, _) => on

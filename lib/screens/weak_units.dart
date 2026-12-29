@@ -82,11 +82,16 @@ class WeakUnitsCard extends StatelessWidget {
     startPractice(context, unit, practiceOrder(items));
   }
 
+  PracticeItem? _item(ExamSummary summary, int i) {
+    final origins = exam.origins;
+    return origins == null ? PracticeItem(summary, i, exam.questions[i]) : origins[i];
+  }
+
   Future<void> _practiseMistakes(BuildContext context, List<int> indices) async {
-    final summary = (await loadCatalog()).exam(exam.id);
+    final summary = findExam(await loadCatalog(), exam.id);
     if (summary == null || !context.mounted) return;
     startPractice(context, 'أخطاء ${exam.title}', [
-      for (final i in indices) PracticeItem(summary, i, exam.questions[i]),
+      for (final i in indices) ?_item(summary, i),
     ]);
   }
 }

@@ -105,16 +105,24 @@ class ExamTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = exam.isFinal ? Colors.red.shade700 : Colors.teal.shade700;
+    final color = exam.isCustom
+        ? Colors.indigo
+        : exam.isFinal
+            ? Colors.red.shade700
+            : Colors.teal.shade700;
+    final created = Store.instance.customExam(exam.id)?.created;
+    final when = exam.isCustom ? (created == null ? '' : ' · ${formatDate(created)}') : ' · ${exam.year} ${exam.session}';
     return Card(
       child: ListTile(
         onTap: onTap,
         leading: CircleAvatar(
           backgroundColor: color.withValues(alpha: .12),
-          child: Text('${exam.year % 100}', style: TextStyle(color: color, fontWeight: FontWeight.bold)),
+          child: exam.isCustom
+              ? Icon(Icons.tune, color: color)
+              : Text('${exam.year % 100}', style: TextStyle(color: color, fontWeight: FontWeight.bold)),
         ),
         title: Text(subject == null ? exam.title : '${subject!.name} · ${exam.title}'),
-        subtitle: Text('${exam.typeLabel} · ${exam.year} ${exam.session} · ${exam.count} سؤال · ${exam.duration} دقيقة'),
+        subtitle: Text('${exam.label}$when · ${exam.count} سؤال · ${exam.duration} دقيقة'),
         trailing: trailing,
       ),
     );
@@ -147,6 +155,41 @@ Future<Exam> loadExam(String id) => _exams.putIfAbsent(
           _exams.remove(id); // try again next time
           Error.throwWithStackTrace(e, st);
         }));
+
+/// An exam from the catalog, or one the student put together.
+ExamSummary? findExam(Catalog catalog, String id) =>
+    catalog.exam(id) ?? Store.instance.customExam(id)?.summary;
+
+/// The questions of an exam found with [findExam].
+Future<Exam> fetchExam(String id) async {
+  final custom = Store.instance.customExam(id);
+  if (custom == null) return data.exam(id);
+  return custom.build(await loadItems(await loadCatalog(), custom.keys));
+}
+
+/// Asks the student which subject they mean; null if they close the sheet.
+Future<Subject?> pickSubject(BuildContext context, String title, List<Subject> subjects) =>
+    showModalBottomSheet<Subject>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: ListView(shrinkWrap: true, children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+          ),
+          for (final s in subjects)
+            ListTile(
+              leading: CircleAvatar(
+                backgroundColor: Color(s.color),
+                child: Icon(subjectIcon(s.icon), color: Colors.white),
+              ),
+              title: Text(s.name),
+              onTap: () => Navigator.pop(context, s),
+            ),
+        ]),
+      ),
+    );
 
 /// Builds the question record from attempts made before it existed,
 /// so the notebook and mastery map start with the student's history.

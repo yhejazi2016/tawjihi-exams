@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'answer_stats.dart';
+import 'custom_exam.dart';
 import 'daily_goal.dart';
 import 'models.dart';
 
@@ -18,6 +19,9 @@ class Store extends ChangeNotifier {
   String? branch;
   List<String> favorites = [];
   List<Attempt> attempts = [];
+
+  /// Exams the student put together, newest first.
+  List<CustomExam> customExams = [];
 
   /// Per-question record keyed by [questionKey]; feeds the mistakes
   /// notebook and the mastery map.
@@ -69,6 +73,10 @@ class Store extends ChangeNotifier {
       for (final s in _p.getStringList('attempts') ?? const <String>[])
         Attempt.fromJson(jsonDecode(s)),
     ];
+    customExams = [
+      for (final s in _p.getStringList('customExams') ?? const <String>[])
+        CustomExam.fromJson(jsonDecode(s)),
+    ];
     final raw = _p.getString('stats');
     needsBackfill = raw == null && attempts.isNotEmpty;
     if (raw != null) {
@@ -117,7 +125,7 @@ class Store extends ChangeNotifier {
     answers.forEach((i, chosen) {
       if (i >= exam.questions.length) return;
       final q = exam.questions[i];
-      _record(questionKey(exam.id, i), exam.subjectId, q.unit, chosen == q.answer);
+      _record(exam.keyOf(i), exam.subjectId, q.unit, chosen == q.answer);
     });
     await _saveStats();
     notifyListeners();
@@ -181,8 +189,8 @@ class Store extends ChangeNotifier {
     if (exam != null) {
       final first = [
         for (final MapEntry(key: i, value: chosen) in a.answers.entries)
-          if (i < exam.questions.length && !stats.containsKey(questionKey(exam.id, i)))
-            (exam.id, exam.questions[i].id, chosen == exam.questions[i].answer),
+          if (i < exam.questions.length && !stats.containsKey(exam.keyOf(i)))
+            (exam.examIdOf(i), exam.questions[i].id, chosen == exam.questions[i].answer),
       ];
       await answerQueue.add(first, sendNow: true);
       await recordExam(exam, a.answers);
@@ -203,6 +211,35 @@ class Store extends ChangeNotifier {
       if (a.examId == examId && (best == null || a.correct > best.correct)) best = a;
     }
     return best;
+  }
+
+  CustomExam? customExam(String id) {
+    for (final c in customExams) {
+      if (c.id == id) return c;
+    }
+    return null;
+  }
+
+  Future<void> addCustomExam(CustomExam exam) async {
+    customExams.insert(0, exam);
+    await _saveCustomExams();
+  }
+
+  /// Its attempts leave the history with it; what was learnt about each
+  /// question stays.
+  Future<void> removeCustomExam(String id) async {
+    customExams.removeWhere((c) => c.id == id);
+    attempts.removeWhere((a) => a.examId == id);
+    favorites.remove(id);
+    await clearProgress(id);
+    await _p.setStringList('attempts', [for (final x in attempts) jsonEncode(x.toJson())]);
+    await _p.setStringList('favorites', favorites);
+    await _saveCustomExams();
+  }
+
+  Future<void> _saveCustomExams() async {
+    await _p.setStringList('customExams', [for (final c in customExams) jsonEncode(c.toJson())]);
+    notifyListeners();
   }
 
   // ---- attempt in progress (survives closing the app) ----

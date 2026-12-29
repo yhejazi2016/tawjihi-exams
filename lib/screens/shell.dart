@@ -9,6 +9,7 @@ import '../tutor_service.dart';
 import '../ui.dart';
 import 'about_screen.dart';
 import 'branch_screen.dart';
+import 'custom_exam_screen.dart';
 import 'daily_goal_card.dart';
 import 'exam_detail_screen.dart';
 import 'exams_screen.dart';
@@ -141,7 +142,7 @@ class _Home extends StatelessWidget {
     final subjects = catalog.subjects.where((s) => s.branches.contains(store.branch)).toList();
     final recent = [
       for (final id in store.recentExamIds.take(5))
-        ?catalog.exam(id),
+        ?findExam(catalog, id),
     ];
     final theme = Theme.of(context);
 
@@ -149,6 +150,16 @@ class _Home extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       children: [
         const DailyGoalCard(),
+        const SizedBox(height: 12),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.tune),
+            title: const Text('كوّن اختبارك'),
+            subtitle: const Text('اختر المادة والوحدات وعدد الأسئلة، وحلّها بمؤقّت وعلامة'),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => buildCustomExam(context, subjects: subjects),
+          ),
+        ),
         const SizedBox(height: 16),
         Row(children: [
           Expanded(child: Text('موادّ الفرع ${branch?.name ?? ''}', style: theme.textTheme.titleLarge)),
@@ -364,7 +375,7 @@ class _Favorites extends StatelessWidget {
   Widget build(BuildContext context) {
     final favs = [
       for (final id in Store.instance.favorites)
-        ?catalog.exam(id),
+        ?findExam(catalog, id),
     ];
     if (favs.isEmpty) {
       return ListView(children: const [
@@ -397,7 +408,7 @@ class _History extends StatelessWidget {
   Widget build(BuildContext context) {
     final attempts = [
       for (final a in Store.instance.attempts)
-        if (catalog.exam(a.examId) != null) a,
+        if (findExam(catalog, a.examId) != null) a,
     ];
     if (attempts.isEmpty) {
       return ListView(children: const [
@@ -421,7 +432,7 @@ class _History extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         for (final a in attempts)
-          if (catalog.exam(a.examId) case final e?)
+          if (findExam(catalog, a.examId) case final e?)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Card(
@@ -430,7 +441,7 @@ class _History extends StatelessWidget {
                   subtitle: Text('${formatDate(a.finishedAt)} · ${a.correct}/${a.total} · ${formatDuration(a.seconds)}'),
                   trailing: _ScoreChip(a),
                   onTap: () async {
-                    final exam = await data.exam(e.id);
+                    final exam = await fetchExam(e.id);
                     if (!context.mounted) return;
                     Navigator.push(context,
                         MaterialPageRoute(builder: (_) => ResultScreen(exam: exam, attempt: a)));

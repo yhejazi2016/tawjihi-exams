@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../custom_exam.dart';
 import '../math_text.dart';
 import '../models.dart';
 import '../tutor_service.dart';
 import '../ui.dart';
 import 'ai_report_sheet.dart';
+import 'custom_exam_screen.dart';
 
 /// Chat with the AI tutor, optionally about one subject or one exam question.
 class TutorScreen extends StatefulWidget {
@@ -30,6 +32,10 @@ class _TutorScreenState extends State<TutorScreen> {
   bool _waiting = false;
   String? _error;
 
+  /// Set when the student's message asked for an exam: the app builds it
+  /// from its own questions, so the message is not sent to the tutor.
+  ExamRequest? _examRequest;
+
   @override
   void initState() {
     super.initState();
@@ -50,12 +56,37 @@ class _TutorScreenState extends State<TutorScreen> {
     super.dispose();
   }
 
-  Future<void> _send([String? text]) async {
-    text = (text ?? _input.text).trim();
+  /// What the student wrote, or picked from the suggestions.
+  void _submit(String text) {
+    final request = widget.question == null ? ExamRequest.parse(text) : null;
+    if (request == null || _waiting || _subjectsWithExams.isEmpty) {
+      _send(text);
+      return;
+    }
+    _input.clear();
+    setState(() => _examRequest = request);
+    _scrollToEnd();
+  }
+
+  List<Subject> get _subjectsWithExams => [
+        for (final s in _subject == null ? widget.subjects : [_subject!])
+          if (s.exams.isNotEmpty) s,
+      ];
+
+  void _buildExam(ExamRequest request) => buildCustomExam(
+        context,
+        subject: _subject ?? request.subjectAmong(_subjectsWithExams),
+        subjects: _subjectsWithExams,
+        request: request,
+      );
+
+  Future<void> _send(String text) async {
+    text = text.trim();
     if (text.isEmpty || _waiting) return;
     _input.clear();
     setState(() {
-      _messages.add(ChatMessage(true, text!));
+      _examRequest = null;
+      _messages.add(ChatMessage(true, text));
       _waiting = true;
       _error = null;
     });
@@ -66,27 +97,7 @@ class _TutorScreenState extends State<TutorScreen> {
   /// Sends a ready-made question about a subject, asking first which one is meant.
   Future<void> _sendAboutSubject(String text) async {
     if (_subject == null && widget.subjects.isNotEmpty) {
-      final picked = await showModalBottomSheet<Subject>(
-        context: context,
-        showDragHandle: true,
-        builder: (context) => SafeArea(
-          child: ListView(shrinkWrap: true, children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-              child: Text('عن أي مادة تسأل؟', style: Theme.of(context).textTheme.titleLarge),
-            ),
-            for (final s in widget.subjects)
-              ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: Color(s.color),
-                  child: Icon(subjectIcon(s.icon), color: Colors.white),
-                ),
-                title: Text(s.name),
-                onTap: () => Navigator.pop(context, s),
-              ),
-          ]),
-        ),
-      );
+      final picked = await pickSubject(context, 'عن أي مادة تسأل؟', widget.subjects);
       if (picked == null || !mounted) return;
       setState(() => _subject = picked);
     }
@@ -135,6 +146,7 @@ class _TutorScreenState extends State<TutorScreen> {
       'لخّص لي أهم أفكار الوحدة الأولى': true,
       'ما الفرق بين مفهومين يختلطان عليّ؟': false,
       'أعطني سؤالاً تدريبياً وصحّح إجابتي': true,
+      'كوّن لي اختباراً من 20 سؤالاً': false,
       'كيف أنظّم دراستي لهذه المادة؟': true,
     };
     return Scaffold(
@@ -148,7 +160,7 @@ class _TutorScreenState extends State<TutorScreen> {
             padding: const EdgeInsets.all(16),
             children: [
               if (widget.question case final q?) _QuestionCard(q),
-              if (_messages.isEmpty && widget.question == null) ...[
+              if (_messages.isEmpty && _examRequest == null && widget.question == null) ...[
                 const SizedBox(height: 24),
                 Icon(Icons.school_outlined, size: 56, color: theme.colorScheme.primary),
                 const SizedBox(height: 12),
@@ -164,11 +176,17 @@ class _TutorScreenState extends State<TutorScreen> {
                   alignment: WrapAlignment.center,
                   children: [
                     for (final MapEntry(key: s, value: needsSubject) in suggestions.entries)
-                      ActionChip(label: Text(s), onPressed: () => needsSubject ? _sendAboutSubject(s) : _send(s)),
+                      ActionChip(label: Text(s), onPressed: () => needsSubject ? _sendAboutSubject(s) : _submit(s)),
                   ],
                 ),
               ],
               for (final (i, m) in _messages.indexed) _Bubble(m, askedBefore: i == 0 ? '' : _messages[i - 1].text),
+              if (_examRequest case final request?)
+                _ExamOffer(
+                  text: request.text,
+                  onBuild: () => _buildExam(request),
+                  onAskTutor: () => _send(request.text),
+                ),
               if (_waiting) const _Typing(),
               if (_error != null)
                 Card(
@@ -202,7 +220,7 @@ class _TutorScreenState extends State<TutorScreen> {
                   maxLines: 5,
                   maxLength: 2000,
                   textInputAction: TextInputAction.send,
-                  onSubmitted: (_) => _send(),
+                  onSubmitted: _submit,
                   decoration: const InputDecoration(
                     hintText: 'اكتب سؤالك…',
                     counterText: '',
@@ -213,7 +231,7 @@ class _TutorScreenState extends State<TutorScreen> {
               ),
               const SizedBox(width: 8),
               IconButton.filled(
-                onPressed: _waiting || _error != null ? null : () => _send(),
+                onPressed: _waiting || _error != null ? null : () => _submit(_input.text),
                 icon: const Icon(Icons.send),
                 tooltip: 'إرسال',
               ),
@@ -320,6 +338,32 @@ class _Bubble extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Answers a request for an exam without the tutor.
+class _ExamOffer extends StatelessWidget {
+  final String text;
+  final VoidCallback onBuild, onAskTutor;
+  const _ExamOffer({required this.text, required this.onBuild, required this.onAskTutor});
+
+  @override
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        _Bubble(ChatMessage(true, text)),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              const Text(
+                'أكوّن لك اختباراً بمؤقّت وعلامة من أسئلة النماذج الموجودة في التطبيق.',
+                style: TextStyle(height: 1.6),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.icon(onPressed: onBuild, icon: const Icon(Icons.tune), label: const Text('كوّن الاختبار')),
+              TextButton(onPressed: onAskTutor, child: const Text('أقصد شيئاً آخر، اسأل المعلم')),
+            ]),
+          ),
+        ),
+      ]);
 }
 
 class _Typing extends StatelessWidget {

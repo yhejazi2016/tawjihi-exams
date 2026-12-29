@@ -11,7 +11,7 @@ class ExamSummary {
   final String title;
   final int year;
   final String session;
-  final String type; // trial | final
+  final String type; // trial | final | custom (see custom_exam.dart)
   final int duration; // minutes
   final int count;
 
@@ -46,6 +46,10 @@ class ExamSummary {
         duration: j['duration'] ?? 30,
         count: j['count'] ?? 0,
       );
+
+  /// Put together by the student.
+  bool get isCustom => type == 'custom';
+  String get label => isCustom ? 'مخصّص' : typeLabel;
 }
 
 class Subject {
@@ -181,6 +185,10 @@ class Exam {
   final String? source;
   final List<Question> questions;
 
+  /// Where each question comes from, in an exam the student put together;
+  /// null for a question that has left the bank.
+  final List<PracticeItem?>? origins;
+
   Exam({
     required this.id,
     required this.subjectId,
@@ -190,7 +198,14 @@ class Exam {
     required this.duration,
     this.source,
     required this.questions,
+    this.origins,
   });
+
+  /// The exam a question is published in: answers, reports and teachers'
+  /// approvals belong to it.
+  String examIdOf(int index) => origins?[index]?.exam.id ?? id;
+  String examTitleOf(int index) => origins?[index]?.exam.title ?? title;
+  String keyOf(int index) => origins?[index]?.key ?? questionKey(id, index);
 
   factory Exam.fromJson(Map<String, dynamic> j) => Exam(
         id: j['id'],

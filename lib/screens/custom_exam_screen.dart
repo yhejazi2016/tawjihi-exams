@@ -1,0 +1,213 @@
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../custom_exam.dart';
+import '../models.dart';
+import '../store.dart';
+import '../ui.dart';
+import 'quiz_screen.dart';
+
+/// Opens the exam builder, asking first for the subject when there is none.
+Future<void> buildCustomExam(BuildContext context, {Subject? subject, List<Subject> subjects = const [], ExamRequest? request}) async {
+  subject ??= await pickSubject(context, 'في أي مادة تريد الاختبار؟', [
+    for (final s in subjects)
+      if (s.exams.isNotEmpty) s,
+  ]);
+  if (subject == null || !context.mounted) return;
+  await Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => CustomExamScreen(subject: subject!, request: request)),
+  );
+}
+
+/// The student chooses units, number and kind of questions, and time; the
+/// questions come from the past papers already in the app.
+class CustomExamScreen extends StatefulWidget {
+  final Subject subject;
+
+  /// What the student asked the tutor for, to fill in the choices.
+  final ExamRequest? request;
+  const CustomExamScreen({super.key, required this.subject, this.request});
+  @override
+  State<CustomExamScreen> createState() => _CustomExamScreenState();
+}
+
+class _CustomExamScreenState extends State<CustomExamScreen> {
+  late Future<List<PracticeItem>> _bank = _load();
+  final _units = <String>{};
+  late int _count = widget.request?.count ?? 20;
+  QuestionKind _kind = QuestionKind.mcq;
+
+  /// Chosen by the student; null follows the suggested time.
+  int? _minutes;
+  bool _starting = false;
+
+  Future<List<PracticeItem>> _load() async {
+    final bank = await loadSubjectItems(widget.subject);
+    final request = widget.request;
+    if (request != null) _units.addAll(request.unitsAmong({for (final i in bank) i.unit}));
+    // Multiple choice is marked by the app, so it comes first when there is enough of it.
+    final enough = matchingQuestions(bank, units: _units, kind: QuestionKind.mcq).length >= _count;
+    _kind = request?.kind ?? (enough ? QuestionKind.mcq : QuestionKind.all);
+    return bank;
+  }
+
+  Future<void> _start(List<PracticeItem> bank, int count, int minutes) async {
+    if (_starting) return;
+    _starting = true;
+    final picked = pickQuestions(bank, units: _units, kind: _kind, count: count, stats: Store.instance.stats);
+    final now = DateTime.now();
+    final custom = CustomExam(
+      id: '${CustomExam.type}-${now.millisecondsSinceEpoch}',
+      subjectId: widget.subject.id,
+      title: _title(),
+      duration: minutes,
+      created: now,
+      keys: [for (final i in picked) i.key],
+    );
+    await Store.instance.addCustomExam(custom);
+    if (!mounted) return;
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => QuizScreen(exam: custom.build(picked))));
+  }
+
+  String _title() => switch (_units.length) {
+    0 => 'اختبار في كل الوحدات',
+    1 || 2 => 'اختبار في ${_units.join(' و')}',
+    final n => 'اختبار في $n وحدات',
+  };
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text('كوّن اختبارك · ${widget.subject.name}')),
+    body: Loader<List<PracticeItem>>(
+      future: _bank,
+      onRetry: () => setState(() => _bank = _load()),
+      builder: (bank) => _form(context, bank),
+    ),
+  );
+
+  Widget _form(BuildContext context, List<PracticeItem> bank) {
+    final theme = Theme.of(context);
+    final perUnit = <String, int>{for (final i in bank) i.unit: 0};
+    for (final i in matchingQuestions(bank, kind: _kind)) {
+      perUnit[i.unit] = perUnit[i.unit]! + 1;
+    }
+    final names = perUnit.keys.toList()..sort((a, b) => perUnit[b]!.compareTo(perUnit[a]!));
+    final matching = matchingQuestions(bank, units: _units, kind: _kind);
+    final available = min(matching.length, ExamRequest.maxCount);
+    final count = min(_count, available);
+    // The share of written questions in the exam is close to that in the bank.
+    final written = matching.isEmpty
+        ? 0
+        : (count * matching.where((i) => i.question.isWritten).length / matching.length).round();
+    final minutes =
+        _minutes ?? suggestedMinutes(mcq: count - written, written: written, perWritten: writtenMinutes(bank));
+
+    Widget heading(String text, String note) => Padding(
+      padding: const EdgeInsets.only(top: 24, bottom: 8),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(text, style: theme.textTheme.titleMedium),
+        Text(note, style: theme.textTheme.bodySmall),
+      ]),
+    );
+
+    return Column(
+      children: [
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            children: [
+              heading('الوحدات', 'اختر وحدة أو أكثر، أو اترك «كل الوحدات».'),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  FilterChip(
+                    label: const Text('كل الوحدات'),
+                    selected: _units.isEmpty,
+                    onSelected: (_) => setState(_units.clear),
+                  ),
+                  for (final u in names)
+                    FilterChip(
+                      label: Text('$u (${perUnit[u]})'),
+                      selected: _units.contains(u),
+                      onSelected: perUnit[u] == 0 && !_units.contains(u)
+                          ? null
+                          : (on) => setState(() => on ? _units.add(u) : _units.remove(u)),
+                    ),
+                ],
+              ),
+              heading('نوع الأسئلة', 'أسئلة الاختيار يصحّحها التطبيق، والكتابية تقارنها بالحل النموذجي وتقيّم نفسك.'),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final k in QuestionKind.values)
+                    ChoiceChip(
+                      label: Text(k.label),
+                      selected: _kind == k,
+                      onSelected: (_) => setState(() => _kind = k),
+                    ),
+                ],
+              ),
+              heading(
+                'عدد الأسئلة',
+                available < _count
+                    ? 'المتاح حسب اختيارك ${questionsCount(available)} فقط.'
+                    : 'نبدأ بالأسئلة التي لم تحلّها من قبل.',
+              ),
+              _Stepper(
+                label: questionsCount(count),
+                onLess: count > ExamRequest.minCount ? () => setState(() => _count = _down(count)) : null,
+                onMore: count < available ? () => setState(() => _count = min(_up(count), available)) : null,
+              ),
+              heading('الوقت', _minutes == null ? 'وقت مقترح حسب عدد الأسئلة ونوعها.' : 'حدّدت الوقت بنفسك.'),
+              _Stepper(
+                label: '$minutes دقيقة',
+                onLess: minutes > 5 ? () => setState(() => _minutes = _down(minutes)) : null,
+                onMore: minutes < 300 ? () => setState(() => _minutes = _up(minutes)) : null,
+              ),
+            ],
+          ),
+        ),
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
+                onPressed: count == 0 ? null : () => _start(bank, count, minutes),
+                icon: const Icon(Icons.play_arrow),
+                label: const Text('ابدأ الاختبار', style: TextStyle(fontSize: 18)),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // Steps land on multiples of five.
+  static int _down(int n) => max(5, (n - 1) ~/ 5 * 5);
+  static int _up(int n) => (n ~/ 5 + 1) * 5;
+}
+
+class _Stepper extends StatelessWidget {
+  final String label;
+  final VoidCallback? onLess, onMore;
+  const _Stepper({required this.label, required this.onLess, required this.onMore});
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      IconButton.filledTonal(tooltip: 'أقل', onPressed: onLess, icon: const Icon(Icons.remove)),
+      SizedBox(
+        width: 140,
+        child: Text(label, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
+      ),
+      IconButton.filledTonal(tooltip: 'أكثر', onPressed: onMore, icon: const Icon(Icons.add)),
+    ],
+  );
+}
