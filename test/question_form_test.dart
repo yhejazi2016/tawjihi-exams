@@ -34,7 +34,7 @@ void main() {
       ),
     );
     Future<void> send(String expected) async {
-      await tester.tap(find.text('إرسال للمراجعة'));
+      await tester.tap(find.text('إرسال للنشر'));
       await tester.pump();
       expect(find.text(expected), findsOneWidget);
     }

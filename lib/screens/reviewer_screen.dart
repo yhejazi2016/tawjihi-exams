@@ -7,6 +7,7 @@ import '../review_service.dart';
 import '../store.dart';
 import '../ui.dart';
 import 'my_questions_screen.dart';
+import 'question_form_screen.dart';
 
 String _kindLabel(String kind) => ReportKind.values.asNameMap()[kind]?.label ?? kind;
 
@@ -180,7 +181,8 @@ class _ReviewDeskState extends State<ReviewDesk> {
 
   ReviewerSession get _s => widget.session;
   String _key(PracticeItem i) => reviewKey(i.exam.id, i.question.id);
-  bool _isDone(PracticeItem i) => _s.reviews[_key(i)]?.version == _versions[_key(i)];
+  bool _isDone(PracticeItem i) =>
+      _s.reviews[_key(i)]?.version == _versions[_key(i)] || _s.correcting.contains(_key(i));
 
   @override
   void dispose() {
@@ -218,13 +220,35 @@ class _ReviewDeskState extends State<ReviewDesk> {
       );
       _s.reviews[_key(item)] = review;
       if (!mounted) return;
-      _say(ok ? 'سُجّل اعتمادك للحل' : 'وصلت ملاحظتك، وسنراجعها قبل تعديل السؤال');
+      _say(ok ? 'سُجّل اعتمادك للحل' : 'وصلت ملاحظتك، شكراً لك');
       // The question leaves the waiting list, so the same position is the next one.
       _go(_pos);
     } on ReviewError catch (e) {
       if (mounted) _say(e.message);
     } finally {
       if (mounted) setState(() => _sending = false);
+    }
+  }
+
+  Future<void> _correct(PracticeItem item) async {
+    final sent = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => QuestionFormScreen(session: _s, code: widget.code, units: _units, corrects: item),
+      ),
+    );
+    if (sent != true || !mounted) return;
+    setState(() => _sending = true);
+    try {
+      _s.questions = await ReviewService.myQuestions(widget.code);
+      if (mounted) _go(_pos);
+    } on ReviewError {
+      // The correction did arrive; the list catches up at the next sign-in.
+    } finally {
+      if (mounted) {
+        _say('وصل تصحيحك، شكراً لك. سيظهر للطلاب بعد نشره.');
+        setState(() => _sending = false);
+      }
     }
   }
 
@@ -331,7 +355,7 @@ class _ReviewDeskState extends State<ReviewDesk> {
     final returned = count('returned');
     final counts = [
       if (returned > 0) 'أُعيد إليك للتعديل: $returned',
-      if (count('open') case final n when n > 0) 'بانتظار الموافقة: $n',
+      if (count('open') case final n when n > 0) 'بانتظار النشر: $n',
       if (count('published') case final n when n > 0) 'منشور: $n',
     ];
     return Card(
@@ -339,7 +363,7 @@ class _ReviewDeskState extends State<ReviewDesk> {
       child: ListTile(
         leading: const Icon(Icons.post_add),
         title: const Text('أسئلة من عندك'),
-        subtitle: Text(counts.isEmpty ? 'اكتب أسئلة لطلاب مبحثك، وتُنشر بعد مراجعتها' : counts.join(' · ')),
+        subtitle: Text(counts.isEmpty ? 'اكتب أسئلة لطلاب مبحثك' : counts.join(' · ')),
         trailing: const Icon(Icons.chevron_left),
         onTap: () async {
           await Navigator.push(
@@ -389,12 +413,13 @@ class _ReviewDeskState extends State<ReviewDesk> {
             const SizedBox(height: 12),
             SolutionView(q),
             if (reports.isNotEmpty) _notice(Icons.report_outlined, 'أبلغ الطلاب عن خطأ:\n${reports.join('\n')}'),
+            if (_s.correcting.contains(_key(item))) _notice(Icons.schedule, 'أرسلت تصحيحاً لهذا السؤال، وهو بانتظار النشر.'),
             if (earlier != null && !_isDone(item))
               _notice(
                 Icons.history,
                 'عُدّل السؤال بعد مراجعتك${earlier.note.isEmpty ? '.' : '. كانت ملاحظتك: ${earlier.note}'}',
               ),
-            if (earlier != null && _isDone(item))
+            if (earlier != null && earlier.version == _versions[_key(item)])
               _notice(
                 earlier.ok ? Icons.check_circle_outline : Icons.edit_note,
                 earlier.ok ? 'اعتمدت هذا الحل.' : 'طلبت تعديلاً: ${earlier.note}',
@@ -416,9 +441,15 @@ class _ReviewDeskState extends State<ReviewDesk> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (_writing) ...[
+              FilledButton.icon(
+                style: FilledButton.styleFrom(padding: const EdgeInsets.all(14)),
+                onPressed: _sending ? null : () => _correct(item),
+                icon: const Icon(Icons.edit),
+                label: const Text('أصحّح السؤال بنفسي'),
+              ),
+              const Padding(padding: EdgeInsets.symmetric(vertical: 8), child: Text('أو اكتب ملاحظة لإدارة التطبيق')),
               TextField(
                 controller: _note,
-                autofocus: true,
                 minLines: 2,
                 maxLines: 5,
                 maxLength: 1000,
@@ -428,7 +459,7 @@ class _ReviewDeskState extends State<ReviewDesk> {
               Row(
                 children: [
                   Expanded(
-                    child: FilledButton(
+                    child: OutlinedButton(
                       onPressed: _sending || _note.text.trim().isEmpty ? null : () => _submit(item, false),
                       child: Text(_sending ? 'جارٍ الإرسال...' : 'إرسال الملاحظة'),
                     ),

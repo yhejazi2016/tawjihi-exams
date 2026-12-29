@@ -182,7 +182,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
         `SELECT v.question, v.version, r.name FROM reviews v JOIN reviewers r ON r.id = v.reviewer
          WHERE v.exam = ?1 AND v.verdict = 'ok' AND r.consent_at IS NOT NULL
            AND NOT EXISTS (SELECT 1 FROM teacher_questions q WHERE q.exam = v.exam AND q.question = v.question
-                             AND q.reviewer = v.reviewer)
+                             AND q.reviewer = v.reviewer AND q.edit_exam IS NULL)
            AND NOT EXISTS (SELECT 1 FROM reviews d WHERE d.exam = v.exam AND d.question = v.question
                              AND d.version = v.version AND d.verdict = 'change' AND d.status = 'open')
          ORDER BY v.question, v.created`,

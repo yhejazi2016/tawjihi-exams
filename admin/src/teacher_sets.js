@@ -1,10 +1,10 @@
-// Puts a question a teacher wrote into an ordinary exam file, so the app
-// treats it like any other question. Files are filled in order, and questions
+// Puts the questions teachers wrote into ordinary exam files, so the app
+// treats them like any other question, and applies their corrections. Files are filled in order, and questions
 // are only ever added at the end: students' saved answers point to a
 // question by its place in the file.
 
 export const SET_SIZE = 20;
-const SOURCE = 'أسئلة كتبها معلمون مشاركون في التطبيق وراجعناها قبل نشرها. ليست من امتحانات الوزارة، ولا تمثّل وزارة التربية والتعليم.';
+const SOURCE = 'أسئلة وحلول كتبها معلمون مشاركون في التطبيق. ليست من امتحانات الوزارة، ولا تمثّل وزارة التربية والتعليم.';
 
 /** Ids of a subject's teacher sets, oldest first. */
 export function teacherSets(index, subject) {
@@ -27,19 +27,73 @@ export function findPublished(exams, submission) {
   return null;
 }
 
+/** Exam files needed to publish these rows. Corrections to a removed exam are left out. */
+export function neededExams(index, rows) {
+  const known = new Set(index.subjects.flatMap((s) => s.exams.map((e) => e.id)));
+  const ids = rows.flatMap((r) => (r.edit_exam ? [r.edit_exam] : teacherSets(index, r.subject).map((s) => s.id)));
+  return [...new Set(ids)].filter((id) => known.has(id));
+}
+
 /**
- * The files to commit. `exams` holds the subject's teacher sets by id, and
- * `image` is the base64 of a JPEG or null.
+ * One commit for many questions. `exams` holds the files of neededExams by
+ * id; each item is {row, question, image}, with the base64 of a JPEG or null.
+ * Returns the files, where each question went, and the rows left out because
+ * the question they correct has changed since.
  */
-export function addToSet({ index, exams, subject, submission, question, image, repo, year }) {
-  const last = teacherSets(index, subject).filter((s) => s.year === year).at(-1);
-  const open = last && exams.get(last.id).questions.length < SET_SIZE ? exams.get(last.id) : null;
-  const n = open ? last.n : (last?.n ?? 0) + 1;
-  const exam = open
-    ? structuredClone(open)
-    : {
-        id: `${subject}-${year}-teachers-${n}`,
-        subject,
+export async function buildCommit({ index, exams, items, repo, year, version }) {
+  const next = structuredClone(index);
+  const files = new Map([...exams].map(([id, exam]) => [id, structuredClone(exam)]));
+  const changed = new Set();
+  const images = [];
+  const places = [];
+  const stale = [];
+  const addImage = (name, base64) => {
+    const path = `data/images/${name}.jpg`;
+    return { file: { path, base64 }, url: `https://raw.githubusercontent.com/${repo}/main/${path}` };
+  };
+
+  for (const { row, question, image } of items) {
+    if (row.edit_exam) {
+      const list = files.get(row.edit_exam)?.questions;
+      const at = list?.findIndex((q) => q.id === row.edit_question) ?? -1;
+      if (at === -1) {
+        stale.push(row);
+        continue;
+      }
+      const old = list[at];
+      const corrected = { id: old.id, ...question };
+      if (old.submission) corrected.submission = old.submission;
+      const picture = image && addImage(`${row.edit_exam}-q${old.id}-t${row.id}`, image);
+      if (picture) corrected.image = picture.url;
+      else if (old.image && !row.image_removed) corrected.image = old.image;
+      const [now, after] = await Promise.all([version(old), version(corrected)]);
+      if (now === row.edit_version) {
+        // Replaces an "ar" copy too: the teacher corrected the text students see.
+        list[at] = corrected;
+        changed.add(row.edit_exam);
+        if (picture) images.push(picture.file);
+      } else if (now !== after) {
+        stale.push(row);
+        continue;
+      }
+      places.push({ id: row.id, exam: row.edit_exam, question: old.id, version: after });
+      continue;
+    }
+
+    const sets = teacherSets(next, row.subject);
+    // Published before, but the server was not told: do not add it twice.
+    const place = findPublished(sets.map((s) => files.get(s.id)), row.id);
+    if (place) {
+      places.push({ id: row.id, ...place });
+      continue;
+    }
+    const last = sets.filter((s) => s.year === year).at(-1);
+    let exam = last && files.get(last.id);
+    if (!exam || exam.questions.length >= SET_SIZE) {
+      const n = (last?.n ?? 0) + 1;
+      exam = {
+        id: `${row.subject}-${year}-teachers-${n}`,
+        subject: row.subject,
         title: `أسئلة المعلمين - المجموعة ${n}`,
         year,
         session: '',
@@ -48,34 +102,44 @@ export function addToSet({ index, exams, subject, submission, question, image, r
         source: SOURCE,
         questions: [],
       };
-  const id = Math.max(0, ...exam.questions.map((q) => q.id)) + 1;
-  const files = [];
-  const next = { id, ...question, submission };
-  if (image) {
-    const path = `data/images/${exam.id}-q${id}.jpg`;
-    files.push({ path, base64: image });
-    next.image = `https://raw.githubusercontent.com/${repo}/main/${path}`;
+      files.set(exam.id, exam);
+    }
+    const id = Math.max(0, ...exam.questions.map((q) => q.id)) + 1;
+    const added = { id, ...question, submission: row.id };
+    if (image) {
+      const picture = addImage(`${exam.id}-q${id}`, image);
+      added.image = picture.url;
+      images.push(picture.file);
+    }
+    exam.questions.push(added);
+    // Two minutes for a multiple-choice question, five for a written one.
+    exam.duration = Math.max(5, exam.questions.reduce((t, q) => t + (q.type === 'written' ? 5 : 2), 0));
+    changed.add(exam.id);
+    putSummary(next, exam);
+    places.push({ id: row.id, exam: exam.id, question: id });
   }
-  exam.questions.push(next);
-  // Two minutes for a multiple-choice question, five for a written one.
-  exam.duration = Math.max(5, exam.questions.reduce((t, q) => t + (q.type === 'written' ? 5 : 2), 0));
 
-  const nextIndex = structuredClone(index);
-  const list = nextIndex.subjects.find((s) => s.id === subject).exams;
-  const summary = { id: exam.id, title: exam.title, year, session: '', type: 'trial', duration: exam.duration, count: exam.questions.length };
-  const at = list.findIndex((e) => e.id === exam.id);
-  if (at !== -1) list[at] = summary;
-  else {
-    // After the other exams of its year, as in exam.js.
-    const older = list.findIndex((e) => e.year < year);
-    list.splice(older === -1 ? list.length : older, 0, summary);
+  const out = [...images];
+  for (const id of changed) out.push({ path: `data/exams/${id}.json`, text: JSON.stringify(files.get(id), null, 2) + '\n' });
+  if (changed.size) {
+    next.updated = new Date().toISOString().slice(0, 10);
+    out.push({ path: 'data/index.json', text: JSON.stringify(next, null, 2) + '\n' });
   }
-  nextIndex.updated = new Date().toISOString().slice(0, 10);
-  files.push(
-    { path: `data/exams/${exam.id}.json`, text: JSON.stringify(exam, null, 2) + '\n' },
-    { path: 'data/index.json', text: JSON.stringify(nextIndex, null, 2) + '\n' },
-  );
-  return { exam: exam.id, question: id, files };
+  return { files: out, places, stale };
+}
+
+function putSummary(index, exam) {
+  const list = index.subjects.find((s) => s.id === exam.subject).exams;
+  const { id, title, year, session, type, duration } = exam;
+  const summary = { id, title, year, session, type, duration, count: exam.questions.length };
+  const at = list.findIndex((e) => e.id === id);
+  if (at !== -1) {
+    list[at] = summary;
+    return;
+  }
+  // After the other exams of its year, as in exam.js.
+  const older = list.findIndex((e) => e.year < year);
+  list.splice(older === -1 ? list.length : older, 0, summary);
 }
 
 /** A submitted row in the format of the exam files, without empty fields. */

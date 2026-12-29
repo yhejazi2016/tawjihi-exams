@@ -4,7 +4,7 @@
 // questions they write themselves are published from here too.
 import { LETTERS, ServerView } from './server_view.js';
 import { esc } from './stats.js';
-import { addToSet, cleanImage, findPublished, teacherSets, toQuestion } from './teacher_sets.js';
+import { buildCommit, cleanImage, neededExams, toQuestion } from './teacher_sets.js';
 
 const APP_URL = 'https://yhejazi2016.github.io/tawjihi-exams/app/';
 const day = (iso) => new Date(iso).toLocaleDateString('ar-EG', { dateStyle: 'medium' });
@@ -44,6 +44,10 @@ export function questionError(q) {
   return q.answer >= 0 && q.answer < q.options.length ? '' : 'حدد الإجابة الصحيحة';
 }
 
+// Google's reviewers sign in with this teacher's code and may type anything.
+// What it sends is never published together with the rest.
+const TEST_TEACHER = 'مراجعة جوجل';
+
 export class ReviewersView extends ServerView {
   constructor(root, options) {
     super(root, options);
@@ -74,7 +78,7 @@ export class ReviewersView extends ServerView {
       this.onRequests(requests.length + waiting);
       this.questions = questions;
       this.requests = reviews;
-      await this.loadExams(reviews.map((r) => r.exam));
+      await this.loadExams([...reviews.map((r) => r.exam), ...questions.flatMap((q) => q.edit_exam ?? [])]);
       this.index ??= await this.readRepo('data/index.json');
       this.subjects = this.subjectLabels(this.index);
       await Promise.all(
@@ -105,6 +109,7 @@ export class ReviewersView extends ServerView {
   }
 
   render() {
+    const bulk = this.answered ? 0 : this.questions.filter((q) => q.name !== TEST_TEACHER).length;
     this.root.innerHTML = `
       ${this.joining.length ? '<div class="card joining"><h2>طلبات الانضمام</h2></div>' : ''}
       <div class="card">
@@ -114,11 +119,14 @@ export class ReviewersView extends ServerView {
       </div>
       <div class="card row between">
         <div class="row">
-          <b>أسئلة كتبها المعلمون</b>
-          <button class="q-open${this.answered ? '' : ' primary'}">بانتظارك</button>
+          <b>أسئلة المعلمين وتصحيحاتهم</b>
+          <button class="q-open${this.answered ? '' : ' primary'}">بانتظار النشر</button>
           <button class="q-answered${this.answered ? ' primary' : ''}">منشورة ومُعادة</button>
         </div>
-        <button class="reload">تحديث</button>
+        <div class="row">
+          ${bulk ? `<button class="publish-all primary">نشر الكل (${bulk})</button>` : ''}
+          <button class="reload">تحديث</button>
+        </div>
       </div>
       <div class="written">${
         this.questions.length ? '' : `<div class="card muted">${this.answered ? 'لم يُنشر أو يُعد أي سؤال بعد.' : 'لا توجد أسئلة جديدة.'}</div>`
@@ -144,6 +152,8 @@ export class ReviewersView extends ServerView {
       this.answered = answered;
       this.load();
     };
+    const all = this.root.querySelector('.publish-all');
+    if (all) all.onclick = () => this.busy(all, () => this.publishAll());
     this.root.querySelector('.q-open').onclick = pickQuestions(false);
     this.root.querySelector('.q-answered').onclick = pickQuestions(true);
     this.root.querySelectorAll('.reload').forEach((b) => (b.onclick = () => this.load()));
@@ -321,17 +331,20 @@ export class ReviewersView extends ServerView {
     const status = { published: 'منشور', returned: 'أُعيد إلى المعلم' }[row.status];
     el.innerHTML = `
       <div class="row between">
-        <b>${esc(this.subjects.get(row.subject) || row.subject)}${row.unit ? ` · ${esc(row.unit)}` : ''}</b>
+        <b>${row.edit_exam ? `تصحيح: ${esc(this.names.get(row.edit_exam) || row.edit_exam)} · سؤال ${row.edit_question}` : esc(this.subjects.get(row.subject) || row.subject)}${row.unit ? ` · ${esc(row.unit)}` : ''}</b>
         ${status ? `<span class="badge${row.status === 'returned' ? ' low' : ''}">${status}</span>` : ''}
       </div>
-      <p class="muted">كتبه ${esc(row.name)} · ${esc(day(row.created))}</p>
+      <p class="muted">${row.edit_exam ? 'صححه' : 'كتبه'} ${esc(row.name)} · ${esc(day(row.created))}</p>
+      ${row.name === TEST_TEACHER ? '<p class="notes">حساب فحص جوجل بلاي: لا يُنشر مع «نشر الكل».</p>' : ''}
       ${this.bodyHtml(q, { open: true })}
       ${JSON.stringify(q).includes('$') ? '<p class="muted">ما بين علامتي $ صيغة رياضية، وتظهر في التطبيق مرسومة كما في الكتاب.</p>' : ''}
+      ${row.edit_exam && row.image_removed && !row.has_image ? '<p class="muted">أزال المعلم صورة السؤال.</p>' : ''}
+      ${row.edit_exam && row.status !== 'published' ? `<details><summary>السؤال الحالي في التطبيق</summary>${this.questionHtml(row.edit_exam, row.edit_question)}</details>` : ''}
       ${row.has_image ? '<div class="picture muted">جارٍ تحميل الصورة...</div>' : ''}
       ${row.note ? `<ul class="report-list"><li><b>ملاحظتك للمعلم</b><p>${esc(row.note)}</p></li></ul>` : ''}
       ${
         row.status === 'open'
-          ? `<div class="row actions"><button class="approve primary">اعتماد ونشر</button>
+          ? `<div class="row actions"><button class="approve">نشر</button>
              <button class="edit">تعديل ثم نشر</button><button class="return">إعادة إلى المعلم</button></div>`
           : ''
       }`;
@@ -339,7 +352,7 @@ export class ReviewersView extends ServerView {
     if (row.status !== 'open') return el;
     const actions = el.querySelector('.actions');
     const approve = el.querySelector('.approve');
-    approve.onclick = () => this.busy(approve, () => this.publishWritten(row, q));
+    approve.onclick = () => this.busy(approve, () => this.publishRows([{ row, question: q }]));
     el.querySelector('.edit').onclick = () => {
       actions.hidden = true;
       el.append(
@@ -347,7 +360,7 @@ export class ReviewersView extends ServerView {
           unit: true,
           hint: 'اكتب اسم الوحدة كما يظهر في بقية أسئلة المبحث، وإلا ظهرت للطلاب وحدة جديدة.',
           cancel: () => this.render(),
-          submit: (next) => this.publishWritten(row, next),
+          submit: (next) => this.publishRows([{ row, question: next }]),
         }),
       );
     };
@@ -390,47 +403,57 @@ export class ReviewersView extends ServerView {
     return el;
   }
 
-  async publishWritten(row, question) {
-    if (this.publishing) throw new Error('انتظر حتى يكتمل نشر السؤال السابق.');
+  /** Everything waiting now, including what arrived after the page was opened. */
+  async publishAll() {
+    const { questions } = await this.call('admin/questions?status=open');
+    await this.publishRows(questions.filter((q) => q.name !== TEST_TEACHER).map((row) => ({ row, question: toQuestion(row) })));
+  }
+
+  async publishRows(chosen) {
+    if (this.publishing) throw new Error('انتظر حتى يكتمل النشر السابق.');
     this.publishing = true;
+    let done, left;
     try {
-      if (row.has_image) row.image ??= (await this.call(`admin/questions/image?id=${row.id}`)).image;
-      const image = row.has_image ? await cleanImage(row.image) : null;
-      let place;
+      const items = [];
+      left = [];
+      for (const { row, question } of chosen) {
+        try {
+          if (row.has_image) row.image ??= (await this.call(`admin/questions/image?id=${row.id}`)).image;
+          items.push({ row, question, image: row.has_image ? await cleanImage(row.image) : null });
+        } catch (e) {
+          left.push(`سؤال ${row.name}: ${e.message}`); // the others still go out
+        }
+      }
+      let commit;
       try {
         const gh = this.github();
         const { sha, json: index } = await gh.readJson('data/index.json');
-        const sets = await Promise.all(
-          teacherSets(index, row.subject).map(async (s) => (await gh.readJson(`data/exams/${s.id}.json`)).json),
-        );
-        // Published before, but the server was not told: do not add it twice.
-        place = findPublished(sets, row.id);
-        if (!place) {
-          place = addToSet({
-            index,
-            exams: new Map(sets.map((x) => [x.id, x])),
-            subject: row.subject,
-            submission: row.id,
-            question,
-            image,
-            repo: this.repo,
-            year: new Date().getFullYear(),
-          });
-          await gh.commit(sha, place.files, `إضافة سؤال معلم إلى ${place.exam}`);
-        }
+        const exams = new Map();
+        const ids = neededExams(index, items.map((i) => i.row));
+        const read = async () => {
+          for (let id = ids.shift(); id; id = ids.shift()) exams.set(id, (await gh.readJson(`data/exams/${id}.json`)).json);
+        };
+        await Promise.all(Array.from({ length: 6 }, read));
+        commit = await buildCommit({ index, exams, items, repo: this.repo, year: new Date().getFullYear(), version: questionVersion });
+        if (commit.files.length) await gh.commit(sha, commit.files, `نشر أسئلة المعلمين وتصحيحاتهم (${commit.places.length})`);
       } catch (e) {
         throw new Error(`فشل النشر: ${this.errorMessage(e)}`);
       }
-      try {
-        await this.post('admin/questions/published', { id: row.id, exam: place.exam, question: place.question });
-      } catch (e) {
-        throw new Error(`نُشر السؤال، لكن الخادم لم يُسجّل ذلك: ${e.message} اضغط «اعتماد ونشر» مرة أخرى، ولن يتكرر السؤال.`);
+      done = commit.places.length;
+      left.push(...commit.stale.map((r) => `تصحيح ${r.name}: تغيّر السؤال الأصلي بعد تصحيحه. أعده إلى المعلم.`));
+      if (done) {
+        try {
+          await this.post('admin/questions/published', { items: commit.places });
+        } catch (e) {
+          throw new Error(`تم النشر، لكن الخادم لم يُسجّل ذلك: ${e.message} اضغط النشر مرة أخرى، ولن تتكرر الأسئلة.`);
+        }
       }
     } finally {
       this.publishing = false;
     }
     await this.load();
-    this.toast('نُشر السؤال. يظهر في التطبيق خلال 10 دقائق تقريباً.', 'ok');
+    const message = [done ? `نُشر: ${done}. يظهر في التطبيق خلال 10 دقائق تقريباً.` : '', ...left].filter(Boolean).join('\n');
+    this.toast(message, left.length ? 'error' : 'ok');
   }
 
   // ---------------------------------------------------- requested changes

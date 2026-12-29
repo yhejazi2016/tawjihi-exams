@@ -26,7 +26,7 @@ export type Alert =
   | { type: 'ai'; kind: string; note: string }
   | { type: 'join'; name: string; school: string; subjects: string }
   | { type: 'review'; name: string; exam: string; question: number; note: string }
-  | { type: 'question'; name: string; subject: string; text: string }
+  | { type: 'question'; name: string; subject: string; text: string; edit: boolean }
   | { type: 'tutor'; state: 'down'; cause: keyof typeof CAUSES; detail: string; since: string; reminder: boolean }
   | { type: 'tutor'; state: 'up'; since: string };
 
@@ -100,7 +100,7 @@ export function alertText(a: Alert, index: Index | null, last = false): string {
     if (a.note) lines.push('', a.note);
   } else if (a.type === 'question') {
     const subject = index?.subjects.find((s) => s.id === a.subject)?.name ?? a.subject;
-    lines.push(`➕ سؤال جديد من المعلم ${a.name}`, `المبحث: ${subject}`, '');
+    lines.push(a.edit ? `✏️ سؤال صححه المعلم ${a.name}` : `➕ سؤال جديد من المعلم ${a.name}`, `المبحث: ${subject}`, '');
     lines.push(a.text.length > 300 ? `${a.text.slice(0, 300)}…` : a.text);
   } else {
     lines.push(a.type === 'report' ? '⚠️ بلاغ عن خطأ في سؤال' : `✏️ تعديل يطلبه المعلم ${a.name}`);
