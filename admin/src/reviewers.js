@@ -1,15 +1,17 @@
 // Teachers who review the questions of their subject (worker/src/reviewers.ts):
 // accept the teachers who ask to join, or add one, and send them a private code, then approve or decline the
-// changes they ask for. Approving edits the question in the repository.
+// changes they ask for. Approving edits the question in the repository. The
+// questions they write themselves are published from here too.
 import { LETTERS, ServerView } from './server_view.js';
 import { esc } from './stats.js';
+import { addToSet, cleanImage, findPublished, teacherSets, toQuestion } from './teacher_sets.js';
 
 const APP_URL = 'https://yhejazi2016.github.io/tawjihi-exams/app/';
 const day = (iso) => new Date(iso).toLocaleDateString('ar-EG', { dateStyle: 'medium' });
 
 export const inviteText = (name, code) =>
   `السلام عليكم ${name}،
-شكراً لموافقتك على مراجعة أسئلة مبحثك في تطبيق مُرشِد.
+شكراً لموافقتك على مراجعة أسئلة مبحثك في تطبيق مُرشِد. ويمكنك أيضاً إضافة أسئلة من عندك.
 
 1. افتح التطبيق: ${APP_URL}
 2. اختر أي فرع، ثم اضغط علامة ✓ (المعلمون المراجعون) أعلى الشاشة.
@@ -48,7 +50,8 @@ export class ReviewersView extends ServerView {
     this.github = options.github;
     this.errorMessage = options.errorMessage;
     this.onRequests = options.onRequests;
-    this.closed = false;
+    this.closed = false; // the requested changes shown
+    this.answered = false; // the teachers' questions shown
   }
 
   post(path, body) {
@@ -59,14 +62,17 @@ export class ReviewersView extends ServerView {
     if (!this.ready('صفحة المعلمين')) return;
     this.root.innerHTML = '<p class="muted">جارٍ التحميل...</p>';
     try {
-      const [{ reviewers }, { requests }, { reviews }] = await Promise.all([
+      const [{ reviewers }, { requests, questions: waiting }, { reviews }, { questions }] = await Promise.all([
         this.call('admin/reviewers'),
         this.call('admin/reviewers/requests'),
         this.call(`admin/reviews?status=${this.closed ? 'closed' : 'open'}`),
+        this.call(`admin/questions?status=${this.answered ? 'closed' : 'open'}`),
       ]);
       this.reviewers = reviewers;
       this.joining = requests;
-      this.onRequests(requests.length);
+      this.waiting = waiting;
+      this.onRequests(requests.length + waiting);
+      this.questions = questions;
       this.requests = reviews;
       await this.loadExams(reviews.map((r) => r.exam));
       this.index ??= await this.readRepo('data/index.json');
@@ -108,6 +114,17 @@ export class ReviewersView extends ServerView {
       </div>
       <div class="card row between">
         <div class="row">
+          <b>أسئلة كتبها المعلمون</b>
+          <button class="q-open${this.answered ? '' : ' primary'}">بانتظارك</button>
+          <button class="q-answered${this.answered ? ' primary' : ''}">منشورة ومُعادة</button>
+        </div>
+        <button class="reload">تحديث</button>
+      </div>
+      <div class="written">${
+        this.questions.length ? '' : `<div class="card muted">${this.answered ? 'لم يُنشر أو يُعد أي سؤال بعد.' : 'لا توجد أسئلة جديدة.'}</div>`
+      }</div>
+      <div class="card row between">
+        <div class="row">
           <b>التعديلات المطلوبة</b>
           <button class="f-open${this.closed ? '' : ' primary'}">مفتوحة</button>
           <button class="f-closed${this.closed ? ' primary' : ''}">مغلقة</button>
@@ -123,13 +140,20 @@ export class ReviewersView extends ServerView {
     };
     this.root.querySelector('.f-open').onclick = pick(false);
     this.root.querySelector('.f-closed').onclick = pick(true);
-    this.root.querySelector('.reload').onclick = () => this.load();
+    const pickQuestions = (answered) => () => {
+      this.answered = answered;
+      this.load();
+    };
+    this.root.querySelector('.q-open').onclick = pickQuestions(false);
+    this.root.querySelector('.q-answered').onclick = pickQuestions(true);
+    this.root.querySelectorAll('.reload').forEach((b) => (b.onclick = () => this.load()));
     const teachers = this.root.querySelector('.teachers');
     this.root.querySelector('.add').onclick = () => {
       if (!teachers.querySelector('.new-teacher')) teachers.prepend(this.teacherForm());
     };
     for (const j of this.joining) this.root.querySelector('.joining').append(this.joinRow(j));
     for (const t of this.reviewers) teachers.append(this.teacherRow(t));
+    for (const q of this.questions) this.root.querySelector('.written').append(this.writtenCard(q));
     for (const r of this.requests) this.root.querySelector('.requests').append(this.requestCard(r));
   }
 
@@ -207,7 +231,7 @@ export class ReviewersView extends ServerView {
       await this.load();
     });
     on('.delete', async () => {
-      if (!confirm(`حذف ${t.name} وكل مراجعاته نهائياً؟ سيختفي اسمه من التطبيق ومن الأسئلة التي راجعها.`)) return;
+      if (!confirm(`حذف ${t.name} وكل مراجعاته وأسئلته التي لم تُنشر نهائياً؟ سيختفي اسمه من التطبيق ومن الأسئلة التي راجعها أو كتبها، وتبقى أسئلته المنشورة بلا اسم.`)) return;
       await this.post('admin/reviewers/delete', { id: t.id });
       await this.load();
     });
@@ -288,6 +312,127 @@ export class ReviewersView extends ServerView {
     el.scrollIntoView({ block: 'center' });
   }
 
+  // ------------------------------------------- questions teachers wrote
+
+  writtenCard(row) {
+    const el = document.createElement('article');
+    el.className = 'card report';
+    const q = toQuestion(row);
+    const status = { published: 'منشور', returned: 'أُعيد إلى المعلم' }[row.status];
+    el.innerHTML = `
+      <div class="row between">
+        <b>${esc(this.subjects.get(row.subject) || row.subject)}${row.unit ? ` · ${esc(row.unit)}` : ''}</b>
+        ${status ? `<span class="badge${row.status === 'returned' ? ' low' : ''}">${status}</span>` : ''}
+      </div>
+      <p class="muted">كتبه ${esc(row.name)} · ${esc(day(row.created))}</p>
+      ${this.bodyHtml(q, { open: true })}
+      ${JSON.stringify(q).includes('$') ? '<p class="muted">ما بين علامتي $ صيغة رياضية، وتظهر في التطبيق مرسومة كما في الكتاب.</p>' : ''}
+      ${row.has_image ? '<div class="picture muted">جارٍ تحميل الصورة...</div>' : ''}
+      ${row.note ? `<ul class="report-list"><li><b>ملاحظتك للمعلم</b><p>${esc(row.note)}</p></li></ul>` : ''}
+      ${
+        row.status === 'open'
+          ? `<div class="row actions"><button class="approve primary">اعتماد ونشر</button>
+             <button class="edit">تعديل ثم نشر</button><button class="return">إعادة إلى المعلم</button></div>`
+          : ''
+      }`;
+    if (row.has_image) this.showPicture(row, el.querySelector('.picture'));
+    if (row.status !== 'open') return el;
+    const actions = el.querySelector('.actions');
+    const approve = el.querySelector('.approve');
+    approve.onclick = () => this.busy(approve, () => this.publishWritten(row, q));
+    el.querySelector('.edit').onclick = () => {
+      actions.hidden = true;
+      el.append(
+        this.questionForm(q, {
+          unit: true,
+          hint: 'اكتب اسم الوحدة كما يظهر في بقية أسئلة المبحث، وإلا ظهرت للطلاب وحدة جديدة.',
+          cancel: () => this.render(),
+          submit: (next) => this.publishWritten(row, next),
+        }),
+      );
+    };
+    el.querySelector('.return').onclick = () => {
+      actions.hidden = true;
+      el.append(this.returnForm(row));
+    };
+    return el;
+  }
+
+  async showPicture(row, box) {
+    try {
+      row.image ??= (await this.call(`admin/questions/image?id=${row.id}`)).image;
+      const img = document.createElement('img');
+      img.className = 'preview';
+      img.alt = 'صورة السؤال';
+      img.src = row.image;
+      box.replaceChildren(img);
+    } catch (e) {
+      box.textContent = `تعذر تحميل الصورة: ${e.message}`;
+    }
+  }
+
+  returnForm(row) {
+    const el = document.createElement('form');
+    el.className = 'edit-question';
+    el.innerHTML = `
+      <label>ما المطلوب من المعلم؟ <textarea name="note" rows="3" maxlength="1000" required></textarea></label>
+      <div class="row"><button class="primary">إرسال</button><button type="button" class="cancel">إلغاء</button></div>
+      <p class="muted">يرى المعلم ملاحظتك في صفحته، ويستطيع تعديل السؤال وإرساله من جديد.</p>`;
+    el.querySelector('.cancel').onclick = () => this.render();
+    el.onsubmit = (e) => {
+      e.preventDefault();
+      this.busy(el.querySelector('.primary'), async () => {
+        await this.post('admin/questions/return', { id: row.id, note: el.elements.note.value });
+        await this.load();
+        this.toast('أُعيد السؤال إلى المعلم مع ملاحظتك.', 'ok');
+      });
+    };
+    return el;
+  }
+
+  async publishWritten(row, question) {
+    if (this.publishing) throw new Error('انتظر حتى يكتمل نشر السؤال السابق.');
+    this.publishing = true;
+    try {
+      if (row.has_image) row.image ??= (await this.call(`admin/questions/image?id=${row.id}`)).image;
+      const image = row.has_image ? await cleanImage(row.image) : null;
+      let place;
+      try {
+        const gh = this.github();
+        const { sha, json: index } = await gh.readJson('data/index.json');
+        const sets = await Promise.all(
+          teacherSets(index, row.subject).map(async (s) => (await gh.readJson(`data/exams/${s.id}.json`)).json),
+        );
+        // Published before, but the server was not told: do not add it twice.
+        place = findPublished(sets, row.id);
+        if (!place) {
+          place = addToSet({
+            index,
+            exams: new Map(sets.map((x) => [x.id, x])),
+            subject: row.subject,
+            submission: row.id,
+            question,
+            image,
+            repo: this.repo,
+            year: new Date().getFullYear(),
+          });
+          await gh.commit(sha, place.files, `إضافة سؤال معلم إلى ${place.exam}`);
+        }
+      } catch (e) {
+        throw new Error(`فشل النشر: ${this.errorMessage(e)}`);
+      }
+      try {
+        await this.post('admin/questions/published', { id: row.id, exam: place.exam, question: place.question });
+      } catch (e) {
+        throw new Error(`نُشر السؤال، لكن الخادم لم يُسجّل ذلك: ${e.message} اضغط «اعتماد ونشر» مرة أخرى، ولن يتكرر السؤال.`);
+      }
+    } finally {
+      this.publishing = false;
+    }
+    await this.load();
+    this.toast('نُشر السؤال. يظهر في التطبيق خلال 10 دقائق تقريباً.', 'ok');
+  }
+
   // ---------------------------------------------------- requested changes
 
   requestCard(r) {
@@ -316,7 +461,17 @@ export class ReviewersView extends ServerView {
     if (edit) {
       edit.onclick = () => {
         el.querySelector('.actions').hidden = true;
-        el.append(this.questionForm(r, q, () => this.render()));
+        el.append(
+          this.questionForm(q, {
+            hint: `${q.ar ? 'يظهر هذا السؤال في التطبيق بالرموز العربية. إذا عدّلت نصه فسيظهر بالصيغة المكتوبة هنا إلى أن تُجهَّز صيغته العربية من جديد. ' : ''}بعد النشر يعود السؤال إلى المعلم ليعتمد نصه الجديد. ويظهر التعديل في التطبيق خلال 10 دقائق تقريباً.`,
+            cancel: () => this.render(),
+            submit: (next) => {
+              if (JSON.stringify(next) === JSON.stringify(q)) throw new Error('لم تغيّر شيئاً في السؤال');
+              dropStaleArabic(q, next);
+              return this.publish(r, q, next);
+            },
+          }),
+        );
       };
     }
     return el;
@@ -328,11 +483,12 @@ export class ReviewersView extends ServerView {
     this.render();
   }
 
-  questionForm(r, q, cancel) {
+  questionForm(q, { hint, unit = false, cancel, submit }) {
     const written = q.type === 'written';
     const el = document.createElement('form');
     el.className = 'edit-question';
     el.innerHTML = `
+      ${unit ? '<label>الوحدة <input name="unit" maxlength="80"></label>' : ''}
       <label>نص السؤال <textarea name="text" rows="4"></textarea></label>
       ${
         written
@@ -343,10 +499,10 @@ export class ReviewersView extends ServerView {
       }
       <label>الشرح (اختياري) <textarea name="explanation" rows="4"></textarea></label>
       <div class="row"><button class="primary">حفظ ونشر</button><button type="button" class="cancel">إلغاء</button></div>
-      ${q.ar ? '<p class="muted">يظهر هذا السؤال في التطبيق بالرموز العربية. إذا عدّلت نصه فسيظهر بالصيغة المكتوبة هنا إلى أن تُجهَّز صيغته العربية من جديد.</p>' : ''}
-      <p class="muted">بعد النشر يعود السؤال إلى المعلم ليعتمد نصه الجديد. ويظهر التعديل في التطبيق خلال 10 دقائق تقريباً.</p>`;
+      <p class="muted">${esc(hint)}</p>`;
     const options = [...el.querySelectorAll('[name=option]')];
     const answers = [...el.querySelectorAll('[name=answer]')];
+    if (unit) el.elements.unit.value = q.unit || '';
     el.elements.text.value = q.text;
     el.elements.explanation.value = q.explanation || '';
     if (written) el.elements.model_answer.value = q.model_answer;
@@ -363,11 +519,11 @@ export class ReviewersView extends ServerView {
       }
       next.explanation = el.elements.explanation.value.trim();
       if (!next.explanation) delete next.explanation;
+      if (unit) next.unit = el.elements.unit.value.trim();
+      if (!next.unit) delete next.unit;
       const error = questionError(next);
       if (error) return this.toast(error, 'error');
-      if (JSON.stringify(next) === JSON.stringify(q)) return this.toast('لم تغيّر شيئاً في السؤال', 'error');
-      dropStaleArabic(q, next);
-      this.busy(el.querySelector('.primary'), () => this.publish(r, q, next));
+      this.busy(el.querySelector('.primary'), async () => submit(next));
     };
     return el;
   }

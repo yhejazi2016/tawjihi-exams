@@ -55,7 +55,7 @@ class _ReviewersScreenState extends State<ReviewersScreen> {
             padding: const EdgeInsets.all(16),
             children: [
               Text(
-                'معلمون يراجعون أسئلة مبحثهم وحلولها في التطبيق. وعندما يعتمد أحدهم حلاً يظهر اسمه تحت السؤال.',
+                'معلمون يراجعون أسئلة مبحثهم وحلولها في التطبيق، ويضيفون أسئلة من عندهم. وتظهر أسماؤهم تحت الأسئلة التي كتبوها والحلول التي اعتمدوها.',
                 style: theme.textTheme.bodyLarge?.copyWith(height: 1.6),
               ),
               const SizedBox(height: 16),
@@ -118,7 +118,8 @@ class _ReviewersScreenState extends State<ReviewersScreen> {
   }
 }
 
-/// Under a solution that teachers approved: their names. Nothing otherwise.
+/// Under a solution: the teacher who wrote the question and those who
+/// approved it. Nothing when there are none.
 class ReviewedBy extends StatefulWidget {
   final String examId;
   final Question question;
@@ -128,30 +129,42 @@ class ReviewedBy extends StatefulWidget {
 }
 
 class _ReviewedByState extends State<ReviewedBy> {
-  late final _names = ReviewService.approvedBy(widget.examId, widget.question);
+  late final _credits = _load();
+
+  Future<List<(IconData, String)>> _load() async {
+    final author = await ReviewService.authorOf(widget.examId, widget.question);
+    final names = await ReviewService.approvedBy(widget.examId, widget.question);
+    return [
+      if (author != null) (Icons.edit, 'كتب السؤال: $author'),
+      if (names.isNotEmpty) (Icons.verified, 'راجع الحل واعتمده: ${names.join('، ')}'),
+    ];
+  }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<List<String>>(
-    future: _names,
+  Widget build(BuildContext context) => FutureBuilder<List<(IconData, String)>>(
+    future: _credits,
     builder: (context, snap) {
-      final names = snap.data ?? const <String>[];
-      if (names.isEmpty) return const SizedBox.shrink();
+      final credits = snap.data ?? const <(IconData, String)>[];
+      if (credits.isEmpty) return const SizedBox.shrink();
       final color = Colors.green.shade800;
       return InkWell(
         onTap: () => openReviewers(context),
         borderRadius: BorderRadius.circular(8),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Row(
+          child: Column(
+            spacing: 6,
             children: [
-              Icon(Icons.verified, size: 20, color: color),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  'راجع الحل واعتمده: ${names.join('، ')}',
-                  style: TextStyle(color: color, fontWeight: FontWeight.w600),
+              for (final (icon, text) in credits)
+                Row(
+                  children: [
+                    Icon(icon, size: 20, color: color),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(text, style: TextStyle(color: color, fontWeight: FontWeight.w600)),
+                    ),
+                  ],
                 ),
-              ),
             ],
           ),
         ),

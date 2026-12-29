@@ -27,7 +27,14 @@ class ExamSummary {
   });
 
   bool get isFinal => type == 'final';
-  String get typeLabel => isFinal ? 'وزاري' : 'تجريبي';
+
+  /// Questions written by the app's teachers (see admin/src/teacher_sets.js).
+  bool get isByTeachers => id.contains('-teachers-');
+  String get typeLabel => isFinal
+      ? 'وزاري'
+      : isByTeachers
+      ? 'من المعلمين'
+      : 'تجريبي';
 
   factory ExamSummary.fromJson(Map<String, dynamic> j, String subjectId) => ExamSummary(
         id: j['id'],

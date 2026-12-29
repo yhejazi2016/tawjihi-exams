@@ -6,6 +6,7 @@ import '../report_service.dart';
 import '../review_service.dart';
 import '../store.dart';
 import '../ui.dart';
+import 'my_questions_screen.dart';
 
 String _kindLabel(String kind) => ReportKind.values.asNameMap()[kind]?.label ?? kind;
 
@@ -126,10 +127,25 @@ class _ReviewerScreenState extends State<ReviewerScreen> {
   }
 }
 
+Map<String, List<String>> unitNames(List<PracticeItem> items) {
+  final counts = <String, Map<String, int>>{};
+  for (final i in items) {
+    if (i.question.unit case final u?) {
+      counts.putIfAbsent(i.exam.subjectId, () => {}).update(u, (n) => n + 1, ifAbsent: () => 1);
+    }
+  }
+  return counts.map((s, units) => MapEntry(s, units.keys.toList()..sort((a, b) => units[b]!.compareTo(units[a]!))));
+}
+
 /// Questions students reported come first, then ministry papers, newest first.
+/// Teachers do not review what they wrote, unless a student reported it.
 List<PracticeItem> reviewOrder(List<PracticeItem> items, ReviewerSession session) {
+  final written = session.written;
   int reports(PracticeItem i) => session.reports[reviewKey(i.exam.id, i.question.id)]?.length ?? 0;
-  final order = [for (var i = 0; i < items.length; i++) (i, items[i])];
+  final order = [
+    for (var i = 0; i < items.length; i++)
+      if (reports(items[i]) > 0 || !written.contains(reviewKey(items[i].exam.id, items[i].question.id))) (i, items[i]),
+  ];
   order.sort((a, b) {
     final (ia, x) = a;
     final (ib, y) = b;
@@ -258,6 +274,8 @@ class _ReviewDeskState extends State<ReviewDesk> {
       const SizedBox(height: 12),
       // The request stays on top until the teacher agrees.
       if (!_s.consent) ...[_consentCard(theme), const SizedBox(height: 12)],
+      _myQuestions(theme),
+      const SizedBox(height: 12),
       SegmentedButton<bool>(
         segments: [
           ButtonSegment(value: false, label: Text('بانتظارك ($waiting)')),
@@ -308,13 +326,44 @@ class _ReviewDeskState extends State<ReviewDesk> {
     ],
   );
 
+  Widget _myQuestions(ThemeData theme) {
+    int count(String status) => _s.questions.where((q) => q.status == status).length;
+    final returned = count('returned');
+    final counts = [
+      if (returned > 0) 'أُعيد إليك للتعديل: $returned',
+      if (count('open') case final n when n > 0) 'بانتظار الموافقة: $n',
+      if (count('published') case final n when n > 0) 'منشور: $n',
+    ];
+    return Card(
+      color: returned > 0 ? theme.colorScheme.tertiaryContainer : null,
+      child: ListTile(
+        leading: const Icon(Icons.post_add),
+        title: const Text('أسئلة من عندك'),
+        subtitle: Text(counts.isEmpty ? 'اكتب أسئلة لطلاب مبحثك، وتُنشر بعد مراجعتها' : counts.join(' · ')),
+        trailing: const Icon(Icons.chevron_left),
+        onTap: () async {
+          await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => MyQuestionsScreen(session: _s, code: widget.code, units: _units),
+            ),
+          );
+          if (mounted) setState(() {});
+        },
+      ),
+    );
+  }
+
+  /// Unit names in use per subject, those with most questions first.
+  late final Map<String, List<String>> _units = unitNames(widget.items);
+
   Widget _consentCard(ThemeData theme) => Card(
     color: _s.consent ? null : theme.colorScheme.primaryContainer,
     child: SwitchListTile(
       title: const Text('أوافق على عرض اسمي للطلاب'),
       subtitle: Text(
         '${[_s.name, if (_s.school.isNotEmpty) _s.school].join('، ')}\n'
-        'يظهر في قائمة المعلمين المراجعين وتحت الحلول التي تعتمدها. يمكنك إيقافه في أي وقت.',
+        'يظهر في قائمة المعلمين المراجعين، وتحت الحلول التي تعتمدها والأسئلة التي تكتبها. يمكنك إيقافه في أي وقت.',
       ),
       value: _s.consent,
       onChanged: _setConsent,
@@ -327,7 +376,6 @@ class _ReviewDeskState extends State<ReviewDesk> {
     final exam = title.contains('$year') ? title : '$title $year';
     final earlier = _s.reviews[_key(item)];
     final reports = _s.reports[_key(item)] ?? const [];
-    final solution = {if (q.isWritten && q.modelAnswer != null) q.modelAnswer!, ?q.explanation}.join('\n\n');
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -339,38 +387,7 @@ class _ReviewDeskState extends State<ReviewDesk> {
             const SizedBox(height: 12),
             QuestionBody(q),
             const SizedBox(height: 12),
-            for (var o = 0; o < q.options.length; o++)
-              Container(
-                margin: const EdgeInsets.only(bottom: 6),
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  color: o == q.answer ? Colors.green.withValues(alpha: .12) : null,
-                  border: Border.all(color: o == q.answer ? Colors.green : theme.colorScheme.outlineVariant),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: MathText(
-                        q.options[o],
-                        plain: (s) => s,
-                        plainDirection: textDirectionOf(q.options[o]),
-                        textAlign: TextAlign.right,
-                      ),
-                    ),
-                    if (o == q.answer) const Icon(Icons.check, color: Colors.green),
-                  ],
-                ),
-              ),
-            if (solution.isNotEmpty)
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.secondaryContainer,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: MathText('الحل في التطبيق:\n$solution', plain: bidiProse, style: const TextStyle(height: 1.6)),
-              ),
+            SolutionView(q),
             if (reports.isNotEmpty) _notice(Icons.report_outlined, 'أبلغ الطلاب عن خطأ:\n${reports.join('\n')}'),
             if (earlier != null && !_isDone(item))
               _notice(
@@ -479,4 +496,55 @@ class _ReviewDeskState extends State<ReviewDesk> {
       ],
     ),
   );
+}
+
+/// The options with the right one marked, then the solution, as a teacher
+/// checks them.
+class SolutionView extends StatelessWidget {
+  final Question question;
+  const SolutionView(this.question, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final q = question;
+    final theme = Theme.of(context);
+    final solution = {if (q.isWritten && q.modelAnswer != null) q.modelAnswer!, ?q.explanation}.join('\n\n');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var o = 0; o < q.options.length; o++)
+          Container(
+            margin: const EdgeInsets.only(bottom: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              color: o == q.answer ? Colors.green.withValues(alpha: .12) : null,
+              border: Border.all(color: o == q.answer ? Colors.green : theme.colorScheme.outlineVariant),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: MathText(
+                    q.options[o],
+                    plain: (s) => s,
+                    plainDirection: textDirectionOf(q.options[o]),
+                    textAlign: TextAlign.right,
+                  ),
+                ),
+                if (o == q.answer) const Icon(Icons.check, color: Colors.green),
+              ],
+            ),
+          ),
+        if (solution.isNotEmpty)
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.secondaryContainer,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: MathText('الحل في التطبيق:\n$solution', plain: bidiProse, style: const TextStyle(height: 1.6)),
+          ),
+      ],
+    );
+  }
 }

@@ -73,6 +73,11 @@ export class ServerView {
   questionHtml(exam, question) {
     const q = this.exams.get(exam)?.questions.find((x) => x.id === question);
     if (!q) return '<p class="muted">تعذرت قراءة السؤال، وقد يكون حُذف من النموذج.</p>';
+    return this.bodyHtml(q);
+  }
+
+  /** A question in the format of the exam files; open shows the solution at once. */
+  bodyHtml(q, { open = false } = {}) {
     const options = (q.options || [])
       .map((o, i) => `<li class="${i === q.answer ? 'right' : ''}">${LETTERS[i] || i + 1}) ${esc(o)}${i === q.answer ? ' ✓' : ''}</li>`)
       .join('');
@@ -80,6 +85,6 @@ export class ServerView {
     return `<p class="q-text">${esc(q.text)}</p>
       ${q.image ? `<img class="preview" src="${esc(q.image)}" alt="صورة السؤال">` : ''}
       ${options ? `<ul class="q-options">${options}</ul>` : ''}
-      ${solution ? `<details><summary>الحل في التطبيق</summary><p class="q-text">${esc(solution)}</p></details>` : ''}`;
+      ${solution ? `<details${open ? ' open' : ''}><summary>${open ? 'الحل' : 'الحل في التطبيق'}</summary><p class="q-text">${esc(solution)}</p></details>` : ''}`;
   }
 }
