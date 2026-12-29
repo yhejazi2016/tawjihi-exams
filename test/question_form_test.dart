@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tawjihi_exams/review_service.dart';
 import 'package:tawjihi_exams/screens/question_form_screen.dart';
+import 'package:tawjihi_exams/store.dart';
 
 ReviewerSession _session() => ReviewerSession.fromJson({
   'reviewer': {
@@ -16,6 +18,8 @@ ReviewerSession _session() => ReviewerSession.fromJson({
 
 void main() {
   testWidgets('the form says what is missing before it sends', (tester) async {
+    SharedPreferences.setMockInitialValues({'reviewerCode': 'X'});
+    await Store.instance.init();
     tester.view.physicalSize = const Size(800, 3000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -63,7 +67,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.check_circle)).tooltip, contains('الخيار 2'));
 
+    await send('وافق على شروط الإرسال أولاً');
+    expect(Store.instance.teacherTerms, isFalse);
+    await tester.tap(find.byType(CheckboxListTile));
+    await tester.pump();
+
     // Complete now, so it goes to the server, which tests do not have.
     await send('خدمة المراجعة غير مفعّلة بعد');
+
+    // Asked once per teacher.
+    expect(Store.instance.teacherTerms, isTrue);
+    await Store.instance.setReviewerCode('X');
+    expect(Store.instance.teacherTerms, isTrue);
+    await Store.instance.setReviewerCode('Y');
+    expect(Store.instance.teacherTerms, isFalse);
   });
 }
