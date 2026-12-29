@@ -157,7 +157,7 @@ export class StatsView {
 
     const bySession = tally(rows, (r) => r.session);
     const sessionNames = [...SESSIONS, ...[...bySession.keys()].filter((k) => !SESSIONS.includes(k))];
-    const sessionEntries = sessionNames.map((s) => ({ label: s, ...(bySession.get(s) || { questions: 0, exams: 0 }) }));
+    const sessionEntries = sessionNames.map((s) => ({ label: s || 'أسئلة المعلمين', ...(bySession.get(s) || { questions: 0, exams: 0 }) }));
 
     const byType = tally(rows, (r) => r.type);
     const typeEntries = Object.entries(TYPES).map(([k, v]) => ({ label: v, ...(byType.get(k) || { questions: 0, exams: 0 }) }));

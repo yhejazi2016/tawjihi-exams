@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
@@ -19,8 +20,52 @@ class Reviewer {
       reviewed = j['reviewed'] ?? 0;
 }
 
-/// The signed-in teacher, their earlier reviews, and what students reported
-/// in their subjects.
+/// A question a teacher wrote for their own subject. Students see it only
+/// after the admin publishes it.
+class MyQuestion {
+  /// Null until the server has it.
+  final int? id;
+  final String subject, unit;
+
+  /// In the format of the exam files. Its image is not here: see [hasImage].
+  final Question question;
+  final bool hasImage;
+
+  /// open | published | returned
+  final String status;
+
+  /// Why the admin returned it.
+  final String note;
+
+  /// Where it was published.
+  final String? exam;
+  final int? number;
+
+  MyQuestion.fromJson(Map<String, dynamic> j)
+    : id = j['id'],
+      subject = j['subject'],
+      unit = j['unit'] ?? '',
+      question = Question(
+        id: j['question'] ?? 0,
+        type: j['type'],
+        text: j['text'],
+        options: List<String>.from(j['options']),
+        answer: j['answer'],
+        modelAnswer: j['type'] == 'written' ? j['model_answer'] : null,
+        explanation: (j['explanation'] ?? '') == '' ? null : j['explanation'],
+      ),
+      hasImage = j['has_image'] == true,
+      status = j['status'],
+      note = j['note'] ?? '',
+      exam = j['exam'],
+      number = j['question'];
+
+  bool get isPublished => status == 'published';
+  bool get isReturned => status == 'returned';
+}
+
+/// The signed-in teacher, their earlier reviews and own questions, and what
+/// students reported in their subjects.
 class ReviewerSession {
   final String name, school;
   final List<String> subjects;
@@ -29,6 +74,9 @@ class ReviewerSession {
 
   /// Report notes by [reviewKey].
   final Map<String, List<String>> reports;
+
+  /// Questions the teacher wrote, newest first.
+  List<MyQuestion> questions;
 
   ReviewerSession.fromJson(Map<String, dynamic> j, String Function(String kind) kindLabel)
     : name = j['reviewer']['name'],
@@ -39,13 +87,24 @@ class ReviewerSession {
         for (final r in j['reviews'] as List)
           reviewKey(r['exam'], r['question']): MyReview(r['version'], r['verdict'] == 'ok', r['note'] ?? ''),
       },
-      reports = {} {
+      reports = {},
+      questions = _questions(j) {
     for (final r in j['reports'] as List) {
       final note = (r['note'] as String? ?? '').trim();
       final label = kindLabel(r['kind']);
       reports.putIfAbsent(reviewKey(r['exam'], r['question']), () => []).add(note.isEmpty ? label : '$label: $note');
     }
   }
+
+  static List<MyQuestion> _questions(Map<String, dynamic> j) => [
+    for (final q in j['questions'] as List? ?? const []) MyQuestion.fromJson(q),
+  ];
+
+  /// Keys of the published questions this teacher wrote.
+  Set<String> get written => {
+    for (final q in questions)
+      if (q.exam != null && q.number != null) reviewKey(q.exam!, q.number!),
+  };
 }
 
 class MyReview {
@@ -92,11 +151,19 @@ class ReviewError implements Exception {
   ReviewError(this.message, {this.signedOut = false});
 }
 
+/// Teachers' names to show under the questions of one exam, by question id.
+typedef ExamCredits = ({Map<int, List<(String version, String name)>> approvals, Map<int, String> authors});
+
 /// Talks to worker/src/reviewers.ts.
 class ReviewService {
   static const _offline = 'تعذّر الاتصال بالخادم. تأكد من الإنترنت وحاول مجدداً';
 
-  static Future<Map<String, dynamic>> _call(String path, {String? code, Object? body}) async {
+  static Future<Map<String, dynamic>> _call(
+    String path, {
+    String? code,
+    Object? body,
+    Duration timeout = const Duration(seconds: 20),
+  }) async {
     if (TutorService.base.isEmpty) throw ReviewError('خدمة المراجعة غير مفعّلة بعد');
     final uri = Uri.parse('${TutorService.base}$path');
     final headers = {
@@ -110,7 +177,7 @@ class ReviewService {
           await (body == null
                   ? http.get(uri, headers: headers)
                   : http.post(uri, headers: headers, body: jsonEncode(body)))
-              .timeout(const Duration(seconds: 20));
+              .timeout(timeout);
       json = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
     } catch (_) {
       throw ReviewError(_offline);
@@ -134,17 +201,17 @@ class ReviewService {
     body: {'device': Store.instance.deviceId, 'name': name, 'school': school, 'subjects': subjects, 'phone': phone},
   );
 
-  static final _byExam = <String, Future<Map<int, List<(String version, String name)>>>>{};
+  static final _byExam = <String, Future<ExamCredits>>{};
 
   /// Names of the teachers who approved this version of the question. Empty
   /// when nobody did or the server cannot be reached.
   static Future<List<String>> approvedBy(String examId, Question q) async {
     if (TutorService.base.isEmpty) return const [];
     try {
-      final reviews = await (_byExam[examId] ??= _load(examId));
+      final credits = await (_byExam[examId] ??= _load(examId));
       final version = questionVersion(q);
       return [
-        for (final (v, name) in reviews[q.id] ?? const <(String, String)>[])
+        for (final (v, name) in credits.approvals[q.id] ?? const <(String, String)>[])
           if (v == version) name,
       ];
     } catch (_) {
@@ -153,13 +220,64 @@ class ReviewService {
     }
   }
 
-  static Future<Map<int, List<(String, String)>>> _load(String examId) async {
-    final byQuestion = <int, List<(String, String)>>{};
-    for (final r in (await _call('reviews?exam=$examId'))['reviews'] as List) {
-      byQuestion.putIfAbsent(r['question'], () => []).add((r['version'], r['name']));
+  /// The teacher who wrote the question, when they agreed to show their name.
+  static Future<String?> authorOf(String examId, Question q) async {
+    if (TutorService.base.isEmpty) return null;
+    try {
+      return (await (_byExam[examId] ??= _load(examId))).authors[q.id];
+    } catch (_) {
+      _byExam.remove(examId);
+      return null;
     }
-    return byQuestion;
   }
+
+  static Future<ExamCredits> _load(String examId) async {
+    final json = await _call('reviews?exam=$examId');
+    final approvals = <int, List<(String, String)>>{};
+    for (final r in json['reviews'] as List) {
+      approvals.putIfAbsent(r['question'], () => []).add((r['version'], r['name']));
+    }
+    return (
+      approvals: approvals,
+      authors: {for (final a in json['authors'] as List? ?? const []) a['question'] as int: a['name'] as String},
+    );
+  }
+
+  /// Sends a question the teacher wrote, or the new text of [id]. [image] is
+  /// a new picture; [removeImage] drops the earlier one.
+  static Future<void> sendQuestion(
+    String code, {
+    int? id,
+    required String subject,
+    required String unit,
+    required Question question,
+    Uint8List? image,
+    bool removeImage = false,
+  }) => _call(
+    'reviewer/questions',
+    code: code,
+    // A picture over a slow connection takes a while.
+    timeout: const Duration(seconds: 90),
+    body: {
+      'id': ?id,
+      'subject': subject,
+      'unit': unit,
+      'type': question.type,
+      'text': question.text,
+      if (question.isWritten) 'model_answer': question.modelAnswer else ...{
+        'options': question.options,
+        'answer': question.answer,
+      },
+      'explanation': question.explanation ?? '',
+      if (image != null) 'image': base64Encode(image) else if (removeImage) 'image': null,
+    },
+  );
+
+  static Future<void> deleteQuestion(String code, int id) =>
+      _call('reviewer/questions/delete', code: code, body: {'id': id});
+
+  static Future<List<MyQuestion>> myQuestions(String code) async =>
+      ReviewerSession._questions(await _call('reviewer/me', code: code));
 
   static Future<ReviewerSession> signIn(String code, String Function(String kind) kindLabel) async =>
       ReviewerSession.fromJson(await _call('reviewer/me', code: code), kindLabel);

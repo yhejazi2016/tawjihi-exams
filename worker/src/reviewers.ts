@@ -1,10 +1,10 @@
 // Teachers who review the questions of their subject.
 //
 //   GET  /reviewers                                         ->  {reviewers}  (students)
-//   GET  /reviews?exam=physics-2025-s1                      ->  {reviews}    (students)
+//   GET  /reviews?exam=physics-2025-s1                      ->  {reviews, authors}  (students)
 //   POST /reviewers/requests {device, name, school?, subjects, phone}  ->  {ok}  (a teacher asking to join)
 //
-//   GET  /reviewer/me                                       ->  {reviewer, reviews, reports}  (teacher)
+//   GET  /reviewer/me                                       ->  {reviewer, reviews, reports, questions}  (teacher)
 //   POST /reviewer/consent {consent}                        ->  {ok}                          (teacher)
 //   POST /reviewer/reviews {exam, question, version, verdict, note?}  ->  {ok}                (teacher)
 //
@@ -12,17 +12,20 @@
 //   POST /admin/reviewers {id?, name, school?, subjects, phone?, active?}  ->  {id, code?}  (admin)
 //   POST /admin/reviewers/code {id}                         ->  {code}           (admin)
 //   POST /admin/reviewers/delete {id}                       ->  {ok}             (admin)
-//   GET  /admin/reviewers/requests                          ->  {requests}       (admin)
+//   GET  /admin/reviewers/requests                          ->  {requests, questions}  (admin; questions is a count)
 //   POST /admin/reviewers/requests/accept {id}              ->  {code}           (admin)
 //   POST /admin/reviewers/requests/reject {id}              ->  {ok}             (admin)
 //   GET  /admin/reviews?status=open|closed                  ->  {reviews}        (admin)
 //   POST /admin/reviews/status {reviewer, exam, question, status}  ->  {updated} (admin)
+//
+// The questions teachers write themselves are in teacher_questions.ts.
 //
 // A teacher signs in with a private code sent as a bearer token. The admin
 // routes use the same GitHub check as the error reports. A teacher's name
 // reaches students only after the teacher agrees to it in their own page.
 
 import { ReportError, requireAdmin, STATUSES, target, type ReportEnv } from './reports.ts';
+import { authors, handleAdmin, handleTeacher, myQuestions } from './teacher_questions.ts';
 import type { Notify } from './telegram.ts';
 
 export const MAX_REVIEW_NOTE = 1000;
@@ -172,18 +175,22 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
   if (route === 'GET /reviews') {
     const exam = url.searchParams.get('exam') ?? '';
     if (!/^[a-z0-9-]{3,64}$/.test(exam)) throw new ReportError(400, 'النموذج غير صالح');
-    // A question another teacher is disputing is not shown as reviewed.
-    const { results } = await db
+    // A question another teacher is disputing is not shown as reviewed, and
+    // nobody counts as the reviewer of a question they wrote.
+    const reviews = db
       .prepare(
         `SELECT v.question, v.version, r.name FROM reviews v JOIN reviewers r ON r.id = v.reviewer
          WHERE v.exam = ?1 AND v.verdict = 'ok' AND r.consent_at IS NOT NULL
+           AND NOT EXISTS (SELECT 1 FROM teacher_questions q WHERE q.exam = v.exam AND q.question = v.question
+                             AND q.reviewer = v.reviewer)
            AND NOT EXISTS (SELECT 1 FROM reviews d WHERE d.exam = v.exam AND d.question = v.question
                              AND d.version = v.version AND d.verdict = 'change' AND d.status = 'open')
          ORDER BY v.question, v.created`,
       )
       .bind(exam)
       .all();
-    return { reviews: results };
+    const [{ results }, written] = await Promise.all([reviews, authors(exam, env)]);
+    return { reviews: results, authors: written };
   }
 
   // ------------------------------------------------------------- teacher
@@ -191,7 +198,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
     const me = await requireReviewer(req, env);
     if (route === 'GET /reviewer/me') {
       const subjects = me.subjects.split(',');
-      const [reviews, reports] = await Promise.all([
+      const [reviews, reports, questions] = await Promise.all([
         db.prepare('SELECT exam, question, version, verdict, note, status FROM reviews WHERE reviewer = ?1').bind(me.id).all(),
         db
           .prepare(
@@ -200,11 +207,13 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
           )
           .bind(...subjects.map((s) => `${s}-%`))
           .all(),
+        myQuestions(me.id, env),
       ]);
       return {
         reviewer: { name: me.name, school: me.school, subjects, consent: me.consent_at !== null },
         reviews: reviews.results,
         reports: reports.results,
+        questions,
       };
     }
     if (route === 'POST /reviewer/consent') {
@@ -232,7 +241,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
       if (v.verdict === 'change') notify?.({ type: 'review', name: me.name, exam: v.exam, question: v.question, note: v.note });
       return { ok: true };
     }
-    return null;
+    return handleTeacher(route, req, env, me, (text) => isSignInCode(text, env), notify);
   }
 
   // --------------------------------------------------------------- admin
@@ -271,7 +280,8 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
     const { results } = await db
       .prepare('SELECT id, name, school, subjects, phone, created FROM reviewer_requests ORDER BY created')
       .all<{ subjects: string }>();
-    return { requests: results.map((r) => ({ ...r, subjects: r.subjects.split(',') })) };
+    const questions = await db.prepare("SELECT COUNT(*) AS n FROM teacher_questions WHERE status = 'open'").first<number>('n');
+    return { requests: results.map((r) => ({ ...r, subjects: r.subjects.split(',') })), questions };
   }
   if (route === 'POST /admin/reviewers/requests/accept') {
     const id = parseId(((await req.json()) as any)?.id);
@@ -304,6 +314,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
     const id = parseId(((await req.json()) as any)?.id);
     await db.batch([
       db.prepare('DELETE FROM reviews WHERE reviewer = ?1').bind(id),
+      db.prepare('DELETE FROM teacher_questions WHERE reviewer = ?1').bind(id),
       db.prepare('DELETE FROM reviewers WHERE id = ?1').bind(id),
     ]);
     return { ok: true };
@@ -329,5 +340,5 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
       .run();
     return { updated: res.meta.changes };
   }
-  return null;
+  return handleAdmin(route, req, url, env);
 }

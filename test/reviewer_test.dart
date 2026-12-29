@@ -58,6 +58,59 @@ void main() {
     expect(session.reports['math-2022-s1/2'], ['answer: ج']);
   });
 
+  test('teachers do not review their own questions unless a student reported one', () {
+    Map<String, dynamic> mine(int id, String status, {String? exam, int? question}) => {
+      'id': id,
+      'subject': 'math',
+      'unit': 'التكامل',
+      'type': 'mcq',
+      'text': 'كم؟',
+      'options': ['1', '2'],
+      'answer': 0,
+      'model_answer': '',
+      'explanation': '',
+      'has_image': 0,
+      'status': status,
+      'note': '',
+      'exam': exam,
+      'question': question,
+    };
+    final session = ReviewerSession.fromJson({
+      'reviewer': {
+        'name': 'م',
+        'subjects': ['math'],
+        'consent': true,
+      },
+      'reviews': [],
+      'reports': [
+        {'exam': 'math-2026-teachers-1', 'question': 2, 'kind': 'answer', 'note': ''},
+      ],
+      'questions': [
+        mine(1, 'open'),
+        mine(2, 'published', exam: 'math-2026-teachers-1', question: 1),
+        mine(3, 'published', exam: 'math-2026-teachers-1', question: 2),
+      ],
+    }, (k) => k);
+    expect(session.written, {'math-2026-teachers-1/1', 'math-2026-teachers-1/2'});
+    final order = reviewOrder([
+      for (final n in [1, 2, 3]) _item('math-2026-teachers-1', 2026, 'trial', n),
+    ], session);
+    expect([for (final i in order) i.question.id], [2, 3]);
+  });
+
+  test('the server of an older version sends no questions', () {
+    final session = ReviewerSession.fromJson({
+      'reviewer': {
+        'name': 'م',
+        'subjects': ['math'],
+        'consent': false,
+      },
+      'reviews': [],
+      'reports': [],
+    }, (k) => k);
+    expect(session.questions, isEmpty);
+  });
+
   test('WhatsApp numbers get their country code', () {
     expect(whatsAppNumber('0599 123-456', '970'), '970599123456');
     expect(whatsAppNumber('٠٥٩٩١٢٣٤٥٦', '972'), '972599123456');
