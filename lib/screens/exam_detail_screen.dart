@@ -14,7 +14,7 @@ class ExamDetailScreen extends StatefulWidget {
 }
 
 class _ExamDetailScreenState extends State<ExamDetailScreen> {
-  late Future<Exam> _exam = data.exam(widget.summary.id);
+  late Future<Exam> _exam = fetchExam(widget.summary.id);
 
   Future<void> _start(Exam exam, {required bool resume}) async {
     if (!resume) await Store.instance.clearProgress(exam.id);
@@ -31,7 +31,7 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
       appBar: AppBar(title: Text(s.title)),
       body: Loader<Exam>(
         future: _exam,
-        onRetry: () => setState(() => _exam = data.exam(s.id)),
+        onRetry: () => setState(() => _exam = fetchExam(s.id)),
         builder: (exam) {
           final progress = Store.instance.progress(exam.id);
           final best = Store.instance.bestFor(exam.id);
@@ -43,7 +43,7 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(20),
                   child: Column(children: [
-                    Text('${exam.title} · ${s.year} ${s.session}',
+                    Text(s.isCustom ? exam.title : '${exam.title} · ${s.year} ${s.session}',
                         textAlign: TextAlign.center, style: theme.textTheme.titleLarge),
                     const SizedBox(height: 4),
                     Chip(label: Text(s.typeLabel)),
@@ -95,7 +95,10 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
               OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(padding: const EdgeInsets.all(14)),
                 onPressed: () => startPractice(context, exam.title, [
-                  for (var i = 0; i < exam.questions.length; i++) PracticeItem(s, i, exam.questions[i]),
+                  if (exam.origins case final origins?)
+                    ...origins.nonNulls
+                  else
+                    for (var i = 0; i < exam.questions.length; i++) PracticeItem(s, i, exam.questions[i]),
                 ]),
                 icon: const Icon(Icons.school_outlined),
                 label: const Text('وضع التدريب: الحل بعد كل سؤال، دون مؤقت'),

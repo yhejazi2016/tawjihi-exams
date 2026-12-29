@@ -71,7 +71,8 @@ class _UnitsViewState extends State<UnitsView> {
     final pct = items.isEmpty ? 0.0 : mastered * 100 / items.length;
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      // Room for the subject screen's button below.
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
       children: [
         Card(
           child: Padding(

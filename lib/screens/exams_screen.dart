@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../custom_exam.dart';
 import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
+import 'custom_exam_screen.dart';
 import 'shell.dart';
 import 'units_screen.dart';
 
@@ -19,12 +21,37 @@ class _ExamsScreenState extends State<ExamsScreen> {
   String? _type;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: Store.instance, builder: (context, _) => _screen(context));
+
+  Future<void> _remove(ExamSummary exam) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('حذف الاختبار؟'),
+        content: const Text('يُحذف الاختبار ونتائجه من سجلك، وتبقى أخطاؤك في دفتر الأخطاء.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('رجوع')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('حذف')),
+        ],
+      ),
+    );
+    if (ok == true) await Store.instance.removeCustomExam(exam.id);
+  }
+
+  Widget _screen(BuildContext context) {
+    final own = [
+      for (final c in Store.instance.customExams)
+        if (c.subjectId == widget.subject.id) c.summary,
+    ];
+    final showOwn = _type == CustomExam.type && own.isNotEmpty;
     final all = widget.subject.exams;
     final years = {for (final e in all) e.year}.toList()..sort((a, b) => b.compareTo(a));
-    final exams =
-        all.where((e) => (_year == null || e.year == _year) && (_type == null || e.type == _type)).toList()
-          ..sort((a, b) => b.year.compareTo(a.year));
+    final type = _type == CustomExam.type ? null : _type;
+    final exams = showOwn
+        ? own
+        : (all.where((e) => (_year == null || e.year == _year) && (type == null || e.type == type)).toList()
+            ..sort((a, b) => b.year.compareTo(a.year)));
 
     if (all.isEmpty) {
       return Scaffold(
@@ -48,6 +75,11 @@ class _ExamsScreenState extends State<ExamsScreen> {
             ],
           ),
         ),
+        floatingActionButton: FloatingActionButton.extended(
+          onPressed: () => buildCustomExam(context, subject: widget.subject),
+          icon: const Icon(Icons.tune),
+          label: const Text('كوّن اختبارك'),
+        ),
         body: TabBarView(
           children: [
             Column(
@@ -57,17 +89,22 @@ class _ExamsScreenState extends State<ExamsScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                   child: Row(
                     children: [
-                      for (final t in const [(null, 'الكل'), ('trial', 'تجريبي'), ('final', 'وزاري')])
+                      for (final t in [
+                        (null, 'الكل'),
+                        ('trial', 'تجريبي'),
+                        ('final', 'وزاري'),
+                        if (own.isNotEmpty) (CustomExam.type, 'اختباراتي'),
+                      ])
                         Padding(
                           padding: const EdgeInsetsDirectional.only(end: 8),
                           child: ChoiceChip(
                             label: Text(t.$2),
-                            selected: _type == t.$1,
+                            selected: (showOwn ? _type : type) == t.$1,
                             onSelected: (_) => setState(() => _type = t.$1),
                           ),
                         ),
                       const SizedBox(width: 8),
-                      DropdownButton<int?>(
+                      if (!showOwn) DropdownButton<int?>(
                         value: _year,
                         hint: const Text('كل السنوات'),
                         underline: const SizedBox(),
@@ -81,12 +118,11 @@ class _ExamsScreenState extends State<ExamsScreen> {
                   ),
                 ),
                 Expanded(
-                  child: ListenableBuilder(
-                    listenable: Store.instance,
-                    builder: (context, _) => exams.isEmpty
+                  child: exams.isEmpty
                         ? const EmptyState(Icons.filter_alt_off, 'لا توجد نماذج بهذه الفلاتر')
                         : ListView.separated(
-                            padding: const EdgeInsets.all(16),
+                            // Room for the button below.
+                            padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
                             itemCount: exams.length,
                             separatorBuilder: (_, _) => const SizedBox(height: 8),
                             itemBuilder: (context, i) {
@@ -95,7 +131,11 @@ class _ExamsScreenState extends State<ExamsScreen> {
                               return ExamTile(
                                 exam: e,
                                 onTap: () => openExam(context, e),
-                                trailing: IconButton(
+                                trailing: e.isCustom ? IconButton(
+                                  tooltip: 'حذف الاختبار',
+                                  icon: const Icon(Icons.delete_outline),
+                                  onPressed: () => _remove(e),
+                                ) : IconButton(
                                   tooltip: fav ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة',
                                   icon: Icon(
                                     fav ? Icons.star : Icons.star_border,
@@ -106,7 +146,6 @@ class _ExamsScreenState extends State<ExamsScreen> {
                               );
                             },
                           ),
-                  ),
                 ),
               ],
             ),
