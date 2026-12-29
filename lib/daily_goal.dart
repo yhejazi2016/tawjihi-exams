@@ -59,6 +59,27 @@ class DailyGoal {
     if (_streak > best) best = _streak;
   }
 
+  /// Takes in the goal kept in a backup. Runs of days that touch or overlap
+  /// join up, so a streak goes on when the student moves to a new phone.
+  void merge(DailyGoal other, DateTime now) {
+    if (_day == 0 && target == defaultTarget) target = other.target;
+    if (other._day > _day) {
+      _day = other._day;
+      _count = other._count;
+    } else if (other._day == _day && other._count > _count) {
+      _count = other._count;
+    }
+    final (later, earlier) = _lastDone >= other._lastDone ? (this, other) : (other, this);
+    final last = later._lastDone;
+    var first = last - later._streak + 1;
+    final earlierFirst = earlier._lastDone - earlier._streak + 1;
+    if (earlier._streak > 0 && earlier._lastDone >= first - 1 && earlierFirst < first) first = earlierFirst;
+    _lastDone = last;
+    _streak = last == 0 ? 0 : last - first + 1;
+    best = [best, other.best, _streak].reduce((a, b) => a > b ? a : b);
+    _check(now);
+  }
+
   Map<String, dynamic> toJson() => {
         'target': target,
         'day': _day,
