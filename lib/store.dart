@@ -251,16 +251,22 @@ class Store extends ChangeNotifier {
 
   /// Exam answers count towards the daily goal here, as they are given, so
   /// that a long exam solved over several days counts on each of them.
-  /// Changing an answer does not count again.
+  /// Changing an answer, or erasing it and answering again, does not count
+  /// again.
   Future<void> saveProgress(String examId, Map<int, int> answers, Set<int> flagged, int remaining) async {
-    final before = progress(examId)?['answers'] as Map? ?? const {};
-    final added = answers.keys.where((k) => !before.containsKey('$k')).length;
+    final before = progress(examId);
+    final counted = {
+      ...?(before?['counted'] as List?)?.cast<int>(),
+      for (final k in (before?['answers'] as Map? ?? const {}).keys) int.parse(k),
+    };
+    final added = answers.keys.where(counted.add).length;
     final saved = _p.setString(
       'progress:$examId',
       jsonEncode({
         'answers': answers.map((k, v) => MapEntry('$k', v)),
         'flagged': flagged.toList(),
         'remaining': remaining,
+        'counted': counted.toList(),
       }),
     );
     if (added > 0) {

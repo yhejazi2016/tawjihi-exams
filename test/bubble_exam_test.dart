@@ -1,0 +1,139 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tawjihi_exams/bubble_exam.dart';
+import 'package:tawjihi_exams/custom_exam.dart';
+import 'package:tawjihi_exams/models.dart';
+import 'package:tawjihi_exams/screens/bubble_sheet.dart';
+import 'package:tawjihi_exams/screens/quiz_screen.dart';
+import 'package:tawjihi_exams/screens/result_screen.dart';
+import 'package:tawjihi_exams/store.dart';
+
+final catalog = Catalog.fromJson(jsonDecode(File('data/index.json').readAsStringSync()));
+
+List<PracticeItem> bankOf(String subject) => [
+  for (final e in catalog.subject(subject)!.exams)
+    for (final (i, q) in Exam.fromJson(jsonDecode(File('data/exams/${e.id}.json').readAsStringSync())).questions.indexed)
+      PracticeItem(e, i, q),
+];
+
+Finder _bubble(int question, String letter) => find.bySemanticsLabel('سؤال $question، الدائرة $letter');
+
+void main() {
+  test('every subject with questions gives a full paper that fits the sheet', () {
+    for (final s in catalog.subjects.where((s) => s.exams.isNotEmpty)) {
+      final bank = bankOf(s.id);
+      for (final branch in s.branches) {
+        for (final session in bubbleSessions(s.id)) {
+          final reason = '${s.id} $branch ${session.name}';
+          final p = pickBubblePaper(bank, subjectId: s.id, branch: branch, units: session.units, stats: {});
+          expect({for (final i in p) i.key}, hasLength(bubbleCount), reason: reason);
+          if (session.units.isNotEmpty) expect(p.every((i) => session.units.contains(i.unit)), isTrue, reason: reason);
+          for (final i in p) {
+            final q = fitToSheet(i.question);
+            expect(q.options.length, lessThanOrEqualTo(bubbleOptions), reason: reason);
+            expect(q.options[q.answer], i.question.options[i.question.answer], reason: reason);
+          }
+        }
+      }
+    }
+  });
+
+  test('language papers follow the reported parts', () {
+    int inUnits(List<PracticeItem> p, Set<String> u) => p.where((i) => u.contains(i.unit)).length;
+    final en = pickBubblePaper(bankOf('english'), subjectId: 'english', stats: {});
+    expect([inUnits(en, {'Reading'}), inUnits(en, {'Vocabulary'}), inUnits(en, {'Grammar', 'Language'})], [10, 10, 20]);
+    final ar = pickBubblePaper(bankOf('arabic'), subjectId: 'arabic', branch: 'literary', stats: {});
+    expect([inUnits(ar, {'الأدب'}), inUnits(ar, {'البلاغة'}), inUnits(ar, {'العروض'})], [10, 4, 0]);
+  });
+
+  group('the sheet', () {
+    late Exam exam;
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Store.instance.init();
+      Store.instance.stats = {};
+      final paper = pickBubblePaper(bankOf('history'), subjectId: 'history', stats: {});
+      final custom = CustomExam(
+        id: 'custom-9', subjectId: 'history', title: 't', duration: 90, created: DateTime(2026),
+        keys: [for (final i in paper) i.key], bubbleSheet: true);
+      await Store.instance.addCustomExam(custom);
+      await Store.instance.init();
+      exam = Store.instance.customExam('custom-9')!.build(paper);
+    });
+
+    Future<void> open(WidgetTester t, Size size) async {
+      t.view.physicalSize = size;
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(MaterialApp(
+        builder: (_, child) => Directionality(textDirection: TextDirection.rtl, child: child!),
+        home: QuizScreen(exam: exam)));
+    }
+
+    Map answers() => Store.instance.progress(exam.id)!['answers'] as Map;
+
+    testWidgets('shades, moves and erases, and is marked on submitting', (t) async {
+      final semantics = t.ensureSemantics();
+      await open(t, const Size(500, 900));
+      final right = exam.questions[0].answer;
+      final goal = Store.instance.dailyGoal.answered(DateTime.now());
+
+      await t.tap(_bubble(1, bubbleLetters[(right + 1) % 4]));
+      await t.pump(const Duration(milliseconds: 200));
+      await t.tap(_bubble(1, bubbleLetters[right]));
+      await t.pump(const Duration(milliseconds: 200));
+      expect(answers(), {'0': right});
+      await t.tap(_bubble(1, bubbleLetters[right]));
+      await t.pump(const Duration(milliseconds: 200));
+      expect(answers(), isEmpty);
+      await t.tap(_bubble(1, bubbleLetters[right]));
+      await t.pump(const Duration(milliseconds: 200));
+      // Erasing and shading again is still one question of the daily goal.
+      expect(Store.instance.dailyGoal.answered(DateTime.now()), goal + 1);
+
+      await t.tap(find.text('ورقة الإجابة 1/40'));
+      await t.pump(const Duration(milliseconds: 300));
+      final wrong = (exam.questions[1].answer + 1) % 4;
+      await t.tap(_bubble(2, bubbleLetters[wrong]));
+      await t.pump(const Duration(milliseconds: 200));
+      expect(answers(), {'0': right, '1': wrong});
+
+      // A row's number opens its question.
+      await t.tap(find.bySemanticsLabel('سؤال 3').hitTestable());
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.text('سؤال 3 من 40'), findsOneWidget);
+
+      await t.tap(find.text('ورقة الإجابة 2/40'));
+      await t.pump(const Duration(milliseconds: 300));
+      await t.tap(find.text('تسليم').hitTestable());
+      await t.pump(const Duration(milliseconds: 300));
+      await t.tap(find.text('تسليم').last);
+      for (var i = 0; i < 10; i++) {
+        await t.pump(const Duration(milliseconds: 300));
+      }
+      expect(find.byType(ResultScreen), findsOneWidget);
+      expect(find.text('1 من 40'), findsOneWidget);
+      expect(Store.instance.notebook(), [exam.keyOf(1)]);
+      semantics.dispose();
+    });
+
+    testWidgets('stands beside the questions on a wide screen', (t) async {
+      final semantics = t.ensureSemantics();
+      await open(t, const Size(1200, 800));
+      await t.tap(_bubble(2, 'أ'));
+      await t.pump(const Duration(milliseconds: 200));
+      expect(answers(), {'1': 0});
+      expect(find.text('سؤال 1 من 40'), findsOneWidget);
+      // The sheet follows the open question.
+      t.widget<PageView>(find.byType(PageView)).controller!.jumpToPage(39);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 300));
+      expect(_bubble(40, 'أ').hitTestable(), findsOneWidget);
+      semantics.dispose();
+    });
+  });
+}

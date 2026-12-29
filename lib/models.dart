@@ -189,6 +189,9 @@ class Exam {
   /// null for a question that has left the bank.
   final List<PracticeItem?>? origins;
 
+  /// Answered by shading circles on an answer sheet (see bubble_exam.dart).
+  final bool bubbleSheet;
+
   Exam({
     required this.id,
     required this.subjectId,
@@ -199,6 +202,7 @@ class Exam {
     this.source,
     required this.questions,
     this.origins,
+    this.bubbleSheet = false,
   });
 
   /// The exam a question is published in: answers, reports and teachers'

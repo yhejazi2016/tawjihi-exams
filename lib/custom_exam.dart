@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'bubble_exam.dart';
 import 'models.dart';
 
 /// Which kinds of question go into a custom exam.
@@ -28,6 +29,9 @@ class CustomExam {
   final DateTime created;
   final List<String> keys;
 
+  /// Answered by shading circles on an answer sheet (see bubble_exam.dart).
+  final bool bubbleSheet;
+
   CustomExam({
     required this.id,
     required this.subjectId,
@@ -35,6 +39,7 @@ class CustomExam {
     required this.duration,
     required this.created,
     required this.keys,
+    this.bubbleSheet = false,
   });
 
   static const type = 'custom';
@@ -67,8 +72,12 @@ class CustomExam {
           'الرسمي، ولا تتحمل وزارة التربية والتعليم أي مسؤولية عنها.',
       questions: [
         for (final (i, k) in keys.indexed)
-          byKey[k]?.question ?? Question(id: i + 1, text: 'أُزيل هذا السؤال من التطبيق.', options: const [], answer: -1),
+          switch (byKey[k]?.question) {
+            null => Question(id: i + 1, text: 'أُزيل هذا السؤال من التطبيق.', options: const [], answer: -1),
+            final q => bubbleSheet ? fitToSheet(q) : q,
+          },
       ],
+      bubbleSheet: bubbleSheet,
       origins: [for (final k in keys) byKey[k]],
     );
   }
@@ -80,6 +89,7 @@ class CustomExam {
     'd': duration,
     'c': created.millisecondsSinceEpoch,
     'q': keys,
+    if (bubbleSheet) 'b': true,
   };
 
   factory CustomExam.fromJson(Map<String, dynamic> j) => CustomExam(
@@ -89,6 +99,7 @@ class CustomExam {
     duration: j['d'],
     created: DateTime.fromMillisecondsSinceEpoch(j['c']),
     keys: List<String>.from(j['q']),
+    bubbleSheet: j['b'] ?? false,
   );
 }
 

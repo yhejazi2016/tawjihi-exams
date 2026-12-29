@@ -4,6 +4,7 @@ import '../custom_exam.dart';
 import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
+import 'bubble_exam_screen.dart';
 import 'custom_exam_screen.dart';
 import 'shell.dart';
 import 'units_screen.dart';
@@ -84,6 +85,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
           children: [
             Column(
               children: [
+                BubbleExamCard(subject: widget.subject),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
