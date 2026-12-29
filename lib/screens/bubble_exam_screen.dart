@@ -113,7 +113,7 @@ class _BubbleExamScreenState extends State<BubbleExamScreen> {
               child: Text(
                 [
                   'هذا الشكل حسب ما نُشر عن امتحان 2027 في قطاع غزة، وليس نموذجاً رسمياً من الوزارة.',
-                  'الأسئلة من نماذج السنوات السابقة، وقد يكون بينها موضوع معفى منه هذا العام.',
+                  'الأسئلة من نماذج السنوات السابقة.',
                   if (widget.subject.id == 'english') 'أسئلة القواعد المتوفرة بخيارين فقط بدل أربعة.',
                 ].join('\n'),
                 style: const TextStyle(height: 1.6),
