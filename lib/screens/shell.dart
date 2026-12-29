@@ -19,6 +19,7 @@ import 'mindmap_screen.dart';
 import 'books_screen.dart';
 import 'result_screen.dart';
 import 'reviewers_screen.dart';
+import 'teacher_exam_screen.dart';
 import 'tutor_screen.dart';
 
 void openExam(BuildContext context, ExamSummary exam) => Navigator.push(
@@ -51,6 +52,14 @@ class _ShellState extends State<Shell> {
   void initState() {
     super.initState();
     _lifecycle;
+    // The app was opened from a teacher's link. A student who is new here has
+    // chosen their branch by now.
+    if (TeacherExamScreen.fromLink case final code?) {
+      TeacherExamScreen.fromLink = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) Navigator.push(context, MaterialPageRoute(builder: (_) => TeacherExamScreen(code: code)));
+      });
+    }
   }
 
   @override
@@ -164,6 +173,16 @@ class _Home extends StatelessWidget {
             subtitle: const Text('اختر المادة والوحدات وعدد الأسئلة، وحلّها بمؤقّت وعلامة'),
             trailing: const Icon(Icons.chevron_left),
             onTap: () => buildCustomExam(context, subjects: subjects),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.assignment_ind_outlined),
+            title: const Text('اختبار من معلمك'),
+            subtitle: const Text('افتحه بالرمز الذي أرسله إليك معلمك'),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TeacherExamScreen())),
           ),
         ),
         const SizedBox(height: 16),

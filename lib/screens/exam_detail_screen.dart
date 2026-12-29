@@ -40,6 +40,7 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
             for (var i = 0; i < exam.questions.length; i++)
               if (Store.instance.isExempt(exam.keyOf(i))) i,
           ].length;
+          final missing = exam.origins?.where((o) => o == null).length ?? 0;
           return ListView(
             padding: const EdgeInsets.all(20),
             children: [
@@ -66,6 +67,21 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
                 Text('الوحدات المشمولة', style: theme.textTheme.titleMedium),
                 const SizedBox(height: 8),
                 Wrap(spacing: 8, runSpacing: 8, children: [for (final u in units) Chip(label: Text(u))]),
+              ],
+              if (missing > 0) ...[
+                const SizedBox(height: 16),
+                Card(
+                  color: Colors.amber.shade50,
+                  child: ListTile(
+                    leading: Icon(Icons.sync_problem, color: Colors.brown.shade700),
+                    title: Text('${questionsCount(missing)} من هذا الاختبار لم تصل إلى تطبيقك بعد'),
+                    subtitle: const Text('تأكد من الإنترنت وأعد المحاولة قبل أن تبدأ، فما لم يصل يُحسب دون إجابة.'),
+                    trailing: TextButton(
+                      onPressed: () => setState(() => _exam = fetchExam(s.id)),
+                      child: const Text('إعادة'),
+                    ),
+                  ),
+                ),
               ],
               if (exempt > 0) ...[
                 const SizedBox(height: 16),

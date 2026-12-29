@@ -10,6 +10,7 @@
 //   /ai-reports  replies of the tutor students flag         (see ai_reports.ts)
 //   /answers  anonymous totals of right and wrong answers  (see answers.ts)
 //   /reviewers, /reviews, /reviewer/*, /admin/*  teachers who review questions  (see reviewers.ts)
+//   /exams/shared, /reviewer/exams  exams teachers send to their students  (see shared_exams.ts)
 //   /admin/telegram  alerts to the admin's phone            (see telegram.ts)
 //   /status, /admin/tutor  the switch that hides the tutor  (see tutor_switch.ts)
 //

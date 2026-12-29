@@ -56,9 +56,12 @@ class ExamSummary {
         count: j['count'] ?? 0,
       );
 
-  /// Put together by the student.
+  /// Put together by the student, or by their teacher for them.
   bool get isCustom => type == 'custom';
-  String get label => isCustom ? 'مخصّص' : typeLabel;
+
+  /// Opened with a code from the student's own teacher (see shared_exam.dart).
+  bool get isFromTeacher => id.startsWith('custom-t-');
+  String get label => isFromTeacher ? 'من معلمك' : isCustom ? 'مخصّص' : typeLabel;
 }
 
 class Subject {
@@ -339,3 +342,11 @@ class QuestionStat {
         last: DateTime.fromMillisecondsSinceEpoch(j['t'] ?? 0),
       );
 }
+
+/// "3 أسئلة", "15 سؤالاً": Arabic counts take a different noun form.
+String questionsCount(int n) => switch (n) {
+  1 => 'سؤال واحد',
+  2 => 'سؤالان',
+  >= 3 && <= 10 => '$n أسئلة',
+  _ => '$n سؤالاً',
+};

@@ -169,7 +169,7 @@ typedef ExamCredits = ({Map<int, List<(String version, String name)>> approvals,
 class ReviewService {
   static const _offline = 'تعذّر الاتصال بالخادم. تأكد من الإنترنت وحاول مجدداً';
 
-  static Future<Map<String, dynamic>> _call(
+  static Future<Map<String, dynamic>> call(
     String path, {
     String? code,
     Object? body,
@@ -198,7 +198,7 @@ class ReviewService {
   }
 
   static Future<List<Reviewer>> reviewers() async => [
-    for (final r in (await _call('reviewers'))['reviewers'] as List) Reviewer.fromJson(r),
+    for (final r in (await call('reviewers'))['reviewers'] as List) Reviewer.fromJson(r),
   ];
 
   /// Asks to become a reviewer. The admin accepts it in the admin panel.
@@ -207,7 +207,7 @@ class ReviewService {
     required String school,
     required List<String> subjects,
     required String phone,
-  }) => _call(
+  }) => call(
     'reviewers/requests',
     body: {'device': Store.instance.deviceId, 'name': name, 'school': school, 'subjects': subjects, 'phone': phone},
   );
@@ -243,7 +243,7 @@ class ReviewService {
   }
 
   static Future<ExamCredits> _load(String examId) async {
-    final json = await _call('reviews?exam=$examId');
+    final json = await call('reviews?exam=$examId');
     final approvals = <int, List<(String, String)>>{};
     for (final r in json['reviews'] as List) {
       approvals.putIfAbsent(r['question'], () => []).add((r['version'], r['name']));
@@ -266,7 +266,7 @@ class ReviewService {
     required Question question,
     Uint8List? image,
     bool removeImage = false,
-  }) => _call(
+  }) => call(
     'reviewer/questions',
     code: code,
     // A picture over a slow connection takes a while.
@@ -293,20 +293,20 @@ class ReviewService {
   );
 
   static Future<void> deleteQuestion(String code, int id) =>
-      _call('reviewer/questions/delete', code: code, body: {'id': id});
+      call('reviewer/questions/delete', code: code, body: {'id': id});
 
   static Future<List<MyQuestion>> myQuestions(String code) async =>
-      ReviewerSession._questions(await _call('reviewer/me', code: code));
+      ReviewerSession._questions(await call('reviewer/me', code: code));
 
   static Future<ReviewerSession> signIn(String code, String Function(String kind) kindLabel) async =>
-      ReviewerSession.fromJson(await _call('reviewer/me', code: code), kindLabel);
+      ReviewerSession.fromJson(await call('reviewer/me', code: code), kindLabel);
 
   static Future<void> setConsent(String code, bool consent) =>
-      _call('reviewer/consent', code: code, body: {'consent': consent});
+      call('reviewer/consent', code: code, body: {'consent': consent});
 
   static Future<MyReview> submit(String code, String examId, Question q, {required bool ok, String note = ''}) async {
     final version = questionVersion(q);
-    await _call(
+    await call(
       'reviewer/reviews',
       code: code,
       body: {'exam': examId, 'question': q.id, 'version': version, 'verdict': ok ? 'ok' : 'change', 'note': note},
