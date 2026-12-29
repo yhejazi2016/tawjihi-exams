@@ -30,8 +30,13 @@ class ExamSummary {
 
   /// Questions written by the app's teachers (see admin/src/teacher_sets.js).
   bool get isByTeachers => id.contains('-teachers-');
+
+  /// Written for the app to fill gaps in the past papers.
+  bool get isPractice => id.contains('-practice-');
   String get typeLabel => isFinal
       ? 'وزاري'
+      : isPractice
+      ? 'تدريبي'
       : isByTeachers
       ? 'من المعلمين'
       : 'تجريبي';

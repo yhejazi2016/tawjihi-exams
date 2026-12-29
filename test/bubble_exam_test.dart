@@ -46,6 +46,10 @@ void main() {
     int inUnits(List<PracticeItem> p, Set<String> u) => p.where((i) => u.contains(i.unit)).length;
     final en = pickBubblePaper(bankOf('english'), subjectId: 'english', stats: {});
     expect([inUnits(en, {'Reading'}), inUnits(en, {'Vocabulary'}), inUnits(en, {'Grammar', 'Language'})], [10, 10, 20]);
+    for (final i in en.where((i) => i.unit == 'Grammar')) {
+      expect(i.question.options, hasLength(bubbleOptions), reason: i.key);
+      expect(i.exam.typeLabel, 'تدريبي');
+    }
     final ar = pickBubblePaper(bankOf('arabic'), subjectId: 'arabic', branch: 'literary', stats: {});
     expect([inUnits(ar, {'الأدب'}), inUnits(ar, {'البلاغة'}), inUnits(ar, {'العروض'})], [10, 4, 0]);
   });

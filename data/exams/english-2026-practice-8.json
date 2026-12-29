@@ -1,0 +1,272 @@
+{
+  "id": "english-2026-practice-8",
+  "subject": "english",
+  "title": "أسئلة تدريبية - المفردات: الوحدتان 5 و6",
+  "year": 2026,
+  "session": "",
+  "type": "trial",
+  "duration": 40,
+  "source": "أسئلة تدريبية بأربعة خيارات، كُتبت للتطبيق على موضوعات الرزمة التعليمية لغزة (اللغة الإنجليزية 12): الوحدتان 5 و6. ليست من امتحانات الوزارة السابقة. الأسئلة والإجابات والحلول من إعداد الذكاء الاصطناعي وليست مفتاح الإجابات الرسمي، ولا تتحمل وزارة التربية والتعليم أي مسؤولية عنها.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Vocabulary",
+      "text": "There is a ______ of clean water in the area, so people have to buy it.",
+      "options": [
+        "sector",
+        "lack",
+        "trial",
+        "breakthrough"
+      ],
+      "answer": 1,
+      "explanation": "lack = not having enough."
+    },
+    {
+      "id": 2,
+      "unit": "Vocabulary",
+      "text": "After years of research, the scientists finally made a ______.",
+      "options": [
+        "cutback",
+        "breakthrough",
+        "handover",
+        "breakdown"
+      ],
+      "answer": 1,
+      "explanation": "breakthrough = an event that makes a big difference."
+    },
+    {
+      "id": 3,
+      "unit": "Vocabulary",
+      "text": "The company needs more lorries to ______ its products around the country.",
+      "options": [
+        "neglect",
+        "infuriate",
+        "judge",
+        "distribute"
+      ],
+      "answer": 3,
+      "explanation": "distribute = send to different places."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "Before you start a business, do some ______ to find out what people want to buy.",
+      "options": [
+        "market research",
+        "market share",
+        "market value",
+        "job security"
+      ],
+      "answer": 0,
+      "explanation": "market research = finding out what customers want."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "My uncle is away ______. He is meeting customers in Dubai.",
+      "options": [
+        "in business",
+        "in debt",
+        "on business",
+        "on sale"
+      ],
+      "answer": 2,
+      "explanation": "on business = for business reasons; in business = working in the business field."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "You must pay half of the rent ______, before you move in.",
+      "options": [
+        "in danger",
+        "on receipt",
+        "in advance",
+        "in debt"
+      ],
+      "answer": 2,
+      "explanation": "in advance = before something happens."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "He borrowed too much money and now he is ______.",
+      "options": [
+        "on sale",
+        "in writing",
+        "in debt",
+        "on time"
+      ],
+      "answer": 2,
+      "explanation": "in debt = owing money."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "Hurry up! We have to be ______. The train won't wait for us.",
+      "options": [
+        "on time",
+        "in business",
+        "on duty",
+        "on show"
+      ],
+      "answer": 0,
+      "explanation": "on time = at the right time, not late."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "Mobile phones must be switched off during ______ and landing.",
+      "options": [
+        "standby",
+        "handover",
+        "takeover",
+        "takeoff"
+      ],
+      "answer": 3,
+      "explanation": "takeoff = when a plane leaves the ground."
+    },
+    {
+      "id": 10,
+      "unit": "Vocabulary",
+      "text": "If this machine stops working, we have another one on ______.",
+      "options": [
+        "takeoff",
+        "standby",
+        "cutback",
+        "breakdown"
+      ],
+      "answer": 1,
+      "explanation": "on standby = ready if needed."
+    },
+    {
+      "id": 11,
+      "unit": "Vocabulary",
+      "text": "The workers are worried about the ______ of their factory by a foreign company.",
+      "options": [
+        "breakthrough",
+        "standby",
+        "takeoff",
+        "takeover"
+      ],
+      "answer": 3,
+      "explanation": "takeover = getting control of a company."
+    },
+    {
+      "id": 12,
+      "unit": "Vocabulary",
+      "text": "The prefix 'over-' in 'overcooked' means ______.",
+      "options": [
+        "wrongly",
+        "too much",
+        "not enough",
+        "together"
+      ],
+      "answer": 1,
+      "explanation": "over- = too much; under- = not enough."
+    },
+    {
+      "id": 13,
+      "unit": "Vocabulary",
+      "text": "The meat was ______ and still red in the middle.",
+      "options": [
+        "overrated",
+        "undercooked",
+        "underpaid",
+        "overcooked"
+      ],
+      "answer": 1,
+      "explanation": "undercooked = not cooked enough."
+    },
+    {
+      "id": 14,
+      "unit": "Vocabulary",
+      "text": "Nurses work long hours for little money. Many people think they are ______.",
+      "options": [
+        "underpaid",
+        "undercooked",
+        "overpaid",
+        "overrated"
+      ],
+      "answer": 0,
+      "explanation": "underpaid = not paid enough."
+    },
+    {
+      "id": 15,
+      "unit": "Vocabulary",
+      "text": "The taxi driver ______ us. The ride should cost 20 shekels, not 50.",
+      "options": [
+        "misheard",
+        "overworked",
+        "undercharged",
+        "overcharged"
+      ],
+      "answer": 3,
+      "explanation": "overcharge = ask for too much money."
+    },
+    {
+      "id": 16,
+      "unit": "Vocabulary",
+      "text": "He plays football as an ______, so he doesn't get any money for it.",
+      "options": [
+        "adviser",
+        "owner",
+        "expert",
+        "amateur"
+      ],
+      "answer": 3,
+      "explanation": "amateur = not professional."
+    },
+    {
+      "id": 17,
+      "unit": "Vocabulary",
+      "text": "Everyone was ______ by his rude comments.",
+      "options": [
+        "motivated",
+        "satisfied",
+        "infuriated",
+        "reassured"
+      ],
+      "answer": 2,
+      "explanation": "infuriated = made very angry."
+    },
+    {
+      "id": 18,
+      "unit": "Vocabulary",
+      "text": "The judges chose the winner according to strict ______.",
+      "options": [
+        "criteria",
+        "returns",
+        "injuries",
+        "tragedies"
+      ],
+      "answer": 0,
+      "explanation": "criteria = the standards used to make a decision."
+    },
+    {
+      "id": 19,
+      "unit": "Vocabulary",
+      "text": "Your decision should be ______, not based on your personal feelings.",
+      "options": [
+        "objective",
+        "humanitarian",
+        "promising",
+        "graphic"
+      ],
+      "answer": 0,
+      "explanation": "objective = based on facts, not personal opinions."
+    },
+    {
+      "id": 20,
+      "unit": "Vocabulary",
+      "text": "Several ______ organisations sent food and medicine after the earthquake.",
+      "options": [
+        "overconfident",
+        "amateur",
+        "humanitarian",
+        "graphic"
+      ],
+      "answer": 2,
+      "explanation": "humanitarian = concerned with helping people."
+    }
+  ]
+}

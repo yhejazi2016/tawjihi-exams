@@ -1,0 +1,272 @@
+{
+  "id": "english-2026-practice-6",
+  "subject": "english",
+  "title": "أسئلة تدريبية - القواعد: السببية والتمني والندم وأفعال الماضي الناقصة",
+  "year": 2026,
+  "session": "",
+  "type": "trial",
+  "duration": 40,
+  "source": "أسئلة تدريبية بأربعة خيارات، كُتبت للتطبيق على موضوعات الرزمة التعليمية لغزة (اللغة الإنجليزية 12): الوحدتان 5 و6. ليست من امتحانات الوزارة السابقة. الأسئلة والإجابات والحلول من إعداد الذكاء الاصطناعي وليست مفتاح الإجابات الرسمي، ولا تتحمل وزارة التربية والتعليم أي مسؤولية عنها.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Grammar",
+      "text": "My watch has stopped. I need to ______.",
+      "options": [
+        "have repaired it",
+        "have it to repair",
+        "have it repaired",
+        "have it repair"
+      ],
+      "answer": 2,
+      "explanation": "Causative: have + object + past participle."
+    },
+    {
+      "id": 2,
+      "unit": "Grammar",
+      "text": "The kitchen looks old. We're going to get it ______ next month.",
+      "options": [
+        "redecorate",
+        "redecorated",
+        "to redecorate",
+        "redecorating"
+      ],
+      "answer": 1,
+      "explanation": "Causative: get + object + past participle."
+    },
+    {
+      "id": 3,
+      "unit": "Grammar",
+      "text": "Your hair is too long. You should ______ before the interview.",
+      "options": [
+        "get it cut",
+        "get cut it",
+        "get it to cut",
+        "get it cutting"
+      ],
+      "answer": 0,
+      "explanation": "Causative: get + object + past participle (cut - cut - cut)."
+    },
+    {
+      "id": 4,
+      "unit": "Grammar",
+      "text": "She ______ her eyes tested last week because she couldn't read the board.",
+      "options": [
+        "had",
+        "was",
+        "made",
+        "did"
+      ],
+      "answer": 0,
+      "explanation": "Causative in the past: had + object + past participle."
+    },
+    {
+      "id": 5,
+      "unit": "Grammar",
+      "text": "The manager leaves at two, so I must have these letters ______ before then.",
+      "options": [
+        "signed",
+        "sign",
+        "signing",
+        "to sign"
+      ],
+      "answer": 0,
+      "explanation": "Causative: have + object + past participle."
+    },
+    {
+      "id": 6,
+      "unit": "Grammar",
+      "text": "They don't clean the office themselves. They ______ every evening.",
+      "options": [
+        "have cleaned it",
+        "have it cleaned",
+        "are cleaned",
+        "clean it"
+      ],
+      "answer": 1,
+      "explanation": "Someone else does it for them: have + object + past participle."
+    },
+    {
+      "id": 7,
+      "unit": "Grammar",
+      "text": "There's a problem with my laptop. I'm going to have ______ by an expert.",
+      "options": [
+        "checked it",
+        "it checking",
+        "it checked",
+        "it check"
+      ],
+      "answer": 2,
+      "explanation": "Causative: have + object + past participle."
+    },
+    {
+      "id": 8,
+      "unit": "Grammar",
+      "text": "I failed the test. I wish I ______ harder.",
+      "options": [
+        "have studied",
+        "would study",
+        "study",
+        "had studied"
+      ],
+      "answer": 3,
+      "explanation": "A regret about the past: wish + past perfect."
+    },
+    {
+      "id": 9,
+      "unit": "Grammar",
+      "text": "He feels ill now. He wishes he ______ so much cake.",
+      "options": [
+        "doesn't eat",
+        "hadn't eaten",
+        "didn't eaten",
+        "hasn't eaten"
+      ],
+      "answer": 1,
+      "explanation": "A regret about the past: wish + past perfect."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "She regrets ______ her job. She can't find another one.",
+      "options": [
+        "leaving",
+        "left",
+        "to leave",
+        "had left"
+      ],
+      "answer": 0,
+      "explanation": "regret + -ing for something in the past."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "They regret ______ the tickets earlier, because now there are none left.",
+      "options": [
+        "buying",
+        "not buying",
+        "to not buy",
+        "didn't buy"
+      ],
+      "answer": 1,
+      "explanation": "Negative regret: regret + not + -ing."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "We came all this way, but the museum is closed. I wish we ______ the opening times first.",
+      "options": [
+        "had checked",
+        "check",
+        "have checked",
+        "are checking"
+      ],
+      "answer": 0,
+      "explanation": "A regret about the past: wish + past perfect."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "I didn't take my father's advice. I wish I ______ to him.",
+      "options": [
+        "have listened",
+        "am listening",
+        "listen",
+        "had listened"
+      ],
+      "answer": 3,
+      "explanation": "A regret about the past: wish + past perfect."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "He regrets ______ rude to his best friend yesterday.",
+      "options": [
+        "was",
+        "be",
+        "being",
+        "to be"
+      ],
+      "answer": 2,
+      "explanation": "regret + -ing for something in the past."
+    },
+    {
+      "id": 15,
+      "unit": "Grammar",
+      "text": "You ______ me that you were coming. I would have cooked more food.",
+      "options": [
+        "shouldn't have told",
+        "should tell",
+        "should told",
+        "should have told"
+      ],
+      "answer": 3,
+      "explanation": "Criticising a past action: should have + past participle."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "Yesterday we were stuck in traffic for two hours. We ______ that road.",
+      "options": [
+        "shouldn't take",
+        "shouldn't have taken",
+        "shouldn't took",
+        "should have taken"
+      ],
+      "answer": 1,
+      "explanation": "It was a mistake in the past: shouldn't have + past participle."
+    },
+    {
+      "id": 17,
+      "unit": "Grammar",
+      "text": "I know you were angry, but you ______ at your little sister.",
+      "options": [
+        "shouldn't have shout",
+        "should have shouted",
+        "shouldn't have shouted",
+        "shouldn't shouted"
+      ],
+      "answer": 2,
+      "explanation": "Criticising a past action: shouldn't have + past participle."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "The ground is wet this morning. It ______ during the night.",
+      "options": [
+        "can't have rained",
+        "should have rained",
+        "must rain",
+        "must have rained"
+      ],
+      "answer": 3,
+      "explanation": "There is clear evidence about the past: must have + past participle."
+    },
+    {
+      "id": 19,
+      "unit": "Grammar",
+      "text": "He ______ the race, but he fell a few metres from the finish line.",
+      "options": [
+        "can have won",
+        "must have won",
+        "could have won",
+        "could win"
+      ],
+      "answer": 2,
+      "explanation": "It was possible in the past but did not happen: could have + past participle."
+    },
+    {
+      "id": 20,
+      "unit": "Grammar",
+      "text": "Nobody knows why Salma didn't come. She ______ the bus, but I'm not sure.",
+      "options": [
+        "might missed",
+        "must have missed",
+        "should have missed",
+        "might have missed"
+      ],
+      "answer": 3,
+      "explanation": "Only a possibility about the past: might have + past participle."
+    }
+  ]
+}

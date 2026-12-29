@@ -1,0 +1,272 @@
+{
+  "id": "english-2026-practice-7",
+  "subject": "english",
+  "title": "أسئلة تدريبية - المفردات: الوحدات 1 و3 و4",
+  "year": 2026,
+  "session": "",
+  "type": "trial",
+  "duration": 40,
+  "source": "أسئلة تدريبية بأربعة خيارات، كُتبت للتطبيق على موضوعات الرزمة التعليمية لغزة (اللغة الإنجليزية 12): الوحدات 1 و3 و4. ليست من امتحانات الوزارة السابقة. الأسئلة والإجابات والحلول من إعداد الذكاء الاصطناعي وليست مفتاح الإجابات الرسمي، ولا تتحمل وزارة التربية والتعليم أي مسؤولية عنها.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Vocabulary",
+      "text": "This course is ______. You don't have to take it.",
+      "options": [
+        "optional",
+        "confident",
+        "necessary",
+        "stuck"
+      ],
+      "answer": 0,
+      "explanation": "optional = you can choose; not compulsory."
+    },
+    {
+      "id": 2,
+      "unit": "Vocabulary",
+      "text": "It's easy to make friends with ______ people who enjoy the same things as you.",
+      "options": [
+        "reluctant",
+        "like-minded",
+        "bald",
+        "controversial"
+      ],
+      "answer": 1,
+      "explanation": "like-minded = having similar interests and attitudes."
+    },
+    {
+      "id": 3,
+      "unit": "Vocabulary",
+      "text": "She has great ______ and could become an excellent singer one day.",
+      "options": [
+        "excuse",
+        "error",
+        "routine",
+        "potential"
+      ],
+      "answer": 3,
+      "explanation": "potential = possibilities for the future."
+    },
+    {
+      "id": 4,
+      "unit": "Vocabulary",
+      "text": "'I was tired' is not a good ______ for missing the lesson.",
+      "options": [
+        "factor",
+        "set",
+        "excuse",
+        "field"
+      ],
+      "answer": 2,
+      "explanation": "excuse = a reason given for not doing something."
+    },
+    {
+      "id": 5,
+      "unit": "Vocabulary",
+      "text": "He gets up at six, has breakfast and walks to work. That is his daily ______.",
+      "options": [
+        "routine",
+        "coincidence",
+        "fantasy",
+        "potential"
+      ],
+      "answer": 0,
+      "explanation": "routine = the things you do regularly."
+    },
+    {
+      "id": 6,
+      "unit": "Vocabulary",
+      "text": "The car was ______ in the mud and we couldn't move it.",
+      "options": [
+        "stuck",
+        "optional",
+        "aware",
+        "creative"
+      ],
+      "answer": 0,
+      "explanation": "stuck = unable to move."
+    },
+    {
+      "id": 7,
+      "unit": "Vocabulary",
+      "text": "All students are encouraged to ______ in the school activities.",
+      "options": [
+        "neglect",
+        "reveal",
+        "participate",
+        "mention"
+      ],
+      "answer": 2,
+      "explanation": "participate in = take part in."
+    },
+    {
+      "id": 8,
+      "unit": "Vocabulary",
+      "text": "The cost of living is an important ______ when you choose a university.",
+      "options": [
+        "stranger",
+        "error",
+        "factor",
+        "colleague"
+      ],
+      "answer": 2,
+      "explanation": "factor = one of the things that affect a decision."
+    },
+    {
+      "id": 9,
+      "unit": "Vocabulary",
+      "text": "We have ______ by email since she moved to Canada.",
+      "options": [
+        "kept in touch",
+        "run into",
+        "put up",
+        "turned out"
+      ],
+      "answer": 0,
+      "explanation": "keep in touch = stay in contact."
+    },
+    {
+      "id": 10,
+      "unit": "Vocabulary",
+      "text": "What a ______! We met in Istanbul, and neither of us knew the other was there.",
+      "options": [
+        "routine",
+        "coincidence",
+        "charity",
+        "misunderstanding"
+      ],
+      "answer": 1,
+      "explanation": "coincidence = events that unexpectedly happen at the same time."
+    },
+    {
+      "id": 11,
+      "unit": "Vocabulary",
+      "text": "I had never seen anyone at the party before. They were all ______ to me.",
+      "options": [
+        "colleagues",
+        "volunteers",
+        "co-workers",
+        "strangers"
+      ],
+      "answer": 3,
+      "explanation": "stranger = someone you don't know."
+    },
+    {
+      "id": 12,
+      "unit": "Vocabulary",
+      "text": "When my cousins visit Nablus, we ______ them up in our house.",
+      "options": [
+        "put",
+        "catch",
+        "run",
+        "turn"
+      ],
+      "answer": 0,
+      "explanation": "put someone up = let someone stay in your home."
+    },
+    {
+      "id": 13,
+      "unit": "Vocabulary",
+      "text": "I haven't seen you for months! Let's have coffee and ______ with each other's news.",
+      "options": [
+        "take part",
+        "catch up",
+        "come across",
+        "turn out"
+      ],
+      "answer": 1,
+      "explanation": "catch up = talk about news after some time apart."
+    },
+    {
+      "id": 14,
+      "unit": "Vocabulary",
+      "text": "At first we thought he was joking, but it ______ that he was serious.",
+      "options": [
+        "caught up",
+        "ran into",
+        "put up",
+        "turned out"
+      ],
+      "answer": 3,
+      "explanation": "it turned out that = we discovered that."
+    },
+    {
+      "id": 15,
+      "unit": "Vocabulary",
+      "text": "He was ______ to talk about the accident, so we didn't ask him again.",
+      "options": [
+        "worth",
+        "aware",
+        "reluctant",
+        "satisfied"
+      ],
+      "answer": 2,
+      "explanation": "reluctant = not willing."
+    },
+    {
+      "id": 16,
+      "unit": "Vocabulary",
+      "text": "Football is fun, but don't ______ your studies because of it.",
+      "options": [
+        "outweigh",
+        "neglect",
+        "reveal",
+        "distribute"
+      ],
+      "answer": 1,
+      "explanation": "neglect = not give enough attention to."
+    },
+    {
+      "id": 17,
+      "unit": "Vocabulary",
+      "text": "The plan was very ______, and people argued about it for weeks.",
+      "options": [
+        "co-ordinated",
+        "optional",
+        "controversial",
+        "informal"
+      ],
+      "answer": 2,
+      "explanation": "controversial = causing a lot of argument."
+    },
+    {
+      "id": 18,
+      "unit": "Vocabulary",
+      "text": "It isn't ______ repairing this old computer. A new one is cheaper.",
+      "options": [
+        "capable",
+        "suitable",
+        "aware",
+        "worth"
+      ],
+      "answer": 3,
+      "explanation": "worth + -ing = giving good value for the effort or money."
+    },
+    {
+      "id": 19,
+      "unit": "Vocabulary",
+      "text": "The advantages of this job ______ the disadvantages, so I'm going to accept it.",
+      "options": [
+        "reveal",
+        "outweigh",
+        "neglect",
+        "protect"
+      ],
+      "answer": 1,
+      "explanation": "outweigh = be more important than."
+    },
+    {
+      "id": 20,
+      "unit": "Vocabulary",
+      "text": "She loves what she does. ______ is more important to her than a high salary.",
+      "options": [
+        "Job description",
+        "Job application",
+        "Stage fright",
+        "Job satisfaction"
+      ],
+      "answer": 3,
+      "explanation": "job satisfaction = feeling happy about your work."
+    }
+  ]
+}

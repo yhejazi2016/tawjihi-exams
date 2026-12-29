@@ -1,0 +1,272 @@
+{
+  "id": "english-2026-practice-4",
+  "subject": "english",
+  "title": "أسئلة تدريبية - القواعد: المصدر مع to وصيغة ing",
+  "year": 2026,
+  "session": "",
+  "type": "trial",
+  "duration": 40,
+  "source": "أسئلة تدريبية بأربعة خيارات، كُتبت للتطبيق على موضوعات الرزمة التعليمية لغزة (اللغة الإنجليزية 12): ورقة العمل والاختبار في الوحدة التعليمية الأولى. ليست من امتحانات الوزارة السابقة. الأسئلة والإجابات والحلول من إعداد الذكاء الاصطناعي وليست مفتاح الإجابات الرسمي، ولا تتحمل وزارة التربية والتعليم أي مسؤولية عنها.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Grammar",
+      "text": "My parents agreed ______ me a new laptop.",
+      "options": [
+        "buy",
+        "buying",
+        "to buying",
+        "to buy"
+      ],
+      "answer": 3,
+      "explanation": "agree + to + infinitive."
+    },
+    {
+      "id": 2,
+      "unit": "Grammar",
+      "text": "I really enjoy ______ to old songs.",
+      "options": [
+        "to listening",
+        "listening",
+        "listen",
+        "to listen"
+      ],
+      "answer": 1,
+      "explanation": "enjoy + -ing."
+    },
+    {
+      "id": 3,
+      "unit": "Grammar",
+      "text": "The doctor told him ______ so much sugar.",
+      "options": [
+        "don't eat",
+        "not eating",
+        "not to eat",
+        "to not eating"
+      ],
+      "answer": 2,
+      "explanation": "tell + object + not to + infinitive."
+    },
+    {
+      "id": 4,
+      "unit": "Grammar",
+      "text": "We were tired, so we stopped ______ a rest.",
+      "options": [
+        "to have",
+        "had",
+        "have",
+        "having"
+      ],
+      "answer": 0,
+      "explanation": "stop + to + infinitive = stop in order to do something else."
+    },
+    {
+      "id": 5,
+      "unit": "Grammar",
+      "text": "The noise was terrible until they finally stopped ______ the drums.",
+      "options": [
+        "play",
+        "to play",
+        "playing",
+        "played"
+      ],
+      "answer": 2,
+      "explanation": "stop + -ing = no longer do something."
+    },
+    {
+      "id": 6,
+      "unit": "Grammar",
+      "text": "Please remember ______ the door before you leave.",
+      "options": [
+        "lock",
+        "locking",
+        "to lock",
+        "locked"
+      ],
+      "answer": 2,
+      "explanation": "remember + to + infinitive = something you have to do."
+    },
+    {
+      "id": 7,
+      "unit": "Grammar",
+      "text": "I clearly remember ______ this film when I was a child.",
+      "options": [
+        "to watching",
+        "to watch",
+        "watching",
+        "watch"
+      ],
+      "answer": 2,
+      "explanation": "remember + -ing = something that happened in the past."
+    },
+    {
+      "id": 8,
+      "unit": "Grammar",
+      "text": "Hello. I'd like ______ to the manager, please.",
+      "options": [
+        "to speaking",
+        "speaking",
+        "to speak",
+        "speak"
+      ],
+      "answer": 2,
+      "explanation": "would like + to + infinitive."
+    },
+    {
+      "id": 9,
+      "unit": "Grammar",
+      "text": "She is very good at ______ difficult problems.",
+      "options": [
+        "solve",
+        "to solve",
+        "solved",
+        "solving"
+      ],
+      "answer": 3,
+      "explanation": "After a preposition (at), use -ing."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "They insisted on ______ for the meal.",
+      "options": [
+        "paid",
+        "to pay",
+        "pay",
+        "paying"
+      ],
+      "answer": 3,
+      "explanation": "After a preposition (on), use -ing."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "He refused ______ any questions about the accident.",
+      "options": [
+        "to answer",
+        "to answering",
+        "answer",
+        "answering"
+      ],
+      "answer": 0,
+      "explanation": "refuse + to + infinitive."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "After years of hard work, he finally managed ______ his own company.",
+      "options": [
+        "to starting",
+        "starting",
+        "start",
+        "to start"
+      ],
+      "answer": 3,
+      "explanation": "manage + to + infinitive."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "I love my village. I'd hate ______ in a big noisy city.",
+      "options": [
+        "lived",
+        "live",
+        "to living",
+        "to live"
+      ],
+      "answer": 3,
+      "explanation": "would hate + to + infinitive."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "The teacher spoke to us about ______ late for the exam.",
+      "options": [
+        "are",
+        "being",
+        "be",
+        "to be"
+      ],
+      "answer": 1,
+      "explanation": "After a preposition (about), use -ing."
+    },
+    {
+      "id": 15,
+      "unit": "Grammar",
+      "text": "My little brother keeps ______ me questions while I'm studying.",
+      "options": [
+        "asking",
+        "ask",
+        "to ask",
+        "asked"
+      ],
+      "answer": 0,
+      "explanation": "keep + -ing = continue doing something."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "She promised ______ late again.",
+      "options": [
+        "not being",
+        "not to be",
+        "don't be",
+        "to don't be"
+      ],
+      "answer": 1,
+      "explanation": "promise + not to + infinitive."
+    },
+    {
+      "id": 17,
+      "unit": "Grammar",
+      "text": "Would you mind ______ the window? It's very hot in here.",
+      "options": [
+        "to open",
+        "opening",
+        "open",
+        "opened"
+      ],
+      "answer": 1,
+      "explanation": "mind + -ing."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "You should give up ______ junk food if you want to be healthy.",
+      "options": [
+        "eating",
+        "eat",
+        "eaten",
+        "to eat"
+      ],
+      "answer": 0,
+      "explanation": "give up + -ing."
+    },
+    {
+      "id": 19,
+      "unit": "Grammar",
+      "text": "Experts advise students ______ regular breaks while they are revising.",
+      "options": [
+        "to take",
+        "taking",
+        "taken",
+        "take"
+      ],
+      "answer": 0,
+      "explanation": "advise + object + to + infinitive."
+    },
+    {
+      "id": 20,
+      "unit": "Grammar",
+      "text": "Thank you for ______ me with my homework.",
+      "options": [
+        "helped",
+        "helping",
+        "to help",
+        "help"
+      ],
+      "answer": 1,
+      "explanation": "After a preposition (for), use -ing."
+    }
+  ]
+}

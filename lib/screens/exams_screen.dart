@@ -51,8 +51,9 @@ class _ExamsScreenState extends State<ExamsScreen> {
     final type = _type == CustomExam.type ? null : _type;
     final exams = showOwn
         ? own
-        : (all.where((e) => (_year == null || e.year == _year) && (type == null || e.type == type)).toList()
-            ..sort((a, b) => b.year.compareTo(a.year)));
+        : (all.where((e) => (_year == null || e.year == _year) && (type == null || (e.isPractice ? 'practice' : e.type) == type)).toList()
+            // Practice sets go below the real papers.
+            ..sort((a, b) => a.isPractice != b.isPractice ? (a.isPractice ? 1 : -1) : b.year.compareTo(a.year)));
 
     if (all.isEmpty) {
       return Scaffold(
@@ -95,6 +96,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
                         (null, 'الكل'),
                         ('trial', 'تجريبي'),
                         ('final', 'وزاري'),
+                        if (all.any((e) => e.isPractice)) ('practice', 'تدريبي'),
                         if (own.isNotEmpty) (CustomExam.type, 'اختباراتي'),
                       ])
                         Padding(

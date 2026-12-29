@@ -1,0 +1,272 @@
+{
+  "id": "english-2026-practice-1",
+  "subject": "english",
+  "title": "أسئلة تدريبية - القواعد: المضارع والمضارع التام",
+  "year": 2026,
+  "session": "",
+  "type": "trial",
+  "duration": 40,
+  "source": "أسئلة تدريبية بأربعة خيارات، كُتبت للتطبيق على موضوعات الرزمة التعليمية لغزة (اللغة الإنجليزية 12): الوحدة 1. ليست من امتحانات الوزارة السابقة. الأسئلة والإجابات والحلول من إعداد الذكاء الاصطناعي وليست مفتاح الإجابات الرسمي، ولا تتحمل وزارة التربية والتعليم أي مسؤولية عنها.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Grammar",
+      "text": "Please don't make any noise. The baby ______.",
+      "options": [
+        "slept",
+        "sleeps",
+        "has slept",
+        "is sleeping"
+      ],
+      "answer": 3,
+      "explanation": "Something in progress now: present continuous."
+    },
+    {
+      "id": 2,
+      "unit": "Grammar",
+      "text": "My brother usually ______ to school on foot, but today he is taking the bus.",
+      "options": [
+        "is going",
+        "goes",
+        "has been going",
+        "has gone"
+      ],
+      "answer": 1,
+      "explanation": "'usually' = a regular action: present simple."
+    },
+    {
+      "id": 3,
+      "unit": "Grammar",
+      "text": "I ______ what you mean. Could you explain it again?",
+      "options": [
+        "don't understand",
+        "not understand",
+        "am not understanding",
+        "haven't been understanding"
+      ],
+      "answer": 0,
+      "explanation": "'understand' is a state verb, so it is not used in the continuous."
+    },
+    {
+      "id": 4,
+      "unit": "Grammar",
+      "text": "She ______ Rana since they were in the first grade.",
+      "options": [
+        "has known",
+        "is knowing",
+        "has been knowing",
+        "knows"
+      ],
+      "answer": 0,
+      "explanation": "'since' = from the past until now: present perfect. 'know' is a state verb, so not continuous."
+    },
+    {
+      "id": 5,
+      "unit": "Grammar",
+      "text": "You look tired. ______ hard since this morning?",
+      "options": [
+        "Have you been working",
+        "Have you been worked",
+        "Do you work",
+        "Are you work"
+      ],
+      "answer": 0,
+      "explanation": "'since this morning' = an action in progress up to now: present perfect continuous."
+    },
+    {
+      "id": 6,
+      "unit": "Grammar",
+      "text": "Water ______ at 100 degrees Celsius at sea level.",
+      "options": [
+        "is boiling",
+        "has been boiling",
+        "boils",
+        "has boiled"
+      ],
+      "answer": 2,
+      "explanation": "A general truth: present simple."
+    },
+    {
+      "id": 7,
+      "unit": "Grammar",
+      "text": "We ______ for the bus for forty minutes, and it still hasn't come.",
+      "options": [
+        "have been waited",
+        "are waiting",
+        "wait",
+        "have been waiting"
+      ],
+      "answer": 3,
+      "explanation": "'for forty minutes' and not finished: present perfect continuous."
+    },
+    {
+      "id": 8,
+      "unit": "Grammar",
+      "text": "How many emails ______ so far this morning?",
+      "options": [
+        "have you been sending",
+        "have you sent",
+        "do you send",
+        "are you sending"
+      ],
+      "answer": 1,
+      "explanation": "'How many ... so far' asks about completed results: present perfect simple."
+    },
+    {
+      "id": 9,
+      "unit": "Grammar",
+      "text": "Don't give up now! Your English ______ better, and everyone has noticed it.",
+      "options": [
+        "get",
+        "is getting",
+        "were getting",
+        "has getting"
+      ],
+      "answer": 1,
+      "explanation": "A change that is still happening: present continuous."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "I can't come to the phone now. I ______ a shower.",
+      "options": [
+        "have had",
+        "have",
+        "had",
+        "am having"
+      ],
+      "answer": 3,
+      "explanation": "'have a shower' is an action, and it is in progress now: present continuous."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "My uncle ______ two cars and a motorbike.",
+      "options": [
+        "has been having",
+        "has",
+        "have",
+        "is having"
+      ],
+      "answer": 1,
+      "explanation": "'have' = own is a state verb: present simple."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "This soup ______ delicious. Can I have some more?",
+      "options": [
+        "is tasting",
+        "tastes",
+        "taste",
+        "has been tasting"
+      ],
+      "answer": 1,
+      "explanation": "'taste' describes a state here: present simple, with -s for 'soup'."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "______ ever been to Jerusalem?",
+      "options": [
+        "Do you",
+        "Did you",
+        "Are you",
+        "Have you"
+      ],
+      "answer": 3,
+      "explanation": "General experience, no time given: present perfect (have + been)."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "He ______ his keys, so he can't get into the house.",
+      "options": [
+        "has been losing",
+        "is losing",
+        "has lost",
+        "loses"
+      ],
+      "answer": 2,
+      "explanation": "A past action with a result now: present perfect simple."
+    },
+    {
+      "id": 15,
+      "unit": "Grammar",
+      "text": "What ______ about? You look worried.",
+      "options": [
+        "are you thinking",
+        "you are thinking",
+        "do you think",
+        "did you thinking"
+      ],
+      "answer": 0,
+      "explanation": "'think' is an action here (something in the mind now), so it can be continuous."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "I ______ this book yet, so please don't tell me the ending.",
+      "options": [
+        "didn't finished",
+        "am not finishing",
+        "haven't finished",
+        "don't finish"
+      ],
+      "answer": 2,
+      "explanation": "'yet' goes with the present perfect."
+    },
+    {
+      "id": 17,
+      "unit": "Grammar",
+      "text": "They ______ married for ten years, and they have three children.",
+      "options": [
+        "have been",
+        "are being",
+        "are",
+        "has been"
+      ],
+      "answer": 0,
+      "explanation": "'for ten years' until now: present perfect. 'They' takes 'have'."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "My sister ______ at the hospital this week because one of the nurses is ill. Normally she works at a clinic.",
+      "options": [
+        "was worked",
+        "work",
+        "is working",
+        "works"
+      ],
+      "answer": 2,
+      "explanation": "A temporary situation around now: present continuous."
+    },
+    {
+      "id": 19,
+      "unit": "Grammar",
+      "text": "It ______ since early morning, and the streets are full of water.",
+      "options": [
+        "has been rained",
+        "rains",
+        "has been raining",
+        "is raining"
+      ],
+      "answer": 2,
+      "explanation": "'since early morning' and still going on: present perfect continuous."
+    },
+    {
+      "id": 20,
+      "unit": "Grammar",
+      "text": "The shop ______ at nine every morning except Friday.",
+      "options": [
+        "has opened",
+        "has been opening",
+        "is opening",
+        "opens"
+      ],
+      "answer": 3,
+      "explanation": "'every morning' = a regular action: present simple."
+    }
+  ]
+}

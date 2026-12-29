@@ -29,34 +29,35 @@ List<BubbleSession> bubbleSessions(String subjectId) => subjectId == 'math'
     : const [(name: '', units: {})];
 
 /// A part of the paper with a fixed number of questions.
-typedef _Part = ({Set<String> units, int count, int options});
+typedef _Part = ({Set<String> units, int count, Set<int> options});
 
 const _reading = {'المطالعة', 'القرآن الكريم', 'الحديث الشريف', 'المسرحية', 'القصة والرواية'};
 
 List<_Part> _parts(String subjectId, String? branch) => switch ((subjectId, branch)) {
-  // The bank has no four-option vocabulary or grammar questions. Vocabulary
-  // has five, cut to four by [fitToSheet]; grammar has two.
+  // Past papers have grammar with two options only, so it comes from the
+  // practice sets written for the app. Their vocabulary has five options, cut
+  // to four by [fitToSheet].
   ('english', _) => const [
-    (units: {'Reading'}, count: 10, options: 4),
-    (units: {'Vocabulary'}, count: 10, options: 5),
-    (units: {'Grammar', 'Language'}, count: 20, options: 2),
+    (units: {'Reading'}, count: 10, options: {4}),
+    (units: {'Vocabulary'}, count: 10, options: {4, 5}),
+    (units: {'Grammar'}, count: 20, options: {4}),
   ],
   ('arabic', 'literary' || 'sharia') => const [
-    (units: _reading, count: 10, options: 4),
-    (units: {'النصوص الشعرية'}, count: 8, options: 4),
-    (units: {'النحو والصرف'}, count: 8, options: 4),
-    (units: {'الأدب'}, count: 10, options: 4),
-    (units: {'البلاغة'}, count: 4, options: 4),
+    (units: _reading, count: 10, options: {4}),
+    (units: {'النصوص الشعرية'}, count: 8, options: {4}),
+    (units: {'النحو والصرف'}, count: 8, options: {4}),
+    (units: {'الأدب'}, count: 10, options: {4}),
+    (units: {'البلاغة'}, count: 4, options: {4}),
   ],
   ('arabic', 'industrial' || 'agricultural') => const [
-    (units: _reading, count: 18, options: 4),
-    (units: {'النصوص الشعرية'}, count: 12, options: 4),
-    (units: {'النحو والصرف'}, count: 10, options: 4),
+    (units: _reading, count: 18, options: {4}),
+    (units: {'النصوص الشعرية'}, count: 12, options: {4}),
+    (units: {'النحو والصرف'}, count: 10, options: {4}),
   ],
   ('arabic', _) => const [
-    (units: _reading, count: 16, options: 4),
-    (units: {'النصوص الشعرية', 'العروض'}, count: 12, options: 4),
-    (units: {'النحو والصرف'}, count: 12, options: 4),
+    (units: _reading, count: 16, options: {4}),
+    (units: {'النصوص الشعرية', 'العروض'}, count: 12, options: {4}),
+    (units: {'النحو والصرف'}, count: 12, options: {4}),
   ],
   _ => const [],
 };
@@ -78,7 +79,7 @@ List<PracticeItem> pickBubblePaper(
   if (parts.isNotEmpty) {
     return [
       for (final p in parts)
-        ...pick(bank.where((i) => p.units.contains(i.unit) && i.question.options.length == p.options), p.count),
+        ...pick(bank.where((i) => p.units.contains(i.unit) && p.options.contains(i.question.options.length)), p.count),
     ];
   }
   return pick(
