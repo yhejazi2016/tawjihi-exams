@@ -458,6 +458,7 @@
       "id": 40,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "Complete with the correct form of the verbs:\n1. When the boss walked into the room, we ______ that someone was going to get fired. (know)\n2. While Laila ______ (come) into the office, she realised that she ______ (forget) her mobile at home.\n3. She ______ (work) in the evenings, but today she ______ (take) her children on a picnic.\n4. I ______ to study for hours, but my brother keeps on interrupting me. (try)\n5. Watch out! Everyone ______ (look) out of the window at the man that ______ strange. (look)",
       "model_answer": "1. knew\n2. was coming / had forgotten\n3. works / is taking\n4. have been trying\n5. is looking / looks"
     },
@@ -465,6 +466,7 @@
       "id": 41,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-reported",
       "text": "Report the following:\na. 'What have I done to deserve such a severe punishment?' The student asked the head teacher ...\nb. 'Do Palestinian students usually choose technical subjects?' The Education Minister asked ...\nc. 'It is not a good idea to wait too long before making up your mind.' My parents warned me that ...",
       "model_answer": "a. The student asked the head teacher what he had done to deserve such a severe punishment.\nb. The Education Minister asked if/whether Palestinian students usually chose technical subjects.\nc. My parents warned me that it was not a good idea to wait too long before making up my mind."
     },
@@ -472,6 +474,7 @@
       "id": 42,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-rewrite",
       "text": "Rewrite using the given words:\na. I didn't go to the college and I think that was one of my biggest mistakes. (I wish)\nb. I wasn't serious while discussing the problem. (I regret)",
       "model_answer": "a. I wish I had gone to the college.\nb. I regret not being (not having been) serious while discussing the problem."
     },
@@ -479,6 +482,7 @@
       "id": 43,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-ving",
       "text": "Complete with the infinitive or -ing form:\na. We stopped ______ the tyres after an hour of driving. (check)\nb. He promised ______ the same mistake again. (not make)\nc. Ahmad avoids ______ chemicals on the vegetables he grows. (use)",
       "model_answer": "a. to check\nb. not to make\nc. using"
     },
@@ -486,6 +490,7 @@
       "id": 44,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tags",
       "text": "Add question tags:\na. The man I met downtown was our previous teacher, ______?\nb. You'd never say a thing behind my back, ______?",
       "model_answer": "a. wasn't he?\nb. would you?"
     },
@@ -493,6 +498,7 @@
       "id": 45,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-future",
       "text": "Complete using going to, will or the present continuous:\na. Ali ______ a garage sale this weekend. He's put out signs and organised everything he wants to sell. (have)\nb. There's no milk. Really? In that case I ______ and get some. (go)\nc. A: Why are you carrying a hammer? B: I ______ up some pictures. (put)",
       "model_answer": "a. is having\nb. will go ('ll go)\nc. am going to put"
     },
@@ -500,6 +506,7 @@
       "id": 46,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-relative",
       "text": "Rewrite using reduced relative clauses:\na. The students who will be selected tomorrow will be offered a scholarship.\nb. I saw a bird that had the most beautifully coloured feathers.",
       "model_answer": "a. The students to be selected tomorrow will be offered a scholarship.\nb. I saw a bird having (with) the most beautifully coloured feathers."
     },
@@ -507,6 +514,7 @@
       "id": 47,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-articles",
       "text": "Complete with a, an, the or – (no article):\na. Like ___ people, products have identities.\nb. They are building ___ new mall downtown. ___ mall will contain a movie theatre and an ice skating rink.",
       "model_answer": "a. – (people in general)\nb. a / The"
     },
@@ -514,6 +522,7 @@
       "id": 48,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-rewrite",
       "text": "Rewrite using have/get + object + past participle: The dentist took out one of my teeth only yesterday. (I ...)",
       "model_answer": "I had/got one of my teeth taken out (by the dentist) only yesterday."
     },
@@ -521,6 +530,7 @@
       "id": 49,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-correct",
       "text": "Correct the mistake:\n1. There is no need to get annoying just because I'm a few minutes late.\n2. All what you have done is disappointed. Everyone got angry.\n3. I'm not sure yet but I won't probably catch the 10 o'clock train.",
       "model_answer": "1. annoying → annoyed\n2. disappointed → disappointing\n3. won't probably → probably won't"
     },

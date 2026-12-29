@@ -157,6 +157,7 @@
     {
       "id": 13,
       "unit": "Grammar",
+      "topic": "english-participles",
       "text": "The ______ lake looked beautiful under the winter sun.",
       "options": [
         "frozen",
@@ -168,6 +169,7 @@
     {
       "id": 14,
       "unit": "Grammar",
+      "topic": "english-modals",
       "text": "They ______ arrive later than expected due to traffic.",
       "options": [
         "may",
@@ -179,6 +181,7 @@
     {
       "id": 15,
       "unit": "Grammar",
+      "topic": "english-modals",
       "text": "He ______ apologized for the misunderstanding instead of ignoring it.",
       "options": [
         "should",
@@ -190,6 +193,7 @@
     {
       "id": 16,
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "We must wake her. She ______ for 15 hours.",
       "options": [
         "has slept",
@@ -201,6 +205,7 @@
     {
       "id": 17,
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "Don't interrupt me! I ______ about my exam now.",
       "options": [
         "am thinking",
@@ -212,6 +217,7 @@
     {
       "id": 18,
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "I have already ______ my homework. I'm ready to go for a walk with you.",
       "options": [
         "finished",
@@ -223,6 +229,7 @@
     {
       "id": 19,
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "My parents ______ roller-skates because they are dangerous.",
       "options": [
         "doesn't like",
@@ -613,6 +620,7 @@
       "id": 52,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "Circle the correct answer: Mr Smith (retire / retired) last year after he (had been / has been) with his company for over 30 years.",
       "model_answer": "retired ... had been",
       "explanation": "Past simple for 'last year'; past perfect for the earlier, longer period."
@@ -621,6 +629,7 @@
       "id": 53,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-reported",
       "text": "Complete with to + infinitive or -ing form:\n1. Don't you mind ______ away from your family for such a long time? (be)\n2. Finally, I remembered ______ your book! Here it is. (bring)\n3. The manager promised ______ the report as soon as possible. (read)\n4. Our neighbours apologized for ______ such noise. (make)",
       "model_answer": "1. being\n2. to bring\n3. to read\n4. making",
       "explanation": "mind + -ing; remember + to (remember, then do it); promise + to; preposition + -ing."
@@ -629,6 +638,7 @@
       "id": 54,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-reported",
       "text": "Report the following:\n1. 'Who is your favourite author?' My teacher asked me ...\n2. 'Will you be attending the workshop?' The doctor asked the nurses ...\n3. 'What time does the meeting start?' The participants asked the organizer ...",
       "model_answer": "1. My teacher asked me who my favourite author was.\n2. The doctor asked the nurses if/whether they would be attending the workshop.\n3. The participants asked the organizer what time the meeting started."
     },
@@ -636,6 +646,7 @@
       "id": 55,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tags",
       "text": "Add question tags:\n1. I'd never reveal the secret, no matter what, ______?\n2. We're struggling to live, ______?",
       "model_answer": "1. would I?\n2. aren't we?",
       "explanation": "'never' makes the sentence negative, so the tag is positive."

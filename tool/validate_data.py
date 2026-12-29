@@ -81,6 +81,26 @@ for key, topic in regions["questions"].items():
     elif not n.isdigit() or int(n) >= published[exam_id][1]:
         errors.append(f"regions: {key}: no such question")
 
+# The ideas past papers are sorted by (see README).
+ideas = {}
+for t in json.loads((root / "topics.json").read_text(encoding="utf-8"))["topics"]:
+    if t["id"] in ideas:
+        errors.append(f"topics: {t['id']} appears twice")
+    ideas[t["id"]] = t
+    if t["subject"] not in subjects:
+        errors.append(f"topics: {t['id']}: unknown subject {t['subject']}")
+    if not str(t.get("title", "")).strip():
+        errors.append(f"topics: {t['id']}: needs a title")
+    if "exempt" in t and t["exempt"] not in topics:
+        errors.append(f"topics: {t['id']}: no topic {t['exempt']} in regions.json")
+for exam_id, (subject_id, _) in published.items():
+    path = root / "exams" / f"{exam_id}.json"
+    if not path.exists():
+        continue
+    for n, q in enumerate(json.loads(path.read_text(encoding="utf-8"))["questions"], 1):
+        if "topic" in q and ideas.get(q["topic"], {}).get("subject") != subject_id:
+            errors.append(f"{exam_id} Q{n}: {q['topic']} is not a topic of {subject_id}")
+
 if errors:
     print("\n".join(errors))
     sys.exit(1)

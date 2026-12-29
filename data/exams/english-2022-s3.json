@@ -55,6 +55,7 @@
     {
       "id": 5,
       "unit": "Grammar",
+      "topic": "english-future",
       "text": "Waiter: \"What would you like to drink?\" Customer: \"I ______ an orange juice, please.\"",
       "options": [
         "will have",
@@ -66,6 +67,7 @@
     {
       "id": 6,
       "unit": "Grammar",
+      "topic": "english-future",
       "text": "I'm sorry, Peter. I can't go out with you tonight. Jim and I ______ at the cafe.",
       "options": [
         "are meeting",
@@ -378,6 +380,7 @@
       "id": 32,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "Complete with the correct tense:\n1. The hotel was full, so I was glad that we ______ a room in advance. (book)\n2. My father ______ his lunch for more than an hour. (have)\n3. I ______ you for half an hour. Where ______ you ______? (call / be)\n4. I ______ this kind of music you are listening to particularly. (not enjoy)\n5. ______ you ______ about changing your current job? (think)",
       "model_answer": "1. had booked\n2. has been having\n3. have been calling / have ... been\n4. don't enjoy\n5. Are ... thinking (Have ... been thinking)"
     },
@@ -385,6 +388,7 @@
       "id": 33,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-reported",
       "text": "Report the following:\n1. 'Who is that girl in the red dress?' Laila asked ...\n2. 'Turn the music down.' My father told me ...\n3. 'Have you ever seen the Lord of the Rings?' My friend asked me ...",
       "model_answer": "1. Laila asked who that girl in the red dress was.\n2. My father told me to turn the music down.\n3. My friend asked me if/whether I had ever seen the Lord of the Rings."
     },
@@ -392,6 +396,7 @@
       "id": 34,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-rewrite",
       "text": "Rewrite using the words in brackets:\n1. It's not a good idea to wait too long before deciding. (She warned ... against)\n2. He had the chance to buy a new jacket, but he didn't. (He wishes)",
       "model_answer": "1. She warned me against waiting too long before deciding.\n2. He wishes he had bought the new jacket."
     },
@@ -399,6 +404,7 @@
       "id": 35,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-ving",
       "text": "Complete with the infinitive or -ing form:\n1. While walking along the street, I saw him stop ______ in a shop window. (look)\n2. Would you mind ______ five minutes more? (wait)\n3. How did you manage ______ such a great job? (get)",
       "model_answer": "1. to look\n2. waiting\n3. to get"
     },
@@ -406,6 +412,7 @@
       "id": 36,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-causative",
       "text": "Rewrite using a causative structure:\n1. He paid a painter to redecorate the room before the wedding.\n2. I have an idea for a product, but I'm not sure how to arrange for someone to make it.",
       "model_answer": "1. He had the room redecorated before the wedding.\n2. I have an idea for a product, but I'm not sure how to have/get it made."
     },
@@ -413,6 +420,7 @@
       "id": 37,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tags",
       "text": "1. Rewrite using a reduced relative clause: All cars which have been parked in the wrong place must be fined.\n2. Add question tags: a. You should apologize for what you have done, ______?  b. He'd never been there before, ______?",
       "model_answer": "1. All cars parked in the wrong place must be fined.\n2. a. shouldn't you?  b. had he?"
     },
@@ -420,6 +428,7 @@
       "id": 38,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-articles",
       "text": "Complete with a, an, the or – (no article):\n1. I have ___ awesome recipe for chocolate cake. My grandfather gave me ___ recipe.\n2. His mistake was just ___ slip of the tongue.",
       "model_answer": "1. an / the\n2. a"
     },
@@ -427,6 +436,7 @@
       "id": 39,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-correct",
       "text": "Correct the mistake (one in each sentence):\n1. Don't worry. I'm sure the economic situation might improve soon.\n2. Freezing vegetables are not as good as fresh ones.\n3. Some houses in Japan used to be made of papers.\n4. He is known for his cared work with disadvantaged children.\n5. We are having three bedrooms in our house.",
       "model_answer": "1. might → will (I'm sure)\n2. Freezing → Frozen\n3. papers → paper\n4. cared → caring\n5. are having → have (state verb)"
     },
