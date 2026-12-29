@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
 import 'models.dart';
+import 'regions.dart';
 
 /// Reads the exam catalogue the way Path TV reads its channel list:
 /// JSON files published in the GitHub repo. The copy bundled with the app
@@ -32,6 +33,16 @@ class DataService {
   }
 
   Future<Catalog> catalog() async => Catalog.fromJson(await _load('index.json'));
+
+  /// The topics Gaza students are exempt from. Without the file nothing is
+  /// exempt, and the app works as it did before.
+  Future<Exemptions> exemptions() async {
+    try {
+      return Exemptions.fromJson(await _load('regions.json'));
+    } catch (_) {
+      return Exemptions.none;
+    }
+  }
 
   Future<Exam> exam(String id) async => Exam.fromJson(await _load('exams/$id.json'));
 }

@@ -220,6 +220,7 @@ class _QuizScreenState extends State<QuizScreen> {
                     },
                   ),
                 ]),
+                ExemptMark(exam.keyOf(i)),
                 const SizedBox(height: 8),
                 MathText(q.text, style: theme.textTheme.titleLarge?.copyWith(height: 1.6)),
                 if (q.image != null) ...[

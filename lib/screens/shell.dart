@@ -149,6 +149,11 @@ class _Home extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        // Students who chose their branch before the regions existed.
+        if (store.usesRegions && store.region == null) ...[
+          const Card(child: Padding(padding: EdgeInsets.all(16), child: RegionChoice())),
+          const SizedBox(height: 12),
+        ],
         const DailyGoalCard(),
         const SizedBox(height: 12),
         Card(
@@ -162,7 +167,13 @@ class _Home extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Row(children: [
-          Expanded(child: Text('موادّ الفرع ${branch?.name ?? ''}', style: theme.textTheme.titleLarge)),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('موادّ الفرع ${branch?.name ?? ''}', style: theme.textTheme.titleLarge),
+              if (store.usesRegions && store.region != null)
+                Text('${store.region!.label}: ${store.region!.note}', style: theme.textTheme.bodySmall),
+            ]),
+          ),
           TextButton.icon(
             onPressed: () => Navigator.push(context,
                 MaterialPageRoute(builder: (_) => const BranchScreen(changing: true))),

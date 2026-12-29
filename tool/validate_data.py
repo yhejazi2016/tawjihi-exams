@@ -50,6 +50,37 @@ for subject in index["subjects"]:
             if not 0 <= q["answer"] < len(q["options"]):
                 errors.append(f"{summary['id']} Q{n}: answer index {q['answer']} out of range")
 
+# Topics Gaza students are exempt from (see README).
+regions = json.loads((root / "regions.json").read_text(encoding="utf-8"))
+subjects = {s["id"] for s in index["subjects"]}
+published = {e["id"]: (s["id"], e.get("count", 0)) for s in index["subjects"] for e in s["exams"]}
+topics = {}
+for t in regions["topics"]:
+    if t["id"] in topics:
+        errors.append(f"regions: topic {t['id']} appears twice")
+    topics[t["id"]] = t
+    if t["subject"] not in subjects:
+        errors.append(f"regions: {t['id']}: unknown subject {t['subject']}")
+    if not str(t.get("title", "")).strip():
+        errors.append(f"regions: {t['id']}: needs a title")
+    if t.get("basis") not in ("circular", "packet"):
+        errors.append(f"regions: {t['id']}: basis must be circular or packet")
+    if not isinstance(t.get("confirmed"), bool):
+        errors.append(f"regions: {t['id']}: confirmed must be true or false")
+    for b in t.get("except_branches", []):
+        if b not in branches:
+            errors.append(f"regions: {t['id']}: unknown branch {b}")
+for key, topic in regions["questions"].items():
+    exam_id, _, n = key.partition("#")
+    if topic not in topics:
+        errors.append(f"regions: {key}: unknown topic {topic}")
+    elif exam_id not in published:
+        errors.append(f"regions: {key}: no such exam")
+    elif published[exam_id][0] != topics[topic]["subject"]:
+        errors.append(f"regions: {key}: not a question of {topics[topic]['subject']}")
+    elif not n.isdigit() or int(n) >= published[exam_id][1]:
+        errors.append(f"regions: {key}: no such question")
+
 if errors:
     print("\n".join(errors))
     sys.exit(1)

@@ -30,6 +30,7 @@ import { buildTree, InputError, MINDMAP_INSTRUCTIONS, MINDMAP_SCHEMA, mindmapCon
 import { normalizeAr } from './normalize';
 import { diagnose, STOPPED_MESSAGE, TEMPORARY_MESSAGE, tutorDown, tutorUp } from './outage';
 import { INSTRUCTIONS } from './prompt';
+import { regionContext } from './region';
 import { addReport, deleteDevice, listReports, ReportError, requireAdmin, setStatus } from './reports';
 import { handleReviewers, isSignInCode } from './reviewers';
 import { listSources, type Source } from './sources';
@@ -343,6 +344,8 @@ async function chat(body: any, env: Env) {
 
   const context: string[] = [];
   if (subjectName) context.push(`المادة الحالية: ${subjectName}${subjectId ? ` (المعرف: ${subjectId})` : ''}`);
+  const region = regionContext(body.region, body.exempt);
+  if (region) context.push(region);
   const q = body.question;
   if (q && typeof q.text === 'string') {
     const lines = [`السؤال الذي يسأل عنه الطالب${q.exam ? ` من ${str(q.exam, 120)}` : ''}:`, str(q.text, 3000)];

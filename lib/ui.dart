@@ -11,7 +11,10 @@ final data = DataService();
 Future<Catalog>? _catalog;
 Future<Catalog> loadCatalog({bool refresh = false}) {
   if (refresh || _catalog == null) {
-    _catalog = data.catalog().then((c) {
+    // Exempt topics come first, so no list is built without them.
+    _catalog = (data.catalog(), data.exemptions()).wait.then((r) {
+      final (c, exemptions) = r;
+      Store.instance.setExemptions(exemptions);
       Store.instance.setPublished({for (final s in c.subjects) for (final e in s.exams) e.id});
       return c;
     });
@@ -208,13 +211,15 @@ Future<void> backfillStats(Catalog catalog) async {
 }
 
 /// Every question of a subject, from all its exams, newest exam first.
-Future<List<PracticeItem>> loadSubjectItems(Subject subject) async {
+/// Leaves out those the student is exempt from, unless [withExempt].
+Future<List<PracticeItem>> loadSubjectItems(Subject subject, {bool withExempt = false}) async {
   final summaries = [...subject.exams]..sort((a, b) => b.year.compareTo(a.year));
   final exams = await Future.wait([for (final s in summaries) loadExam(s.id)]);
   return [
     for (var k = 0; k < exams.length; k++)
       for (var i = 0; i < exams[k].questions.length; i++)
-        PracticeItem(summaries[k], i, exams[k].questions[i]),
+        if (withExempt || !Store.instance.isExempt(questionKey(summaries[k].id, i)))
+          PracticeItem(summaries[k], i, exams[k].questions[i]),
   ];
 }
 
@@ -236,6 +241,37 @@ Future<List<PracticeItem>> loadItems(Catalog catalog, List<String> keys) async {
     items.add(PracticeItem(catalog.exam(exam.id)!, i, exam.questions[i]));
   }
   return items;
+}
+
+/// Marks a question the student is not examined in; empty for the others.
+class ExemptMark extends StatelessWidget {
+  final String questionKey;
+  const ExemptMark(this.questionKey, {super.key});
+
+  static const label = 'غير مطلوب لطلاب غزة';
+
+  @override
+  Widget build(BuildContext context) {
+    if (!Store.instance.isExempt(questionKey)) return const SizedBox.shrink();
+    final color = Colors.brown.shade700;
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+          color: Colors.amber.withValues(alpha: .18),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.amber.shade800),
+        ),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(Icons.event_busy, size: 16, color: color),
+          const SizedBox(width: 6),
+          Flexible(child: Text(label, style: TextStyle(color: color, fontWeight: FontWeight.bold))),
+        ]),
+      ),
+    );
+  }
 }
 
 /// A question's text and figure, shared by the exam and practice screens.

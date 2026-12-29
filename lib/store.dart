@@ -8,6 +8,7 @@ import 'answer_stats.dart';
 import 'custom_exam.dart';
 import 'daily_goal.dart';
 import 'models.dart';
+import 'regions.dart';
 
 /// Everything the app keeps on the device: the student's branch,
 /// favourite exams, finished attempts, and an attempt in progress.
@@ -17,6 +18,36 @@ class Store extends ChangeNotifier {
 
   late SharedPreferences _p;
   String? branch;
+
+  /// Null until the student says where they study.
+  Region? region;
+
+  /// Loaded with the catalog; empty until then, and while none is confirmed.
+  Exemptions exemptions = Exemptions.none;
+
+  void setExemptions(Exemptions e) {
+    exemptions = e;
+    notifyListeners();
+  }
+
+  /// The region only matters once some topic is exempt.
+  bool get usesRegions => !exemptions.isEmpty;
+
+  /// Whether this student is not examined in the question.
+  bool isExempt(String key) => region == Region.gaza && exemptions.covers(key, branch: branch);
+
+  /// Titles of the topics of a subject this student is exempt from.
+  List<String> exemptTopics(String subjectId) => [
+    if (region == Region.gaza)
+      for (final t in exemptions.of(subjectId, branch: branch)) t.title,
+  ];
+
+  Future<void> setRegion(Region r) async {
+    region = r;
+    await _p.setString('region', r.name);
+    notifyListeners();
+  }
+
   List<String> favorites = [];
   List<Attempt> attempts = [];
 
@@ -59,6 +90,7 @@ class Store extends ChangeNotifier {
     _p = await SharedPreferences.getInstance();
     answerQueue = AnswerQueue(_p);
     branch = _p.getString('branch');
+    region = Region.of(_p.getString('region'));
     favorites = _p.getStringList('favorites') ?? [];
     reviewerCode = _p.getString('reviewerCode') ?? '';
     deviceId = _p.getString('deviceId') ?? '';
@@ -147,10 +179,11 @@ class Store extends ChangeNotifier {
   }
 
   /// Keys of the questions still in the mistakes notebook, newest mistake first.
+  /// Those the student is exempt from wait outside it.
   List<String> notebook({String? subjectId}) {
     final keys = [
       for (final e in stats.entries)
-        if (e.value.inNotebook && _isPublished(e.key) && (subjectId == null || e.value.subjectId == subjectId)) e.key,
+        if (e.value.inNotebook && _isPublished(e.key) && !isExempt(e.key) && (subjectId == null || e.value.subjectId == subjectId)) e.key,
     ];
     keys.sort((a, b) => stats[b]!.last.compareTo(stats[a]!.last));
     return keys;

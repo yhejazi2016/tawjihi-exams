@@ -49,7 +49,7 @@ class _ReviewerScreenState extends State<ReviewerScreen> {
       final catalog = await loadCatalog();
       final items = <PracticeItem>[
         for (final id in session.subjects)
-          if (catalog.subject(id) case final s?) ...await loadSubjectItems(s),
+          if (catalog.subject(id) case final s?) ...await loadSubjectItems(s, withExempt: true),
       ];
       await Store.instance.setReviewerCode(code);
       if (!mounted) return;
