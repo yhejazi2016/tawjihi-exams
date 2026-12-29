@@ -68,7 +68,8 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
                 Text(exam.source!, style: theme.textTheme.bodySmall),
               ],
               const SizedBox(height: 24),
-              const Text('• سؤال في كل صفحة، ويمكنك التنقل بين الأسئلة وتعليم أي سؤال للمراجعة.\n'
+              Text('${exam.bubbleSheet ? '• تجيب بتظليل الدوائر في ورقة الإجابة.\n' : ''}'
+                  '• سؤال في كل صفحة، ويمكنك التنقل بين الأسئلة وتعليم أي سؤال للمراجعة.\n'
                   '• يُسلَّم الامتحان تلقائياً عند انتهاء الوقت.\n'
                   '• إذا أغلقت التطبيق، تُحفظ إجاباتك وتستطيع المتابعة لاحقاً.'),
               const SizedBox(height: 24),

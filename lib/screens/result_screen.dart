@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../celebrate.dart';
 import '../models.dart';
 import '../ui.dart';
+import 'bubble_sheet.dart';
 import 'review_screen.dart';
 import 'weak_units.dart';
 
@@ -66,6 +67,16 @@ class ResultScreen extends StatelessWidget {
           const SizedBox(height: 16),
           WeakUnitsCard(exam: exam, attempt: attempt),
           const SizedBox(height: 24),
+          if (exam.bubbleSheet) ...[
+            FilledButton.icon(
+              style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
+              onPressed: () => Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => MarkedSheetScreen(exam: exam, attempt: attempt))),
+              icon: const Icon(Icons.checklist_rtl),
+              label: const Text('ورقة إجابتك بعد التصحيح'),
+            ),
+            const SizedBox(height: 8),
+          ],
           FilledButton.icon(
             style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
             onPressed: () => Navigator.push(context,

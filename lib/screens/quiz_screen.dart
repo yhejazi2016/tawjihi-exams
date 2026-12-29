@@ -7,6 +7,7 @@ import '../math_text.dart';
 import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
+import 'bubble_sheet.dart';
 import 'report_sheet.dart';
 import 'result_screen.dart';
 
@@ -25,6 +26,10 @@ class _QuizScreenState extends State<QuizScreen> {
   int _index = 0;
   Timer? _timer;
   bool _submitted = false;
+
+  /// Whether the whole answer sheet covers the questions (narrow screens).
+  bool _sheetOpen = false;
+  final _pagesKey = GlobalKey();
 
   Exam get exam => widget.exam;
 
@@ -60,6 +65,24 @@ class _QuizScreenState extends State<QuizScreen> {
     setState(() => _answers[_index] = option);
     _save();
   }
+
+  /// Shades a circle on the answer sheet, or erases it.
+  void _shade(int question, int option) {
+    setState(() => _answers[question] == option ? _answers.remove(question) : _answers[question] = option);
+    _save();
+  }
+
+  void _openFromSheet(int i) {
+    setState(() => _sheetOpen = false);
+    _pages.jumpToPage(i);
+  }
+
+  void _pointToSheet() => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(const SnackBar(
+      duration: Duration(seconds: 2),
+      content: Text('كما في الامتحان: ظلّل الدائرة في ورقة الإجابة.'),
+    ));
 
   void _go(int i) => _pages.animateToPage(i,
       duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
@@ -138,15 +161,39 @@ class _QuizScreenState extends State<QuizScreen> {
         ),
       );
 
+  /// The questions with the answer sheet beside them, or over them on a
+  /// narrow screen, where they stay in place underneath.
+  Widget _withSheet({required Widget questions, required bool wide, required bool open}) {
+    if (!exam.bubbleSheet) return questions;
+    final sheet = BubbleSheet(
+      questions: exam.questions,
+      answers: _answers,
+      flagged: _flagged,
+      current: _index,
+      onShade: _shade,
+      onQuestion: _openFromSheet,
+    );
+    return wide
+        ? Row(children: [
+            Expanded(child: questions),
+            const VerticalDivider(width: 1),
+            SizedBox(width: 400, child: sheet),
+          ])
+        : IndexedStack(index: open ? 1 : 0, children: [questions, sheet]);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final total = exam.questions.length;
     final lowTime = _remaining <= 60;
+    final wide = exam.bubbleSheet && MediaQuery.sizeOf(context).width >= 900;
+    final sheetOpen = exam.bubbleSheet && !wide && _sheetOpen;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
+        if (sheetOpen) return setState(() => _sheetOpen = false);
         _save();
         final leave = await showDialog<bool>(
           context: context,
@@ -165,7 +212,7 @@ class _QuizScreenState extends State<QuizScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text('سؤال ${_index + 1} من $total'),
+          title: Text(sheetOpen ? 'ورقة الإجابة' : 'سؤال ${_index + 1} من $total'),
           actions: [
             Container(
               margin: const EdgeInsetsDirectional.only(end: 12),
@@ -187,7 +234,8 @@ class _QuizScreenState extends State<QuizScreen> {
             child: LinearProgressIndicator(value: _answers.length / total, minHeight: 4),
           ),
         ),
-        body: PageView.builder(
+        body: _withSheet(wide: wide, open: sheetOpen, questions: PageView.builder(
+          key: _pagesKey,
           controller: _pages,
           itemCount: total,
           onPageChanged: (i) => setState(() => _index = i),
@@ -238,31 +286,55 @@ class _QuizScreenState extends State<QuizScreen> {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
                     child: _OptionTile(
-                      letter: 'أبجد'[o % 4],
+                      letter: bubbleLetters[o % 4],
                       text: q.options[o],
-                      selected: _answers[i] == o,
-                      onTap: () => _choose(o),
+                      selected: !exam.bubbleSheet && _answers[i] == o,
+                      onTap: exam.bubbleSheet ? _pointToSheet : () => _choose(o),
                     ),
                   ),
               ],
             );
           },
-        ),
+        )),
         bottomNavigationBar: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-            child: Row(children: [
+            child: sheetOpen ? Row(children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () => setState(() => _sheetOpen = false),
+                  icon: const Icon(Icons.menu_book_outlined),
+                  label: const Text('العودة إلى الأسئلة'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              FilledButton(onPressed: _submit, child: const Text('تسليم')),
+            ]) : Column(mainAxisSize: MainAxisSize.min, children: [
+              if (exam.bubbleSheet && !wide)
+                BubbleRow(
+                  index: _index,
+                  question: exam.questions[_index],
+                  shaded: _answers[_index],
+                  flagged: _flagged.contains(_index),
+                  current: true,
+                  onShade: (o) => _shade(_index, o),
+                ),
+              Row(children: [
               IconButton(
                 tooltip: 'السابق',
                 onPressed: _index > 0 ? () => _go(_index - 1) : null,
                 icon: const Icon(Icons.arrow_back),
               ),
               Expanded(
-                child: TextButton.icon(
-                  onPressed: _openNavigator,
-                  icon: const Icon(Icons.grid_view),
-                  label: Text('${_answers.length}/$total مُجاب'),
-                ),
+                child: wide
+                    ? Text('${_answers.length}/$total مُجاب', textAlign: TextAlign.center)
+                    : TextButton.icon(
+                        onPressed: exam.bubbleSheet ? () => setState(() => _sheetOpen = true) : _openNavigator,
+                        icon: Icon(exam.bubbleSheet ? Icons.checklist_rtl : Icons.grid_view),
+                        label: Text(exam.bubbleSheet
+                            ? 'ورقة الإجابة ${_answers.length}/$total'
+                            : '${_answers.length}/$total مُجاب'),
+                      ),
               ),
               if (_index < total - 1)
                 IconButton(
@@ -270,9 +342,10 @@ class _QuizScreenState extends State<QuizScreen> {
                   onPressed: () => _go(_index + 1),
                   icon: const Icon(Icons.arrow_forward),
                 )
-              else
+              else if (!wide)
                 FilledButton(onPressed: _submit, child: const Text('تسليم')),
-            ]),
+              if (wide) FilledButton(onPressed: _submit, child: const Text('تسليم')),
+            ])]),
           ),
         ),
       ),

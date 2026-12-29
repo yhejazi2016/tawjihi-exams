@@ -12,7 +12,10 @@ import 'tutor_screen.dart';
 class ReviewScreen extends StatefulWidget {
   final Exam exam;
   final Attempt attempt;
-  const ReviewScreen({super.key, required this.exam, required this.attempt});
+
+  /// Shows this question alone.
+  final int? only;
+  const ReviewScreen({super.key, required this.exam, required this.attempt, this.only});
   @override
   State<ReviewScreen> createState() => _ReviewScreenState();
 }
@@ -26,19 +29,19 @@ class _ReviewScreenState extends State<ReviewScreen> {
     final answers = widget.attempt.answers;
     final indices = [
       for (var i = 0; i < qs.length; i++)
-        if (!_onlyWrong || answers[i] != qs[i].answer) i,
+        if (widget.only == null ? !_onlyWrong || answers[i] != qs[i].answer : i == widget.only) i,
     ];
     return Scaffold(
       appBar: AppBar(title: const Text('مراجعة الإجابات')),
       body: Column(children: [
-        SwitchListTile(
+        if (widget.only == null) SwitchListTile(
           title: const Text('الأخطاء فقط'),
           value: _onlyWrong,
           onChanged: (v) => setState(() => _onlyWrong = v),
         ),
         Expanded(
           child: ListView.separated(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            padding: EdgeInsets.fromLTRB(16, widget.only == null ? 0 : 16, 16, 16),
             itemCount: indices.length,
             separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, k) => _ReviewCard(key: ValueKey(indices[k]), exam: widget.exam, index: indices[k], q: qs[indices[k]], chosen: answers[indices[k]]),
