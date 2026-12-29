@@ -36,6 +36,10 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
           final progress = Store.instance.progress(exam.id);
           final best = Store.instance.bestFor(exam.id);
           final units = {for (final q in exam.questions) if (q.unit != null) q.unit!}.toList();
+          final exempt = [
+            for (var i = 0; i < exam.questions.length; i++)
+              if (Store.instance.isExempt(exam.keyOf(i))) i,
+          ].length;
           return ListView(
             padding: const EdgeInsets.all(20),
             children: [
@@ -62,6 +66,17 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
                 Text('الوحدات المشمولة', style: theme.textTheme.titleMedium),
                 const SizedBox(height: 8),
                 Wrap(spacing: 8, runSpacing: 8, children: [for (final u in units) Chip(label: Text(u))]),
+              ],
+              if (exempt > 0) ...[
+                const SizedBox(height: 16),
+                Card(
+                  color: Colors.amber.shade50,
+                  child: ListTile(
+                    leading: Icon(Icons.event_busy, color: Colors.brown.shade700),
+                    title: Text('${questionsCount(exempt)} في هذا الامتحان من موضوعات معفى منها طلاب غزة'),
+                    subtitle: const Text('تجد عليها علامة «${ExemptMark.label}»، ويمكنك تركها.'),
+                  ),
+                ),
               ],
               if (exam.source != null) ...[
                 const SizedBox(height: 16),

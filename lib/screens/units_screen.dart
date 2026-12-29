@@ -125,6 +125,20 @@ class _UnitsViewState extends State<UnitsView> {
         ),
         const SizedBox(height: 8),
         for (final name in names) _UnitTile(name: name, items: units[name]!),
+        if (Store.instance.exemptTopics(widget.subject.id) case final exempt when exempt.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text(ExemptMark.label, style: theme.textTheme.titleLarge),
+          Text('لا تظهر في تدريبك ولا في اختباراتك.', style: theme.textTheme.bodySmall),
+          const SizedBox(height: 8),
+          Card(
+            child: Column(
+              children: [
+                for (final t in exempt)
+                  ListTile(leading: const Icon(Icons.event_busy), title: Text(t), dense: true),
+              ],
+            ),
+          ),
+        ],
       ],
     );
   }

@@ -86,6 +86,7 @@ class _ReviewCard extends StatelessWidget {
             const Spacer(),
             if (chosen == null) const Text('بدون إجابة', style: TextStyle(color: Colors.grey)),
           ]),
+          ExemptMark(exam.keyOf(index)),
           const SizedBox(height: 8),
           if (exam.origins?[index] case final from?) ...[
             Text('من ${from.exam.title}', style: theme.textTheme.bodySmall),

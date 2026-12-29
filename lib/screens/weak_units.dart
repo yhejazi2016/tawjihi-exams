@@ -18,15 +18,20 @@ class WeakUnitsCard extends StatelessWidget {
     final total = <String, int>{};
     final missed = <String, List<int>>{};
     for (var i = 0; i < exam.questions.length; i++) {
+      if (Store.instance.isExempt(exam.keyOf(i))) continue;
       final unit = exam.questions[i].unit ?? 'أخرى';
       total[unit] = (total[unit] ?? 0) + 1;
       if (attempt.answers[i] != exam.questions[i].answer) missed.putIfAbsent(unit, () => []).add(i);
     }
+    if (total.isEmpty) return const SizedBox.shrink();
     if (total.length == 1 && total.containsKey('أخرى')) return const SizedBox.shrink();
 
     final units = missed.keys.toList()
       ..sort((a, b) => (missed[b]!.length / total[b]!).compareTo(missed[a]!.length / total[a]!));
     final allMissed = [for (final u in units) ...missed[u]!]..sort();
+
+    final store = Store.instance;
+    final notebook = [for (final k in store.notebook(subjectId: exam.subjectId)) store.stats[k]!.unit ?? 'أخرى'];
 
     return Card(
       child: Padding(
@@ -55,9 +60,7 @@ class WeakUnitsCard extends StatelessWidget {
                   unit: u,
                   missed: missed[u]!.length,
                   total: total[u]!,
-                  inNotebook: Store.instance.stats.values
-                      .where((s) => s.inNotebook && s.subjectId == exam.subjectId && (s.unit ?? 'أخرى') == u)
-                      .length,
+                  inNotebook: notebook.where((x) => x == u).length,
                   onTap: () => _practiseUnit(context, u),
                 ),
               const SizedBox(height: 8),

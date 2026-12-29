@@ -51,6 +51,7 @@ class TutorService {
     TutorQuestion? question,
   }) async {
     if (base.isEmpty) throw TutorError(_notReady);
+    final region = Store.instance.usesRegions ? Store.instance.region : null;
     final http.Response res;
     try {
       res = await http
@@ -60,6 +61,10 @@ class TutorService {
             body: jsonEncode({
               'device': Store.instance.deviceId,
               if (subject != null) 'subject': {'id': subject.id, 'name': subject.name},
+              if (region case final r?) ...{
+                'region': r.name,
+                if (subject != null) 'exempt': Store.instance.exemptTopics(subject.id),
+              },
               if (question != null) 'question': question.toJson(),
               'messages': [for (final m in messages) m.toJson()],
             }),

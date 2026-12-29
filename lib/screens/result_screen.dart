@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../celebrate.dart';
 import '../models.dart';
+import '../store.dart';
 import '../ui.dart';
 import 'bubble_sheet.dart';
 import 'review_screen.dart';
@@ -22,6 +23,12 @@ class ResultScreen extends StatelessWidget {
     final color = gradeColor(pct);
     final wrong = attempt.answers.length - attempt.correct;
     final skipped = attempt.total - attempt.answers.length;
+    // The student's result in what they are examined in, when some is not.
+    final required = [
+      for (var i = 0; i < exam.questions.length; i++)
+        if (!Store.instance.isExempt(exam.keyOf(i))) i,
+    ];
+    final requiredCorrect = required.where((i) => attempt.answers[i] == exam.questions[i].answer).length;
     return Scaffold(
       appBar: AppBar(title: const Text('النتيجة')),
       body: ListView(
@@ -64,6 +71,17 @@ class ResultScreen extends StatelessWidget {
               ListTile(leading: const Icon(Icons.timer_outlined), title: const Text('الوقت المستغرق'), trailing: Text(formatDuration(attempt.seconds))),
             ]),
           ),
+          if (required.length < exam.questions.length) ...[
+            const SizedBox(height: 16),
+            Card(
+              color: Colors.amber.shade50,
+              child: ListTile(
+                leading: Icon(Icons.event_busy, color: Colors.brown.shade700),
+                title: Text('في المطلوب من طلاب غزة: $requiredCorrect من ${required.length}'),
+                subtitle: Text('دون ${questionsCount(exam.questions.length - required.length)} من موضوعات أنت معفى منها.'),
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           WeakUnitsCard(exam: exam, attempt: attempt),
           const SizedBox(height: 24),

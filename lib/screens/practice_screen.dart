@@ -142,6 +142,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
             ),
           ],
         ),
+        ExemptMark(item.key),
         const SizedBox(height: 8),
         QuestionBody(q),
         const SizedBox(height: 20),
