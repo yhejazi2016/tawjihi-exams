@@ -111,7 +111,7 @@ void main() {
     await device();
     await study();
     final keys = (await SharedPreferences.getInstance()).getKeys();
-    const leftOut = {'deviceId', 'reviewerCode', 'pendingAnswers', 'tutorHidden'};
+    const leftOut = {'deviceId', 'reviewerCode', 'teacherTerms', 'pendingAnswers', 'tutorHidden'};
     final inFile = record(await Backup.create()).keys.toSet();
     expect({for (final k in keys) k.split(':').first}.difference(leftOut).difference(inFile), isEmpty);
   });

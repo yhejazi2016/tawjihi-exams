@@ -89,6 +89,9 @@ class Store extends ChangeNotifier {
   /// Private code of a reviewing teacher, or empty.
   String reviewerCode = '';
 
+  /// The teacher agreed to the terms for sending questions.
+  bool teacherTerms = false;
+
   Future<void> init() async {
     _p = await SharedPreferences.getInstance();
     answerQueue = AnswerQueue(_p);
@@ -96,6 +99,7 @@ class Store extends ChangeNotifier {
     region = Region.of(_p.getString('region'));
     favorites = _p.getStringList('favorites') ?? [];
     reviewerCode = _p.getString('reviewerCode') ?? '';
+    teacherTerms = _p.getBool('teacherTerms') ?? false;
     deviceId = _p.getString('deviceId') ?? '';
     if (deviceId.isEmpty) {
       final r = Random.secure();
@@ -208,8 +212,15 @@ class Store extends ChangeNotifier {
   }
 
   Future<void> setReviewerCode(String code) async {
+    // Another teacher on this device agrees for themselves.
+    if (code != reviewerCode) await setTeacherTerms(false);
     reviewerCode = code;
     await _p.setString('reviewerCode', code);
+  }
+
+  Future<void> setTeacherTerms(bool agreed) async {
+    teacherTerms = agreed;
+    await _p.setBool('teacherTerms', agreed);
   }
 
   bool isFavorite(String examId) => favorites.contains(examId);

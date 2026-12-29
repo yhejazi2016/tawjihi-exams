@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../math_text.dart';
 import '../models.dart';
 import '../review_service.dart';
+import '../store.dart';
 import '../ui.dart';
 import 'reviewer_screen.dart';
 
@@ -14,6 +15,15 @@ const _maxImageBytes = 1000 * 1000;
 
 /// Subjects whose formulas are drawn by [MathText].
 const _mathSubjects = {'math', 'mathlit'};
+
+/// What a teacher agrees to before sending anything. Google Play requires it
+/// for content that other users will see.
+const teacherTerms = [
+  'السؤال والصورة من إعدادي، أو يحق لي نشرهما.',
+  'لا إساءة ولا تحريض ولا محتوى جنسياً، ولا عنف يتجاوز ما يقتضيه المنهاج، ولا إعلانات.',
+  'لا معلومات خاصة عن أحد، ولا صور طلاب.',
+  'يصبح ما يُنشر جزءاً من ملفات الامتحانات العامة. وقد نحذف المخالف ونوقف رمز المعلم.',
+];
 
 /// Where a teacher writes a question, edits one that is not published yet,
 /// or corrects one in the app. Pops true once it is sent.
@@ -58,6 +68,7 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
   late final bool _hadImage = _old?.hasImage ?? _start?.image != null;
   late bool _keepsImage = _hadImage;
   bool _changed = false, _sending = false;
+  bool _agreed = Store.instance.teacherTerms;
   String? _error;
 
   TextEditingController _controller(String? text) => TextEditingController(text: text)..addListener(_typed);
@@ -139,7 +150,7 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
   }
 
   Future<void> _send() async {
-    final missing = _missing;
+    final missing = _missing ?? (_agreed ? null : 'وافق على شروط الإرسال أولاً');
     if (missing != null) {
       setState(() => _error = missing);
       return;
@@ -149,6 +160,7 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
       _error = null;
     });
     try {
+      if (!Store.instance.teacherTerms) await Store.instance.setTeacherTerms(true);
       await ReviewService.sendQuestion(
         widget.code,
         id: _old?.id,
@@ -239,6 +251,8 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
                       : 'لن يظهر اسمك تحت السؤال. إذا أردت إظهاره فوافق على ذلك من صفحة المراجعة.',
                   style: theme.textTheme.bodySmall,
                 ),
+                const SizedBox(height: 12),
+                _terms(theme),
               ],
             ),
           ),
@@ -267,6 +281,35 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
       ),
     );
   }
+
+  /// Open until the teacher has agreed once, then folded away.
+  Widget _terms(ThemeData theme) => Card(
+    margin: EdgeInsets.zero,
+    clipBehavior: Clip.antiAlias,
+    child: ExpansionTile(
+      title: const Text('شروط الإرسال'),
+      initiallyExpanded: !_agreed,
+      shape: const Border(),
+      childrenPadding: const EdgeInsets.only(bottom: 8),
+      children: [
+        for (final t in teacherTerms)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('•  '),
+              Expanded(child: Text(t)),
+            ]),
+          ),
+        if (!Store.instance.teacherTerms)
+          CheckboxListTile(
+            controlAffinity: ListTileControlAffinity.leading,
+            title: const Text('أوافق على شروط الإرسال'),
+            value: _agreed,
+            onChanged: (v) => _set(() => _agreed = v ?? false),
+          ),
+      ],
+    ),
+  );
 
   Widget _field(TextEditingController c, String label, {required int maxLength, int minLines = 1}) => TextField(
     controller: c,
