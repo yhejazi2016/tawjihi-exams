@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../regions.dart';
 import '../store.dart';
 import '../ui.dart';
+import 'backup_screen.dart';
 
 /// First launch: the student picks a branch so the home screen
 /// shows only that branch's subjects.
@@ -55,6 +56,14 @@ class BranchScreen extends StatelessWidget {
                         child: Text('الفرع ${b.name}', style: const TextStyle(fontSize: 18)),
                       ),
                     ),
+                  if (!changing) ...[
+                    const SizedBox(height: 8),
+                    TextButton.icon(
+                      onPressed: () => restoreBackup(context),
+                      icon: const Icon(Icons.settings_backup_restore),
+                      label: const Text('لديّ نسخة احتياطية'),
+                    ),
+                  ],
                 ],
               ),
             ),

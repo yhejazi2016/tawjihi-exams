@@ -8,6 +8,7 @@ import '../store.dart';
 import '../tutor_service.dart';
 import '../ui.dart';
 import 'about_screen.dart';
+import 'backup_screen.dart';
 import 'branch_screen.dart';
 import 'custom_exam_screen.dart';
 import 'daily_goal_card.dart';
@@ -425,6 +426,7 @@ class _History extends StatelessWidget {
       return ListView(children: const [
         SizedBox(height: 80),
         EmptyState(Icons.history, 'لم تحل أي نموذج بعد. ابدأ من الرئيسية'),
+        Padding(padding: EdgeInsets.all(16), child: BackupCard()),
       ]);
     }
     final avg = attempts.map((a) => a.percent).reduce((a, b) => a + b) / attempts.length;
@@ -441,6 +443,8 @@ class _History extends StatelessWidget {
             ]),
           ),
         ),
+        const SizedBox(height: 8),
+        const BackupCard(),
         const SizedBox(height: 12),
         for (final a in attempts)
           if (findExam(catalog, a.examId) case final e?)

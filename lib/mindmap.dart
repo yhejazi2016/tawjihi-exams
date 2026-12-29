@@ -182,6 +182,16 @@ class MindMapStore extends ChangeNotifier {
     await _save();
   }
 
+  /// Adds the maps of a backup that are not here yet.
+  Future<void> merge(List<MindMap> maps) async {
+    final here = await all();
+    final ids = {for (final m in here) m.id};
+    here
+      ..addAll([for (final m in maps) if (ids.add(m.id)) m])
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    await _save();
+  }
+
   Future<void> remove(String id) async {
     (await all()).removeWhere((m) => m.id == id);
     await _save();

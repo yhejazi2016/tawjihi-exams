@@ -5,13 +5,16 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'answer_stats.dart';
+import 'backup.dart';
 import 'custom_exam.dart';
 import 'daily_goal.dart';
+import 'mindmap.dart';
 import 'models.dart';
 import 'regions.dart';
 
 /// Everything the app keeps on the device: the student's branch,
-/// favourite exams, finished attempts, and an attempt in progress.
+/// favourite exams, finished attempts, and an attempt in progress. What a
+/// student would miss on a new phone also belongs in [Backup].
 class Store extends ChangeNotifier {
   Store._();
   static final Store instance = Store._();
@@ -278,7 +281,7 @@ class Store extends ChangeNotifier {
   // ---- attempt in progress (survives closing the app) ----
 
   Map<String, dynamic>? progress(String examId) {
-    final s = _p.getString('progress:$examId');
+    final s = _p.getString('$_progressPrefix$examId');
     return s == null ? null : jsonDecode(s) as Map<String, dynamic>;
   }
 
@@ -294,7 +297,7 @@ class Store extends ChangeNotifier {
     };
     final added = answers.keys.where(counted.add).length;
     final saved = _p.setString(
-      'progress:$examId',
+      '$_progressPrefix$examId',
       jsonEncode({
         'answers': answers.map((k, v) => MapEntry('$k', v)),
         'flagged': flagged.toList(),
@@ -310,5 +313,69 @@ class Store extends ChangeNotifier {
     await saved;
   }
 
-  Future<void> clearProgress(String examId) => _p.remove('progress:$examId');
+  Future<void> clearProgress(String examId) => _p.remove('$_progressPrefix$examId');
+
+  // ---- backup file ----
+
+  static const _progressPrefix = 'progress:';
+
+  Backup backup({required List<MindMap> mindMaps}) => Backup(
+    created: DateTime.now(),
+    branch: branch,
+    region: region?.name,
+    favorites: favorites,
+    attempts: attempts,
+    customExams: customExams,
+    stats: stats,
+    dailyGoal: dailyGoal,
+    mindMaps: mindMaps,
+    progress: {
+      for (final k in _p.getKeys())
+        if (k.startsWith(_progressPrefix)) k.substring(_progressPrefix.length): ?progress(k.substring(_progressPrefix.length)),
+    },
+  );
+
+  /// Adds a backup to the record here. Restoring the same file twice, or one
+  /// made on this device, changes nothing. Restored answers were counted in
+  /// the most-missed totals when they were given, so they are not queued.
+  Future<void> restore(Backup b) async {
+    branch ??= b.branch;
+    region ??= Region.of(b.region);
+    favorites = {...favorites, ...b.favorites}.toList();
+
+    // An unfinished exam stays closed if it was handed in here since.
+    final unfinished = {
+      for (final MapEntry(key: id, :value) in b.progress.entries)
+        if (progress(id) == null && !attempts.any((a) => a.examId == id && a.finishedAt.isAfter(b.created))) id: value,
+    };
+
+    String sitting(Attempt a) => '${a.examId} ${a.finishedAt.toIso8601String()}';
+    final sittings = {for (final a in attempts) sitting(a)};
+    attempts = [...attempts, for (final a in b.attempts) if (sittings.add(sitting(a))) a]
+      ..sort((x, y) => y.finishedAt.compareTo(x.finishedAt));
+
+    final ids = {for (final c in customExams) c.id};
+    customExams = [...customExams, for (final c in b.customExams) if (ids.add(c.id)) c]
+      ..sort((x, y) => y.created.compareTo(x.created));
+
+    // Both sides may hold the same answers, so counts cannot be added up:
+    // the record of a question that was used last wins.
+    b.stats.forEach((k, theirs) {
+      final ours = stats[k];
+      if (ours == null || theirs.last.isAfter(ours.last)) stats[k] = theirs;
+    });
+    needsBackfill = stats.isEmpty && attempts.isNotEmpty;
+    dailyGoal.merge(b.dailyGoal, DateTime.now());
+
+    if (branch != null) await _p.setString('branch', branch!);
+    if (region != null) await _p.setString('region', region!.name);
+    await _p.setStringList('favorites', favorites);
+    await _p.setStringList('attempts', [for (final a in attempts) jsonEncode(a.toJson())]);
+    for (final MapEntry(key: id, :value) in unfinished.entries) {
+      await _p.setString('$_progressPrefix$id', jsonEncode(value));
+    }
+    if (!needsBackfill) await _saveStats();
+    await _saveDailyGoal();
+    await _saveCustomExams();
+  }
 }
