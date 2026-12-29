@@ -481,7 +481,8 @@
     },
     {
       "id": 40,
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-modals",
       "text": "She is not an active student and doesn't study hard, so she (probably won't / could) pass her final exams.",
       "options": [
         "probably won't",
@@ -492,7 +493,8 @@
     },
     {
       "id": 41,
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-future",
       "text": "When he finishes his research, he's (going to publish / publishing) it in world journals.",
       "options": [
         "going to publish",
@@ -503,7 +505,8 @@
     },
     {
       "id": 42,
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-modals",
       "text": "Only experts and qualified scientists (may / may well) find the solution to this problem.",
       "options": [
         "may",
@@ -514,7 +517,8 @@
     },
     {
       "id": 43,
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-ving",
       "text": "The doctor advised me to stop (eating / to eat) sweets before meals.",
       "options": [
         "eating",
@@ -525,7 +529,8 @@
     },
     {
       "id": 44,
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-ving",
       "text": "Thank you for agreeing (helping / to help) me with this work.",
       "options": [
         "helping",
@@ -536,7 +541,8 @@
     },
     {
       "id": 45,
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-ving",
       "text": "I'd love (to attend / attending) the party, but I won't be able to.",
       "options": [
         "to attend",
@@ -547,7 +553,8 @@
     },
     {
       "id": 46,
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-participles",
       "text": "I had a (mistaking / mistaken) view of what was happening.",
       "options": [
         "mistaking",
@@ -558,7 +565,8 @@
     },
     {
       "id": 47,
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-participles",
       "text": "My new co-worker is so (annoying / annoyed). He is too talkative!",
       "options": [
         "annoying",
@@ -569,7 +577,8 @@
     },
     {
       "id": 48,
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-participles",
       "text": "Many have tried to find the ruins of the (lost / losing) city.",
       "options": [
         "lost",
@@ -609,49 +618,56 @@
     {
       "id": 53,
       "type": "written",
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "Complete the sentences with the correct tense of the verbs in brackets:\n1. Currently, I ____ of buying a new phone. I ____ this old one for four years. (think / have)\n2. I ____ on my communication skills for a year but still need more practice. (work)\n3. Did anyone call me while I ____? (sleep)\n4. We ____ happy after we had lost the race. (not feel)",
       "model_answer": "1. am thinking / have had\n2. have been working\n3. was sleeping\n4. didn't feel"
     },
     {
       "id": 54,
       "type": "written",
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-causative",
       "text": "Rewrite using a causative structure (have/get + object + p.p):\n1. I couldn't see well; so I asked the doctor to test my eyes.\n2. You need to ask the technician to update your laptop.",
       "model_answer": "1. I couldn't see well; so I had (got) my eyes tested (by the doctor).\n2. You need to have (get) your laptop updated (by the technician)."
     },
     {
       "id": 55,
       "type": "written",
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-reported",
       "text": "Report the following:\n1. \"Do you want me to tag you in the post?\" I asked Sami ____.\n2. \"Which topic did you choose to talk about?\" They asked her ____.\n3. \"It is not a good idea to write your password down.\" The programmer advised us ____.",
       "model_answer": "1. I asked Sami if (whether) he wanted me to tag him in the post.\n2. They asked her which topic she had chosen to talk about.\n3. The programmer advised us not to write our password down."
     },
     {
       "id": 56,
       "type": "written",
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-relative",
       "text": "Rewrite the sentences using reduced relative clauses:\n1. Teams that have won the first round can join the finals.\n2. The man who had been injured in the accident was given immediate help.",
       "model_answer": "1. Teams having won the first round can join the finals.\n2. The man injured in the accident was given immediate help."
     },
     {
       "id": 57,
       "type": "written",
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-rewrite",
       "text": "Rewrite the sentences using the words between brackets:\n1. They weren't active in their work. (They regret)\n2. She bought a lot of expensive clothes. (She wishes)\n(Question Five: answer two parts only of A, B, C.)",
       "model_answer": "1. They regret not being (not having been) active in their work.\n2. She wishes she hadn't bought a lot of expensive clothes."
     },
     {
       "id": 58,
       "type": "written",
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-tags",
       "text": "Add question tags:\n1. It never snows in spring, ____?\n2. He's run fifty miles so far, ____?",
       "model_answer": "1. does it? (never is negative, so the tag is positive)\n2. hasn't he? (He's = He has)"
     },
     {
       "id": 59,
       "type": "written",
-      "unit": "Language",
+      "unit": "Grammar",
+      "topic": "english-correct",
       "text": "Correct the following sentences (there is one mistake in each):\n1. Sara has already booked a ticket. She's going to travel to France next week.\n2. I've just missed the 7:30 bus, but it's OK. I'm going to wait for the next one.\n3. She felt like to scream at him, but she didn't want to lose her self-control.\n4. You aren't looking 15 years old; you seem older.\n5. We were able to stay at the hotel since we were reserving a room in advance.",
       "model_answer": "1. She's travelling (fixed arrangement: the ticket is booked).\n2. I'll wait (decision made at the moment of speaking).\n3. felt like screaming.\n4. You don't look (stative verb).\n5. had reserved."
     },

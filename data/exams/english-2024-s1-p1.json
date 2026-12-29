@@ -121,6 +121,7 @@
     {
       "id": 11,
       "unit": "Grammar",
+      "topic": "english-participles",
       "text": "I hate roller coasters. I think they are ______.",
       "options": [
         "terrified",
@@ -132,6 +133,7 @@
     {
       "id": 12,
       "unit": "Grammar",
+      "topic": "english-participles",
       "text": "His parents were ______ when he didn't come home on time after school.",
       "options": [
         "worried",
@@ -143,6 +145,7 @@
     {
       "id": 13,
       "unit": "Grammar",
+      "topic": "english-modals",
       "text": "I can say for sure that if you don't work hard you ______.",
       "options": [
         "may succeed",
@@ -154,6 +157,7 @@
     {
       "id": 14,
       "unit": "Grammar",
+      "topic": "english-modals",
       "text": "She ______ arrive late to the meeting because of heavy traffic.",
       "options": [
         "will probably",
@@ -402,6 +406,7 @@
       "id": 37,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "Complete with the correct tense:\n1. Why ______ you ______ my coat? – Oh, I'm sorry. It ______ like mine. (wear / look)\n2. Unfortunately, just as I ______ the house, the phone ______. (leave / ring)\n3. All the footballers are so wet; they ______ in the rain since the match started. (play)\n4. Mr. Ali says he is 85 years old, but I ______ him. (not believe)\n5. When I opened the fridge, I ______ that someone ______ the last piece of cake. (discover / eat)",
       "model_answer": "1. are ... wearing / looks\n2. was leaving / rang\n3. have been playing\n4. don't believe\n5. discovered / had eaten"
     },
@@ -409,6 +414,7 @@
       "id": 38,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-ving",
       "text": "Complete with the infinitive or -ing form:\n1. I get so frustrated that sometimes I feel like ______ things. (smash)\n2. Did you remember ______ the tickets? Yes, I remember ______ them in my pocket before we left. (bring / put)\n3. On cold mornings, the car always refuses ______. (start)",
       "model_answer": "1. smashing\n2. to bring / putting\n3. to start"
     },
@@ -416,6 +422,7 @@
       "id": 39,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-relative",
       "text": "Rewrite using reduced relative clauses:\n1. Who is that woman who sat next to your sister?\n2. Be sure to follow the instructions that are given at the top of the page.",
       "model_answer": "1. Who is that woman sitting next to your sister?\n2. Be sure to follow the instructions given at the top of the page."
     },
@@ -423,6 +430,7 @@
       "id": 40,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-reported",
       "text": "Report:\n1. \"Why didn't you clean your room?\" My mother asked me ...\n2. \"Can your students communicate with foreigners?\" The supervisor asked the teacher ...\n3. \"How much of your time do you spend on reading the story?\" I asked him ...",
       "model_answer": "1. My mother asked me why I hadn't cleaned my room.\n2. The supervisor asked the teacher if (whether) his/her students could communicate with foreigners.\n3. I asked him how much of his time he spent on reading the story."
     },
@@ -430,6 +438,7 @@
       "id": 41,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-rewrite",
       "text": "Rewrite keeping the same meaning:\n1. \"Don't touch the wires with wet hands.\" The electrician warned me ...\n2. She got married at the age of 16. She regrets ...",
       "model_answer": "1. The electrician warned me not to touch (against touching) the wires with wet hands.\n2. She regrets getting (having got) married at the age of 16."
     },
@@ -437,6 +446,7 @@
       "id": 42,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-future",
       "text": "Complete with going to, present continuous or will:\n1. We ______ the new Superman film tonight. We have tickets for 19:30. (watch)\n2. We are so excited about our trip to Istanbul next month. We ______ the Blue Mosque, Aya Sophia and Topkapi Palace. (visit)\n3. \"Dad, can I go out now? I promise I ______ my homework tonight.\" (do)",
       "model_answer": "1. are watching\n2. are going to visit\n3. will do"
     },
@@ -444,6 +454,7 @@
       "id": 43,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tags",
       "text": "Add question tags:\n1. You haven't sent those letters I gave you, ...?\n2. The baby boy cut his finger with a knife, ...?\n3. He'd never met her before, ...?\n4. My sister and I wake up late every Friday, ...?",
       "model_answer": "1. have you?\n2. didn't he?\n3. had he?\n4. don't we?"
     },
@@ -451,6 +462,7 @@
       "id": 44,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-correct",
       "text": "Correct the mistake in each sentence:\n1. You can borrow my umbrella. I'm not needing it right now.\n2. We should skip the meeting, important information was discussed.\n3. It's colder than I expected. I wish we bring our coats.\n4. You'd better have your tooth examine before it starts hurting.\n5. I had my hair cutting in a completely different style.",
       "model_answer": "1. I'm not needing → I don't need\n2. should skip → shouldn't have skipped\n3. bring → had brought\n4. examine → examined\n5. cutting → cut"
     },

@@ -33,6 +33,10 @@ class ExamSummary {
 
   /// Written for the app to fill gaps in the past papers.
   bool get isPractice => id.contains('-practice-');
+
+  /// A ministry paper this app's branches sat: neither the illustrative one
+  /// nor the paper of the vocational and sharia streams.
+  bool get isPastPaper => isFinal && !id.endsWith('-demo') && !id.endsWith('-voc');
   String get typeLabel => isFinal
       ? 'وزاري'
       : isPractice
@@ -136,6 +140,10 @@ class Question {
   final String text;
   final String? image;
   final String? unit;
+
+  /// The idea the question is about, finer than its unit; an id of
+  /// `data/topics.json` (see most_repeated.dart).
+  final String? topic;
   final List<String> options;
   final int answer;
   final String? explanation;
@@ -151,6 +159,7 @@ class Question {
     required this.text,
     this.image,
     this.unit,
+    this.topic,
     required this.options,
     required this.answer,
     this.explanation,
@@ -172,6 +181,7 @@ class Question {
       text: t['text'],
       image: j['image'],
       unit: j['unit'],
+      topic: j['topic'],
       options: List<String>.from(t['options'] ?? const []),
       answer: j['answer'] ?? 1,
       explanation: t['explanation'],

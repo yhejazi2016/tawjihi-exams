@@ -77,6 +77,7 @@
     {
       "id": 7,
       "unit": "Grammar",
+      "topic": "english-future",
       "text": "The sky is completely red; it is ______ a beautiful sunset.",
       "options": [
         "going to be",
@@ -88,6 +89,7 @@
     {
       "id": 8,
       "unit": "Grammar",
+      "topic": "english-modals",
       "text": "I can't be sure, but the new policy ______ improve employee satisfaction.",
       "options": [
         "could",
@@ -99,6 +101,7 @@
     {
       "id": 9,
       "unit": "Grammar",
+      "topic": "english-ving",
       "text": "I remember ______ him not to do it, but he did it anyway.",
       "options": [
         "to tell",
@@ -110,6 +113,7 @@
     {
       "id": 10,
       "unit": "Grammar",
+      "topic": "english-ving",
       "text": "The client promised ______ late. I hope he'll come soon.",
       "options": [
         "not to be",
@@ -121,6 +125,7 @@
     {
       "id": 11,
       "unit": "Grammar",
+      "topic": "english-modals",
       "text": "You ______ be tired. You've been travelling all day.",
       "options": [
         "must",
@@ -132,6 +137,7 @@
     {
       "id": 12,
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "That dress fits you perfectly. You ______ great.",
       "options": [
         "look",
@@ -143,6 +149,7 @@
     {
       "id": 13,
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "After the family ______ breakfast, they went to the zoo.",
       "options": [
         "had",
@@ -154,6 +161,7 @@
     {
       "id": 14,
       "unit": "Grammar",
+      "topic": "english-future",
       "text": "They are ______ a wedding next week. The invitations have already been sent.",
       "options": [
         "attending",
@@ -541,6 +549,7 @@
       "id": 49,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "Complete with the correct tense of the verbs in brackets:\n1. The company ______ its financial targets for the third quarter yet. (not / meet)\n2. ______ you ______ of selling your car? I'm interested in buying it. (think)\n3. They saw an accident while they ______ for the bus. (wait)\n4. Honey never ______ and it has natural antibacterial properties. (spoil)\n5. I ______ her immediately although it was dark. (recognize)",
       "model_answer": "1. hasn't met\n2. Are you thinking (or: Have you been thinking)\n3. were waiting\n4. spoils\n5. recognized"
     },
@@ -548,6 +557,7 @@
       "id": 50,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-reported",
       "text": "Report the questions:\n1. \"How long have you been working in your present job?\" He asked me ...\n2. \"Do we need to bring our own lunch for the journey?\" The students questioned their teacher ...",
       "model_answer": "1. He asked me how long I had been working in my present job.\n2. The students questioned their teacher whether (if) they needed to bring their own lunch for the journey."
     },
@@ -555,6 +565,7 @@
       "id": 51,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-rewrite",
       "text": "Rewrite keeping the same meaning:\n1. Laila stayed up late watching movies and missed the interview next day. She should ...\n2. \"You'd better change your diet habits to lose some weight.\" The nutritionist advised me ...\n3. \"Don't touch the iron, it's very hot!\" His mother warned him against ...",
       "model_answer": "1. She should have gone to bed early (or: She shouldn't have stayed up late watching movies).\n2. The nutritionist advised me to change my diet habits to lose some weight.\n3. His mother warned him against touching the iron because it was very hot."
     },
@@ -562,6 +573,7 @@
       "id": 52,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-causative",
       "text": "Rewrite using a causative (have/get + object + past participle):\n1. The documents were in English so the secretary had arranged for someone to translate them.\n2. She asks someone to write her autobiography for publishing.",
       "model_answer": "1. The secretary had had (got) the documents translated.\n2. She has (gets) her autobiography written for publishing."
     },
@@ -569,6 +581,7 @@
       "id": 53,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-rewrite",
       "text": "Rewrite using the given words:\n1. Our neighbours sold their house at a very low price even though it's worth a lot more. They wish ...\n2. She didn't explore more places while traveling last year. She regrets ...",
       "model_answer": "1. They wish they hadn't sold their house at such a low price.\n2. She regrets not exploring (not having explored) more places while traveling last year."
     },
@@ -576,6 +589,7 @@
       "id": 54,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tags",
       "text": "Add tag questions:\n1. They won't leave without saying goodbye, ...?\n2. She'd finished her homework before playing video games, ...?\n3. He put his mobile phone off, ...?",
       "model_answer": "1. will they?\n2. hadn't she?\n3. didn't he?"
     },
@@ -583,6 +597,7 @@
       "id": 55,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-correct",
       "text": "Correct the mistake in each sentence:\n1. He refused paying the fine, so he was sent to the jail.\n2. It took me a while to get used to wake up early for work.\n3. That car nearly hit you. You should look before crossing.\n4. As soon as we arrive at the station, the train left.",
       "model_answer": "1. paying → to pay\n2. wake → waking\n3. should look → should have looked\n4. arrive → arrived"
     },

@@ -39,6 +39,12 @@ class Store extends ChangeNotifier {
   /// Whether this student is not examined in the question.
   bool isExempt(String key) => region == Region.gaza && exemptions.covers(key, branch: branch);
 
+  /// Whether the student is exempt from a whole topic of `data/regions.json`.
+  bool isExemptTopic(String? id) {
+    final t = exemptions.topics[id];
+    return region == Region.gaza && t != null && !t.exceptBranches.contains(branch);
+  }
+
   /// Titles of the topics of a subject this student is exempt from.
   List<String> exemptTopics(String subjectId) => [
     if (region == Region.gaza)

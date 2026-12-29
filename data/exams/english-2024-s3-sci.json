@@ -173,6 +173,7 @@
     {
       "id": 15,
       "unit": "Grammar",
+      "topic": "english-participles",
       "text": "The ______ news arrived just as we were preparing for the party.",
       "options": [
         "disappointed",
@@ -184,6 +185,7 @@
     {
       "id": 16,
       "unit": "Grammar",
+      "topic": "english-participles",
       "text": "The ______ lake looked beautiful under the winter sun.",
       "options": [
         "frozen",
@@ -195,6 +197,7 @@
     {
       "id": 17,
       "unit": "Grammar",
+      "topic": "english-modals",
       "text": "They ______ arrive later than expected due to traffic.",
       "options": [
         "may",
@@ -206,6 +209,7 @@
     {
       "id": 18,
       "unit": "Grammar",
+      "topic": "english-modals",
       "text": "We ______ need to buy more supplies if the current ones last.",
       "options": [
         "will probably",
@@ -217,6 +221,7 @@
     {
       "id": 19,
       "unit": "Grammar",
+      "topic": "english-modals",
       "text": "He ______ apologized for the misunderstanding instead of ignoring it.",
       "options": [
         "should",
@@ -511,6 +516,7 @@
       "id": 43,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "Complete with the correct tense:\n1. ______ she usually ______ a taxi to work? (take) No, she ______ today because of a strike. (drive)\n2. My mum ______ dinner when the doorbell ______, and her friend arrived with a surprise. (cook / ring)\n3. They ______ iPhone 15 yet. It's very expensive. (not, buy)\n4. My grandmother ______ my name. She's 90 years old. (not / remember)\n5. She ______ just ______ her homework when her friend called her; she didn't answer the phone as she ______ a movie. (finish / watch)",
       "model_answer": "1. Does ... take / is driving\n2. was cooking / rang\n3. haven't bought\n4. doesn't remember\n5. had ... finished / was watching"
     },
@@ -518,6 +524,7 @@
       "id": 44,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-ving",
       "text": "Complete with the infinitive or -ing form:\n1. Although he studied hard for the exam, he failed ______ the score he wanted. (achieve)\n2. She stopped ______ photos when she saw him, but he stopped ______ his shoelace. (take / tie)\n3. They didn't mind ______ the noise from the construction next door. (hear)",
       "model_answer": "1. to achieve\n2. taking / to tie\n3. hearing",
       "explanation": "stop + -ing = no longer do; stop + to = stop in order to do."
@@ -526,6 +533,7 @@
       "id": 45,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-relative",
       "text": "Rewrite using reduced relative clauses:\n1. The book that was written by a famous author became a bestseller.\n2. The player who ran the fastest during the game was awarded the MVP prize.",
       "model_answer": "1. The book written by a famous author became a bestseller.\n2. The player running the fastest during the game was awarded the MVP prize."
     },
@@ -533,6 +541,7 @@
       "id": 46,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-reported",
       "text": "Report the following:\n1. 'Who is your favourite author?' My teacher asked me ...\n2. 'Will you be attending the workshop?' The doctor asked the nurses ...\n3. 'What time does the meeting start?' The participants asked the organizer ...",
       "model_answer": "1. My teacher asked me who my favourite author was.\n2. The doctor asked the nurses if/whether they would be attending the workshop.\n3. The participants asked the organizer what time the meeting started."
     },
@@ -540,6 +549,7 @@
       "id": 47,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-rewrite",
       "text": "Rewrite keeping the same meaning:\n1. 'Don't talk to strangers.' Parents often warn their children ...\n2. 'I didn't take the opportunity to study abroad when I had the chance.' She regrets ...",
       "model_answer": "1. Parents often warn their children not to talk to strangers.\n2. She regrets not taking (not having taken) the opportunity to study abroad when she had the chance."
     },
@@ -547,6 +557,7 @@
       "id": 48,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-future",
       "text": "Complete with going to, present continuous or will:\n1. I ______ a day off work tomorrow, but I ______ still ______ my emails in the morning. (take / check)\n2. My neighbour says that he ______ to a new house by the end of the month. (move)\n3. The school announced that they ______ a special assembly to celebrate the students' achievements next month. (hold)",
       "model_answer": "1. am taking / will (still) check\n2. is moving (is going to move)\n3. are holding (are going to hold)",
       "explanation": "Present continuous / going to for arrangements and plans; will for a decision or prediction."
@@ -555,6 +566,7 @@
       "id": 49,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tags",
       "text": "Add question tags:\n1. I'd never reveal the secret, no matter what, ______?\n2. She put the keys on the kitchen counter before leaving for work yesterday, ______?\n3. We're struggling to live, ______?\n4. My friend looks worried about her result, ______?",
       "model_answer": "1. would I?\n2. didn't she?\n3. aren't we?\n4. doesn't she?"
     },
@@ -562,6 +574,7 @@
       "id": 50,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-correct",
       "text": "Correct the mistake (one in each sentence):\n1. My sister would hate feeling left out during a conversation.\n2. They need to get the documents sign before the deadline.\n3. I had my laptop repair by a professional.\n4. We should saved money for emergencies and also invest wisely for the future.",
       "model_answer": "1. feeling → to feel (would hate + to)\n2. sign → signed\n3. repair → repaired\n4. saved → save"
     },

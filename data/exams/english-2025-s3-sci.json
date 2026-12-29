@@ -66,6 +66,7 @@
     {
       "id": 6,
       "unit": "Grammar",
+      "topic": "english-ving",
       "text": "I don't mind ______ if he is busy right now.",
       "options": [
         "to wait",
@@ -77,6 +78,7 @@
     {
       "id": 7,
       "unit": "Grammar",
+      "topic": "english-ving",
       "text": "Ahmad regrets ______ his friend's feelings.",
       "options": [
         "hurting",
@@ -88,6 +90,7 @@
     {
       "id": 8,
       "unit": "Grammar",
+      "topic": "english-modals",
       "text": "I'm not feeling well, so I ______ go to the party tonight.",
       "options": [
         "probably won't",
@@ -99,6 +102,7 @@
     {
       "id": 9,
       "unit": "Grammar",
+      "topic": "english-reported",
       "text": "Ali asked his friend how often ______ to the cinema.",
       "options": [
         "he went",
@@ -110,6 +114,7 @@
     {
       "id": 10,
       "unit": "Grammar",
+      "topic": "english-ving",
       "text": "They are accustomed to ______ under pressure.",
       "options": [
         "work",
@@ -442,6 +447,7 @@
       "id": 37,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "Complete with the correct tense:\n1. Don't pass. The men ______ to move this huge rock. (try)\n2. The mechanic ______ my car since the morning and he still needs more time. (repair)\n3. I'm very sorry, you rang the doorbell while I ______. (sleep)\n4. We ______ all the water before we were halfway up the mountain. (finish)\n5. She attends lectures in the morning, and in the afternoons, she ______ in the library. (study)",
       "model_answer": "1. are trying\n2. has been repairing\n3. was sleeping\n4. had finished\n5. studies"
     },
@@ -449,6 +455,7 @@
       "id": 38,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-causative",
       "text": "Rewrite using the given words:\n1. \"Have you studied reported speech before?\" Laila's father asked her ...\n2. \"Don't throw factories' waste into the river.\" Scientists warned people against ...\n3. I didn't know the answer to the question. I wish ...\n4. Our editor has asked the writer to edit the article. (causative)",
       "model_answer": "1. Laila's father asked her if (whether) she had studied reported speech before.\n2. Scientists warned people against throwing factories' waste into the river.\n3. I wish I had known the answer to the question.\n4. Our editor has had (got) the article edited (by the writer)."
     },
@@ -456,6 +463,7 @@
       "id": 39,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tags",
       "text": "Add tag questions:\n1. They seem active, ...?\n2. The phone didn't ring, ...?",
       "model_answer": "1. don't they?\n2. did it?"
     },

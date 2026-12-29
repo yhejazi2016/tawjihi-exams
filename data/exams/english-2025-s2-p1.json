@@ -129,6 +129,7 @@
     {
       "id": 11,
       "unit": "Grammar",
+      "topic": "english-ving",
       "text": "You can go. I don't mind ______ alone.",
       "options": [
         "to be",
@@ -140,6 +141,7 @@
     {
       "id": 12,
       "unit": "Grammar",
+      "topic": "english-ving",
       "text": "The hikers were exhausted, yet they stopped ______ some pictures.",
       "options": [
         "to take",
@@ -151,6 +153,7 @@
     {
       "id": 13,
       "unit": "Grammar",
+      "topic": "english-modals",
       "text": "When she got home yesterday, she found some flowers. Her husband ______ them.",
       "options": [
         "must buy",
@@ -162,6 +165,7 @@
     {
       "id": 14,
       "unit": "Grammar",
+      "topic": "english-modals",
       "text": "You certainly ______ like that film. It's very frightening. Let's choose another one.",
       "options": [
         "won't",
@@ -173,6 +177,7 @@
     {
       "id": 15,
       "unit": "Grammar",
+      "topic": "english-future",
       "text": "We are ______ a barbecue tomorrow. It's all planned, so I hope it won't rain.",
       "options": [
         "going to have",
@@ -184,6 +189,7 @@
     {
       "id": 16,
       "unit": "Grammar",
+      "topic": "english-future",
       "text": "Will you lend me some money? I promise I ______ give it back to you tomorrow.",
       "options": [
         "will",
@@ -206,6 +212,7 @@
     {
       "id": 18,
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "He ______ happy, yet I know he's struggling inside.",
       "options": [
         "looks",
@@ -558,6 +565,7 @@
       "id": 48,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "Complete with the correct tense:\n1. What time ______ the train ______ on Sundays? (leave)\n2. I ______ to you from Canada right now. (write)\n3. About four years ago, Ali ______ to become a restaurant manager. (decide)\n4. They ______ a movie at a cinema before it was released on DVD. (watch)\n5. We ______ any complaints so far. (not/have)",
       "model_answer": "1. does ... leave\n2. am writing\n3. decided\n4. had watched\n5. haven't had"
     },
@@ -565,6 +573,7 @@
       "id": 49,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-reported",
       "text": "Report:\n1. \"Have you finished the project yet?\" My teacher questioned ...\n2. \"Why is she having a party this evening?\" He asked her neighbour ...\n3. \"You'd better not buy that house, it's very old.\" Our lawyer advised us against ...",
       "model_answer": "1. My teacher questioned whether (if) I had finished the project yet.\n2. He asked her neighbour why she was having a party that evening.\n3. Our lawyer advised us against buying that house because it was very old."
     },
@@ -572,6 +581,7 @@
       "id": 50,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-rewrite",
       "text": "Rewrite using the words in brackets:\n1. Ali left his job two years ago and felt sorry for that. (Ali wishes)\n2. She didn't go to the meeting and lost the contract. (She regrets)",
       "model_answer": "1. Ali wishes he hadn't left his job two years ago.\n2. She regrets not going (not having gone) to the meeting."
     },
@@ -579,6 +589,7 @@
       "id": 51,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-causative",
       "text": "Rewrite using a causative (have/get + object + past participle):\n1. They asked the waiter to bring extra napkins.\n2. You need to ask your classmate to help you write the report.",
       "model_answer": "1. They had (got) extra napkins brought.\n2. You need to have (get) the report written with your classmate's help. (Also accepted: have your classmate help you write it.)"
     },
@@ -586,6 +597,7 @@
       "id": 52,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-rewrite",
       "text": "Rewrite keeping the same meaning:\n1. \"It's a good idea to prepare your presentation before the lecture.\" My supervisor told me that ...\n2. Julie told the secret, and the speaker is blaming her for it. She should ...",
       "model_answer": "1. My supervisor told me that I had better (should) prepare my presentation before the lecture.\n2. She shouldn't have told the secret."
     },
@@ -593,6 +605,7 @@
       "id": 53,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tags",
       "text": "Add tag questions:\n1. She doesn't work hard enough to get promotion, ...?\n2. They had had a big dinner before watching the movie, ...?\n3. It's never happened before, ...?",
       "model_answer": "1. does she?\n2. hadn't they?\n3. has it?"
     },
@@ -600,6 +613,7 @@
       "id": 54,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-correct",
       "text": "Correct the mistake in each sentence:\n1. I'm getting used to work from home.\n2. We were hearing a loud noise while we were sleeping.\n3. Look at those dark clouds! It may rain soon.\n4. They managed getting the tickets, but they didn't find parking.\n5. They don't object to pay local taxes.",
       "model_answer": "1. work → working\n2. were hearing → heard\n3. may rain → is going to rain\n4. getting → to get\n5. pay → paying"
     },

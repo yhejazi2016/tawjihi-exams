@@ -186,6 +186,7 @@
     {
       "id": 16,
       "unit": "Grammar",
+      "topic": "english-participles",
       "text": "After hours of negotiation, they finally reached a ______ compromise that satisfied both parties.",
       "options": [
         "convincing",
@@ -197,6 +198,7 @@
     {
       "id": 17,
       "unit": "Grammar",
+      "topic": "english-participles",
       "text": "The museum displayed a collection of rare and ______ artifacts from ancient civilizations.",
       "options": [
         "importing",
@@ -208,6 +210,7 @@
     {
       "id": 18,
       "unit": "Grammar",
+      "topic": "english-modals",
       "text": "The current economic situation is difficult; it ______ be a good idea to invest in new projects.",
       "options": [
         "may not",
@@ -538,6 +541,7 @@
       "id": 46,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tenses",
       "text": "Complete with the correct tense:\n1. That car ______ a very strange noise. ______ you ______ it's all right? (make / think)\n2. She can't go to the movie. She ______ her homework yet. (not do)\n3. Amir, why don't you take some time off? You ______ too hard lately. (work)\n4. He ______ us to go out in the boat yesterday because a strong wind ______. (not allow / blow)\n5. My mother ______ that honesty is always the best policy. (believe)",
       "model_answer": "1. is making / Do ... think\n2. hasn't done\n3. have been working\n4. didn't allow / was blowing\n5. believes"
     },
@@ -545,6 +549,7 @@
       "id": 47,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-ving",
       "text": "Complete with the infinitive or -ing form:\n1. The team managed ______ a solution after hours of brainstorming. (find)\n2. The workers stopped ______ for a moment before continuing with their tasks. (rest)\n3. They didn't give up ______ for justice. (fight)",
       "model_answer": "1. to find\n2. to rest\n3. fighting"
     },
@@ -552,6 +557,7 @@
       "id": 48,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-reported",
       "text": "Report:\n1. \"How much did the concert ticket cost?\" The customer asked ...\n2. \"Is there any interesting news on social media these days?\" My friend asked us ...\n3. \"Can you imagine life without the internet?\" The teacher asked the students ...",
       "model_answer": "1. The customer asked how much the concert ticket had cost.\n2. My friend asked us if there was any interesting news on social media those days.\n3. The teacher asked the students if (whether) they could imagine life without the internet."
     },
@@ -559,6 +565,7 @@
       "id": 49,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-rewrite",
       "text": "Rewrite keeping the same meaning:\n1. \"Don't put too much sugar in your tea.\" The doctor warned the old lady ...\n2. It's a good idea to use letters and numbers while choosing your password. The website advised us that ...\n3. I forgot to water the plants and they died. I wish ...\n4. Mary didn't prepare for the interview, so she didn't get the job. Mary regrets ...",
       "model_answer": "1. The doctor warned the old lady not to put (against putting) too much sugar in her tea.\n2. The website advised us that we should (had better) use letters and numbers when choosing our password.\n3. I wish I hadn't forgotten to water the plants.\n4. Mary regrets not preparing (not having prepared) for the interview."
     },
@@ -566,6 +573,7 @@
       "id": 50,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-future",
       "text": "Complete with going to, present continuous or will:\n1. The University ______ new specialized subjects next year. (open)\n2. I ______ my friend Muna for coffee this afternoon. I reserved a table. (meet)\n3. There's no milk. – Really? In that case I ______ and get some. (go)",
       "model_answer": "1. is going to open\n2. am meeting\n3. will go"
     },
@@ -573,6 +581,7 @@
       "id": 51,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-tags",
       "text": "Add tag questions:\n1. We often watch TV in the afternoons, ...?\n2. It's been a long day, ...?\n3. It won't be hard to convince her, ...?\n4. She never talks behind people's backs, ...?",
       "model_answer": "1. don't we?\n2. hasn't it?\n3. will it?\n4. does she?"
     },
@@ -580,6 +589,7 @@
       "id": 52,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-relative",
       "text": "Rewrite using reduced relative clauses:\n1. The man who fell down on the floor was a worker at the factory.\n2. The project which has been completed ahead of schedule impressed the client.",
       "model_answer": "1. The man falling down on the floor was a worker at the factory.\n2. The project completed ahead of schedule impressed the client."
     },
@@ -587,6 +597,7 @@
       "id": 53,
       "type": "written",
       "unit": "Grammar",
+      "topic": "english-correct",
       "text": "Correct the mistake in each sentence:\n1. He should have apologize for his mistake instead of ignoring it.\n2. Who did phone, Ahmad? – Jamal.\n3. I'll try to finish this project, but I couldn't be able to.\n4. What subjects have you studied last year?\n5. She has her bank account check before making any purchase.",
       "model_answer": "1. apologize → apologized\n2. Who did phone → Who phoned\n3. couldn't → may not\n4. have you studied → did you study\n5. check → checked"
     },

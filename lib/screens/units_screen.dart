@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
+import 'most_repeated_screen.dart';
 import 'practice_screen.dart';
 
 /// Questions in one practice session.
@@ -117,6 +118,7 @@ class _UnitsViewState extends State<UnitsView> {
             ),
           ),
         ),
+        MostRepeatedCard(subject: widget.subject),
         const SizedBox(height: 16),
         Text('الوحدات', style: theme.textTheme.titleLarge),
         Text(

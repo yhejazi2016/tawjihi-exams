@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
 import 'models.dart';
+import 'most_repeated.dart';
 import 'regions.dart';
 
 /// Reads the exam catalogue the way Path TV reads its channel list:
@@ -41,6 +42,15 @@ class DataService {
       return Exemptions.fromJson(await _load('regions.json'));
     } catch (_) {
       return Exemptions.none;
+    }
+  }
+
+  /// The ideas past papers are sorted by. Without the file only units are counted.
+  Future<List<Topic>> topics() async {
+    try {
+      return [for (final t in (await _load('topics.json'))['topics'] as List) Topic.fromJson(t)];
+    } catch (_) {
+      return const [];
     }
   }
 
