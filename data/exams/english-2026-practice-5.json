@@ -1,0 +1,272 @@
+{
+  "id": "english-2026-practice-5",
+  "subject": "english",
+  "title": "أسئلة تدريبية - القواعد: الكلام المنقول والأسئلة الذيلية",
+  "year": 2026,
+  "session": "",
+  "type": "trial",
+  "duration": 40,
+  "source": "أسئلة تدريبية بأربعة خيارات، كُتبت للتطبيق على موضوعات الرزمة التعليمية لغزة (اللغة الإنجليزية 12): الوحدتان 4 و5. ليست من امتحانات الوزارة السابقة. الأسئلة والإجابات والحلول من إعداد الذكاء الاصطناعي وليست مفتاح الإجابات الرسمي، ولا تتحمل وزارة التربية والتعليم أي مسؤولية عنها.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Grammar",
+      "text": "'Where do you live?' She asked me ______.",
+      "options": [
+        "where do I live",
+        "where I did live",
+        "where I lived",
+        "where did I live"
+      ],
+      "answer": 2,
+      "explanation": "Reported question: subject before the verb, and the tense moves into the past."
+    },
+    {
+      "id": 2,
+      "unit": "Grammar",
+      "text": "'Are you ready?' The teacher asked us ______.",
+      "options": [
+        "that we were ready",
+        "were we ready",
+        "if were we ready",
+        "if we were ready"
+      ],
+      "answer": 3,
+      "explanation": "Yes/No question: if / whether + subject + verb."
+    },
+    {
+      "id": 3,
+      "unit": "Grammar",
+      "text": "'Have you finished the report?' The manager asked him ______.",
+      "options": [
+        "if he has finish the report",
+        "that he had finished the report",
+        "whether he had finished the report",
+        "whether had he finished the report"
+      ],
+      "answer": 2,
+      "explanation": "whether + subject + past perfect (have finished becomes had finished)."
+    },
+    {
+      "id": 4,
+      "unit": "Grammar",
+      "text": "'What time does the film start?' He asked me ______.",
+      "options": [
+        "what time does the film start",
+        "what time did the film start",
+        "what time the film started",
+        "what time the film did start"
+      ],
+      "answer": 2,
+      "explanation": "No do/does/did in the reported question: what time + subject + past verb."
+    },
+    {
+      "id": 5,
+      "unit": "Grammar",
+      "text": "'Can you speak French?' They asked her ______.",
+      "options": [
+        "if could she speak French",
+        "that she could speak French",
+        "can she speak French",
+        "if she could speak French"
+      ],
+      "answer": 3,
+      "explanation": "Yes/No question: if + subject + could."
+    },
+    {
+      "id": 6,
+      "unit": "Grammar",
+      "text": "'Why did you leave early?' My friend asked me ______.",
+      "options": [
+        "why I have left early",
+        "why I had left early",
+        "why did I leave early",
+        "why had I left early"
+      ],
+      "answer": 1,
+      "explanation": "why + subject + past perfect (did leave becomes had left)."
+    },
+    {
+      "id": 7,
+      "unit": "Grammar",
+      "text": "'How much is this jacket?' The customer asked ______.",
+      "options": [
+        "how much that jacket were",
+        "how much was that jacket",
+        "how much is that jacket",
+        "how much that jacket was"
+      ],
+      "answer": 3,
+      "explanation": "The subject comes before the verb: how much that jacket was."
+    },
+    {
+      "id": 8,
+      "unit": "Grammar",
+      "text": "'Will you be at home tonight?' Ali wanted to know ______.",
+      "options": [
+        "that I would be at home that night",
+        "if would I be at home that night",
+        "would I be at home that night",
+        "if I would be at home that night"
+      ],
+      "answer": 3,
+      "explanation": "Yes/No question: if + subject + would (will becomes would)."
+    },
+    {
+      "id": 9,
+      "unit": "Grammar",
+      "text": "'You should see a doctor.' My mother advised me ______.",
+      "options": [
+        "seeing a doctor",
+        "to see a doctor",
+        "that see a doctor",
+        "see a doctor"
+      ],
+      "answer": 1,
+      "explanation": "advise + object + to + infinitive."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "'Don't touch the wires.' The electrician warned us ______ the wires.",
+      "options": [
+        "against to touch",
+        "not to touch",
+        "to not touching",
+        "don't touch"
+      ],
+      "answer": 1,
+      "explanation": "warn + object + not to + infinitive (or against + -ing)."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "'Don't lend him any money.' My father warned me against ______ him any money.",
+      "options": [
+        "not lending",
+        "lend",
+        "lending",
+        "to lend"
+      ],
+      "answer": 2,
+      "explanation": "warn + object + against + -ing. 'against' is already negative, so no 'not'."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "'Turn off your phones.' The guard told the visitors ______ their phones.",
+      "options": [
+        "to turn off",
+        "turning off",
+        "that turn off",
+        "turn off"
+      ],
+      "answer": 0,
+      "explanation": "tell + object + to + infinitive for orders."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "'Don't forget that the exam is difficult.' Our teacher warned us that the exam ______ difficult.",
+      "options": [
+        "was",
+        "be",
+        "been",
+        "were"
+      ],
+      "answer": 0,
+      "explanation": "warn + object + that + clause in the past."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "You haven't met my cousin, ______?",
+      "options": [
+        "have you",
+        "do you",
+        "did you",
+        "haven't you"
+      ],
+      "answer": 0,
+      "explanation": "Negative sentence with 'have': positive tag with 'have'."
+    },
+    {
+      "id": 15,
+      "unit": "Grammar",
+      "text": "Huda plays the piano very well, ______?",
+      "options": [
+        "does she",
+        "doesn't she",
+        "isn't she",
+        "didn't she"
+      ],
+      "answer": 1,
+      "explanation": "Positive present simple: negative tag with 'does'."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "They never arrive on time, ______?",
+      "options": [
+        "do they",
+        "did they",
+        "don't they",
+        "are they"
+      ],
+      "answer": 0,
+      "explanation": "'never' makes the sentence negative, so the tag is positive."
+    },
+    {
+      "id": 17,
+      "unit": "Grammar",
+      "text": "Your brother went to Hebron University, ______?",
+      "options": [
+        "did he",
+        "wasn't he",
+        "doesn't he",
+        "didn't he"
+      ],
+      "answer": 3,
+      "explanation": "Positive past simple: negative tag with 'did'."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "We shouldn't park here, ______?",
+      "options": [
+        "shouldn't we",
+        "should we",
+        "do we",
+        "must we"
+      ],
+      "answer": 1,
+      "explanation": "Negative sentence with 'should': repeat 'should' in a positive tag."
+    },
+    {
+      "id": 19,
+      "unit": "Grammar",
+      "text": "'______ the window?' 'Omar. He hit it with a ball.'",
+      "options": [
+        "Who broke",
+        "Who did break",
+        "Who was broken",
+        "Who did Omar break"
+      ],
+      "answer": 0,
+      "explanation": "'Who' is the subject of the question: normal word order, without 'did'."
+    },
+    {
+      "id": 20,
+      "unit": "Grammar",
+      "text": "'Who ______ at the party?' 'I met two old friends.'",
+      "options": [
+        "you met",
+        "you did meet",
+        "did you meet",
+        "met you"
+      ],
+      "answer": 2,
+      "explanation": "'Who' is the object of the question: did + subject + infinitive."
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "id": "english-2026-practice-3",
+  "subject": "english",
+  "title": "أسئلة تدريبية - القواعد: المستقبل والاحتمال",
+  "year": 2026,
+  "session": "",
+  "type": "trial",
+  "duration": 40,
+  "source": "أسئلة تدريبية بأربعة خيارات، كُتبت للتطبيق على موضوعات الرزمة التعليمية لغزة (اللغة الإنجليزية 12): نشاط القواعد في الوحدتين 3 و4. ليست من امتحانات الوزارة السابقة. الأسئلة والإجابات والحلول من إعداد الذكاء الاصطناعي وليست مفتاح الإجابات الرسمي، ولا تتحمل وزارة التربية والتعليم أي مسؤولية عنها.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Grammar",
+      "text": "Look at those dark clouds! It ______.",
+      "options": [
+        "rains",
+        "won't rain",
+        "is going to rain",
+        "has rained"
+      ],
+      "answer": 2,
+      "explanation": "There is evidence now: going to."
+    },
+    {
+      "id": 2,
+      "unit": "Grammar",
+      "text": "We ______ to Amman on Sunday. The tickets are already booked.",
+      "options": [
+        "might travel",
+        "travelled",
+        "will probably travel",
+        "are travelling"
+      ],
+      "answer": 3,
+      "explanation": "A fixed arrangement: present continuous."
+    },
+    {
+      "id": 3,
+      "unit": "Grammar",
+      "text": "'The phone is ringing.' 'OK, I ______ it.'",
+      "options": [
+        "answered",
+        "will answer",
+        "have answered",
+        "am answering"
+      ],
+      "answer": 1,
+      "explanation": "A decision made at the moment of speaking: will."
+    },
+    {
+      "id": 4,
+      "unit": "Grammar",
+      "text": "I'm not sure yet, but I ______ go to the party.",
+      "options": [
+        "won't",
+        "might",
+        "am going to",
+        "will"
+      ],
+      "answer": 1,
+      "explanation": "'not sure' = only possible: might."
+    },
+    {
+      "id": 5,
+      "unit": "Grammar",
+      "text": "She has trained harder than anyone else, so she ______ win the race.",
+      "options": [
+        "may well",
+        "might not",
+        "probably won't",
+        "can't"
+      ],
+      "answer": 0,
+      "explanation": "There is a good reason to expect it: may well = quite likely."
+    },
+    {
+      "id": 6,
+      "unit": "Grammar",
+      "text": "The team has lost every game this year, so it ______ win the cup.",
+      "options": [
+        "is going to",
+        "probably won't",
+        "will",
+        "may well"
+      ],
+      "answer": 1,
+      "explanation": "The facts point to a negative result: probably won't."
+    },
+    {
+      "id": 7,
+      "unit": "Grammar",
+      "text": "Don't worry about your bags. I ______ you carry them.",
+      "options": [
+        "helped",
+        "have helped",
+        "am helping",
+        "will help"
+      ],
+      "answer": 3,
+      "explanation": "An offer: will."
+    },
+    {
+      "id": 8,
+      "unit": "Grammar",
+      "text": "I've decided what I want to do in life. I ______ a nurse.",
+      "options": [
+        "became",
+        "was becoming",
+        "might become",
+        "am going to become"
+      ],
+      "answer": 3,
+      "explanation": "An intention that is already decided: going to."
+    },
+    {
+      "id": 9,
+      "unit": "Grammar",
+      "text": "'Tea or coffee?' 'I ______ tea, please.'",
+      "options": [
+        "will have",
+        "had",
+        "am having",
+        "have had"
+      ],
+      "answer": 0,
+      "explanation": "A decision made now: will."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "Slow down! You ______ into that car!",
+      "options": [
+        "crash",
+        "are going to crash",
+        "have crashed",
+        "probably won't crash"
+      ],
+      "answer": 1,
+      "explanation": "We can see it is about to happen: going to."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "I ______ Dr Nabil at 4 p.m. tomorrow. It's written in my diary.",
+      "options": [
+        "saw",
+        "might see",
+        "have seen",
+        "am seeing"
+      ],
+      "answer": 3,
+      "explanation": "A fixed arrangement: present continuous."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "Scientists are certain that temperatures ______ to rise in the next fifty years.",
+      "options": [
+        "may not continue",
+        "are continue",
+        "will continue",
+        "might continue"
+      ],
+      "answer": 2,
+      "explanation": "A confident prediction ('certain'): will."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "We can't make any plans yet because my father ______ have to work on Friday.",
+      "options": [
+        "is",
+        "won't",
+        "did",
+        "might"
+      ],
+      "answer": 3,
+      "explanation": "We don't know yet, so it is only possible: might."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "Take a jacket with you. It ______ be cold later, but I'm not certain.",
+      "options": [
+        "can't",
+        "could",
+        "will",
+        "won't"
+      ],
+      "answer": 1,
+      "explanation": "'not certain' = possible: could."
+    },
+    {
+      "id": 15,
+      "unit": "Grammar",
+      "text": "He hasn't studied at all, so he ______ pass the exam.",
+      "options": [
+        "is going to",
+        "may well",
+        "probably won't",
+        "will probably"
+      ],
+      "answer": 2,
+      "explanation": "The facts point to a negative result: probably won't."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "The next train to arrive at platform 2 ______ the 9.15 from Cairo.",
+      "options": [
+        "will be",
+        "might",
+        "has been",
+        "was being"
+      ],
+      "answer": 0,
+      "explanation": "An announcement about the future: will."
+    },
+    {
+      "id": 17,
+      "unit": "Grammar",
+      "text": "I promise I ______ anyone your secret.",
+      "options": [
+        "don't tell",
+        "am not telling",
+        "won't tell",
+        "didn't tell"
+      ],
+      "answer": 2,
+      "explanation": "A promise: will / won't."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "The bus has already left. We ______ be at school on time now.",
+      "options": [
+        "will",
+        "might well",
+        "won't",
+        "may well"
+      ],
+      "answer": 2,
+      "explanation": "We are certain it is not possible now: won't."
+    },
+    {
+      "id": 19,
+      "unit": "Grammar",
+      "text": "Amal ______ study medicine. She made that decision two years ago.",
+      "options": [
+        "is going to",
+        "might",
+        "will probably",
+        "may not"
+      ],
+      "answer": 0,
+      "explanation": "A plan decided before now: going to."
+    },
+    {
+      "id": 20,
+      "unit": "Grammar",
+      "text": "If you don't apply for the job, you obviously ______ get it.",
+      "options": [
+        "won't",
+        "may well",
+        "will",
+        "might"
+      ],
+      "answer": 0,
+      "explanation": "'obviously' = certain, and the result is negative: won't."
+    }
+  ]
+}

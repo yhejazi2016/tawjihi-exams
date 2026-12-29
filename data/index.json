@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-19",
+  "updated": "2026-12-29",
   "branches": [
     {
       "id": "science",
@@ -946,6 +946,78 @@
           "type": "final",
           "duration": 120,
           "count": 39
+        },
+        {
+          "id": "english-2026-practice-1",
+          "title": "أسئلة تدريبية - القواعد: المضارع والمضارع التام",
+          "year": 2026,
+          "session": "",
+          "type": "trial",
+          "duration": 40,
+          "count": 20
+        },
+        {
+          "id": "english-2026-practice-2",
+          "title": "أسئلة تدريبية - القواعد: الأزمنة الماضية",
+          "year": 2026,
+          "session": "",
+          "type": "trial",
+          "duration": 40,
+          "count": 20
+        },
+        {
+          "id": "english-2026-practice-3",
+          "title": "أسئلة تدريبية - القواعد: المستقبل والاحتمال",
+          "year": 2026,
+          "session": "",
+          "type": "trial",
+          "duration": 40,
+          "count": 20
+        },
+        {
+          "id": "english-2026-practice-4",
+          "title": "أسئلة تدريبية - القواعد: المصدر مع to وصيغة ing",
+          "year": 2026,
+          "session": "",
+          "type": "trial",
+          "duration": 40,
+          "count": 20
+        },
+        {
+          "id": "english-2026-practice-5",
+          "title": "أسئلة تدريبية - القواعد: الكلام المنقول والأسئلة الذيلية",
+          "year": 2026,
+          "session": "",
+          "type": "trial",
+          "duration": 40,
+          "count": 20
+        },
+        {
+          "id": "english-2026-practice-6",
+          "title": "أسئلة تدريبية - القواعد: السببية والتمني والندم وأفعال الماضي الناقصة",
+          "year": 2026,
+          "session": "",
+          "type": "trial",
+          "duration": 40,
+          "count": 20
+        },
+        {
+          "id": "english-2026-practice-7",
+          "title": "أسئلة تدريبية - المفردات: الوحدات 1 و3 و4",
+          "year": 2026,
+          "session": "",
+          "type": "trial",
+          "duration": 40,
+          "count": 20
+        },
+        {
+          "id": "english-2026-practice-8",
+          "title": "أسئلة تدريبية - المفردات: الوحدتان 5 و6",
+          "year": 2026,
+          "session": "",
+          "type": "trial",
+          "duration": 40,
+          "count": 20
         }
       ]
     },

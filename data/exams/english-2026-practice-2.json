@@ -1,0 +1,272 @@
+{
+  "id": "english-2026-practice-2",
+  "subject": "english",
+  "title": "أسئلة تدريبية - القواعد: الأزمنة الماضية",
+  "year": 2026,
+  "session": "",
+  "type": "trial",
+  "duration": 40,
+  "source": "أسئلة تدريبية بأربعة خيارات، كُتبت للتطبيق على موضوعات الرزمة التعليمية لغزة (اللغة الإنجليزية 12): الوحدة 3. ليست من امتحانات الوزارة السابقة. الأسئلة والإجابات والحلول من إعداد الذكاء الاصطناعي وليست مفتاح الإجابات الرسمي، ولا تتحمل وزارة التربية والتعليم أي مسؤولية عنها.",
+  "questions": [
+    {
+      "id": 1,
+      "unit": "Grammar",
+      "text": "When I arrived at the hotel, I ______ straight to bed.",
+      "options": [
+        "was going",
+        "had gone",
+        "went",
+        "have gone"
+      ],
+      "answer": 2,
+      "explanation": "Two completed actions, one after the other: past simple."
+    },
+    {
+      "id": 2,
+      "unit": "Grammar",
+      "text": "He fell while he ______ the wall.",
+      "options": [
+        "was climbing",
+        "had climbed",
+        "has climbed",
+        "is climbing"
+      ],
+      "answer": 0,
+      "explanation": "'while' + the action in progress: past continuous."
+    },
+    {
+      "id": 3,
+      "unit": "Grammar",
+      "text": "I ______ the exam easily because I had studied hard.",
+      "options": [
+        "pass",
+        "was passing",
+        "passed",
+        "am passing"
+      ],
+      "answer": 2,
+      "explanation": "The main completed past event: past simple."
+    },
+    {
+      "id": 4,
+      "unit": "Grammar",
+      "text": "The bananas that I ______ the week before were going brown.",
+      "options": [
+        "was buying",
+        "buy",
+        "have bought",
+        "had bought"
+      ],
+      "answer": 3,
+      "explanation": "The buying happened before the other past event: past perfect."
+    },
+    {
+      "id": 5,
+      "unit": "Grammar",
+      "text": "While we were having dinner, the lights suddenly ______ out.",
+      "options": [
+        "go",
+        "had gone",
+        "were going",
+        "went"
+      ],
+      "answer": 3,
+      "explanation": "A short action that interrupts a longer one: past simple."
+    },
+    {
+      "id": 6,
+      "unit": "Grammar",
+      "text": "By the time we got to the station, the train ______.",
+      "options": [
+        "leaves",
+        "had left",
+        "has left",
+        "was left"
+      ],
+      "answer": 1,
+      "explanation": "The train left before we got there: past perfect."
+    },
+    {
+      "id": 7,
+      "unit": "Grammar",
+      "text": "What ______ when the teacher came into the room?",
+      "options": [
+        "have you done",
+        "do you do",
+        "were you doing",
+        "are you doing"
+      ],
+      "answer": 2,
+      "explanation": "An action in progress at a past moment: past continuous."
+    },
+    {
+      "id": 8,
+      "unit": "Grammar",
+      "text": "As soon as the bell rang, everyone ______ the building.",
+      "options": [
+        "has left",
+        "left",
+        "leaves",
+        "was leaving"
+      ],
+      "answer": 1,
+      "explanation": "One completed action straight after another: past simple."
+    },
+    {
+      "id": 9,
+      "unit": "Grammar",
+      "text": "I didn't recognise him at first because he ______ his hair.",
+      "options": [
+        "cuts",
+        "has cut",
+        "was cut",
+        "had cut"
+      ],
+      "answer": 3,
+      "explanation": "He cut it before I saw him: past perfect."
+    },
+    {
+      "id": 10,
+      "unit": "Grammar",
+      "text": "It ______ heavily when we left the house, so we took our umbrellas.",
+      "options": [
+        "was raining",
+        "rains",
+        "has rained",
+        "is raining"
+      ],
+      "answer": 0,
+      "explanation": "The rain was in progress when we left: past continuous."
+    },
+    {
+      "id": 11,
+      "unit": "Grammar",
+      "text": "She was angry because somebody ______ her bike without asking.",
+      "options": [
+        "was taken",
+        "has taken",
+        "takes",
+        "had taken"
+      ],
+      "answer": 3,
+      "explanation": "The bike was taken before she got angry: past perfect."
+    },
+    {
+      "id": 12,
+      "unit": "Grammar",
+      "text": "While I ______ for my keys, I found an old photo of my grandfather.",
+      "options": [
+        "look",
+        "had looked",
+        "was looking",
+        "have looked"
+      ],
+      "answer": 2,
+      "explanation": "'while' + the longer action in progress: past continuous."
+    },
+    {
+      "id": 13,
+      "unit": "Grammar",
+      "text": "He had never flown in a plane before he ______ to Turkey last summer.",
+      "options": [
+        "was travelling",
+        "travelled",
+        "travels",
+        "has travelled"
+      ],
+      "answer": 1,
+      "explanation": "'last summer' = a finished time: past simple."
+    },
+    {
+      "id": 14,
+      "unit": "Grammar",
+      "text": "When I went in, everyone was laughing because Sami ______ a joke.",
+      "options": [
+        "had just told",
+        "has just told",
+        "is just telling",
+        "just tells"
+      ],
+      "answer": 0,
+      "explanation": "The joke came before the laughing: past perfect."
+    },
+    {
+      "id": 15,
+      "unit": "Grammar",
+      "text": "The children ______ in the garden when it started to snow.",
+      "options": [
+        "were playing",
+        "have been playing",
+        "are playing",
+        "have played"
+      ],
+      "answer": 0,
+      "explanation": "An action in progress when another one happened: past continuous."
+    },
+    {
+      "id": 16,
+      "unit": "Grammar",
+      "text": "I ______ my homework two hours ago.",
+      "options": [
+        "have finished",
+        "had finished",
+        "finished",
+        "was finishing"
+      ],
+      "answer": 2,
+      "explanation": "'ago' goes with the past simple."
+    },
+    {
+      "id": 17,
+      "unit": "Grammar",
+      "text": "She took a taxi and ______ at the station just in time.",
+      "options": [
+        "arrived",
+        "arrives",
+        "was arriving",
+        "has arrived"
+      ],
+      "answer": 0,
+      "explanation": "Two completed past actions in order: past simple."
+    },
+    {
+      "id": 18,
+      "unit": "Grammar",
+      "text": "After they ______ the match, the players celebrated with their fans.",
+      "options": [
+        "have won",
+        "had won",
+        "were winning",
+        "win"
+      ],
+      "answer": 1,
+      "explanation": "The first of two past events, after 'after': past perfect."
+    },
+    {
+      "id": 19,
+      "unit": "Grammar",
+      "text": "Where ______ when you lost your phone?",
+      "options": [
+        "are you going",
+        "do you go",
+        "have you gone",
+        "were you going"
+      ],
+      "answer": 3,
+      "explanation": "An action in progress when something happened in the past: past continuous."
+    },
+    {
+      "id": 20,
+      "unit": "Grammar",
+      "text": "We were lost because we ______ to bring a map.",
+      "options": [
+        "forget",
+        "had forgotten",
+        "were forgetting",
+        "have forgotten"
+      ],
+      "answer": 1,
+      "explanation": "The forgetting happened before we got lost: past perfect."
+    }
+  ]
+}
