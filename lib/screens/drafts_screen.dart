@@ -14,9 +14,9 @@ class DraftsScreen extends StatefulWidget {
   final String code;
   final Map<String, List<String>> units;
 
-  /// The file holds more questions than were read.
-  final bool more;
-  const DraftsScreen({super.key, required this.session, required this.code, required this.units, this.more = false});
+  /// What was not read of the file.
+  final String? notice;
+  const DraftsScreen({super.key, required this.session, required this.code, required this.units, this.notice});
   @override
   State<DraftsScreen> createState() => _DraftsScreenState();
 }
@@ -126,12 +126,7 @@ class _DraftsScreenState extends State<DraftsScreen> {
                         'تبقى محفوظة على جهازك حتى تنتهي منها.',
                         style: theme.textTheme.bodyMedium?.copyWith(height: 1.6),
                       ),
-                      if (widget.more)
-                        _notice(
-                          theme,
-                          Icons.info_outline,
-                          'في الملف أسئلة أخرى لم تُقرأ. استخرجها مرة أخرى مع تحديد الصفحات الباقية.',
-                        ),
+                      if (widget.notice case final notice?) _notice(theme, Icons.info_outline, notice, warn: true),
                     ],
                   ),
                 );
@@ -177,7 +172,12 @@ class _DraftsScreenState extends State<DraftsScreen> {
               d.fromFile ? 'الإجابة من ملفك.' : 'الإجابة اقترحها الذكاء الاصطناعي، وليست في ملفك.',
             ),
             if (d.unsure)
-              _notice(theme, Icons.warning_amber, 'الذكاء الاصطناعي غير متأكد من هذا السؤال، فدقّق فيه.', warn: true),
+              _notice(
+                theme,
+                Icons.warning_amber,
+                d.doubt.isEmpty ? 'الذكاء الاصطناعي غير متأكد من هذا السؤال، فدقّق فيه.' : 'دقّق في هذا السؤال: ${d.doubt}',
+                warn: true,
+              ),
             if (missing != null) _notice(theme, Icons.edit_note, '$missing.', warn: true),
             const SizedBox(height: 12),
             FilledButton.icon(

@@ -22,7 +22,8 @@ MAX_PER_DAY_TOTAL = "2000"
 # Reading questions out of a teacher's file (src/extract.ts). It has its own
 # budget, in US dollars per calendar month (UTC); 0 turns it off.
 EXTRACT_MONTHLY_BUDGET_USD = "1"
-EXTRACT_MAX_PER_TEACHER_PER_DAY = "5"
+# Requests, not files: the app reads two pages in each.
+EXTRACT_MAX_PER_TEACHER_PER_DAY = "25"
 EXTRACT_MODEL = "claude-haiku-5-5"
 EXTRACT_EFFORT = "medium"
 # US dollars per million tokens for EXTRACT_MODEL, for prompts up to 100K tokens.

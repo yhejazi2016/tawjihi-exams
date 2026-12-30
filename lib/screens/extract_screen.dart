@@ -30,6 +30,9 @@ class _ExtractScreenState extends State<ExtractScreen> {
   final _photos = <Uint8List>[];
   final _from = TextEditingController(), _to = TextEditingController();
   bool _busy = false;
+
+  /// How far the reading is, once the first pages are done.
+  String? _progress;
   bool _agreed = Store.instance.teacherTerms;
   String? _error;
 
@@ -99,28 +102,39 @@ class _ExtractScreenState extends State<ExtractScreen> {
     FocusScope.of(context).unfocus();
     setState(() {
       _busy = true;
+      _progress = null;
       _error = null;
     });
     try {
       if (!Store.instance.teacherTerms) await Store.instance.setTeacherTerms(true);
       final subject = _subject!;
       final catalog = await loadCatalog();
-      final result = await extractQuestions(
-        widget.code,
-        subject: subject,
-        subjectName: catalog.subject(subject)?.name ?? '',
-        units: widget.units[subject] ?? const [],
-        files: _pdf != null ? [_pdf!] : _photos,
-        from: _pdf == null ? null : int.tryParse(_from.text),
-        to: _pdf == null ? null : int.tryParse(_to.text),
+      final before = await DraftStore.load(widget.code);
+      final pdf = _pdf;
+      final notice = await readInParts(
+        (r) => extractPart(
+          widget.code,
+          subject: subject,
+          subjectName: catalog.subject(subject)?.name ?? '',
+          units: widget.units[subject] ?? const [],
+          files: pdf != null ? [pdf] : _photos.sublist(r.from - 1, r.to),
+          from: pdf == null ? null : r.from,
+          to: pdf == null ? null : r.to,
+        ),
+        first: pdf == null ? 1 : int.tryParse(_from.text) ?? 1,
+        last: pdf == null ? _photos.length : int.tryParse(_to.text),
+        knownPages: pdf == null ? _photos.length : plainPageCount(pdf),
+        found: (questions, done, pages) async {
+          // Kept as it arrives, even if the teacher leaves, because it is already paid for.
+          await DraftStore.save(widget.code, [...before, ...questions]);
+          if (mounted) setState(() => _progress = 'الصفحات المقروءة: $done${pages > 0 ? ' من $pages' : ''} · الأسئلة: ${questions.length}');
+        },
       );
-      // Kept even if the teacher left meanwhile, because it is already paid for.
-      await DraftStore.save(widget.code, [...await DraftStore.load(widget.code), ...result.questions]);
       if (!mounted) return;
       await Navigator.pushReplacement(
         context,
         MaterialPageRoute<void>(
-          builder: (_) => DraftsScreen(session: widget.session, code: widget.code, units: widget.units, more: result.more),
+          builder: (_) => DraftsScreen(session: widget.session, code: widget.code, units: widget.units, notice: notice),
         ),
       );
     } on ReviewError catch (e) {
@@ -190,10 +204,13 @@ class _ExtractScreenState extends State<ExtractScreen> {
               const SizedBox(height: 12),
               Text(
                 _busy
-                    ? 'قد يستغرق ذلك دقيقة أو أكثر. أبقِ هذه الصفحة مفتوحة.'
+                    ? [
+                        ?_progress,
+                        'قد يستغرق الملف الطويل عدة دقائق. أبقِ هذه الصفحة مفتوحة.',
+                      ].join('\n')
                     : 'يُرسل ما تختاره عبر خادم التطبيق إلى Anthropic، مزوّد الذكاء الاصطناعي، ليقرأه، ولا نحفظه على خادمنا. '
                           'لا تختر ورقة فيها أسماء طلاب أو علاماتهم.\n'
-                          'في كل مرة حتى 30 سؤالاً، وفي اليوم حتى 5 مرات.',
+                          'في كل مرة حتى $maxExtractPages صفحة، وفي اليوم نحو 50 صفحة.',
                 style: theme.textTheme.bodySmall?.copyWith(height: 1.6),
               ),
             ],
@@ -243,7 +260,7 @@ class _ExtractScreenState extends State<ExtractScreen> {
         ),
       ),
       const SizedBox(height: 16),
-      const Text('إذا كان الملف طويلاً، فحدد الصفحات (اختياري). أول صفحة في الملف رقمها 1.'),
+      const Text('يُقرأ الملف كله. وإن أردت صفحات معينة فحددها، وأول صفحة في الملف رقمها 1.'),
       const SizedBox(height: 8),
       Row(children: [page('من صفحة', _from), const SizedBox(width: 12), page('إلى صفحة', _to)]),
     ];
