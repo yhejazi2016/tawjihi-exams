@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../extract_service.dart';
 import '../models.dart';
 import '../review_service.dart';
 import '../ui.dart';
+import 'drafts_screen.dart';
+import 'extract_screen.dart';
 import 'question_form_screen.dart';
 import 'reviewer_screen.dart';
 
@@ -20,6 +23,34 @@ class MyQuestionsScreen extends StatefulWidget {
 
 class _MyQuestionsScreenState extends State<MyQuestionsScreen> {
   bool _busy = false;
+
+  /// Read from the teacher's files and not checked yet.
+  int _drafts = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _countDrafts();
+  }
+
+  Future<void> _countDrafts() async {
+    final drafts = await DraftStore.load(widget.code);
+    if (mounted) setState(() => _drafts = drafts.length);
+  }
+
+  Future<void> _openFile({required bool drafts}) async {
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => drafts
+            ? DraftsScreen(session: widget.session, code: widget.code, units: widget.units)
+            : ExtractScreen(session: widget.session, code: widget.code, units: widget.units),
+      ),
+    );
+    if (!mounted) return;
+    await _countDrafts();
+    await _reload();
+  }
 
   List<MyQuestion> get _questions => widget.session.questions;
 
@@ -95,6 +126,27 @@ class _MyQuestionsScreenState extends State<MyQuestionsScreen> {
           Text(
             'اكتب أسئلة لطلاب مبحثك. بعد نشرها تظهر في التدريب مع بقية أسئلة الوحدة. وهنا أيضاً تصحيحاتك لأسئلة التطبيق.',
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.6),
+          ),
+          const SizedBox(height: 12),
+          if (_drafts > 0)
+            Card(
+              color: Theme.of(context).colorScheme.tertiaryContainer,
+              child: ListTile(
+                leading: const Icon(Icons.fact_check_outlined),
+                title: const Text('راجع أسئلة ملفك'),
+                subtitle: Text('بانتظار مراجعتك: ${questionsCount(_drafts)}'),
+                trailing: const Icon(Icons.chevron_left),
+                onTap: () => _openFile(drafts: true),
+              ),
+            ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.document_scanner_outlined),
+              title: const Text('أسئلة من ملف أو صورة'),
+              subtitle: const Text('لديك ورقة أسئلة؟ اختر ملف PDF أو صورة، وراجع الأسئلة بدلاً من كتابتها'),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => _openFile(drafts: false),
+            ),
           ),
           const SizedBox(height: 12),
           if (_questions.isEmpty)

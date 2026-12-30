@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../extract_service.dart';
 import '../math_text.dart';
 import '../models.dart';
 import '../review_service.dart';
@@ -26,7 +27,7 @@ const teacherTerms = [
 ];
 
 /// Where a teacher writes a question, edits one that is not published yet,
-/// or corrects one in the app. Pops true once it is sent.
+/// corrects one in the app, or completes one read from their file. Pops true once it is sent.
 class QuestionFormScreen extends StatefulWidget {
   final ReviewerSession session;
   final String code;
@@ -35,6 +36,9 @@ class QuestionFormScreen extends StatefulWidget {
 
   /// A question in the app to correct.
   final PracticeItem? corrects;
+
+  /// A question read from the teacher's file.
+  final DraftQuestion? draft;
   const QuestionFormScreen({
     super.key,
     required this.session,
@@ -42,6 +46,7 @@ class QuestionFormScreen extends StatefulWidget {
     required this.units,
     this.question,
     this.corrects,
+    this.draft,
   });
   @override
   State<QuestionFormScreen> createState() => _QuestionFormScreenState();
@@ -50,9 +55,9 @@ class QuestionFormScreen extends StatefulWidget {
 class _QuestionFormScreenState extends State<QuestionFormScreen> {
   late final MyQuestion? _old = widget.question;
   late final PracticeItem? _corrects = widget.corrects;
-  late final Question? _start = _old?.question ?? _corrects?.question;
+  late final Question? _start = _old?.question ?? _corrects?.question ?? widget.draft?.question;
   late String? _subject =
-      _old?.subject ?? _corrects?.exam.subjectId ?? (widget.session.subjects.length == 1 ? widget.session.subjects.first : null);
+      _old?.subject ?? _corrects?.exam.subjectId ?? widget.draft?.subject ?? (widget.session.subjects.length == 1 ? widget.session.subjects.first : null);
   late String _unit = _old?.unit ?? _start?.unit ?? '';
   late bool _written = _start?.isWritten ?? false;
   late final _text = _controller(_start?.text);
@@ -60,10 +65,12 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
   late final _explanation = _controller(_start?.explanation);
   late final List<TextEditingController> _options = [
     for (final o in _written || _start == null ? const ['', '', '', ''] : _start.options) _controller(o),
+    // A file may not give the options clearly.
+    if (!_written && _start != null) for (var i = _start.options.length; i < 2; i++) _controller(''),
   ];
 
   /// Index of the right option, or null until it is chosen.
-  late int? _answer = _start == null || _written ? null : _start.answer;
+  late int? _answer = _start == null || _written || _start.answer < 0 ? null : _start.answer;
   Uint8List? _image;
   late final bool _hadImage = _old?.hasImage ?? _start?.image != null;
   late bool _keepsImage = _hadImage;
@@ -123,6 +130,9 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
     if (_subject == null) return 'اختر المبحث';
     if (_unit.isEmpty && (widget.units[_subject]?.isNotEmpty ?? false)) return 'اختر الوحدة';
     if (q.text.isEmpty) return 'اكتب نص السؤال';
+    if (widget.draft case final d? when d.figure && _image == null && q.text == d.question.text) {
+      return 'أرفق صورة الرسم، أو عدّل نص السؤال ليُفهم دونه';
+    }
     if (_written) return q.modelAnswer!.isEmpty ? 'اكتب الحل النموذجي' : null;
     if (q.options.any((o) => o.isEmpty)) return 'اكتب كل الخيارات، أو احذف الفارغ منها';
     if (q.options.toSet().length < q.options.length) return 'يوجد خياران متطابقان';
@@ -170,6 +180,7 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
         image: _image,
         corrects: _corrects,
         removeImage: _hadImage && !_keepsImage,
+        fromFile: widget.draft != null,
       );
       if (mounted) Navigator.pop(context, true);
     } on ReviewError catch (e) {
@@ -203,7 +214,7 @@ class _QuestionFormScreenState extends State<QuestionFormScreen> {
         if (!popped && !_sending) _leave();
       },
       child: Scaffold(
-        appBar: AppBar(title: Text(_corrects != null ? 'تصحيح السؤال' : _old == null ? 'سؤال جديد' : 'تعديل السؤال')),
+        appBar: AppBar(title: Text(_corrects != null ? 'تصحيح السؤال' : widget.draft != null ? 'سؤال من ملفك' : _old == null ? 'سؤال جديد' : 'تعديل السؤال')),
         body: AbsorbPointer(
           absorbing: _sending,
           child: SingleChildScrollView(
