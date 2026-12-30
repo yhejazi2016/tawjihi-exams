@@ -547,7 +547,8 @@ class _ReviewDeskState extends State<ReviewDesk> {
 /// checks them.
 class SolutionView extends StatelessWidget {
   final Question question;
-  const SolutionView(this.question, {super.key});
+  final String label;
+  const SolutionView(this.question, {super.key, this.label = 'الحل في التطبيق'});
 
   @override
   Widget build(BuildContext context) {
@@ -587,7 +588,7 @@ class SolutionView extends StatelessWidget {
               color: theme.colorScheme.secondaryContainer,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: MathText('الحل في التطبيق:\n$solution', plain: bidiProse, style: const TextStyle(height: 1.6)),
+            child: MathText('$label:\n$solution', plain: bidiProse, style: const TextStyle(height: 1.6)),
           ),
       ],
     );

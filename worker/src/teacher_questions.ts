@@ -3,7 +3,7 @@
 // which has already checked who is asking.
 //
 //   POST /reviewer/questions {id?, subject, unit?, type, text, options?, answer?,
-//                             model_answer?, explanation?, image?, edit?}  ->  {id}  (teacher)
+//                             model_answer?, explanation?, image?, edit?, from_file?}  ->  {id}  (teacher)
 //   POST /reviewer/questions/delete {id}                            ->  {ok}      (teacher)
 //
 //   GET  /admin/questions?status=open|closed                        ->  {questions} (admin)
@@ -12,6 +12,8 @@
 //   POST /admin/questions/return {id, note}                         ->  {ok}      (admin)
 //
 // `edit` is {exam, question, version} of the question being corrected.
+// `from_file` marks a question read out of a file (extract.ts): many arrive
+// together, so only the first of them alerts the admin.
 // Students never read this table: the admin panel publishes a question by
 // committing it to an exam file (admin/src/teacher_sets.js).
 
@@ -26,6 +28,8 @@ export const MAX_IMAGE = 1_400_000;
 /** Per teacher, counting only what is not published yet. */
 export const MAX_UNPUBLISHED = 200;
 const MAX_LISTED = 200;
+/** Questions from files within this time of the teacher's last one do not alert again. */
+const QUIET_MS = 60 * 60_000;
 
 const FIELDS = `q.id, q.subject, q.unit, q.type, q.text, q.options, q.answer, q.model_answer, q.explanation,
   q.image IS NOT NULL AS has_image, q.status, q.note, q.exam, q.question, q.created,
@@ -184,6 +188,12 @@ export async function handleTeacher(
     if (waiting! >= MAX_UNPUBLISHED) {
       throw new ReportError(429, `لديك ${MAX_UNPUBLISHED} سؤالاً لم تُنشر بعد. انتظر مراجعتها ثم أضف غيرها`);
     }
+    const quiet =
+      body.from_file === true &&
+      (await db
+        .prepare('SELECT 1 FROM teacher_questions WHERE reviewer = ?1 AND created >= ?2')
+        .bind(me.id, new Date(Date.now() - QUIET_MS).toISOString())
+        .first()) !== null;
     const id = await db
       .prepare(
         `INSERT INTO teacher_questions (subject, unit, type, text, options, answer, model_answer, explanation, created, image, reviewer,
@@ -192,7 +202,7 @@ export async function handleTeacher(
       )
       .bind(...values, q.image ?? null, me.id, removed, q.edit?.exam ?? null, q.edit?.question ?? null, q.edit?.version ?? null)
       .first<number>('id');
-    alert();
+    if (!quiet) alert();
     return { id };
   }
   if (route === 'POST /reviewer/questions/delete') {

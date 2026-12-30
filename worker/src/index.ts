@@ -11,6 +11,7 @@
 //   /answers  anonymous totals of right and wrong answers  (see answers.ts)
 //   /reviewers, /reviews, /reviewer/*, /admin/*  teachers who review questions  (see reviewers.ts)
 //   /exams/shared, /reviewer/exams  exams teachers send to their students  (see shared_exams.ts)
+//   /reviewer/extract, /admin/extracts  questions read from a teacher's file  (see extract.ts)
 //   /admin/telegram  alerts to the admin's phone            (see telegram.ts)
 //   /status, /admin/tutor  the switch that hides the tutor  (see tutor_switch.ts)
 //
@@ -27,6 +28,7 @@ import type {
 
 import { addAiReport, listAiReports, setAiReportStatus } from './ai_reports';
 import { addAnswers, listAnswers } from './answers';
+import { BUSY, extract, extractTotals, UNREADABLE, type ExtractEnv } from './extract';
 import { buildTree, InputError, MINDMAP_INSTRUCTIONS, MINDMAP_SCHEMA, mindmapContent } from './mindmap';
 import { normalizeAr } from './normalize';
 import { diagnose, STOPPED_MESSAGE, TEMPORARY_MESSAGE, tutorDown, tutorUp } from './outage';
@@ -38,7 +40,7 @@ import { listSources, type Source } from './sources';
 import { handleTelegram, sendAlert, type Alert } from './telegram';
 import { handleTutorSwitch, tutorOn } from './tutor_switch';
 
-export interface Env {
+export interface Env extends ExtractEnv {
   DB: D1Database;
   ANTHROPIC_API_KEY: string;
   /** Only for local tests against a mock server. */
@@ -136,6 +138,13 @@ export default {
       if (tutorSwitch) return json(tutorSwitch, 200, cors);
       const telegram = await handleTelegram(req, url, env);
       if (telegram) return json(telegram, 200, cors);
+      if (url.pathname === '/reviewer/extract' && req.method === 'POST') {
+        // Kept alive for a while if the teacher leaves, so that the cost is still counted.
+        const work = extract(req, env);
+        ctx.waitUntil(work.catch(() => {}));
+        return json(await work, 200, cors);
+      }
+      if (url.pathname === '/admin/extracts' && req.method === 'GET') return json(await extractTotals(req, env), 200, cors);
       const reviewers = await handleReviewers(req, url, env, notify);
       if (reviewers) return json(reviewers, 200, cors);
       throw new HttpError(404, 'Not found');
@@ -144,6 +153,11 @@ export default {
       console.error('tutor', e);
       const failure = await diagnose(e, () => probe(env));
       if (failure) ctx.waitUntil(tutorDown(failure, env));
+      if (url.pathname === '/reviewer/extract') {
+        // A plain 400 from Claude is a file it cannot open.
+        const unreadable = !failure && e instanceof Anthropic.APIError && e.status === 400;
+        return json({ error: unreadable ? UNREADABLE : BUSY }, unreadable ? 422 : 503, cors);
+      }
       if (failure && failure.cause !== 'temporary') return json({ error: STOPPED_MESSAGE }, 503, cors);
       return json({ error: TEMPORARY_MESSAGE }, 502, cors);
     }

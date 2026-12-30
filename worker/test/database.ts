@@ -37,5 +37,5 @@ export function setup(t: any) {
     const req = new Request(url, { method, headers: { Authorization: `Bearer ${token}` }, body: body ? JSON.stringify(body) : undefined });
     return handleReviewers(req, url, env, (a) => alerts.push(a));
   };
-  return { call, alerts };
+  return { call, alerts, env };
 }

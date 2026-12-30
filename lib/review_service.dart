@@ -256,7 +256,8 @@ class ReviewService {
 
   /// Sends a question the teacher wrote, or the new text of [id]. [image] is
   /// a new picture; [removeImage] drops the earlier one. [corrects] is the
-  /// question in the app that this one replaces.
+  /// question in the app that this one replaces. [fromFile] marks one of many
+  /// read out of the teacher's file, which do not alert the admin one by one.
   static Future<void> sendQuestion(
     String code, {
     int? id,
@@ -266,6 +267,7 @@ class ReviewService {
     required Question question,
     Uint8List? image,
     bool removeImage = false,
+    bool fromFile = false,
   }) => call(
     'reviewer/questions',
     code: code,
@@ -288,6 +290,7 @@ class ReviewService {
         'answer': question.answer,
       },
       'explanation': question.explanation ?? '',
+      if (fromFile) 'from_file': true,
       if (image != null) 'image': base64Encode(image) else if (removeImage) 'image': null,
     },
   );

@@ -19,7 +19,8 @@
 //   POST /admin/reviews/status {reviewer, exam, question, status}  ->  {updated} (admin)
 //
 // The questions teachers write themselves are in teacher_questions.ts, and the
-// exams they send to their students in shared_exams.ts.
+// exams they send to their students in shared_exams.ts. Reading questions out of
+// a teacher's file is in extract.ts.
 //
 // A teacher signs in with a private code sent as a bearer token. The admin
 // routes use the same GitHub check as the error reports. A teacher's name
@@ -321,6 +322,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
       db.prepare('DELETE FROM reviews WHERE reviewer = ?1').bind(id),
       db.prepare('DELETE FROM teacher_questions WHERE reviewer = ?1').bind(id),
       db.prepare('DELETE FROM shared_exams WHERE reviewer = ?1').bind(id),
+      db.prepare('DELETE FROM extract_turns WHERE reviewer = ?1').bind(id),
       db.prepare('DELETE FROM reviewers WHERE id = ?1').bind(id),
     ]);
     return { ok: true };

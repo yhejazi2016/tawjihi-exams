@@ -19,6 +19,11 @@ export const inviteText = (name, code) =>
 
 الرمز خاص بك، فلا تشاركه مع أحد. ولن يظهر اسمك للطلاب إلا إذا وافقت على ذلك من صفحتك.`;
 
+/** What reading the teachers' files cost this month (worker/src/extract.ts). */
+export const extractsText = ({ files, questions, spent_usd, budget_usd }) =>
+  `أسئلة من ملفات المعلمين هذا الشهر: ${questions} سؤال من ${files} ملف، والتكلفة ${spent_usd.toFixed(3)} من ${budget_usd} دولار.` +
+  (questions ? ` متوسط السؤال ${((spent_usd / questions) * 100).toFixed(3)} سنت.` : '');
+
 /** Same value as questionVersion in lib/review_service.dart. */
 export async function questionVersion(q) {
   const parts = [q.text, q.image || '', ...(q.options || []), String(q.answer ?? 1), q.model_answer || '', q.explanation || ''];
@@ -66,12 +71,14 @@ export class ReviewersView extends ServerView {
     if (!this.ready('صفحة المعلمين')) return;
     this.root.innerHTML = '<p class="muted">جارٍ التحميل...</p>';
     try {
-      const [{ reviewers }, { requests, questions: waiting }, { reviews }, { questions }] = await Promise.all([
+      const [{ reviewers }, { requests, questions: waiting }, { reviews }, { questions }, extracts] = await Promise.all([
         this.call('admin/reviewers'),
         this.call('admin/reviewers/requests'),
         this.call(`admin/reviews?status=${this.closed ? 'closed' : 'open'}`),
         this.call(`admin/questions?status=${this.answered ? 'closed' : 'open'}`),
+        this.call('admin/extracts').catch(() => null), // only a line of figures
       ]);
+      this.extracts = extracts;
       this.reviewers = reviewers;
       this.joining = requests;
       this.waiting = waiting;
@@ -116,6 +123,7 @@ export class ReviewersView extends ServerView {
         <div class="row between"><h2>المعلمون المراجعون</h2><button class="add primary">إضافة معلم</button></div>
         ${this.reviewers.length ? '' : '<p class="muted">لا يوجد معلمون بعد. أضف معلماً ثم أرسل له رمزه.</p>'}
         <div class="teachers"></div>
+        ${this.extracts ? `<p class="muted">${esc(extractsText(this.extracts))}</p>` : ''}
       </div>
       <div class="card row between">
         <div class="row">

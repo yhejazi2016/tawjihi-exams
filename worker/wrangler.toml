@@ -19,6 +19,16 @@ MODEL = "claude-haiku-5-5"
 EFFORT = "high"
 MAX_PER_DEVICE_PER_DAY = "30"
 MAX_PER_DAY_TOTAL = "2000"
+# Reading questions out of a teacher's file (src/extract.ts). It has its own
+# budget, in US dollars per calendar month (UTC); 0 turns it off.
+EXTRACT_MONTHLY_BUDGET_USD = "1"
+EXTRACT_MAX_PER_TEACHER_PER_DAY = "5"
+EXTRACT_MODEL = "claude-haiku-5-5"
+EXTRACT_EFFORT = "medium"
+# US dollars per million tokens for EXTRACT_MODEL, for prompts up to 100K tokens.
+# Change them together with it, or the budget is counted wrongly.
+EXTRACT_PRICE_INPUT = "0.10"
+EXTRACT_PRICE_OUTPUT = "0.50"
 ALLOWED_ORIGINS = "https://yhejazi2016.github.io"
 # Whoever can write to this repository can read the error reports in the admin panel.
 GITHUB_REPO = "yhejazi2016/tawjihi-exams"
