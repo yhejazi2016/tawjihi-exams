@@ -273,7 +273,9 @@ class Store extends ChangeNotifier {
     return null;
   }
 
+  /// A teacher's exam opened again keeps its place and its attempts.
   Future<void> addCustomExam(CustomExam exam) async {
+    if (customExam(exam.id) != null) return;
     customExams.insert(0, exam);
     await _saveCustomExams();
   }

@@ -121,7 +121,7 @@ class ExamTile extends StatelessWidget {
         leading: CircleAvatar(
           backgroundColor: color.withValues(alpha: .12),
           child: exam.isCustom
-              ? Icon(Icons.tune, color: color)
+              ? Icon(exam.isFromTeacher ? Icons.assignment_ind_outlined : Icons.tune, color: color)
               : Text('${exam.year % 100}', style: TextStyle(color: color, fontWeight: FontWeight.bold)),
         ),
         title: Text(subject == null ? exam.title : '${subject!.name} · ${exam.title}'),
@@ -167,7 +167,15 @@ ExamSummary? findExam(Catalog catalog, String id) =>
 Future<Exam> fetchExam(String id) async {
   final custom = Store.instance.customExam(id);
   if (custom == null) return data.exam(id);
-  return custom.build(await loadItems(await loadCatalog(), custom.keys));
+  var items = await loadItems(await loadCatalog(), custom.keys);
+  if (items.length < custom.keys.length) {
+    // A teacher's exam may hold questions published since the app was opened.
+    for (final k in custom.keys) {
+      _exams.remove(k.split('#').first);
+    }
+    items = await loadItems(await loadCatalog(refresh: true), custom.keys);
+  }
+  return custom.build(items);
 }
 
 /// Asks the student which subject they mean; null if they close the sheet.
@@ -339,14 +347,6 @@ class _QuestionImageState extends State<QuestionImage> {
         },
       );
 }
-
-/// "3 أسئلة", "15 سؤالاً": Arabic counts take a different noun form.
-String questionsCount(int n) => switch (n) {
-      1 => 'سؤال واحد',
-      2 => 'سؤالان',
-      >= 3 && <= 10 => '$n أسئلة',
-      _ => '$n سؤالاً',
-    };
 
 final _proseRun = RegExp(r'[^\u0600-\u06FF\s][^\u0600-\u06FF\n]*[^\u0600-\u06FF\s]|[^\u0600-\u06FF\s]');
 // Greek letters and signs alone, as in جا(π ÷ ٦), belong to an Arabic formula.

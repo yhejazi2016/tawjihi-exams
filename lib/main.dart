@@ -1,9 +1,12 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/branch_screen.dart';
 import 'screens/shell.dart';
+import 'screens/teacher_exam_screen.dart';
+import 'shared_exam.dart';
 import 'store.dart';
 import 'tutor_service.dart';
 
@@ -13,6 +16,7 @@ Future<void> main() async {
   await TutorService.loadAvailable();
   unawaited(TutorService.refreshAvailable());
   unawaited(Store.instance.answerQueue.send());
+  if (kIsWeb) TeacherExamScreen.fromLink = examCode(Uri.base.toString());
   runApp(const TawjihiApp());
 }
 

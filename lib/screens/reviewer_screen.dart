@@ -6,6 +6,7 @@ import '../report_service.dart';
 import '../review_service.dart';
 import '../store.dart';
 import '../ui.dart';
+import 'my_exams_screen.dart';
 import 'my_questions_screen.dart';
 import 'question_form_screen.dart';
 
@@ -299,6 +300,19 @@ class _ReviewDeskState extends State<ReviewDesk> {
       // The request stays on top until the teacher agrees.
       if (!_s.consent) ...[_consentCard(theme), const SizedBox(height: 12)],
       _myQuestions(theme),
+      const SizedBox(height: 8),
+      Card(
+        child: ListTile(
+          leading: const Icon(Icons.assignment_ind_outlined),
+          title: const Text('اختبارات لطلابك'),
+          subtitle: const Text('كوّن اختباراً وأرسل رابطه، فيحلّ كل طلابك الأسئلة نفسها'),
+          trailing: const Icon(Icons.chevron_left),
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => MyExamsScreen(subjects: _s.subjects, code: widget.code)),
+          ),
+        ),
+      ),
       const SizedBox(height: 12),
       SegmentedButton<bool>(
         segments: [

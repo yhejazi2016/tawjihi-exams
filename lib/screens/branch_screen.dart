@@ -4,6 +4,7 @@ import '../regions.dart';
 import '../store.dart';
 import '../ui.dart';
 import 'backup_screen.dart';
+import 'teacher_exam_screen.dart';
 
 /// First launch: the student picks a branch so the home screen
 /// shows only that branch's subjects.
@@ -37,6 +38,17 @@ class BranchScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text('امتحانات التوجيهي الفلسطيني التجريبية والوزارية السابقة، حلّها بمؤقت وراجع إجاباتك',
                       textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
+                  if (!changing && TeacherExamScreen.fromLink != null) ...[
+                    const SizedBox(height: 24),
+                    Card(
+                      color: theme.colorScheme.primaryContainer,
+                      child: const ListTile(
+                        leading: Icon(Icons.assignment_ind_outlined),
+                        title: Text('وصلك اختبار من معلمك'),
+                        subtitle: Text('أجب عما يلي مرة واحدة، ثم يفتح الاختبار.'),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 40),
                   if (Store.instance.usesRegions) ...[
                     const RegionChoice(),

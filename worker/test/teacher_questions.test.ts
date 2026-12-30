@@ -1,12 +1,9 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
-// @ts-expect-error: the Workers types do not have it.
-import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 
-import { handleReviewers } from '../src/reviewers.ts';
 import { imageType, MAX_IMAGE, MAX_TEXT, parseQuestion } from '../src/teacher_questions.ts';
 import { alertText } from '../src/telegram.ts';
+import { setup } from './database.ts';
 
 const mcq = { subject: 'math', unit: ' التكامل  المحدود ', type: 'mcq', text: ' كم؟ ', options: ['1', ' 2 '], answer: 0, explanation: '' };
 const written = { subject: 'math', type: 'written', text: 'أثبت', model_answer: ' الحل ' };
@@ -57,42 +54,6 @@ test('the alert names the teacher and subject and shortens the text', () => {
   const text = alertText({ type: 'question', name: 'أحمد', subject: 'math', edit: false, text: 'س'.repeat(400) }, index);
   assert.match(text, /سؤال جديد من المعلم أحمد\nالمبحث: الرياضيات\n\nس{300}…$/);
 });
-
-/** The D1 calls these routes make, on a real SQLite with every migration. */
-function database() {
-  const db = new DatabaseSync(':memory:');
-  const dir = new URL('../migrations/', import.meta.url);
-  for (const f of readdirSync(dir).sort()) {
-    const sql = readFileSync(new URL(f, dir), 'utf8');
-    if (!sql.includes('fts5')) db.exec(sql);
-  }
-  const statement = (sql: string, values: unknown[] = []): any => {
-    const args = [Object.fromEntries(values.map((v, i) => [`?${i + 1}`, v]))];
-    const first = async (column?: string) => {
-      const row: any = db.prepare(sql).get(...args);
-      return row ? (column ? row[column] : { ...row }) : null;
-    };
-    return {
-      bind: (...v: unknown[]) => statement(sql, v),
-      first,
-      all: async () => ({ results: db.prepare(sql).all(...args).map((r: any) => ({ ...r })) }),
-      run: async () => ({ meta: { changes: db.prepare(sql).run(...args).changes } }),
-    };
-  };
-  return { prepare: statement, batch: (s: any[]) => Promise.all(s.map((x) => x.run())) };
-}
-
-function setup(t: any) {
-  const env = { DB: database(), GITHUB_REPO: 'a/b' } as any;
-  t.mock.method(globalThis, 'fetch', async () => Response.json({ permissions: { push: true } }));
-  const alerts: any[] = [];
-  const call = (token: string, method: string, path: string, body?: unknown): Promise<any> => {
-    const url = new URL(`https://x.dev${path}`);
-    const req = new Request(url, { method, headers: { Authorization: `Bearer ${token}` }, body: body ? JSON.stringify(body) : undefined });
-    return handleReviewers(req, url, env, (a) => alerts.push(a));
-  };
-  return { call, alerts };
-}
 
 test('students see nothing of a question until it is published, nor a name without consent', async (t) => {
   const { call, alerts } = setup(t);

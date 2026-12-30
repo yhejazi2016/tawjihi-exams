@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../daily_goal.dart';
 import '../store.dart';
-import '../ui.dart';
+import '../models.dart';
 
 /// Home card: today's progress towards the goal and the days-in-a-row
 /// counter. Tapping it changes the goal.

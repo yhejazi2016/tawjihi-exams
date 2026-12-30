@@ -19,7 +19,7 @@ enum QuestionKind {
   };
 }
 
-/// An exam the student put together from the bank. Only the questions' keys
+/// An exam put together from the bank by the student, or by their teacher. Only the questions' keys
 /// are kept, so corrections made to the bank reach it too.
 class CustomExam {
   final String id;
@@ -43,6 +43,9 @@ class CustomExam {
   });
 
   static const type = 'custom';
+
+  /// Starts the id of an exam that came from a teacher; its code follows.
+  static const teacherPrefix = 'custom-t-';
 
   ExamSummary get summary => ExamSummary(
     id: id,
@@ -73,7 +76,7 @@ class CustomExam {
       questions: [
         for (final (i, k) in keys.indexed)
           switch (byKey[k]?.question) {
-            null => Question(id: i + 1, text: 'أُزيل هذا السؤال من التطبيق.', options: const [], answer: -1),
+            null => Question(id: i + 1, text: 'هذا السؤال غير متاح في التطبيق الآن.', options: const [], answer: -1),
             final q => bubbleSheet ? fitToSheet(q) : q,
           },
       ],

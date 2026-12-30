@@ -4,8 +4,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../custom_exam.dart';
 import '../models.dart';
+import '../regions.dart';
+import '../shared_exam.dart';
 import '../store.dart';
 import '../ui.dart';
+import 'exam_draft_screen.dart';
 import 'quiz_screen.dart';
 
 /// Opens the exam builder, asking first for the subject when there is none.
@@ -28,7 +31,11 @@ class CustomExamScreen extends StatefulWidget {
 
   /// What the student asked the tutor for, to fill in the choices.
   final ExamRequest? request;
-  const CustomExamScreen({super.key, required this.subject, this.request});
+
+  /// Private code of a teacher making the exam for their students, who then
+  /// checks the questions before it gets a code. Pops the [SharedExam].
+  final String? teacher;
+  const CustomExamScreen({super.key, required this.subject, this.request, this.teacher});
   @override
   State<CustomExamScreen> createState() => _CustomExamScreenState();
 }
@@ -43,8 +50,32 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
   int? _minutes;
   bool _starting = false;
 
+  bool get _forStudents => widget.teacher != null;
+
+  /// Whether a teacher's exam leaves out what Gaza students are exempt from.
+  late bool _gaza = Store.instance.region != Region.westbank;
+
+  bool _exempt(PracticeItem i) => Store.instance.exemptions.covers(i.key);
+
+  Future<void> _check(List<PracticeItem> bank, List<PracticeItem> picked, int minutes) async {
+    final exam = await Navigator.push<SharedExam>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ExamDraftScreen(
+          subject: widget.subject,
+          teacher: widget.teacher!,
+          title: _title(),
+          minutes: minutes,
+          picked: picked,
+          bank: bank,
+        ),
+      ),
+    );
+    if (exam != null && mounted) Navigator.pop(context, exam);
+  }
+
   Future<List<PracticeItem>> _load() async {
-    final bank = await loadSubjectItems(widget.subject);
+    final bank = await loadSubjectItems(widget.subject, withExempt: _forStudents);
     final request = widget.request;
     if (request != null) _units.addAll(request.unitsAmong({for (final i in bank) i.unit}));
     // Multiple choice is marked by the app, so it comes first when there is enough of it.
@@ -55,8 +86,11 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
 
   Future<void> _start(List<PracticeItem> bank, int count, int minutes) async {
     if (_starting) return;
+    // What the teacher solved on this device says nothing about the students.
+    final stats = _forStudents ? const <String, QuestionStat>{} : Store.instance.stats;
+    final picked = pickQuestions(bank, units: _units, kind: _kind, count: count, stats: stats);
+    if (_forStudents) return _check(bank, picked, minutes);
     _starting = true;
-    final picked = pickQuestions(bank, units: _units, kind: _kind, count: count, stats: Store.instance.stats);
     final now = DateTime.now();
     final custom = CustomExam(
       id: '${CustomExam.type}-${now.millisecondsSinceEpoch}',
@@ -79,15 +113,19 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text('كوّن اختبارك · ${widget.subject.name}')),
+    appBar: AppBar(title: Text('${_forStudents ? 'اختبار لطلابك' : 'كوّن اختبارك'} · ${widget.subject.name}')),
     body: Loader<List<PracticeItem>>(
       future: _bank,
       onRetry: () => setState(() => _bank = _load()),
-      builder: (bank) => _form(context, bank),
+      builder: (bank) => _form(context, [
+        for (final i in bank)
+          if (!_forStudents || !_gaza || !_exempt(i)) i,
+      ], choice: _forStudents && bank.any(_exempt)),
     ),
   );
 
-  Widget _form(BuildContext context, List<PracticeItem> bank) {
+  /// [choice]: the subject has topics Gaza students are exempt from.
+  Widget _form(BuildContext context, List<PracticeItem> bank, {required bool choice}) {
     final theme = Theme.of(context);
     final perUnit = <String, int>{for (final i in bank) i.unit: 0};
     for (final i in matchingQuestions(bank, kind: _kind)) {
@@ -118,6 +156,27 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
             children: [
+              if (choice) ...[
+                heading(
+                  'لمن الاختبار؟',
+                  _gaza ? 'دون الموضوعات المعفى منها طلاب غزة.' : 'من المنهاج كاملاً، وفيه موضوعات معفى منها طلاب غزة.',
+                ),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final (gaza, label) in const [(true, 'طلاب غزة'), (false, 'طلاب الضفة')])
+                      ChoiceChip(
+                        label: Text(label),
+                        selected: _gaza == gaza,
+                        // A chosen unit may have no questions on the other list.
+                        onSelected: (_) => setState(() {
+                          _gaza = gaza;
+                          _units.clear();
+                        }),
+                      ),
+                  ],
+                ),
+              ],
               heading('الوحدات', 'اختر وحدة أو أكثر، أو اترك «كل الوحدات».'),
               Wrap(
                 spacing: 8,
@@ -138,7 +197,7 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
                     ),
                 ],
               ),
-              heading('نوع الأسئلة', 'أسئلة الاختيار يصحّحها التطبيق، والكتابية تقارنها بالحل النموذجي وتقيّم نفسك.'),
+              heading('نوع الأسئلة', _forStudents ? 'أسئلة الاختيار يصحّحها التطبيق، والكتابية يقارنها الطالب بالحل النموذجي ويقيّم نفسه.' : 'أسئلة الاختيار يصحّحها التطبيق، والكتابية تقارنها بالحل النموذجي وتقيّم نفسك.'),
               Wrap(
                 spacing: 8,
                 children: [
@@ -154,6 +213,8 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
                 'عدد الأسئلة',
                 available < _count
                     ? 'المتاح حسب اختيارك ${questionsCount(available)} فقط.'
+                    : _forStudents
+                    ? 'تستطيع تبديل أي سؤال في الخطوة التالية.'
                     : 'نبدأ بالأسئلة التي لم تحلّها من قبل.',
               ),
               _Stepper(
@@ -179,8 +240,8 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
               child: FilledButton.icon(
                 style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
                 onPressed: count == 0 ? null : () => _start(bank, count, minutes),
-                icon: const Icon(Icons.play_arrow),
-                label: const Text('ابدأ الاختبار', style: TextStyle(fontSize: 18)),
+                icon: Icon(_forStudents ? Icons.checklist : Icons.play_arrow),
+                label: Text(_forStudents ? 'راجع الأسئلة' : 'ابدأ الاختبار', style: const TextStyle(fontSize: 18)),
               ),
             ),
           ),
