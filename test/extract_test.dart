@@ -52,7 +52,7 @@ void main() {
       sent = r;
       return http.Response.bytes(utf8.encode(jsonEncode({'questions': [_mcq()], 'more': true})), 200);
     });
-    Future<Extracted> read(http.Client c, List<Uint8List> files) => extractQuestions(
+    Future<Extracted> read(http.Client c, List<Uint8List> files) => extractPart(
       'X',
       subject: 'math',
       subjectName: 'M',
@@ -78,6 +78,69 @@ void main() {
     );
   });
 
+  group('a file is read in parts', () {
+    DraftQuestion q(int page) => _draft(_mcq(text: 'ص$page'));
+    Extracted got(PageRange r, {int pages = 6}) =>
+        (questions: [for (var p = r.from; p <= r.to; p++) q(p)], more: false, pages: pages, long: false);
+    late List<String> asked, texts;
+    Future<String?> run(ReadPart read, {int first = 1, int? last, int known = 0}) {
+      asked = [];
+      return readInParts(
+        (r) {
+          asked.add('${r.from}-${r.to}');
+          return read(r);
+        },
+        first: first,
+        last: last,
+        knownPages: known,
+        found: (questions, _, _) async => texts = [for (final d in questions) d.question.text],
+      );
+    }
+
+    test('all its pages, in order whichever comes first', () async {
+      expect(await run((r) async {
+        await Future<void>.delayed(Duration(milliseconds: 30 - r.from * 4));
+        return got(r);
+      }), isNull);
+      expect(asked, ['1-2', '3-4', '5-6']);
+      expect(texts, ['ص1', 'ص2', 'ص3', 'ص4', 'ص5', 'ص6']);
+    });
+
+    test('only the chosen pages, and never past the end', () async {
+      await run((r) async => got(r), first: 2, last: 4);
+      expect(asked, ['2-3', '4-4']);
+      await run((r) async => got(r), first: 5, last: 90);
+      expect(asked, ['5-6']);
+      await run((r) async => got(r, pages: 1), last: 1);
+      expect(asked, ['1-1']);
+      // The file itself says it has more than the AI counted.
+      await run((r) async => got(r, pages: 2), known: 4);
+      expect(asked, ['1-2', '3-4']);
+    });
+
+    test('two pages that are too much are read one by one', () async {
+      expect(await run((r) async => r.to > r.from ? (questions: <DraftQuestion>[], more: false, pages: 0, long: true) : got(r), last: 4, known: 4), isNull);
+      expect(texts, ['ص1', 'ص2', 'ص3', 'ص4']);
+    });
+
+    test('a failure is tried once more, and the rest is kept', () async {
+      final notice = await run((r) async => r.from == 3 ? throw ExtractError('انقطع') : got(r));
+      expect(asked.where((a) => a == '3-4').length, 2);
+      expect(notice, contains('3-4: انقطع'));
+      expect(texts, ['ص1', 'ص2', 'ص5', 'ص6']);
+    });
+
+    test('a refusal stops the other parts', () async {
+      await expectLater(run((r) async => throw ExtractError('حد اليوم', stops: true), known: 6), throwsA(isA<ReviewError>()));
+      expect(asked, ['1-2']);
+    });
+
+    test('a very long file says where to go on', () async {
+      expect(await run((r) async => got(r, pages: 60)), contains('صفحة 21'));
+      expect(texts.length, maxExtractPages);
+    });
+  });
+
   testWidgets('each question is checked, completed or deleted on its own', (tester) async {
     SharedPreferences.setMockInitialValues({'teacherTerms': true});
     await Store.instance.init();
@@ -95,12 +158,12 @@ void main() {
       MaterialApp(
         home: Directionality(
           textDirection: TextDirection.rtl,
-          child: DraftsScreen(session: session, code: 'X', units: const {'math': ['التكامل']}, more: true),
+          child: DraftsScreen(session: session, code: 'X', units: const {'math': ['التكامل']}, notice: 'لم تُقرأ الصفحات 3-4'),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.textContaining('أسئلة أخرى لم تُقرأ'), findsOneWidget);
+    expect(find.textContaining('لم تُقرأ الصفحات 3-4'), findsOneWidget);
     expect(find.text('صحيح، أرسله للنشر'), findsOneWidget);
 
     // Tests have no server, so a question that was not sent stays.

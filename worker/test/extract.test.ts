@@ -10,7 +10,7 @@ const PDF = bytes('%PDF-1.7 pages');
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2]);
 const MCQ = {
   type: 'mcq', text: ' كم؟ ', options: ['1', '2'], unit: 'التكامل', figure: false, from_file: true,
-  explanation: 'ش', model_answer: '', answer: 2, unsure: false,
+  explanation: 'ش', model_answer: '', answer: 2, doubt: '',
 };
 const ADMIN = 't'.repeat(30);
 
@@ -93,6 +93,29 @@ test('questions come back ready for the form', () => {
   assert.equal(toQuestions(null, []).length, 0);
 });
 
+test('students never get an English explanation, except in English and IT', () => {
+  const english = "The file's key marks option ب, but the integral of جاس is something else, so the key looks wrong.";
+  const raw = { questions: [{ ...MCQ, explanation: english, doubt: 'راجع الخيار ب' }, { ...MCQ, explanation: 'مشتقة $س^٢$ (x)' }, { ...MCQ, type: 'written', model_answer: english }] };
+  const [bad, good, written] = toQuestions(raw, []);
+  assert.deepEqual([bad.explanation, bad.unsure, bad.doubt], ['', true, 'راجع الخيار ب']);
+  assert.deepEqual([good.explanation, good.unsure], ['مشتقة $س^٢$ (x)', false]);
+  assert.match(written.doubt, /بالعربية/);
+  assert.equal(toQuestions(raw, [], false)[0].explanation, english);
+});
+
+test('a part of a file may be empty, and one too long is divided instead of rushed', async (t) => {
+  const { read } = await start(t);
+  model.reply = { questions: [], more: false, pages: 6 };
+  assert.deepEqual(await read({ parts: 1, from: 1, to: 2 }), { questions: [], more: false, pages: 6, long: false });
+  model.thinksTooLong = true;
+  assert.equal((await read({ parts: 1, from: 3, to: 4 })).long, true);
+  assert.equal((await read({ parts: 1, files: [JPEG, JPEG] })).long, true);
+  assert.equal(model.requests.length, 3);
+  assert.equal((await read({ parts: 1, from: 3, to: 3 })).long, false); // read again without thinking
+  assert.equal(model.requests.length, 5);
+  assert.match(model.requests[0].system, /in Arabic only/);
+});
+
 test('one PDF or a few photos are accepted, by their content', () => {
   assert.equal(fileContent([PDF]).kind, 'pdf');
   assert.equal(fileContent([JPEG, JPEG]).content.length, 2);
@@ -130,7 +153,7 @@ test('the month never goes over the budget, even with requests at the same time'
   await assert.rejects(read(), { status: 429, message: /رصيد/ });
 });
 
-test('a teacher has five files a day; one that cost nothing does not count', async (t) => {
+test('a teacher has a daily limit; one that cost nothing does not count', async (t) => {
   const { read, totals } = await start(t);
   model.fail = 529;
   await assert.rejects(read(), { status: 529 });
