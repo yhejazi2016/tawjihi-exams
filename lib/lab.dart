@@ -4,6 +4,7 @@ import 'access.dart';
 import 'circuit.dart';
 import 'collision.dart';
 import 'diptote.dart';
+import 'genetics.dart';
 import 'mag_force.dart';
 import 'models.dart';
 import 'screens/access_query_screen.dart';
@@ -11,6 +12,7 @@ import 'screens/access_screen.dart';
 import 'screens/acid_base_screen.dart';
 import 'screens/collision_screen.dart';
 import 'screens/diptote_screen.dart';
+import 'screens/genetics_screen.dart';
 import 'screens/mag_force_screen.dart';
 import 'screens/secant_screen.dart';
 import 'screens/circuit_screen.dart';
@@ -83,6 +85,15 @@ final experiments = [
     () => const AcidBaseScreen(),
     topics: acidBaseTopics,
   ),
+  Experiment(
+    'genetics',
+    'biology',
+    'الوراثة',
+    'اختر صفات الأبوين، وخمّن النسل، ثم شاهد جدول التزاوج يمتلئ ونسب الأبناء تظهر',
+    Icons.family_restroom_outlined,
+    () => const GeneticsScreen(),
+    topics: geneticsTopics,
+  ),
   // The same experiment for both branches; see SecantScreen.literary.
   Experiment(
     'secant',
@@ -142,6 +153,7 @@ Widget? labScreen(Map<String, dynamic>? lab) {
       ),
       'circuit' => CircuitScreen(preset: Circuit.fromJson(lab!), note: lab['note'] as String?),
       'diptote' => DiptoteScreen(preset: Phrase.fromJson(lab!), note: lab['note'] as String?),
+      'genetics' => GeneticsScreen(preset: Cross.fromJson(lab!), note: lab['note'] as String?),
       _ => null,
     };
   } catch (_) {
