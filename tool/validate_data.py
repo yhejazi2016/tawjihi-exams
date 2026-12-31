@@ -102,10 +102,32 @@ def circuit_errors(lab):
     return []
 
 
+def genetics_errors(lab):
+    """A cross. test/genetics_test.dart also opens each one and checks its solution."""
+    traits = lab.get("traits") or []
+    if lab.get("who") not in ("plant", "animal", "human"):
+        return ["who is crossed: plant, animal or human"]
+    if not 1 <= len(traits) <= 3 or any(len(lab.get(k, [])) != len(traits) for k in ("father", "mother")):
+        return ["the cross needs one to three traits, and both parents for each"]
+    sizes = {"complete": (2, 2), "influenced": (2, 2), "incomplete": (2, 3), "codominant": (2, 3), "multiple": (3, 4)}
+    for t in traits:
+        if t.get("rule") == "blood":
+            continue
+        if sizes.get(t.get("rule")) != (len(t.get("alleles", [])), len(t.get("looks", []))) or not t.get("name"):
+            return [f"trait {t.get('name')}: the rule does not fit its alleles and looks"]
+        if t.get("on") not in (None, "Z" if lab.get("zw") else "X"):
+            return [f"trait {t['name']}: on must be X, or Z with zw"]
+    if not 0 <= lab.get("crossing", 0) < 50:
+        return ["crossing is a percentage below 50"]
+    return []
+
+
 def lab_errors(lab, subject):
     """The experiment a question opens (see README)."""
     if lab.get("kind") == "circuit":
         return circuit_errors(lab)
+    if lab.get("kind") == "genetics":
+        return genetics_errors(lab)
     if lab.get("kind") == "secant":
         return secant_errors(lab, subject)
     if lab.get("kind") == "mag-force":
