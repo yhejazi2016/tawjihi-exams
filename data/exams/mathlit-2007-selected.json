@@ -12,6 +12,7 @@
    "id": 1,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-derivative",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"root": [1, 1, 0]}, "from": 4},
    "sitting": "الدورة الأولى",
    "text": "إذا كان f(x) = √x ، فما قيمة f′(4)؟",
    "options": [
@@ -37,6 +38,7 @@
    "id": 2,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-derivative",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [-4, 5]}, "from": -1},
    "sitting": "الدراسات الخاصة",
    "text": "إذا كان f(x) = 5x − 4 ، فما قيمة f′(−1)؟",
    "options": [
@@ -62,6 +64,7 @@
    "id": 3,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-derivative",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [0, 0, 0, 1]}, "from": -2},
    "sitting": "الإكمال",
    "text": "إذا كان f(x) = x³ ، فما قيمة f′(−2)؟",
    "options": [

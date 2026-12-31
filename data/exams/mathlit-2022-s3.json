@@ -13,6 +13,7 @@
       "type": "written",
       "unit": "التفاضل والتكامل",
       "topic": "mathlit-rate",
+      "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [-1, 2]}, "from": 1, "to": 4},
       "text": "جد متوسط التغير للاقتران f(x) = 2x − 1 ، عندما تتغير x من x₁ = 1 الى x₂ = 4",
       "model_answer": "f(1) = 1 ، f(4) = 7\nمتوسط التغير = (f(4) − f(1)) ÷ (4 − 1) = (7 − 1) ÷ 3 = 2",
       "ar": {

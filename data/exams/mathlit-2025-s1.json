@@ -12,6 +12,7 @@
       "id": 1,
       "unit": "التفاضل والتكامل",
       "topic": "mathlit-rate",
+      "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [-2, 0, 3]}, "from": 1, "to": 2},
       "text": "ما ميل القاطع لمنحنى الاقتران f(x) = 3x² − 2 والمار بالنقطتين (1 ، f(1)) ، (2 ، f(2))؟",
       "options": [
         "3",
@@ -420,6 +421,7 @@
       "id": 18,
       "unit": "التفاضل والتكامل",
       "topic": "mathlit-derivative",
+      "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [3, 0, -0.5]}, "from": 2},
       "text": "إذا كان f(x) = 3 − ½x² ، فما قيمة f′(2)؟",
       "options": [
         "2",
@@ -577,6 +579,7 @@
       "type": "written",
       "unit": "التفاضل والتكامل",
       "topic": "mathlit-rate",
+      "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [0, 5, 2]}, "from": -1, "to": -3, "note": "جرّب قيمة $أ = −١$ ، فتصبح الفترة بين $−١$ و $−٣$"},
       "text": "إذا كان متوسط تغير الاقتران f(x) = 2x² + 5x في [a, 3a] يساوي −3. فما قيمة a؟",
       "model_answer": "متوسط التغير = (f(3a) − f(a))/(3a − a) = (18a² + 15a − 2a² − 5a)/(2a) = (16a² + 10a)/(2a) = 8a + 5.\n8a + 5 = −3 ⟹ a = −1 (والفترة هي [−3, −1]).",
       "ar": {

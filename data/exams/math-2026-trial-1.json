@@ -149,6 +149,7 @@
     {
       "id": 7,
       "unit": "حساب التفاضل",
+      "lab": {"kind": "secant", "subject": "math", "curve": {"poly": [0, 0, 1]}, "from": 3},
       "text": "ميل المماس لمنحنى y = x² عند x = 3 يساوي:",
       "options": [
         "3",
