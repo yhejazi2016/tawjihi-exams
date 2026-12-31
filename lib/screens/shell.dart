@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../lab.dart';
 import '../mindmap.dart';
 import '../models.dart';
 import '../store.dart';
@@ -15,6 +16,7 @@ import 'daily_goal_card.dart';
 import 'exam_detail_screen.dart';
 import 'exams_screen.dart';
 import 'notebook_screen.dart';
+import 'lab_screen.dart';
 import 'mindmap_screen.dart';
 import 'books_screen.dart';
 import 'result_screen.dart';
@@ -166,6 +168,19 @@ class _Home extends StatelessWidget {
         ],
         const DailyGoalCard(),
         const SizedBox(height: 12),
+        Card(
+          color: theme.colorScheme.primaryContainer,
+          child: ListTile(
+            leading: const Icon(Icons.science_outlined, size: 36),
+            title: const Text('المختبر'),
+            subtitle: Text(subjects.any((s) => experimentsOf(s.id).isNotEmpty)
+                ? 'جرّب بنفسك، ثم حلّ ما جاء عن التجربة في الامتحانات السابقة'
+                : 'تجارب موادّك قريباً'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LabScreen(subjects: subjects))),
+          ),
+        ),
+        const SizedBox(height: 8),
         Card(
           child: ListTile(
             leading: const Icon(Icons.tune),
