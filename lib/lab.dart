@@ -1,12 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'access.dart';
+import 'circuit.dart';
 import 'collision.dart';
 import 'models.dart';
 import 'screens/access_query_screen.dart';
 import 'screens/access_screen.dart';
 import 'screens/collision_screen.dart';
 import 'screens/secant_screen.dart';
+import 'screens/circuit_screen.dart';
 import 'secant.dart';
 
 /// The lab: experiments the student runs inside the app, offline. To add one,
@@ -31,6 +33,15 @@ class Experiment {
 }
 
 final experiments = [
+  Experiment(
+    'circuit',
+    'physics',
+    'الدارات وقانونا كيرتشوف',
+    'غيّر البطاريات والمقاومات، وخمّن اتجاه التيار، ثم تتبّع الجهد حول الحلقة',
+    Icons.electrical_services_outlined,
+    () => const CircuitScreen(),
+    topics: {'physics-circuits'},
+  ),
   Experiment(
     'access',
     'it',
@@ -95,6 +106,7 @@ Widget? labScreen(Map<String, dynamic>? lab) {
         preset: Secant.fromJson(lab),
         note: lab['note'] as String?,
       ),
+      'circuit' => CircuitScreen(preset: Circuit.fromJson(lab!), note: lab['note'] as String?),
       _ => null,
     };
   } catch (_) {

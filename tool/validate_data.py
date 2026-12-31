@@ -52,8 +52,29 @@ def secant_errors(lab, subject):
     return []
 
 
+def circuit_errors(lab):
+    """Three branches between two nodes. test/circuit_test.dart also checks each solution."""
+    branches = lab.get("branches")
+    if not isinstance(branches, list) or len(branches) != 3 or not all(isinstance(b, dict) for b in branches):
+        return ["the circuit needs three branches"]
+    if any(set(b) - {"e", "r", "R", "open"} for b in branches):
+        return ["a branch of the circuit has only e, r, R and open"]
+    if not all(isinstance(b.get(k, 0), (int, float)) for b in branches for k in ("e", "r", "R")):
+        return ["e, r and R of the circuit must be numbers"]
+    if any(b.get("r", 0) < 0 or b.get("R", 0) < 0 for b in branches):
+        return ["resistances of the circuit must not be negative"]
+    closed = [b for b in branches if not b.get("open")]
+    if not closed or not any(b.get("e") for b in branches):
+        return ["the circuit needs a battery and a closed branch"]
+    if sum(b.get("r", 0) + b.get("R", 0) == 0 for b in closed) > 1:
+        return ["two branches of the circuit have no resistance"]
+    return []
+
+
 def lab_errors(lab, subject):
     """The experiment a question opens (see README)."""
+    if lab.get("kind") == "circuit":
+        return circuit_errors(lab)
     if lab.get("kind") == "secant":
         return secant_errors(lab, subject)
     if lab.get("kind") in ("access-select", "access-update"):
