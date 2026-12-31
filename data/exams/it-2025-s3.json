@@ -12,6 +12,7 @@
       "id": 1,
       "unit": "قواعد البيانات",
       "topic": "it-db",
+      "lab": {"kind": "access-table", "design": "library", "note": "في هذا الجدول حقل يناسبه Integer."},
       "text": "ما سعة تخزين العدد الصحيح Integer؟",
       "options": [
         "بايت",
@@ -26,6 +27,7 @@
       "id": 2,
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-select", "table": {"name": "Student_tbl", "fields": ["st_no", "st_name", "city", "average"], "rows": [[1, "أحمد", "القدس", 82], [2, "سعاد", "غزة", 47], [3, "مجد", "جنين", 91], [4, "رنا", "القدس", 50], [5, "خالد", "رفح", 38]]}, "criteria": {"city": "\"رفح\""}, "or": {"average": ">80"}, "note": "هنا شرطان يكفي أحدهما. راقب العبارة المنطقية في جملة SQL. المثال من عندنا."},
       "text": "أي من العبارات المنطقية الآتية يستخدم لإضافة أكثر من شرط على أن يتحقق أحدها على الأقل؟",
       "options": [
         "NOT",
@@ -124,6 +126,7 @@
       "id": 9,
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-update", "table": {"name": "Employee", "fields": ["Emp_no", "Emp_name", "Emp_pay"], "rows": [[1, "جميل", 1200], [2, "صفاء", 1500], [3, "عماد", 950]]}, "to": {"Emp_pay": "[Emp_pay]+100"}, "note": "هذا هو التحديث المطلوب في السؤال. السجلات من عندنا، لأن السؤال لا يذكر سجلات."},
       "text": "أي من جمل SQL صحيحة لتحديث أجرة العامل Emp_pay من جدول العامل Employee بزيادة 100 على الأجرة؟",
       "options": [
         "Update * From Employee Where Emp_pay=Emp_pay+100;",
@@ -327,6 +330,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-select", "table": {"name": "Student_tbl", "fields": ["Stu_num", "Stu_name", "Av"], "rows": [[1, "سلمى", 95], [2, "يزن", 90], [3, "تالا", 91], [4, "قصي", 76]]}, "show": ["Stu_name"], "criteria": {"Av": ">90"}, "note": "هذا استعلام الفرع 1. السجلات من عندنا، لأن السؤال لا يذكر سجلات."},
       "text": "أكتب الاستعلامات الآتية بلغة SQL:\n1. إظهار أسماء الطلاب Stu_name الذين تزيد معدلاتهم Av عن 90، من جدول الطالب Student_tbl.\n2. عرض علامات الطلاب Marks وأسمائهم Stu_name، من جدول Student_tbl في مبحث subject الفيزياء.\n3. إضافة سجل لجدول الطالب فيه المعلومات (Stu_num=112, Stu_name=محمد, BD=20/3/2007).",
       "model_answer": "1. SELECT Stu_name FROM Student_tbl WHERE Av > 90;\n2. SELECT Stu_name, Marks FROM Student_tbl WHERE subject = \"الفيزياء\";\n3. INSERT INTO Student_tbl (Stu_num, Stu_name, BD) VALUES (112, \"محمد\", #20/3/2007#);"
     },

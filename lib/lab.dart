@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'access.dart';
 import 'collision.dart';
 import 'models.dart';
+import 'screens/access_query_screen.dart';
+import 'screens/access_screen.dart';
 import 'screens/collision_screen.dart';
 
 /// The lab: experiments the student runs inside the app, offline. To add one,
@@ -27,6 +30,15 @@ class Experiment {
 
 final experiments = [
   Experiment(
+    'access',
+    'it',
+    'قواعد بيانات Access',
+    'صمّم جدولاً، واكتب استعلامات الاختيار والتحديث، وشاهد نتيجتها فوراً',
+    Icons.table_chart_outlined,
+    () => const AccessScreen(),
+    topics: {'it-db', 'it-sql'},
+  ),
+  Experiment(
     'collision',
     'physics',
     'التصادمات',
@@ -48,6 +60,15 @@ Widget? labScreen(Map<String, dynamic>? lab) {
   try {
     return switch (lab?['kind']) {
       'collision' => CollisionScreen(preset: Collision.fromJson(lab!), note: lab['note'] as String?),
+      'access-select' || 'access-update' => AccessQueryScreen(
+        update: lab!['kind'] == 'access-update',
+        preset: GridQuery.fromJson(lab),
+        note: lab['note'] as String?,
+      ),
+      'access-table' => AccessTableScreen(
+        design: tableDesigns.firstWhere((d) => d.id == lab!['design']),
+        note: lab!['note'] as String?,
+      ),
       _ => null,
     };
   } catch (_) {

@@ -12,6 +12,7 @@
       "id": 1,
       "unit": "قواعد البيانات",
       "topic": "it-db",
+      "lab": {"kind": "access-table", "design": "library", "note": "المفتاح الأساسي هو الحقل الذي يميّز كل سجل. جرّبه على هذا الجدول."},
       "text": "في برنامج أكسس (MS-Access)، أي من الحقول الآتية هو الأنسب كمفتاح أساسي في جدول الفاتورة؟",
       "options": [
         "رقم الزبون",
@@ -111,6 +112,7 @@
       "id": 8,
       "unit": "قواعد البيانات",
       "topic": "it-db",
+      "lab": {"kind": "access-table", "design": "weather", "note": "في هذا الجدول حقل يحتاج إلى النوع الذي يسأل عنه السؤال."},
       "text": "ما الحقل من نوع رقم \"Number\" والذي يقبل سعة تخزينية \"8 بايت\"؟",
       "options": [
         "عدد صحيح integer",
@@ -177,6 +179,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-db",
+      "lab": {"kind": "access-table", "design": "clinic", "note": "في هذا الجدول حقل من نوع الترقيم التلقائي، كما في الفرع 3."},
       "text": "ما المقصود بكل من الآتية:\n1. قاعدة بيانات علائقية.\n2. نظام التشغيل iOS.\n3. الترقيم التلقائي (AutoNumber).",
       "model_answer": "1. قاعدة بيانات تتكون من مجموعة جداول ترتبط فيما بينها بعلاقات من خلال حقول مشتركة (المفاتيح).\n2. نظام تشغيل تنتجه شركة Apple للأجهزة الذكية الخاصة بها مثل iPhone وiPad.\n3. نوع بيانات في آكسس يولّد رقماً فريداً متسلسلاً تلقائياً لكل سجل جديد، ولا يمكن تعديله."
     },
@@ -185,6 +188,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-select", "table": {"name": "Project", "fields": ["Prno", "pname", "City", "Totalcost"], "rows": [[1, "مدرسة", "غزة", 900000], [2, "مستشفى", "رفح", 2500000], [3, "حديقة", "غزة", 120000], [4, "جسر", "جنين", 1800000]]}, "show": ["pname", "Totalcost"], "criteria": {"City": "<>\"غزة\""}, "note": "هذا استعلام الفرع 2. السجلات من عندنا، لأن السؤال لا يذكر سجلات."},
       "text": "اكتب أوامر SQL اللازمة لتنفيذ الاستعلامات المطلوبة:\n1. عرض جميع بيانات المهندسين من جدول (Engineer) والذين تم تعيينهم قبل تاريخ (2000-7-5) مرتبةً تصاعدياً حسب اسم المهندس، إذا علمت أن حقل تاريخ التعيين هو (Hdate)، واسم المهندس (Engname).\n2. عرض أسماء (pname) وتكلفة المشاريع (Totalcost) من جدول المشاريع (Project) التي موقعها ليس في (غزة) إذا علمت أن حقل موقع المشروع هو (City).\n3. إيجاد عدد الطلاب في المدرسة من جدول (Student)، إذا علمت أن حقل رقم الطالب هو (stno).\n4. حذف سجل المشروع من جدول المشاريع (Project) حسب قيمة رقم المشروع (Prno) التي يدخلها المستخدم.",
       "model_answer": "1. SELECT * FROM Engineer WHERE Hdate < #2000-7-5# ORDER BY Engname ASC;\n2. SELECT pname, Totalcost FROM Project WHERE City <> \"غزة\";\n3. SELECT COUNT(stno) FROM Student;\n4. DELETE FROM Project WHERE Prno = [أدخل رقم المشروع];"
     },
@@ -234,6 +238,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-update", "table": {"name": "Stud", "fields": ["Reg_no", "Name", "marks", "Result"], "rows": [[1, "Sami", 89, "Pass"], [2, "Ahmed", 99, null], [3, "Bashar", 20, "Fail"]]}, "to": {"marks": "[marks]*1.1"}, "criteria": {"marks": "<50"}, "note": "هذا استعلام الفرع 3 على جدول السؤال نفسه."},
       "text": "تأمل الجدول Stud الآتي، ثم اكتب ناتج تنفيذ جمل SQL:\n(Reg_no, Name, marks, Result): (1, Sami, 89, Pass) ، (2, Ahmed, 99, فارغ) ، (3, Bashar, 20, Fail)\n1. Select Name from Stud ORDER BY name DESC;\n2. Select * from Stud where Result = \"NOT\";\n3. Update Stud Set marks = marks * 1.1 where marks < 50;\n4. Delete from Stud;",
       "model_answer": "1. Sami ، Bashar ، Ahmed (ترتيب تنازلي).\n2. لا يظهر أي سجل؛ لا توجد قيمة \"NOT\" في الحقل Result.\n3. تصبح علامة Bashar = 20 × 1.1 = 22، وتبقى بقية السجلات كما هي.\n4. حذف جميع سجلات الجدول ويبقى هيكله فارغاً."
     },

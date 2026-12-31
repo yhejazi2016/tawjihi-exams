@@ -11,8 +11,35 @@ errors = []
 FIGURE = re.compile("(الشكل|الرسم|الصورة) (المجاور|المجاورة|المرفق|المرفقة|الآتي الذي|في الورقة)|كما في الشكل")
 
 
+# The tables of the design exercise in lib/access.dart.
+DESIGNS = {"clinic", "library", "courses", "weather"}
+
+
+def access_errors(lab):
+    """A query of the Access lab. test/access_test.dart also runs each one."""
+    table = lab.get("table") or {}
+    fields, rows = table.get("fields") or [], table.get("rows") or []
+    if not str(table.get("name", "")).strip() or not fields or not rows:
+        return ["the experiment needs a table with a name, fields and rows"]
+    if any(len(r) != len(fields) for r in rows):
+        return ["a row of the experiment's table does not fit its fields"]
+    used = [*lab.get("show", []), *(f for k in ("sort", "criteria", "or", "to") for f in lab.get(k, {}))]
+    unknown = [f for f in used if f not in fields]
+    if unknown:
+        return [f"the experiment's table has no field {', '.join(unknown)}"]
+    if any(v not in ("asc", "desc") for v in lab.get("sort", {}).values()):
+        return ["sort in the experiment must be asc or desc"]
+    if (lab["kind"] == "access-update") != bool(lab.get("to")):
+        return ["only an update query has, and needs, new values in \"to\""]
+    return []
+
+
 def lab_errors(lab):
     """The experiment a question opens (see README)."""
+    if lab.get("kind") in ("access-select", "access-update"):
+        return access_errors(lab)
+    if lab.get("kind") == "access-table":
+        return [] if lab.get("design") in DESIGNS else [f"no table design {lab.get('design')}"]
     if lab.get("kind") != "collision":
         return [f"unknown experiment {lab.get('kind')}"]
     numbers = ["m1", "v1", "m2", "v2"] + (["v1f"] if lab.get("type") == "inelastic" else [])

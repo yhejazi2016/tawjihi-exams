@@ -91,7 +91,7 @@ void main() {
     for (final f in Directory('data/exams').listSync().whereType<File>()) {
       final exam = Exam.fromJson(jsonDecode(f.readAsStringSync()));
       for (final (i, q) in exam.questions.indexed) {
-        if (q.lab == null) continue;
+        if (q.lab?['kind'] != 'collision') continue;
         final key = questionKey(exam.id, i);
         linked.add(key);
         expect(labScreen(q.lab), isA<CollisionScreen>(), reason: key);
