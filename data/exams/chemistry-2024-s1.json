@@ -82,6 +82,7 @@
       "id": 6,
       "unit": "الحموض والقواعد",
       "topic": "chemistry-titration",
+      "lab": {"kind": "acid-base", "solution": {"type": "strong-acid", "formula": "H₂SO₄", "each": 2, "c": 0.2, "ml": 200}, "add": {"type": "strong-base", "formula": "NaOH", "c": 0.4, "ml": 200}, "note": "محلولا السؤال نفسهما. الحمض ثنائي البروتون."},
       "text": "ما حجم محلول NaOH تركيزه (0.4 مول/لتر) اللازم لمعادلة (200) مل من محلول (H₂SO₄) تركيزه (0.2 مول/لتر)؟",
       "options": [
         "100 مل",
@@ -170,6 +171,7 @@
       "type": "written",
       "unit": "الحموض والقواعد",
       "topic": "chemistry-buffer",
+      "lab": {"kind": "acid-base", "solution": {"type": "weak-acid", "formula": "RCOOH", "k": 1e-05, "ion": "RCOO⁻", "c": 0.2, "ml": 1000, "salt": {"formula": "RCOONa", "c": 0.4}}, "add": {"type": "strong-acid", "formula": "HCl", "mol": 0.1}, "gaza": false, "note": "الفرع 3: المحلول والكمية المضافة من السؤال نفسه."},
       "text": "محلول مكون من (0.2 مول/لتر) من الحمض الافتراضي RCOOH (Ka = 1×10⁻⁵)، و(0.4 مول/ لتر) من RCOONa. أجب عن الأسئلة الآتية:\n1. حدد الأيون المشترك.\n2. حدد الزوجين المتلازمين من الحمض والقاعدة عند تأين الحمض في الماء.\n3. احسب pH للمحلول بعد إضافة (0.1 مول) من حمض HCl إلى لتر من المحلول السابق (أهمل التغير في الحجم).",
       "model_answer": "1. RCOO⁻.\n2. RCOOH / RCOO⁻ ، H₃O⁺ / H₂O.\n3. يتفاعل HCl مع RCOO⁻: [RCOO⁻] = 0.4 − 0.1 = 0.3 M، [RCOOH] = 0.2 + 0.1 = 0.3 M.\n[H₃O⁺] = Ka × [الحمض]/[القاعدة] = 1×10⁻⁵ × 0.3/0.3 = 1×10⁻⁵ ⟹ pH = 5."
     },

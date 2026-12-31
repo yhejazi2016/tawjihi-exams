@@ -6,6 +6,7 @@ import 'mag_force.dart';
 import 'models.dart';
 import 'screens/access_query_screen.dart';
 import 'screens/access_screen.dart';
+import 'screens/acid_base_screen.dart';
 import 'screens/collision_screen.dart';
 import 'screens/mag_force_screen.dart';
 import 'screens/secant_screen.dart';
@@ -60,6 +61,15 @@ final experiments = [
     () => const CollisionScreen(),
     topics: {'physics-collisions'},
   ),
+  Experiment(
+    'acid-base',
+    'chemistry',
+    'الحموض والقواعد',
+    'أضف حمضاً أو قاعدة أو ملحاً، وخمّن النتيجة، ثم شاهد الرقم الهيدروجيني ولون المحلول يتغيران',
+    Icons.science_outlined,
+    () => const AcidBaseScreen(),
+    topics: acidBaseTopics,
+  ),
   // The same experiment for both branches; see SecantScreen.literary.
   Experiment(
     'secant',
@@ -102,6 +112,7 @@ Widget? labScreen(Map<String, dynamic>? lab) {
         design: tableDesigns.firstWhere((d) => d.id == lab!['design']),
         note: lab!['note'] as String?,
       ),
+      'acid-base' => AcidBaseScreen.fromJson(lab!),
       'secant' => SecantScreen(
         literary: lab!['subject'] == 'mathlit',
         preset: Secant.fromJson(lab),
