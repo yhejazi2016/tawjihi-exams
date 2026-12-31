@@ -99,7 +99,7 @@ class _AccessTableScreenState extends State<AccessTableScreen> {
           Text(codeProse('صمّم الجدول ${_design.table}'), style: theme.textTheme.titleMedium),
           const SizedBox(height: 4),
           const Text(
-            'اختر لكل حقل النوع الذي يناسب قيمه ويستهلك أقل مساحة تخزين، واضغط على المفتاح بجانب الحقل الذي يميّز كل سجل.',
+            'اختر لكل حقل النوع الذي يناسب قيمه ويستهلك أقل مساحة تخزين، وللكسور اختر الأدق. ثم اضغط على المفتاح بجانب الحقل الذي يميّز كل سجل.',
             style: TextStyle(height: 1.6),
           ),
           const SizedBox(height: 8),
@@ -114,7 +114,7 @@ class _AccessTableScreenState extends State<AccessTableScreen> {
             const SizedBox(height: 12),
             const LabNote(
               'أحسنت، اكتمل الجدول',
-              text: 'إذا صلح للحقل أكثر من نوع، نختار الذي يستهلك مساحة أقل. والمفتاح الأساسي قيمته فريدة ولا تكون فارغة.',
+              text: 'إذا صلح للحقل أكثر من نوع، نختار الذي يستهلك مساحة أقل. أما الحقول الكسرية، مثل المعدل، فنعتمد لها Double. والمفتاح الأساسي قيمته فريدة ولا تكون فارغة.',
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
