@@ -291,6 +291,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-update", "table": {"name": "Sales_tbl", "fields": ["No", "Sal_name", "Sal_Pay"], "rows": [[1, "Apple", 10], [2, "Orange", 7], [3, "Banana", 4], [4, "Bear", 6]]}, "to": {"Sal_Pay": "9"}, "criteria": {"Sal_name": "\"Orange\""}, "note": "هذا استعلام الفرع 2 على جدول السؤال نفسه."},
       "text": "من خلال دراستك لدرس (الاستعلامات ولغة SQL)، تأمل الجدول Sales_tbl (الحقول: No، Sal_name، Sal_Pay؛ السجلات: 1 Apple 10، 2 Orange 7، 3 Banana 4، 4 Bear 6)، ثم اكتب أوامر SQL لتنفيذ الاستعلامات الآتية:\n1. إضافة سجل للجدول (Sales_tbl) بالبيانات الآتية: (5، Berry، 15).\n2. استعلام تحديث (Sal_Pay) Orange إلى 9.\n3. استعلام تحديد (Sal_name) اذا كان (Sal_Pay) اكبر من 6.\n4. حذف بيانات (Sal_name) الذي رقمه No = 3.\n5. صمم استعلام لاسترجاع بيانات (Sal_name)، اعتماداً على حقل رقم المبيعات (No) الذي سيدخله المستخدم.",
       "model_answer": "1. INSERT INTO Sales_tbl VALUES (5, \"Berry\", 15);\n2. UPDATE Sales_tbl SET Sal_Pay = 9 WHERE Sal_name = \"Orange\";\n3. SELECT Sal_name FROM Sales_tbl WHERE Sal_Pay > 6;\n4. DELETE FROM Sales_tbl WHERE No = 3;\n5. SELECT Sal_name FROM Sales_tbl WHERE No = [أدخل رقم المبيعات];"
     },
@@ -315,6 +316,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-update", "table": {"name": "Medicine-tbl", "fields": ["no", "name", "price"], "rows": [[1, "مسكّن", 10], [2, "شراب", 25], [3, "مرهم", 18]]}, "to": {"price": "[price]*1.1"}, "note": "هذا الاستعلام الثاني، وليس فيه معيار. السجلات من عندنا، لأن السؤال لا يذكر سجلات."},
       "text": "ما وظيفة الاستعلامين الآتيين:\n1. SELECT * FROM Customer-tbl WHERE address=\"Jerusalem\";\n2. UPDATE Medicine-tbl SET Medicine-tbl.price = [price]*1.1;",
       "model_answer": "1. عرض جميع الحقول لسجلات العملاء الذين عنوانهم القدس (Jerusalem) من جدول Customer-tbl.\n2. زيادة سعر جميع الأدوية في جدول Medicine-tbl بنسبة 10%."
     },
@@ -372,6 +374,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-db",
+      "lab": {"kind": "access-select", "table": {"name": "Student", "fields": ["St-no", "St-name", "City", "Average"], "rows": [[1, "أحمد", "القدس", 82], [2, "سعاد", "غزة", 47], [3, "مجد", "جنين", 91], [4, "رنا", "القدس", 50], [5, "خالد", "رفح", 38]]}, "show": ["St-name"], "criteria": {"City": "\"القدس\""}, "or": {"City": "\"جنين\""}, "note": "هذا استعلام الفرع 2. السجلات من عندنا، لأن السؤال لا يذكر سجلات."},
       "text": "تأمل الشكل (جدول Student: St-no، St-name، City، Average، Class-no؛ وجدول Class-Room: Class-no، Class-name؛ بعلاقة واحد إلى متعدد)، ثم أجب بكتابة جمل SQL اللازمة لتنفيذ الأوامر:\n1. أظهر بيانات جميع حقول الطلبة من جدول Student.\n2. استرجاع أسماء الطلبة الذين يسكنون مدينة القدس أو مدينة جنين.\n3. تحديث اسم الطالب St-name الذي يدخل المستخدم رقمه إلى محمد.\n4. زيادة 10 علامات لكل طالب معدله Average أقل من 50.",
       "image": "https://raw.githubusercontent.com/yhejazi2016/tawjihi-exams/main/data/images/it-2025-1-w6b.png",
       "model_answer": "1. SELECT * FROM Student;\n2. SELECT [St-name] FROM Student WHERE City = \"القدس\" OR City = \"جنين\";\n3. UPDATE Student SET [St-name] = \"محمد\" WHERE [St-no] = [أدخل رقم الطالب];\n4. UPDATE Student SET Average = Average + 10 WHERE Average < 50;",

@@ -6,6 +6,7 @@ import '../celebrate.dart';
 import '../collision.dart';
 import '../math_text.dart';
 import '../ui.dart';
+import 'lab_parts.dart';
 import 'units_screen.dart';
 
 const _blue = Color(0xFF1565C0), _orange = Color(0xFFD84315);
@@ -115,7 +116,7 @@ class _CollisionScreenState extends State<CollisionScreen> with SingleTickerProv
     return Scaffold(
       appBar: AppBar(title: const Text('المختبر: التصادمات')),
       body: Column(children: [
-        narrow(_steps(context)),
+        narrow(LabSteps([for (final s in _Step.values) s.label], _step.index, open: (i) => _open(_Step.values[i]), go: (i) => _go(_Step.values[i]))),
         if (pinned) narrow(scene),
         Expanded(
           child: narrow(ListView(
@@ -136,43 +137,6 @@ class _CollisionScreenState extends State<CollisionScreen> with SingleTickerProv
       bottomNavigationBar: SafeArea(
         child: Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 12), child: narrow(_next())),
       ),
-    );
-  }
-
-  Widget _steps(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
-      child: Row(children: [
-        for (final s in _Step.values)
-          Expanded(
-            child: Semantics(
-              button: true,
-              selected: s == _step,
-              child: InkWell(
-                onTap: _open(s) ? () => _go(s) : null,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(color: s == _step ? scheme.primary : scheme.outlineVariant, width: s == _step ? 3 : 1),
-                    ),
-                  ),
-                  child: Text(
-                    '${s.index + 1}. ${s.label}',
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: s == _step ? scheme.primary : _open(s) ? scheme.onSurface : scheme.outline,
-                      fontWeight: s == _step ? FontWeight.bold : null,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-      ]),
     );
   }
 

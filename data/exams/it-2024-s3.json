@@ -26,6 +26,7 @@
       "id": 2,
       "unit": "قواعد البيانات",
       "topic": "it-db",
+      "lab": {"kind": "access-table", "design": "clinic", "note": "في هذا الجدول رقم يزداد تلقائياً مع كل سجل."},
       "text": "ما نوع الحقل الذي يستخدم لتخزين رقم فريد يزداد تسلسلياً مع كل صف جديد في الجدول؟",
       "options": [
         "عدد صحيح",
@@ -161,6 +162,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-select", "table": {"name": "driver", "fields": ["car_id", "driver_salary"], "rows": [[1, 1800], [2, 2400], [3, 1500], [3, 2000], [4, 1900]]}, "show": ["driver_salary"], "sort": {"driver_salary": "asc"}, "criteria": {"driver_salary": ">=2000"}, "or": {"car_id": "=3"}, "note": "هذه شبكة الشكل نفسها. السجلات من عندنا، لأن السؤال لا يذكر سجلات."},
       "text": "بالاعتماد على الشكل المجاور لشاشة تصميم استعلام، أجب:\n1. ما نوع الاستعلام؟\n2. ما اسم الجدول الذي تم عليه بناء الاستعلام؟\n3. ما المعيار المستخدم؟\n4. اكتب جملة SQL التي تقوم بنفس العمل.",
       "image": "https://raw.githubusercontent.com/yhejazi2016/tawjihi-exams/main/data/images/it-2024-3-w2b.png",
       "model_answer": "1. استعلام تحديد (Select).\n2. driver.\n3. الراتب driver_salary أكبر من أو يساوي 2000، أو رقم السيارة car_id يساوي 3 (مع فرز الراتب تصاعدياً وعدم إظهار car_id).\n4. SELECT driver_salary FROM driver WHERE driver_salary >= 2000 OR car_id = 3 ORDER BY driver_salary ASC;"
@@ -256,6 +258,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-update", "table": {"name": "driver", "fields": ["driver_name", "driver_salary"], "rows": [["زياد", 1800], ["ماهر", 2400], ["أنس", 2000], ["ليث", 3000]]}, "to": {"driver_salary": "[driver_salary]*1.1"}, "criteria": {"driver_salary": "<=2000"}, "note": "هذا الاستعلام (3) في الشكل. السجلات من عندنا، لأن السؤال لا يذكر سجلات."},
       "text": "بالاعتماد على دراستك لوحدة قواعد البيانات، أجب:\n1. عرّف لغة SQL.\n2. اذكر ثلاث خصائص لبرنامج قواعد البيانات آكسس (Access).\n3. اذكر أنواع الاستعلامات في الجداول الآتية.",
       "image": "https://raw.githubusercontent.com/yhejazi2016/tawjihi-exams/main/data/images/it-2024-3-w6b.png",
       "model_answer": "1. لغة الاستعلامات البنيوية: لغة قياسية لإنشاء قواعد البيانات العلائقية وإدارتها والاستعلام عن بياناتها ومعالجتها.\n2. (ثلاث من) تخزين البيانات في جداول مترابطة، وسرعة البحث والاسترجاع بالاستعلامات، وسهولة الإدخال بالنماذج، وطباعة التقارير، والمحافظة على أمن البيانات.\n3. (1) استعلام تحديد، (2) استعلام حذف، (3) استعلام تحديث."

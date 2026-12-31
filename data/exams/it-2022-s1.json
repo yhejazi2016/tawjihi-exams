@@ -54,6 +54,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-select", "table": {"name": "Customer_tbl", "fields": ["Id", "Name", "BOD", "Discount"], "rows": [[11, "Doha", "7/3/2010", 30], [12, "Maha", "5/8/2009", 40], [13, "Noor", "3/7/2012", 60]]}, "show": ["Name"], "criteria": {"Discount": "<=40"}, "note": "هذا استعلام الفرع 2 على جدول السؤال نفسه."},
       "text": "تأمّل الجدول الآتي Customer_tbl، ثمّ اكتب أوامر SQL لتنفيذ الاستعلامات التي تليه:\n\nId | Name | BOD | Discount\n11 | Doha | 7/3/2010 | 30\n12 | Maha | 5/8/2009 | 40\n13 | Noor | 3/7/2012 | 60\n\n1. إضافة سجل للجدول (Customer_tbl) بالبيانات الآتية: (Id=14, Name= Sami, BOD= 1/1/2009, Discount=45)\n2. عرض أسماء الزبائن (Name) الذين حصلوا على نسبة خصم (Discount) أقل من أو يساوي 40.\n3. حذف بيانات الزبون (Noor).",
       "model_answer": "1. INSERT INTO Customer_tbl (Id, Name, BOD, Discount) VALUES (14, 'Sami', #1/1/2009#, 45);\n2. SELECT Name FROM Customer_tbl WHERE Discount <= 40;\n3. DELETE FROM Customer_tbl WHERE Name = 'Noor';"
     },
@@ -78,6 +79,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-db",
+      "lab": {"kind": "access-update", "table": {"name": "department", "fields": ["dep_no", "dep_name", "COUNT"], "rows": [[10, "المحاسبة", 12], [20, "التقنيات", 18], [50, "المبيعات", 20], [60, "الصيانة", 9]]}, "to": {"COUNT": "25"}, "criteria": {"dep_no": "=50"}, "note": "هذه شبكة الشكل نفسها. السجلات من عندنا، لأن السؤال لا يذكر سجلات."},
       "text": "من خلال دراستك لبرنامج آكسس (Access)، تمعن الشكل المجاور، ثم أجب عن الأسئلة الآتية:\n1. ما اسم جدول قاعدة البيانات والحقول المختارة في العرض؟\n2. ما الحقل الذي سيتم التعديل عليه؟\n3. ما القيمة الجديدة لعدد الموظفين COUNT في قسم رقم 50؟\n4. ما المعيار (الشرط) المستخدم؟\n5. اكتب جملة sql التي تعطي نفس النتيجة في الشكل.",
       "image": "https://raw.githubusercontent.com/yhejazi2016/tawjihi-exams/main/data/images/it-2022-1-w3c.png",
       "model_answer": "1. الجدول: department، والحقول: dep_no وdep_name وCOUNT.\n2. الحقل COUNT.\n3. 25.\n4. dep_no = 50.\n5. UPDATE department SET [COUNT] = 25 WHERE dep_no = 50;"
@@ -129,6 +131,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-select", "table": {"name": "teacher", "fields": ["t_no", "t_name", "salary"], "rows": [[1, "سمير", 3500], [2, "هالة", 2900], [3, "جهاد", 4100], [4, "وفاء", 3400]]}, "show": ["t_name", "salary"], "criteria": {"salary": ">=3500"}, "note": "هذا الاستعلام الأول في الفرع 1. السجلات من عندنا، لأن السؤال لا يذكر سجلات."},
       "text": "أجب عما يأتي:\n1. ما وظيفة كلٍّ من الاستعلامات الآتية:\n• Select t_name, salary from teacher where salary >=3500;\n• Insert into DEP1(NO,NAME) Select DEP2.NO,DEP2.NAME FROM DEP2;\n2. قارن بين لغة التحكم بالبيانات DCL، ولغة معالجة البيانات DML.",
       "model_answer": "1. الأول: عرض اسم المعلم وراتبه من الجدول teacher للمعلمين الذين رواتبهم 3500 فأكثر.\nالثاني: استعلام إلحاق، يضيف قيم الحقلين NO وNAME لجميع سجلات الجدول DEP2 إلى الجدول DEP1.\n2. DCL: تتحكم في صلاحيات المستخدمين للوصول إلى قاعدة البيانات، مثل GRANT وREVOKE.\nDML: تتعامل مع البيانات نفسها بالاسترجاع والإضافة والتعديل والحذف، مثل SELECT وINSERT وUPDATE وDELETE."
     },
@@ -144,6 +147,7 @@
       "id": 17,
       "type": "written",
       "unit": "قواعد البيانات",
+      "lab": {"kind": "access-update", "table": {"name": "department", "fields": ["dep_no", "dep_name", "COUNT"], "rows": [[10, "المحاسبة", 12], [20, "التقنيات", 18], [50, "المبيعات", 20], [60, "الصيانة", 9]]}, "to": {"COUNT": "25"}, "criteria": {"dep_no": "50"}, "note": "شغّل الاستعلام لترى رسالة التأكيد التي يسأل عنها الفرع 3. الجدول والسجلات من عندنا."},
       "text": "أجب عمّا يأتي:\n1. عدّد ثلاثاً من الخدمات التي تقدمها طبقة الجلسة.\n2. قارن بين نوع البيانات نص، ومذكرة.\n3. ما سبب ظهور رسالة التحذير المجاورة؟ وماذا يحصل عند الضغط على الزر (نعم)؟",
       "image": "https://raw.githubusercontent.com/yhejazi2016/tawjihi-exams/main/data/images/it-2022-1-w6b.png",
       "model_answer": "1. فتح الجلسة بين الجهازين وإدارتها وإغلاقها، والتحكم في الحوار (نصف ازدواج أو كامل الازدواج)، والمزامنة بوضع نقاط تفتيش لاستئناف النقل عند انقطاعه.\n2. النص (Short Text): يخزن نصوصاً قصيرة حتى 255 حرفاً. المذكرة (Long Text): تخزن نصوصاً طويلة جداً تتجاوز 255 حرفاً.\n3. السبب: تشغيل استعلام تحديث سيعدّل سجلاً واحداً في الجدول. عند الضغط على (نعم) يتم تحديث السجل ولا يمكن التراجع عن التغيير."

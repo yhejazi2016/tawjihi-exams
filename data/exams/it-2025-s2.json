@@ -12,6 +12,7 @@
       "id": 1,
       "unit": "قواعد البيانات",
       "topic": "it-db",
+      "lab": {"kind": "access-table", "design": "courses", "note": "في هذا الجدول حقل للتاريخ."},
       "text": "في برنامج أكسس Microsoft Access، ما نوع البيانات الأنسب لتخزين حقل (موعد الاختبار) في جدول الاختبارات؟",
       "options": [
         "تقرير Report",
@@ -137,6 +138,7 @@
       "id": 10,
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-select", "table": {"name": "Student_tbl", "fields": ["st_no", "st_name", "city", "average"], "rows": [[1, "أحمد", "القدس", 82], [2, "سعاد", "غزة", 47], [3, "مجد", "جنين", 91], [4, "رنا", "القدس", 50], [5, "خالد", "رفح", 38]]}, "criteria": {"city": "<>\"القدس\""}, "note": "في المعيار العملية التي يسأل عنها السؤال. المثال من عندنا."},
       "text": "في برنامج أكسس Microsoft Access، ماذا تعني العملية (<>)؟",
       "options": [
         "أكبر وأصغر",
@@ -221,6 +223,7 @@
       "id": 16,
       "unit": "قواعد البيانات",
       "topic": "it-db",
+      "lab": {"kind": "access-table", "design": "library", "note": "في هذا الجدول حقول نصية قصيرة."},
       "text": "أيّ من البيانات الآتية لا يتجاوز طولها 255 رمزاً؟",
       "options": [
         "Integer",
@@ -281,6 +284,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-update", "table": {"name": "Student_tbl", "fields": ["Id", "Name", "Age", "Average"], "rows": [[111, "Ali", 14, 96], [112, "Sameer", 13, 65], [113, "Leen", 14, 80]]}, "to": {"Average": "80"}, "criteria": {"Average": "<80"}, "note": "هذا استعلام الفرع 2 على جدول السؤال نفسه."},
       "text": "تأمل الجدول Student_tbl (الحقول: Id، Name، Age، Average؛ السجلات: 111 Ali 14 96، 112 Sameer 13 65، 113 Leen 14 80)، ثم أكتب أوامر SQL لتنفيذ الاستعلامات الآتية:\n1. إضافة سجل للجدول (Student_tbl) بالبيانات الآتية: (114، Rami، 14، 75).\n2. تحديث معدلات الطلاب الذين معدلاتهم (Average) أقل من 80 لتصبح 80.\n3. حذف بيانات الطالب (Ali).",
       "model_answer": "1. INSERT INTO Student_tbl VALUES (114, \"Rami\", 14, 75);\n2. UPDATE Student_tbl SET Average = 80 WHERE Average < 80;\n3. DELETE FROM Student_tbl WHERE Name = \"Ali\";"
     },
@@ -354,6 +358,7 @@
       "type": "written",
       "unit": "قواعد البيانات",
       "topic": "it-sql",
+      "lab": {"kind": "access-select", "table": {"name": "worker-tbl", "fields": ["no", "name", "Salary"], "rows": [[1, "نادر", 450], [2, "جمال", 500], [3, "رامي", 800], [4, "باسم", 620]]}, "sort": {"name": "asc"}, "criteria": {"Salary": ">=500"}, "note": "هذا الاستعلام الأول. السجلات من عندنا، لأن السؤال لا يذكر سجلات."},
       "text": "ما وظيفة الاستعلامين الآتيين؟\n1- SELECT * FROM worker-tbl WHERE Salary>=500 ORDER BY name ASC;\n2- UPDATE worker-tbl SET worker-tbl.Salary = [Salary]*1.3;",
       "model_answer": "1. عرض جميع بيانات العمال الذين رواتبهم 500 فأكثر، مرتبة تصاعدياً حسب الاسم.\n2. زيادة رواتب جميع العمال بنسبة 30%."
     },
