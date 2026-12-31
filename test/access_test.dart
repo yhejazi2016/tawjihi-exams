@@ -121,6 +121,8 @@ void main() {
   });
 
   test('table designs have one best answer, and say why the others are not', () {
+    // As the 2024 paper's answer on the average (المعدل الفصلي).
+    expect(tableDesigns.expand((d) => d.fields).where((f) => f.type == DataType.single), isEmpty);
     for (final d in tableDesigns) {
       expect(d.key, isNotEmpty);
       expect(d.key.length > 1, d.halfKey != null, reason: d.id);
