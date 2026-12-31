@@ -43,6 +43,7 @@ void main() {
     final others = [
       paper('s-2025-final-demo', 2025, 'تجريبية'),
       paper('s-2025-s1-voc', 2025, 'الثانية'),
+      paper('s-2019-selected', 2019, 'اختيار من متعدد'),
       paper('s-2026-practice-1', 2026, '', type: 'trial'),
       paper('s-2026-teachers-1', 2026, '', type: 'trial'),
     ];

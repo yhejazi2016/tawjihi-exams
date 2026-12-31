@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "branches": [
     {
       "id": "science",
@@ -1577,6 +1577,141 @@
           "session": "الدورة الاستكمالية",
           "type": "final",
           "duration": 120,
+          "count": 17
+        },
+        {
+          "id": "mathlit-2021-selected",
+          "title": "أسئلة وزارية مختارة 2021",
+          "year": 2021,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 55,
+          "count": 28
+        },
+        {
+          "id": "mathlit-2020-selected",
+          "title": "أسئلة وزارية مختارة 2020",
+          "year": 2020,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 115,
+          "count": 58
+        },
+        {
+          "id": "mathlit-2019-selected",
+          "title": "أسئلة وزارية مختارة 2019",
+          "year": 2019,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 75,
+          "count": 38
+        },
+        {
+          "id": "mathlit-2018-selected",
+          "title": "أسئلة وزارية مختارة 2018",
+          "year": 2018,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 15,
+          "count": 7
+        },
+        {
+          "id": "mathlit-2017-selected",
+          "title": "أسئلة وزارية مختارة 2017",
+          "year": 2017,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 40,
+          "count": 20
+        },
+        {
+          "id": "mathlit-2016-selected",
+          "title": "أسئلة وزارية مختارة 2016",
+          "year": 2016,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 45,
+          "count": 23
+        },
+        {
+          "id": "mathlit-2015-selected",
+          "title": "أسئلة وزارية مختارة 2015",
+          "year": 2015,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 20,
+          "count": 10
+        },
+        {
+          "id": "mathlit-2014-selected",
+          "title": "أسئلة وزارية مختارة 2014",
+          "year": 2014,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 25,
+          "count": 12
+        },
+        {
+          "id": "mathlit-2013-selected",
+          "title": "أسئلة وزارية مختارة 2013",
+          "year": 2013,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 20,
+          "count": 9
+        },
+        {
+          "id": "mathlit-2012-selected",
+          "title": "أسئلة وزارية مختارة 2012",
+          "year": 2012,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 25,
+          "count": 13
+        },
+        {
+          "id": "mathlit-2011-selected",
+          "title": "أسئلة وزارية مختارة 2011",
+          "year": 2011,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 20,
+          "count": 11
+        },
+        {
+          "id": "mathlit-2010-selected",
+          "title": "أسئلة وزارية مختارة 2010",
+          "year": 2010,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 20,
+          "count": 9
+        },
+        {
+          "id": "mathlit-2009-selected",
+          "title": "أسئلة وزارية مختارة 2009",
+          "year": 2009,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 30,
+          "count": 14
+        },
+        {
+          "id": "mathlit-2008-selected",
+          "title": "أسئلة وزارية مختارة 2008",
+          "year": 2008,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 20,
+          "count": 11
+        },
+        {
+          "id": "mathlit-2007-selected",
+          "title": "أسئلة وزارية مختارة 2007",
+          "year": 2007,
+          "session": "اختيار من متعدد",
+          "type": "final",
+          "duration": 35,
           "count": 17
         }
       ]

@@ -35,8 +35,9 @@ class ExamSummary {
   bool get isPractice => id.contains('-practice-');
 
   /// A ministry paper this app's branches sat: neither the illustrative one
-  /// nor the paper of the vocational and sharia streams.
-  bool get isPastPaper => isFinal && !id.endsWith('-demo') && !id.endsWith('-voc');
+  /// nor the paper of the vocational and sharia streams, nor a year of which we
+  /// only have some questions.
+  bool get isPastPaper => isFinal && !id.endsWith('-demo') && !id.endsWith('-voc') && !id.endsWith('-selected');
   String get typeLabel => isFinal
       ? 'وزاري'
       : isPractice
