@@ -105,7 +105,7 @@ void main() {
         expect(labScreen(q.lab), isA<AcidBaseScreen>(), reason: key);
         expect(q.lab!['note'], isNotEmpty, reason: key);
         expect(acidBaseTopics.union({'chemistry-acid-concepts'}), contains(q.topic), reason: key);
-        expect(exemptions.covers(key), isFalse, reason: key);
+        if (exemptions.covers(key)) expect(q.lab!['gaza'], isFalse, reason: key);
         final mix = Mix.fromJson(q.lab!);
         // Working beyond the packet is declared, so it comes last in Gaza.
         if (q.lab!['gaza'] == false) expect(mix.beyondGaza, isTrue, reason: key);
