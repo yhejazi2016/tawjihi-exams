@@ -40,6 +40,10 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
             for (var i = 0; i < exam.questions.length; i++)
               if (Store.instance.isExempt(exam.keyOf(i))) i,
           ].length;
+          final extra = [
+            for (var i = 0; i < exam.questions.length; i++)
+              if (Store.instance.isExtra(exam.keyOf(i))) i,
+          ].length;
           final missing = exam.origins?.where((o) => o == null).length ?? 0;
           return ListView(
             padding: const EdgeInsets.all(20),
@@ -91,6 +95,17 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
                     leading: Icon(Icons.event_busy, color: Colors.brown.shade700),
                     title: Text('${questionsCount(exempt)} في هذا الامتحان من موضوعات معفى منها طلاب غزة'),
                     subtitle: const Text('تجد عليها علامة «${ExemptMark.label}»، ويمكنك تركها.'),
+                  ),
+                ),
+              ],
+              if (extra > 0) ...[
+                const SizedBox(height: 16),
+                Card(
+                  color: Colors.amber.shade50,
+                  child: ListTile(
+                    leading: Icon(Icons.add_circle_outline, color: Colors.brown.shade700),
+                    title: Text('${questionsCount(extra)} في هذا الامتحان من قواعد لا درس لها في رزمة غزة'),
+                    subtitle: const Text('تجد عليها علامة «${ExemptMark.extraLabel}». ابدأ بغيرها، ثم تدرّب عليها إن بقي وقت.'),
                   ),
                 ),
               ],

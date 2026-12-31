@@ -79,6 +79,7 @@ class _BubbleExamScreenState extends State<BubbleExamScreen> {
       branch: Store.instance.branch,
       units: _session.units,
       stats: Store.instance.stats,
+      isExtra: Store.instance.isExtra,
     );
     if (paper.isEmpty) return const EmptyState(Icons.hourglass_empty, 'لا توجد أسئلة اختيار كافية لهذه المادة بعد.');
     Widget line(IconData icon, String text) => ListTile(
@@ -117,6 +118,8 @@ class _BubbleExamScreenState extends State<BubbleExamScreen> {
                     'أسئلة القواعد وبعض المفردات تدريبية كُتبت للتطبيق، والبقية من نماذج السنوات السابقة.'
                   else
                     'الأسئلة من نماذج السنوات السابقة.',
+                  if (Store.instance.extraTopics(widget.subject.id) case final extra when extra.isNotEmpty)
+                    'لا تدخل فيه القواعد الإضافية التي ترد في أوراق عمل الرزمة فقط: ${bidi(extra.join('، '))}.',
                 ].join('\n'),
                 style: const TextStyle(height: 1.6),
               ),

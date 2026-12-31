@@ -115,6 +115,47 @@ void main() {
     expect(find.byIcon(Icons.radio_button_checked), findsOneWidget);
   });
 
+  Exemptions withExtra() => Exemptions.fromJson({
+    'topics': [], 'questions': <String, dynamic>{},
+    'extra_topics': [{'id': 'future', 'subject': 'physics', 'title': 'المستقبل'}],
+    'extra_questions': {'e#0': 'future'},
+    'notes': [{'subject': 'physics', 'branches': ['literary'], 'text': 'ابدأ بالكتاب الأول'}],
+  });
+
+  testWidgets('an extra question is marked for Gaza only, and stays in practice', (tester) async {
+    await start({'branch': 'science', 'region': 'gaza'});
+    store.setExemptions(withExtra());
+    expect(store.isExempt('e#0'), isFalse);
+    await tester.pumpWidget(MaterialApp(home: QuizScreen(exam: exam())));
+    expect(find.text(ExemptMark.extraLabel), findsOneWidget);
+    expect(find.text(ExemptMark.label), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await store.setRegion(Region.westbank);
+    expect(store.extraTopics('physics'), isEmpty);
+    await tester.pumpWidget(MaterialApp(home: QuizScreen(exam: exam())));
+    expect(find.text(ExemptMark.extraLabel), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  test('a note reaches only its branches in Gaza', () async {
+    await start({'branch': 'literary', 'region': 'gaza'});
+    store.setExemptions(withExtra());
+    expect(store.regionNotes('physics'), ['ابدأ بالكتاب الأول']);
+    await store.setBranch('science');
+    expect(store.regionNotes('physics'), isEmpty);
+    await store.setBranch('literary');
+    await store.setRegion(Region.westbank);
+    expect(store.regionNotes('physics'), isEmpty);
+  });
+
+  test('both worksheet-only practice sets are extra as a whole, the others not at all', () async {
+    await start({'branch': 'science', 'region': 'gaza'});
+    store.setExemptions(Exemptions.fromJson(jsonDecode(File('data/regions.json').readAsStringSync())));
+    final english = Catalog.fromJson(jsonDecode(File('data/index.json').readAsStringSync())).subject('english')!;
+    expect([for (final e in english.exams) if (store.isExtraExam(e)) e.id],
+        unorderedEquals(['english-2026-practice-3', 'english-2026-practice-4']));
+  });
+
   test('only confirmed topics of the published file are used', () {
     final j = jsonDecode(File('data/regions.json').readAsStringSync()) as Map<String, dynamic>;
     final confirmed = {for (final t in j['topics']) if (t['confirmed'] == true) t['id']};

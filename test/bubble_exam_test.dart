@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tawjihi_exams/bubble_exam.dart';
 import 'package:tawjihi_exams/custom_exam.dart';
 import 'package:tawjihi_exams/models.dart';
+import 'package:tawjihi_exams/regions.dart';
 import 'package:tawjihi_exams/screens/bubble_sheet.dart';
 import 'package:tawjihi_exams/screens/quiz_screen.dart';
 import 'package:tawjihi_exams/screens/result_screen.dart';
@@ -52,6 +54,29 @@ void main() {
     }
     final ar = pickBubblePaper(bankOf('arabic'), subjectId: 'arabic', branch: 'literary', stats: {});
     expect([inUnits(ar, {'الأدب'}), inUnits(ar, {'البلاغة'}), inUnits(ar, {'العروض'})], [10, 4, 0]);
+  });
+
+  test('Gaza papers leave out worksheet-only grammar and stay full', () async {
+    SharedPreferences.setMockInitialValues({'branch': 'literary', 'region': 'gaza'});
+    final store = Store.instance;
+    await store.init();
+    store.setExemptions(Exemptions.fromJson(jsonDecode(File('data/regions.json').readAsStringSync())));
+    final bank = [for (final i in bankOf('english')) if (!store.isExempt(i.key)) i];
+    Set<String> exams(List<PracticeItem> p) => {for (final i in p) i.exam.id};
+    const sets = ['english-2026-practice-3', 'english-2026-practice-4'];
+    for (var seed = 0; seed < 20; seed++) {
+      final p = pickBubblePaper(bank, subjectId: 'english', stats: {}, isExtra: store.isExtra, random: Random(seed));
+      expect({for (final i in p) i.key}, hasLength(bubbleCount));
+      expect(p.where((i) => i.unit == 'Grammar'), hasLength(20));
+      expect(exams(p).intersection(sets.toSet()), isEmpty);
+    }
+    await store.setRegion(Region.westbank);
+    final west = {
+      for (var seed = 0; seed < 20; seed++)
+        ...exams(pickBubblePaper(bank, subjectId: 'english', stats: {}, isExtra: store.isExtra, random: Random(seed))),
+    };
+    expect(west, containsAll(sets));
+    store.setExemptions(Exemptions.none);
   });
 
   group('the sheet', () {
