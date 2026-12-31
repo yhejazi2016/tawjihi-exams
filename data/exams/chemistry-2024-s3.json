@@ -82,6 +82,7 @@
       "id": 6,
       "unit": "الحموض والقواعد",
       "topic": "chemistry-salts",
+      "lab": {"kind": "acid-base", "solution": {"type": "water", "ml": 1000}, "add": {"type": "weak-base-salt", "formula": "NH₄NO₃", "k": 1.8e-05, "ion": "NH₄⁺", "parent": "NH₃", "mol": 0.1}, "note": "أذب الملح في الماء وراقب pH. الكمية من عندنا."},
       "text": "أي الأملاح الآتية يكون محلولاً تأثيره حمضي عند إذابته في الماء؟",
       "options": [
         "KNO₃",
@@ -96,6 +97,7 @@
       "id": 7,
       "unit": "الحموض والقواعد",
       "topic": "chemistry-titration",
+      "lab": {"kind": "acid-base", "solution": {"type": "strong-base", "formula": "NaOH", "c": 0.1, "ml": 60}, "add": {"type": "strong-acid", "formula": "HCl", "c": 0.15, "ml": 40}, "note": "محلولا السؤال نفسهما."},
       "text": "ما حجم حمض HCl تركيزه (0.15 مول/لتر) اللازم لمعادلة 60 مل من محلول NaOH تركيزه (0.1 مول/لتر)؟",
       "options": [
         "60 مل",
@@ -251,6 +253,7 @@
       "type": "written",
       "unit": "الحموض والقواعد",
       "topic": "chemistry-buffer",
+      "lab": {"kind": "acid-base", "solution": {"type": "weak-base", "formula": "CH₃NH₂", "k": 0.0005, "ion": "CH₃NH₃⁺", "c": 0.2, "ml": 1000}, "add": {"type": "weak-base-salt", "formula": "CH₃NH₃Br", "k": 0.0005, "ion": "CH₃NH₃⁺", "parent": "CH₃NH₂", "mol": 0.1}, "gaza": false, "note": "القاعدة والملح من السؤال نفسه."},
       "text": "محلول مكون من القاعدة الضعيفة CH₃NH₂ (Kb = 5×10⁻⁴) بتركيز 0.2 مول/لتر، أضيف إلى 1 لتر من المحلول 0.1 مول من الملح CH₃NH₃Br، أجب:\n1. ما الأيون المشترك؟\n2. احسب قيمة pH قبل إضافة الملح.\n3. احسب قيمة pH بعد إضافة الملح.\n4. فسر اختلاف القيمتين.",
       "model_answer": "1. CH₃NH₃⁺.\n2. [OH⁻] = √(Kb × C) = √(5×10⁻⁴ × 0.2) = √(1×10⁻⁴) = 1×10⁻² ⟹ pOH = 2 ⟹ pH = 12.\n3. [OH⁻] = Kb × [القاعدة]/[الملح] = 5×10⁻⁴ × 0.2/0.1 = 1×10⁻³ ⟹ pOH = 3 ⟹ pH = 11.\n4. لأن الأيون المشترك CH₃NH₃⁺ يزيح اتزان تأين القاعدة نحو اليسار فيقل تركيز OH⁻ وتقل قيمة pH."
     },

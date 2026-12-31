@@ -34,6 +34,22 @@ def access_errors(lab):
     return []
 
 
+def acid_base_errors(lab):
+    """An acid-base set-up. test/acid_base_test.dart also runs each one."""
+    solution, add = lab.get("solution") or {}, lab.get("add") or {}
+    amounts = [solution.get("ml"), *([] if solution.get("type") == "water" else [solution.get("c")])]
+    amounts += [add.get("mol")] if "mol" in add else [add.get("c"), add.get("ml")]
+    if any(not isinstance(v, (int, float)) or v <= 0 for v in amounts):
+        return ["the experiment needs amounts above zero in solution and add"]
+    if solution.get("type") not in ("water", "strong-acid", "strong-base", "weak-acid", "weak-base"):
+        return [f"unknown solution type {solution.get('type')}"]
+    if add.get("type") not in ("strong-acid", "strong-base", "weak-acid-salt", "weak-base-salt", "neutral-salt"):
+        return [f"unknown type {add.get('type')} in add"]
+    if lab.get("indicator", "universal") not in ("universal", "phenolphthalein"):
+        return [f"unknown indicator {lab['indicator']}"]
+    return []
+
+
 def secant_errors(lab, subject):
     """Two points of a curve. test/secant_test.dart also checks each solution."""
     curve = lab.get("curve") or {}
@@ -56,6 +72,8 @@ def lab_errors(lab, subject):
     """The experiment a question opens (see README)."""
     if lab.get("kind") == "secant":
         return secant_errors(lab, subject)
+    if lab.get("kind") == "acid-base":
+        return acid_base_errors(lab)
     if lab.get("kind") in ("access-select", "access-update"):
         return access_errors(lab)
     if lab.get("kind") == "access-table":
