@@ -19,6 +19,9 @@ class ExemptTopic {
   const ExemptTopic(this.id, this.subjectId, this.title, this.exceptBranches);
 }
 
+/// Advice shown to Gaza students of some branches in a subject.
+typedef RegionNote = ({String subjectId, Set<String> branches, String text});
+
 /// What `data/regions.json` says. Topics the app's owner has not confirmed
 /// yet are dropped here, so nothing else in the app can show them.
 class Exemptions {
@@ -26,7 +29,22 @@ class Exemptions {
 
   /// Question key to topic id.
   final Map<String, String> questions;
-  const Exemptions(this.topics, this.questions);
+
+  /// Topics with no lesson in the Gaza packets, only worksheet exercises, and
+  /// their questions. Marked as extra, never hidden. They have keys of their
+  /// own in the file because older versions of the app hide all of [topics].
+  final Map<String, ExemptTopic> extraTopics;
+  final Map<String, String> extraQuestions;
+
+  /// Advice for Gaza students of a subject.
+  final List<RegionNote> notes;
+  const Exemptions(
+    this.topics,
+    this.questions, {
+    this.extraTopics = const {},
+    this.extraQuestions = const {},
+    this.notes = const [],
+  });
 
   static const none = Exemptions({}, {});
 
@@ -43,7 +61,15 @@ class Exemptions {
     return Exemptions(topics, {
       for (final MapEntry(:key, :value) in (j['questions'] as Map<String, dynamic>).entries)
         if (topics.containsKey(value)) key: value as String,
-    });
+    }, extraTopics: {
+      for (final t in j['extra_topics'] as List? ?? const [])
+        t['id'] as String: ExemptTopic(t['id'], t['subject'], t['title'], const {}),
+    }, extraQuestions: {
+      ...Map<String, String>.from(j['extra_questions'] ?? const {}),
+    }, notes: [
+      for (final n in j['notes'] as List? ?? const [])
+        (subjectId: n['subject'], branches: {...List<String>.from(n['branches'])}, text: n['text']),
+    ]);
   }
 
   bool covers(String key, {String? branch}) {

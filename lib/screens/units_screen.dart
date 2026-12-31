@@ -126,6 +126,7 @@ class _UnitsViewState extends State<UnitsView> {
           style: theme.textTheme.bodySmall,
         ),
         const SizedBox(height: 8),
+        RegionNotes(widget.subject.id),
         for (final name in names) _UnitTile(name: name, items: units[name]!),
         if (Store.instance.exemptTopics(widget.subject.id) case final exempt when exempt.isNotEmpty) ...[
           const SizedBox(height: 16),
@@ -137,6 +138,23 @@ class _UnitsViewState extends State<UnitsView> {
               children: [
                 for (final t in exempt)
                   ListTile(leading: const Icon(Icons.event_busy), title: Text(t), dense: true),
+              ],
+            ),
+          ),
+        ],
+        if (Store.instance.extraTopics(widget.subject.id) case final extra when extra.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text(ExemptMark.extraLabel, style: theme.textTheme.titleLarge),
+          Text(
+            'لا درس لها في رزمة غزة. تبقى في تدريبك وعليها علامة، ولا تدخل في تجربة امتحان 2027.',
+            style: theme.textTheme.bodySmall,
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: Column(
+              children: [
+                for (final t in extra)
+                  ListTile(leading: const Icon(Icons.add_circle_outline), title: Text(bidi(t)), dense: true),
               ],
             ),
           ),

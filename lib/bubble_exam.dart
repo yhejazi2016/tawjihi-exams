@@ -64,6 +64,7 @@ List<_Part> _parts(String subjectId, String? branch) => switch ((subjectId, bran
 
 /// Picks a paper from the bank, part by part where the format fixes the parts.
 /// Shorter than [bubbleCount] only when the bank has too few questions.
+/// Questions [isExtra] accepts are left out.
 List<PracticeItem> pickBubblePaper(
   List<PracticeItem> bank, {
   required String subjectId,
@@ -71,7 +72,9 @@ List<PracticeItem> pickBubblePaper(
   Set<String> units = const {},
   required Map<String, QuestionStat> stats,
   Random? random,
+  bool Function(String key)? isExtra,
 }) {
+  if (isExtra != null) bank = [for (final i in bank) if (!isExtra(i.key)) i];
   List<PracticeItem> pick(Iterable<PracticeItem> from, int count) =>
       pickQuestions(from.toList(), kind: QuestionKind.mcq, count: count, stats: stats, random: random);
 

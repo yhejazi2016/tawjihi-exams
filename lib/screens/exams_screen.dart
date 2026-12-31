@@ -127,10 +127,11 @@ class _ExamsScreenState extends State<ExamsScreen> {
                         : ListView.separated(
                             // Room for the button below.
                             padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
-                            itemCount: exams.length,
-                            separatorBuilder: (_, _) => const SizedBox(height: 8),
+                            itemCount: exams.length + 1,
+                            separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 0 : 8),
                             itemBuilder: (context, i) {
-                              final e = exams[i];
+                              if (i == 0) return RegionNotes(widget.subject.id);
+                              final e = exams[i - 1];
                               final fav = Store.instance.isFavorite(e.id);
                               return ExamTile(
                                 exam: e,

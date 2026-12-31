@@ -51,6 +51,29 @@ class Store extends ChangeNotifier {
       for (final t in exemptions.of(subjectId, branch: branch)) t.title,
   ];
 
+  /// Whether the question is extra for this student: its grammar has no lesson
+  /// in the Gaza packet, only worksheet exercises.
+  bool isExtra(String key) =>
+      region == Region.gaza && exemptions.extraTopics.containsKey(exemptions.extraQuestions[key]);
+
+  /// Whether every question of an exam is extra.
+  bool isExtraExam(ExamSummary e) =>
+      e.count > 0 && [for (var i = 0; i < e.count; i++) questionKey(e.id, i)].every(isExtra);
+
+  /// Titles of the extra topics of a subject.
+  List<String> extraTopics(String subjectId) => [
+    if (region == Region.gaza)
+      for (final t in exemptions.extraTopics.values)
+        if (t.subjectId == subjectId) t.title,
+  ];
+
+  /// Advice for this student in a subject.
+  List<String> regionNotes(String subjectId) => [
+    if (region == Region.gaza)
+      for (final n in exemptions.notes)
+        if (n.subjectId == subjectId && n.branches.contains(branch)) n.text,
+  ];
+
   Future<void> setRegion(Region r) async {
     region = r;
     await _p.setString('region', r.name);

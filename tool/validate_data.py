@@ -81,6 +81,29 @@ for key, topic in regions["questions"].items():
     elif not n.isdigit() or int(n) >= published[exam_id][1]:
         errors.append(f"regions: {key}: no such question")
 
+# Topics only the packets' worksheets cover, and notes (see README).
+extra = {t["id"]: t for t in regions.get("extra_topics", [])}
+for t in extra.values():
+    if t["subject"] not in subjects:
+        errors.append(f"regions: {t['id']}: unknown subject {t['subject']}")
+    if not str(t.get("title", "")).strip():
+        errors.append(f"regions: {t['id']}: needs a title")
+for key, topic in regions.get("extra_questions", {}).items():
+    exam_id, _, n = key.partition("#")
+    if topic not in extra:
+        errors.append(f"regions: {key}: unknown extra topic {topic}")
+    elif exam_id not in published or published[exam_id][0] != extra[topic]["subject"]:
+        errors.append(f"regions: {key}: no such exam in {extra[topic]['subject']}")
+    elif not n.isdigit() or int(n) >= published[exam_id][1]:
+        errors.append(f"regions: {key}: no such question")
+    if key in regions["questions"]:
+        errors.append(f"regions: {key}: both exempt and extra")
+for note in regions.get("notes", []):
+    if note["subject"] not in subjects or not note["branches"] or not set(note["branches"]) <= set(branches):
+        errors.append(f"regions: note: unknown subject or branch: {note['subject']} {note['branches']}")
+    if not str(note.get("text", "")).strip():
+        errors.append("regions: note without text")
+
 # The ideas past papers are sorted by (see README).
 ideas = {}
 for t in json.loads((root / "topics.json").read_text(encoding="utf-8"))["topics"]:

@@ -125,7 +125,10 @@ class ExamTile extends StatelessWidget {
               : Text('${exam.year % 100}', style: TextStyle(color: color, fontWeight: FontWeight.bold)),
         ),
         title: Text(subject == null ? exam.title : '${subject!.name} · ${exam.title}'),
-        subtitle: Text('${exam.label}$when · ${exam.count} سؤال · ${exam.duration} دقيقة'),
+        subtitle: Text([
+          '${exam.label}$when · ${exam.count} سؤال · ${exam.duration} دقيقة',
+          if (Store.instance.isExtraExam(exam)) ExemptMark.extraLabel,
+        ].join('\n')),
         trailing: trailing,
       ),
     );
@@ -251,16 +254,19 @@ Future<List<PracticeItem>> loadItems(Catalog catalog, List<String> keys) async {
   return items;
 }
 
-/// Marks a question the student is not examined in; empty for the others.
+/// Marks a question the student is not examined in, or one that is extra;
+/// empty for the others.
 class ExemptMark extends StatelessWidget {
   final String questionKey;
   const ExemptMark(this.questionKey, {super.key});
 
   static const label = 'غير مطلوب لطلاب غزة';
+  static const extraLabel = 'إضافي، من أوراق العمل فقط';
 
   @override
   Widget build(BuildContext context) {
-    if (!Store.instance.isExempt(questionKey)) return const SizedBox.shrink();
+    final exempt = Store.instance.isExempt(questionKey);
+    if (!exempt && !Store.instance.isExtra(questionKey)) return const SizedBox.shrink();
     final color = Colors.brown.shade700;
     return Align(
       alignment: AlignmentDirectional.centerStart,
@@ -273,13 +279,33 @@ class ExemptMark extends StatelessWidget {
           border: Border.all(color: Colors.amber.shade800),
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.event_busy, size: 16, color: color),
+          Icon(exempt ? Icons.event_busy : Icons.add_circle_outline, size: 16, color: color),
           const SizedBox(width: 6),
-          Flexible(child: Text(label, style: TextStyle(color: color, fontWeight: FontWeight.bold))),
+          Flexible(child: Text(exempt ? label : extraLabel, style: TextStyle(color: color, fontWeight: FontWeight.bold))),
         ]),
       ),
     );
   }
+}
+
+/// Advice for Gaza students of a subject; empty when there is none.
+class RegionNotes extends StatelessWidget {
+  final String subjectId;
+  const RegionNotes(this.subjectId, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Column(children: [
+    for (final text in Store.instance.regionNotes(subjectId))
+      Card(
+        margin: const EdgeInsets.only(bottom: 8),
+        color: Colors.amber.shade50,
+        child: ListTile(
+          leading: Icon(Icons.lightbulb_outline, color: Colors.brown.shade700),
+          title: const Text('لطلاب غزة'),
+          subtitle: Text(bidi(text)),
+        ),
+      ),
+  ]);
 }
 
 /// A question's text and figure, shared by the exam and practice screens.

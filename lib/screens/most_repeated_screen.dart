@@ -162,6 +162,7 @@ class _IdeaTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final extra = idea.items.where((i) => Store.instance.isExtra(i.key)).length;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Card(
@@ -181,6 +182,8 @@ class _IdeaTile extends StatelessWidget {
                 'في ${idea.sessions.length} من ${sessionsCount(counts.sessions)} · ${questionsCount(idea.items.length)}',
                 style: const TextStyle(fontWeight: FontWeight.w600),
               ),
+              if (extra > 0)
+                Text(extra == idea.items.length ? ExemptMark.extraLabel : '${questionsCount(extra)}: ${ExemptMark.extraLabel}'),
               const SizedBox(height: 6),
               Wrap(
                 spacing: 6,
