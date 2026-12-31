@@ -97,6 +97,7 @@
       "id": 7,
       "unit": "الكهرباء المتحركة",
       "topic": "physics-circuits",
+      "lab": {"kind": "circuit", "branches": [{"e": 10, "R": 2}, {}, {"R": 10, "open": true}], "note": "الأميتر المثالي مقاومته صفر، فهو في الفرع الأوسط سلك بلا مقاومة. الفرع الأيمن مفتوح ولا يؤثر."},
       "text": "الشكل المجاور يمثل جزءاً من دارة كهربائية، ما قيمة (V_ab) بوحدة الفولت؟",
       "image": "https://raw.githubusercontent.com/yhejazi2016/tawjihi-exams/main/data/images/physics-2024-1-q7.png",
       "options": [
