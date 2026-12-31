@@ -10,7 +10,19 @@ class Experiment {
   final String kind, subjectId, title, subtitle;
   final IconData icon;
   final Widget Function() open;
-  const Experiment(this.kind, this.subjectId, this.title, this.subtitle, this.icon, this.open);
+
+  /// Ideas of `data/topics.json` the experiment teaches. The lab page shows how
+  /// many of their past questions the student has mastered.
+  final Set<String> topics;
+  const Experiment(
+    this.kind,
+    this.subjectId,
+    this.title,
+    this.subtitle,
+    this.icon,
+    this.open, {
+    this.topics = const {},
+  });
 }
 
 final experiments = [
@@ -21,7 +33,13 @@ final experiments = [
     'غيّر الكتلة والسرعة، وخمّن النتيجة، ثم شاهد ما يحدث للزخم والطاقة',
     Icons.sports_baseball_outlined,
     () => const CollisionScreen(),
+    topics: {'physics-collisions'},
   ),
+];
+
+List<Experiment> experimentsOf(String subjectId) => [
+  for (final e in experiments)
+    if (e.subjectId == subjectId) e,
 ];
 
 /// The experiment set up with a question's numbers (its `lab` field), or null
