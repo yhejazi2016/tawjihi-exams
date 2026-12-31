@@ -2,11 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import 'access.dart';
 import 'collision.dart';
+import 'mag_force.dart';
 import 'models.dart';
 import 'screens/access_query_screen.dart';
 import 'screens/access_screen.dart';
 import 'screens/acid_base_screen.dart';
 import 'screens/collision_screen.dart';
+import 'screens/mag_force_screen.dart';
 import 'screens/secant_screen.dart';
 import 'secant.dart';
 
@@ -40,6 +42,15 @@ final experiments = [
     Icons.table_chart_outlined,
     () => const AccessScreen(),
     topics: {'it-db', 'it-sql'},
+  ),
+  Experiment(
+    'mag-force',
+    'physics',
+    'القوة المغناطيسية',
+    'أطلق شحنة في مجال مغناطيسي، وخمّن اتجاه القوة، ثم شاهد مسارها',
+    Icons.explore_outlined,
+    () => const MagForceScreen(),
+    topics: {'physics-mag-force'},
   ),
   Experiment(
     'collision',
@@ -90,6 +101,7 @@ List<Experiment> experimentsOf(String subjectId) => [
 Widget? labScreen(Map<String, dynamic>? lab) {
   try {
     return switch (lab?['kind']) {
+      'mag-force' => MagForceScreen(preset: MagRun.fromJson(lab!), note: lab['note'] as String?),
       'collision' => CollisionScreen(preset: Collision.fromJson(lab!), note: lab['note'] as String?),
       'access-select' || 'access-update' => AccessQueryScreen(
         update: lab!['kind'] == 'access-update',

@@ -34,6 +34,21 @@ def access_errors(lab):
     return []
 
 
+def mag_force_errors(lab):
+    """A run of the magnetic force lab; with E it is the velocity selector."""
+    if not all(isinstance(lab.get(k), (int, float)) for k in ("q", "m", "v", "B")) or not lab["q"]:
+        return ["the experiment needs q (not zero), m, v and B"]
+    if min(lab["m"], lab["v"], lab["B"], lab.get("E", 1)) <= 0:
+        return ["m, v, B and E in the experiment must be above zero"]
+    if "E" in lab:
+        return [] if not {"v_dir", "B_dir"} & set(lab) else ["the velocity selector has fixed directions"]
+    if lab.get("v_dir") not in ("right", "left", "up", "down"):
+        return ["v_dir in the experiment must be right, left, up or down"]
+    if lab.get("B_dir") not in ("right", "left", "up", "down", "in", "out"):
+        return ["B_dir in the experiment must be right, left, up, down, in or out"]
+    return []
+
+
 def acid_base_errors(lab):
     """An acid-base set-up. test/acid_base_test.dart also runs each one."""
     solution, add = lab.get("solution") or {}, lab.get("add") or {}
@@ -72,6 +87,8 @@ def lab_errors(lab, subject):
     """The experiment a question opens (see README)."""
     if lab.get("kind") == "secant":
         return secant_errors(lab, subject)
+    if lab.get("kind") == "mag-force":
+        return mag_force_errors(lab)
     if lab.get("kind") == "acid-base":
         return acid_base_errors(lab)
     if lab.get("kind") in ("access-select", "access-update"):
