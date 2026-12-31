@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../lab.dart';
 import '../math_text.dart';
 import '../models.dart';
 import '../tutor_service.dart';
@@ -148,6 +149,7 @@ class _ReviewCard extends StatelessWidget {
               child: MathText('الحل: ${q.explanation!}'),
             ),
           ],
+          LabButton(q),
           ReviewedBy(examId: exam.examIdOf(index), question: q),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             ReportButton(examId: exam.examIdOf(index), examTitle: exam.examTitleOf(index), question: q),

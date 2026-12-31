@@ -39,6 +39,8 @@ export async function questionVersion(q) {
 export function dropStaleArabic(before, next) {
   const texts = (q) => JSON.stringify([q.text, q.options, q.explanation, q.model_answer]);
   if (next.ar && texts(before) !== texts(next)) delete next.ar;
+  // The experiment is set to the numbers of the old text.
+  if (next.lab && before.text !== next.text) delete next.lab;
 }
 
 /** What stops an edited question from being published, as in tool/validate_data.py. */

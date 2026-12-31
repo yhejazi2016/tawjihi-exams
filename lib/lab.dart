@@ -1,0 +1,86 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'collision.dart';
+import 'models.dart';
+import 'screens/collision_screen.dart';
+
+/// The lab: experiments the student runs inside the app, offline. To add one,
+/// add it to [experiments] and teach [labScreen] its `kind`.
+class Experiment {
+  final String kind, subjectId, title, subtitle;
+  final IconData icon;
+  final Widget Function() open;
+  const Experiment(this.kind, this.subjectId, this.title, this.subtitle, this.icon, this.open);
+}
+
+final experiments = [
+  Experiment(
+    'collision',
+    'physics',
+    'التصادمات',
+    'غيّر الكتلة والسرعة، وخمّن النتيجة، ثم شاهد ما يحدث للزخم والطاقة',
+    Icons.sports_baseball_outlined,
+    () => const CollisionScreen(),
+  ),
+];
+
+/// The experiment set up with a question's numbers (its `lab` field), or null
+/// when there is none or this version of the app does not know its kind.
+Widget? labScreen(Map<String, dynamic>? lab) {
+  try {
+    return switch (lab?['kind']) {
+      'collision' => CollisionScreen(preset: Collision.fromJson(lab!), note: lab['note'] as String?),
+      _ => null,
+    };
+  } catch (_) {
+    return null; // Numbers we cannot use: the question simply has no button.
+  }
+}
+
+/// «جرّبها بنفسك» under an answered question. It shows only after the answer,
+/// because the experiment gives the answer away.
+class LabButton extends StatelessWidget {
+  final Question question;
+  const LabButton(this.question, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final screen = labScreen(question.lab);
+    if (screen == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: SizedBox(
+        width: double.infinity,
+        child: FilledButton.tonalIcon(
+          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => screen)),
+          icon: const Icon(Icons.science_outlined),
+          label: const Text('جرّبها بنفسك'),
+        ),
+      ),
+    );
+  }
+}
+
+/// The experiments of a subject, on its practice page; empty when it has none.
+class LabCards extends StatelessWidget {
+  final String subjectId;
+  const LabCards(this.subjectId, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Column(children: [
+    for (final e in experiments)
+      if (e.subjectId == subjectId)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Card(
+            child: ListTile(
+              leading: Icon(e.icon, color: Theme.of(context).colorScheme.primary),
+              title: Text('المختبر: ${e.title}'),
+              subtitle: Text(e.subtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => e.open())),
+            ),
+          ),
+        ),
+  ]);
+}
