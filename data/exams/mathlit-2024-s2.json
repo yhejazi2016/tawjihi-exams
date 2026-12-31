@@ -84,6 +84,7 @@
       "id": 4,
       "unit": "التفاضل والتكامل",
       "topic": "mathlit-rate",
+      "lab": {"kind": "secant", "subject": "mathlit", "curve": {"over": [4, 1]}, "from": 1, "to": 3, "note": "جرّب قيمة $أ = ٣$"},
       "text": "إذا كان f(x) = 4/(x + 1) ، Δy = −1 في [1 ، a] فما قيمة a؟",
       "options": [
         "صفر",
@@ -253,6 +254,7 @@
       "type": "written",
       "unit": "التفاضل والتكامل",
       "topic": "mathlit-rate",
+      "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [1, 2, 3]}, "from": 1, "to": -2},
       "text": "إذا كان y = f(x) = 3x² + 2x + 1 ، أجد ميل المستقيم القاطع المار بالنقطتين (1 ، f(1)) ، (−2 ، f(−2)).",
       "model_answer": "f(1) = 3 + 2 + 1 = 6 ، f(−2) = 12 − 4 + 1 = 9.\nالميل = (9 − 6)/(−2 − 1) = 3/(−3) = −1.",
       "ar": {
@@ -361,6 +363,7 @@
       "type": "written",
       "unit": "التفاضل والتكامل",
       "topic": "mathlit-rate",
+      "lab": {"kind": "secant", "subject": "mathlit", "curve": {"over": [3, 1], "rule": "\\frac{٦}{٢س + ٢}"}, "from": 0, "to": 2, "note": "المنحنى هو $هـ(س)$ بعد تعويض $ق(س)$ فيه."},
       "text": "إذا كان f(x) = 2x + 2 ، h(x) = 6/f(x) ، f(x) ≠ 0 ، أجد متوسط تغير الاقتران h(x) في [0 ، 2]؟",
       "model_answer": "h(0) = 6/2 = 3 ، h(2) = 6/6 = 1.\nمتوسط التغير = (1 − 3)/(2 − 0) = −1.",
       "ar": {

@@ -204,6 +204,7 @@
       "id": 9,
       "unit": "التفاضل والتكامل",
       "topic": "mathlit-derivative",
+      "lab": {"kind": "secant", "subject": "mathlit", "curve": {"over": [2, 0]}, "from": 2},
       "text": "إذا كانت y = 2/x ، فما قيمة dy/dx عندما x = 2 ؟",
       "options": [
         "1",
@@ -373,6 +374,7 @@
       "type": "written",
       "unit": "التفاضل والتكامل",
       "topic": "mathlit-rate",
+      "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [5, 0, -2]}, "from": 1, "to": 3},
       "text": "إذا كانت y = f(x) = 5 − 2x² ، x₁ = 1 ، Δx = 2، جد:\n1. x₂\n2. قيمة التغير في y",
       "model_answer": "1. x₂ = x₁ + Δx = 1 + 2 = 3.\n2. Δy = f(3) − f(1) = (5 − 18) − (5 − 2) = −13 − 3 = −16.",
       "ar": {

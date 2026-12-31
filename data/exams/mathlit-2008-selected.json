@@ -12,6 +12,7 @@
    "id": 1,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-derivative",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [1, -5, 2]}, "from": 2},
    "sitting": "الإكمال",
    "text": "إذا كانت y = 2x² − 5x + 1 ، فما قيمة dy/dx عندما x = 2؟",
    "options": [
