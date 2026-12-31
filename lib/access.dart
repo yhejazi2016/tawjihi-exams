@@ -648,7 +648,8 @@ enum DataType {
   bool get isWhole => top != null;
 }
 
-/// A field of a table to design. [type] is the smallest that fits.
+/// A field of a table to design. [type] is the smallest that fits, except that
+/// fractions take Double, as our exam answers do for the average (المعدل).
 class DesignField {
   final String name, about;
   final DataType type;
@@ -688,9 +689,7 @@ class DesignField {
         if (chosen == DataType.date) return 'هذا النوع للتواريخ والأوقات، والقيمة هنا رقم.';
         if (!type.isWhole) {
           if (chosen.isWhole) return 'الأعداد الصحيحة تحذف الكسر، والقيم هنا فيها كسور.';
-          return chosen == DataType.double
-              ? 'يصلح، لكنه يأخذ 8 بايت، ويكفي Single ومساحته 4 بايت.'
-              : 'دقة Single نحو 7 خانات فقط، والقيم هنا أدق من ذلك.';
+          return 'يقبل Single الكسور ومساحته أقل (4 بايت)، لكن دقته نحو 7 خانات فقط. نعتمد Double للحقول الكسرية، مثل المعدل.';
         }
         if (!chosen.isWhole) return 'هذا النوع للأعداد الكسرية، والقيم هنا أعداد صحيحة.';
         return chosen.top! < size
@@ -722,7 +721,7 @@ const tableDesigns = [
     DesignField('birth_date', 'تاريخ الميلاد', DataType.date, notKey: 'قد يولد مريضان في اليوم نفسه.'),
     DesignField('phone', 'رقم الجوال، مثل 0590000000', DataType.text,
         size: 10, leadingZero: true, notKey: 'قد يستعمل أفراد الأسرة رقماً واحداً، وقد يبقى فارغاً.'),
-    DesignField('weight', 'الوزن بالكيلوغرام، مثل 63.5', DataType.single, notKey: 'قد يتساوى وزن مريضين.'),
+    DesignField('weight', 'الوزن بالكيلوغرام، مثل 63.5', DataType.double, notKey: 'قد يتساوى وزن مريضين.'),
     DesignField('history', 'التاريخ المرضي، وقد يبلغ 3000 رمز', DataType.memo,
         size: 3000, notKey: 'نص طويل قد يتكرر أو يبقى فارغاً.'),
   ]),
@@ -737,13 +736,13 @@ const tableDesigns = [
     DesignField('st_id', 'رقم هوية الطالب، من 9 خانات', DataType.long, size: 999999999),
     DesignField('course_no', 'رقم الدورة، من 1 إلى 60', DataType.byte, size: 60),
     DesignField('enroll_date', 'تاريخ التسجيل', DataType.date, notKey: 'يسجل طلاب كثيرون في اليوم نفسه.'),
-    DesignField('mark', 'العلامة من 100، مثل 87.5', DataType.single, notKey: 'قد يحصل طالبان على العلامة نفسها.'),
+    DesignField('mark', 'العلامة من 100، مثل 87.5', DataType.double, notKey: 'قد يحصل طالبان على العلامة نفسها.'),
   ], halfKey: 'هذا الحقل وحده يتكرر، لأن الطالب يسجل في أكثر من دورة، وفي الدورة أكثر من طالب. أضف إليه حقلاً آخر ليصبح المفتاح مركباً.'),
   TableDesign('weather', 'محطات الطقس', 'Station_tbl', [
     DesignField('station_no', 'رقم فريد لكل محطة، حتى 20000', DataType.integer, size: 20000),
     DesignField('city', 'اسم المدينة', DataType.text, size: 40, notKey: 'قد تكون في المدينة أكثر من محطة.'),
     DesignField('latitude', 'خط العرض بدقة، مثل 31.501694732', DataType.double, notKey: 'قد تقع محطتان على خط العرض نفسه.'),
-    DesignField('temperature', 'درجة الحرارة، مثل 24.5', DataType.single, notKey: 'قد تتساوى الحرارة في محطتين.'),
+    DesignField('temperature', 'درجة الحرارة، مثل 24.5', DataType.double, notKey: 'قد تتساوى الحرارة في محطتين.'),
     DesignField('readings', 'عدد القراءات، حتى 5000000', DataType.long, size: 5000000, notKey: 'قد يتساوى عدد القراءات في محطتين.'),
   ]),
 ];

@@ -12,6 +12,7 @@
    "id": 1,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-rate",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"root": [1, 1, 5]}, "from": 4, "to": 11},
    "sitting": "الدورة الأولى",
    "text": "ما متوسط تغير الاقتران f(x) = √(x + 5) في الفترة [4 ، 11]؟",
    "options": [

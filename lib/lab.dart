@@ -7,6 +7,8 @@ import 'screens/access_query_screen.dart';
 import 'screens/access_screen.dart';
 import 'screens/acid_base_screen.dart';
 import 'screens/collision_screen.dart';
+import 'screens/secant_screen.dart';
+import 'secant.dart';
 
 /// The lab: experiments the student runs inside the app, offline. To add one,
 /// add it to [experiments] and teach [labScreen] its `kind`.
@@ -57,6 +59,25 @@ final experiments = [
     () => const AcidBaseScreen(),
     topics: acidBaseTopics,
   ),
+  // The same experiment for both branches; see SecantScreen.literary.
+  Experiment(
+    'secant',
+    'math',
+    'من القاطع إلى المماس',
+    'قرّب نقطة من أخرى على المنحنى، وشاهد متوسط التغير يتحول إلى المشتقة',
+    Icons.show_chart,
+    () => const SecantScreen(literary: false),
+    topics: {'math-rate', 'math-tangent'},
+  ),
+  Experiment(
+    'secant',
+    'mathlit',
+    'من القاطع إلى المماس',
+    'احسب متوسط التغير وميل القاطع، وشاهد كيف يصبح مشتقة',
+    Icons.show_chart,
+    () => const SecantScreen(literary: true),
+    topics: {'mathlit-rate'},
+  ),
 ];
 
 List<Experiment> experimentsOf(String subjectId) => [
@@ -80,6 +101,11 @@ Widget? labScreen(Map<String, dynamic>? lab) {
         note: lab!['note'] as String?,
       ),
       'acid-base' => AcidBaseScreen.fromJson(lab!),
+      'secant' => SecantScreen(
+        literary: lab!['subject'] == 'mathlit',
+        preset: Secant.fromJson(lab),
+        note: lab['note'] as String?,
+      ),
       _ => null,
     };
   } catch (_) {
