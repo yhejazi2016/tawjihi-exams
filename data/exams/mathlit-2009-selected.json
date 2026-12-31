@@ -12,6 +12,7 @@
    "id": 1,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-rate",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [2, 1]}, "from": 1, "to": 3},
    "sitting": "الإكمال",
    "text": "إذا كان f(x) = x + 2 وتغيرت x من x₁ = 1 إلى x₂ = 3 ، فما مقدار متوسط التغير في الاقتران f(x)؟",
    "options": [

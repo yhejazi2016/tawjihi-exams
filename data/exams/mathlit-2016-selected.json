@@ -12,6 +12,7 @@
    "id": 1,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-rate",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"root": [1, 1, 0]}, "from": 1, "to": 4},
    "sitting": "الدورة الأولى",
    "text": "إذا كان f(x) = √x ، فما متوسط التغير للاقتران f(x) في الفترة [1 ، 4]؟",
    "options": [

@@ -49,8 +49,28 @@ def mag_force_errors(lab):
     return []
 
 
-def lab_errors(lab):
+def secant_errors(lab, subject):
+    """Two points of a curve. test/secant_test.dart also checks each solution."""
+    curve = lab.get("curve") or {}
+    parts = {"poly": range(1, 5), "over": (2,), "root": (3,)}
+    if lab.get("subject") != subject or subject not in ("math", "mathlit"):
+        return [f"the experiment's subject must be {subject}, and only math has it"]
+    if not any(k in curve for k in parts):
+        return ["the experiment needs a curve with poly, over or root"]
+    for k, sizes in parts.items():
+        if k in curve and (len(curve[k]) not in sizes or not all(isinstance(x, (int, float)) for x in curve[k])):
+            return [f"wrong numbers in the experiment's {k}"]
+    if not isinstance(lab.get("from"), (int, float)) or not isinstance(lab.get("to", 0), (int, float)):
+        return ["the experiment needs numbers in from and to"]
+    if lab["from"] == lab.get("to"):
+        return ["the experiment's two points must be apart"]
+    return []
+
+
+def lab_errors(lab, subject):
     """The experiment a question opens (see README)."""
+    if lab.get("kind") == "secant":
+        return secant_errors(lab, subject)
     if lab.get("kind") == "mag-force":
         return mag_force_errors(lab)
     if lab.get("kind") in ("access-select", "access-update"):
@@ -104,7 +124,7 @@ for subject in index["subjects"]:
             if not image and FIGURE.search(q["text"]):
                 print(f"Warning: {summary['id']} Q{n} refers to a figure but has no image")
             if "lab" in q:
-                errors += [f"{summary['id']} Q{n}: {e}" for e in lab_errors(q["lab"])]
+                errors += [f"{summary['id']} Q{n}: {e}" for e in lab_errors(q["lab"], subject["id"])]
             kind = q.get("type", "mcq")
             if kind == "written":
                 if not str(q.get("model_answer", "")).strip():

@@ -12,6 +12,7 @@
    "id": 1,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-rate",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [1, 0, 1]}, "from": -1, "to": 2, "note": "المنحنى من عندنا، لأن السؤال لا يذكر قاعدة الاقتران، ويمر بنقطتي السؤال."},
    "sitting": "الدورة الأولى",
    "text": "إذا كانت النقطتان A(−1 ، 2) ، B(2 ، 5) تقعان على منحنى الاقتران y = f(x) ، فما متوسط تغير الاقتران f(x) عندما تتغير x من −1 إلى 2؟",
    "options": [
@@ -37,6 +38,7 @@
    "id": 2,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-derivative",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"root": [2, 1, 0]}, "from": 4},
    "sitting": "الدورة الأولى",
    "text": "إذا كان f(x) = 2√x ، فما قيمة f′(4)؟",
    "options": [

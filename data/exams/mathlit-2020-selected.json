@@ -12,6 +12,7 @@
    "id": 1,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-rate",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [-2, 0, 3]}, "from": -1, "to": 2},
    "sitting": "الدورة الأولى",
    "text": "ما ميل القاطع لمنحنى f(x) = 3x² − 2 المار بالنقطتين (−1 ، f(−1)) ، (2 ، f(2))؟",
    "options": [
@@ -37,6 +38,7 @@
    "id": 2,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-rate",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [0, 1, 1]}, "from": -2, "to": 5, "note": "المنحنى من عندنا، لأن السؤال لا يذكر قاعدة الاقتران، ويحقق معطياته."},
    "sitting": "الدورة الثانية",
    "text": "إذا كان f(5) − f(−2) = 28 ، فما قيمة متوسط تغير f(x) في [−2 ، 5]؟",
    "options": [
@@ -62,6 +64,7 @@
    "id": 3,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-rate",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [-4, 2, 1]}, "from": -1, "to": 2, "note": "المنحنى من عندنا، لأن السؤال لا يذكر قاعدة الاقتران، ويحقق معطياته."},
    "sitting": "الدورة الثالثة",
    "text": "إذا كان f(2) = 4 ، f(−1) = −5 ، فما متوسط تغير الاقتران على [−1 ، 2]؟",
    "options": [
@@ -137,6 +140,7 @@
    "id": 6,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-derivative",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [-2, -5, 3]}, "from": 1, "note": "كتبنا الاقتران بعد فك الأقواس."},
    "sitting": "الدورة الأولى",
    "text": "إذا كان f(x) = (3x + 1)(x − 2) ، فما قيمة f′(1)؟",
    "options": [
@@ -287,6 +291,7 @@
    "id": 12,
    "unit": "التفاضل والتكامل",
    "topic": "mathlit-derivative",
+   "lab": {"kind": "secant", "subject": "mathlit", "curve": {"poly": [1], "over": [-1, 1], "rule": "\\frac{س}{س + ١}"}, "from": 0},
    "sitting": "الدورة الثالثة",
    "text": "إذا كان f(x) = x/(x + 1) ، x ≠ −1 ، فما قيمة f′(0)؟",
    "options": [

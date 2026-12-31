@@ -357,6 +357,14 @@ class _MagForceScreenState extends State<MagForceScreen> with SingleTickerProvid
             : 'لا تؤثر قوة مغناطيسية في الجسيم، فيكمل في خط مستقيم بالسرعة نفسها.',
         style: const TextStyle(height: 1.6),
       ),
+      if (run.circles && run.bDir.z == 0)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            bidiProse('الدائرة هنا عمودية على الصفحة، فرسمناها مائلة لتراها. المحور z نحو الناظر.'),
+            style: const TextStyle(height: 1.6),
+          ),
+        ),
       if (_ghost != null)
         const Padding(
           padding: EdgeInsets.only(top: 8),
