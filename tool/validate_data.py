@@ -102,10 +102,21 @@ def circuit_errors(lab):
     return []
 
 
+def diptote_errors(lab):
+    """A noun in a sentence. test/diptote_test.dart also checks that the lab has the word."""
+    if not lab.get("word") or lab.get("case") not in ("raf", "nasb", "jarr"):
+        return ["the experiment needs a word, and case raf, nasb or jarr"]
+    if lab.get("form", "bare") not in ("bare", "al", "idafa"):
+        return ["form must be bare, al or idafa"]
+    return []
+
+
 def lab_errors(lab, subject):
     """The experiment a question opens (see README)."""
     if lab.get("kind") == "circuit":
         return circuit_errors(lab)
+    if lab.get("kind") == "diptote":
+        return diptote_errors(lab)
     if lab.get("kind") == "secant":
         return secant_errors(lab, subject)
     if lab.get("kind") == "mag-force":

@@ -203,7 +203,7 @@ class _LabSubjectScreenState extends State<LabSubjectScreen> {
                     padding: const EdgeInsets.only(bottom: 12),
                     child: _ExperimentCard(e, [
                       for (final i in snap.data ?? const <PracticeItem>[])
-                        if (e.topics.contains(i.question.topic)) i,
+                        if (e.topics.contains(i.question.topic) || i.question.lab?['kind'] == e.kind) i,
                     ]),
                   ),
                 if (s.exams.isNotEmpty) ...[
@@ -241,7 +241,7 @@ class _LabSubjectScreenState extends State<LabSubjectScreen> {
 class _ExperimentCard extends StatelessWidget {
   final Experiment experiment;
 
-  /// Past questions of its topics; empty until they load.
+  /// Past questions of its topics or tied to it; empty until they load.
   final List<PracticeItem> items;
   const _ExperimentCard(this.experiment, this.items);
 
