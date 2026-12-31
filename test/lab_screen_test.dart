@@ -60,18 +60,18 @@ void main() {
     }
   });
 
-  testWidgets('physics opens its experiment and counts its past questions', (tester) async {
+  testWidgets('physics opens its experiments and counts their past questions', (tester) async {
     await open(tester, LabScreen(subjects: of('science')));
     await tester.runAsync(() async {
       await tester.tap(find.text('الفيزياء'));
-      for (var i = 0; i < 100 && find.textContaining('أتقنت 0 من').evaluate().isEmpty; i++) {
+      for (var i = 0; i < 100 && find.textContaining('أتقنت 0 من').evaluate().length < 2; i++) {
         await Future<void>.delayed(const Duration(milliseconds: 50));
         await tester.pump();
       }
     });
     await tester.pumpAndSettle();
-    expect(find.textContaining('أتقنت 0 من'), findsOneWidget);
-    await tester.tap(find.text('ابدأ التجربة'));
+    expect(find.textContaining('أتقنت 0 من'), findsNWidgets(experimentsOf('physics').length));
+    await tester.tap(find.text('ابدأ التجربة').last);
     await tester.pumpAndSettle();
     expect(find.text('المختبر: التصادمات'), findsOneWidget);
   });
