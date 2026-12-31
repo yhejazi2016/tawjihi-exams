@@ -148,6 +148,9 @@ class Question {
   /// The idea the question is about, finer than its unit; an id of
   /// `data/topics.json` (see most_repeated.dart).
   final String? topic;
+
+  /// The experiment that shows this question, with its numbers (see lab.dart).
+  final Map<String, dynamic>? lab;
   final List<String> options;
   final int answer;
   final String? explanation;
@@ -164,6 +167,7 @@ class Question {
     this.image,
     this.unit,
     this.topic,
+    this.lab,
     required this.options,
     required this.answer,
     this.explanation,
@@ -186,6 +190,7 @@ class Question {
       image: j['image'],
       unit: j['unit'],
       topic: j['topic'],
+      lab: j['lab'],
       options: List<String>.from(t['options'] ?? const []),
       answer: j['answer'] ?? 1,
       explanation: t['explanation'],

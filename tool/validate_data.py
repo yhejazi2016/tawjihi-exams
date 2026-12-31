@@ -9,6 +9,30 @@ root = pathlib.Path(__file__).resolve().parent.parent / "data"
 errors = []
 # Wording that sends the student to a picture, not to a table typed in the text.
 FIGURE = re.compile("(الشكل|الرسم|الصورة) (المجاور|المجاورة|المرفق|المرفقة|الآتي الذي|في الورقة)|كما في الشكل")
+
+
+def lab_errors(lab):
+    """The experiment a question opens (see README)."""
+    if lab.get("kind") != "collision":
+        return [f"unknown experiment {lab.get('kind')}"]
+    numbers = ["m1", "v1", "m2", "v2"] + (["v1f"] if lab.get("type") == "inelastic" else [])
+    if not all(isinstance(lab.get(k), (int, float)) for k in numbers):
+        return [f"the experiment needs {', '.join(numbers)}"]
+    if lab.get("type") not in ("elastic", "inelastic", "sticky"):
+        return ["the experiment's type must be elastic, inelastic or sticky"]
+    m1, v1, m2, v2 = (lab[k] for k in numbers[:4])
+    # What the sliders of the experiment can show.
+    if not (0.5 <= m1 <= 5 and 0.5 <= m2 <= 5):
+        return ["masses in the experiment must be between 0.5 and 5 kg"]
+    if v1 <= v2:
+        return ["v1 must be greater than v2, or the bodies never meet"]
+    if lab["type"] == "inelastic":
+        v2f = v2 + m1 * (v1 - lab["v1f"]) / m2
+        if not 0 < (v2f - lab["v1f"]) / (v1 - v2) < 1:
+            return ["v1f does not give an inelastic collision"]
+    return []
+
+
 index = json.loads((root / "index.json").read_text(encoding="utf-8"))
 branches = {b["id"] for b in index["branches"]}
 
@@ -35,6 +59,8 @@ for subject in index["subjects"]:
                 errors.append(f"{summary['id']} Q{n}: missing image {image}")
             if not image and FIGURE.search(q["text"]):
                 print(f"Warning: {summary['id']} Q{n} refers to a figure but has no image")
+            if "lab" in q:
+                errors += [f"{summary['id']} Q{n}: {e}" for e in lab_errors(q["lab"])]
             kind = q.get("type", "mcq")
             if kind == "written":
                 if not str(q.get("model_answer", "")).strip():

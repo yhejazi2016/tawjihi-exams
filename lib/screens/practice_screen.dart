@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../celebrate.dart';
+import '../lab.dart';
 import '../math_text.dart';
 import '../models.dart';
 import '../store.dart';
@@ -195,6 +196,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
               ],
             ),
           ),
+          LabButton(q),
           ReviewedBy(examId: item.exam.id, question: q),
         ],
         const SizedBox(height: 8),
