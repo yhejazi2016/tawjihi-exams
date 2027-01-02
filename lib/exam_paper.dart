@@ -4,12 +4,12 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
-import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
 import 'math_text.dart';
 import 'models.dart';
 import 'pdf_file.dart';
+import 'pictures.dart';
 import 'ui.dart';
 
 /// The two files a teacher prints: what the students get, and the answers.
@@ -434,9 +434,7 @@ Future<Map<String, ui.Image>> _loadImages(List<Question> questions) async {
     await Future.wait([
       for (final url in {for (final q in questions) ?q.image})
         () async {
-          final res = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 30));
-          if (res.statusCode != 200) throw http.ClientException('${res.statusCode}');
-          final codec = await ui.instantiateImageCodec(res.bodyBytes);
+          final codec = await ui.instantiateImageCodec(await Pictures.instance.load(url));
           images[url] = (await codec.getNextFrame()).image;
           codec.dispose();
         }(),

@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'custom_exam.dart';
 import 'data_service.dart';
 import 'math_text.dart';
 import 'models.dart';
+import 'pictures.dart';
 import 'store.dart';
 
 final data = DataService();
@@ -173,7 +176,9 @@ ExamSummary? findExam(Catalog catalog, String id) =>
 /// The questions of an exam found with [findExam].
 Future<Exam> fetchExam(String id) async {
   final custom = Store.instance.customExam(id);
-  return custom == null ? data.exam(id) : loadCustomExam(custom);
+  final exam = await (custom == null ? data.exam(id) : loadCustomExam(custom));
+  unawaited(Pictures.instance.keep(exam.questions));
+  return exam;
 }
 
 /// The questions of an exam put together from the bank.
@@ -334,12 +339,13 @@ class QuestionBody extends StatelessWidget {
       );
 }
 
-/// A question's figure. Figures come from the network even though the
-/// question itself may come from the bundled copy, so a failed download says
-/// so and offers a retry instead of leaving a question about a missing picture.
+/// A question's figure. One published after this version of the app was built
+/// has to be downloaded, so a failed download says so and offers a retry
+/// instead of leaving a question about a missing picture.
 class QuestionImage extends StatefulWidget {
   final String url;
-  const QuestionImage(this.url, {super.key});
+  final Pictures? pictures;
+  const QuestionImage(this.url, {super.key, this.pictures});
   @override
   State<QuestionImage> createState() => _QuestionImageState();
 }
@@ -348,12 +354,12 @@ class _QuestionImageState extends State<QuestionImage> {
   int _attempt = 0;
 
   @override
-  Widget build(BuildContext context) => Image.network(
-        widget.url,
-        // A new key makes Flutter download the picture again.
+  Widget build(BuildContext context) => Image(
+        image: QuestionPicture(widget.url, widget.pictures ?? Pictures.instance),
+        // A new key makes Flutter look for the picture again.
         key: ValueKey((widget.url, _attempt)),
         semanticLabel: 'صورة السؤال',
-        loadingBuilder: (_, child, progress) => progress == null
+        frameBuilder: (_, child, frame, _) => frame != null
             ? child
             : const SizedBox(height: 160, child: Center(child: CircularProgressIndicator())),
         errorBuilder: (context, _, _) {

@@ -30,6 +30,14 @@ jobs:
           channel: stable
           cache: true
 
+      # Pictures published from the admin panel have no small copy yet. Without
+      # one the app downloads the picture, so a failure here stops nothing.
+      - name: Small copies of the question pictures
+        continue-on-error: true
+        run: |
+          pip install --user --break-system-packages --quiet pillow
+          python3 tool/app_images.py --all
+
       - run: flutter pub get
       - run: flutter analyze
 
