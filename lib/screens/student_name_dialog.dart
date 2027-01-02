@@ -58,7 +58,7 @@ class _StudentNameDialogState extends State<_StudentNameDialog> {
         const Text(
           'عند التسليم يصل اسمك وعلامة محاولتك الأولى وتاريخها إلى المعلم الذي أرسل الاختبار. '
           'لا تصل إليه إجاباتك، ولا يرى نتيجتك طالب آخر.\n\n'
-          'إذا لم ترد إرسالها فارجع، واستعمل وضع التدريب.',
+          'إذا لم ترد إرسالها فارجع ولا تبدأ الاختبار.',
         ),
         TextButton(
           style: TextButton.styleFrom(padding: EdgeInsets.zero),
