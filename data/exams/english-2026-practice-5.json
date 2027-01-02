@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "'Where do you live?' She asked me ______.",
       "options": [
         "where do I live",
@@ -24,6 +25,7 @@
     {
       "id": 2,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "'Are you ready?' The teacher asked us ______.",
       "options": [
         "that we were ready",
@@ -37,6 +39,7 @@
     {
       "id": 3,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "'Have you finished the report?' The manager asked him ______.",
       "options": [
         "if he has finish the report",
@@ -50,6 +53,7 @@
     {
       "id": 4,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "'What time does the film start?' He asked me ______.",
       "options": [
         "what time does the film start",
@@ -63,6 +67,7 @@
     {
       "id": 5,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "'Can you speak French?' They asked her ______.",
       "options": [
         "if could she speak French",
@@ -76,6 +81,7 @@
     {
       "id": 6,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "'Why did you leave early?' My friend asked me ______.",
       "options": [
         "why I have left early",
@@ -89,6 +95,7 @@
     {
       "id": 7,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "'How much is this jacket?' The customer asked ______.",
       "options": [
         "how much that jacket were",
@@ -102,6 +109,7 @@
     {
       "id": 8,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "'Will you be at home tonight?' Ali wanted to know ______.",
       "options": [
         "that I would be at home that night",
@@ -115,6 +123,7 @@
     {
       "id": 9,
       "unit": "Grammar",
+      "lesson": "english-u6",
       "text": "'You should see a doctor.' My mother advised me ______.",
       "options": [
         "seeing a doctor",
@@ -128,6 +137,7 @@
     {
       "id": 10,
       "unit": "Grammar",
+      "lesson": "english-u6",
       "text": "'Don't touch the wires.' The electrician warned us ______ the wires.",
       "options": [
         "against to touch",
@@ -141,6 +151,7 @@
     {
       "id": 11,
       "unit": "Grammar",
+      "lesson": "english-u6",
       "text": "'Don't lend him any money.' My father warned me against ______ him any money.",
       "options": [
         "not lending",
@@ -154,6 +165,7 @@
     {
       "id": 12,
       "unit": "Grammar",
+      "lesson": "english-u6",
       "text": "'Turn off your phones.' The guard told the visitors ______ their phones.",
       "options": [
         "to turn off",
@@ -167,6 +179,7 @@
     {
       "id": 13,
       "unit": "Grammar",
+      "lesson": "english-u6",
       "text": "'Don't forget that the exam is difficult.' Our teacher warned us that the exam ______ difficult.",
       "options": [
         "was",
@@ -180,6 +193,7 @@
     {
       "id": 14,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "You haven't met my cousin, ______?",
       "options": [
         "have you",
@@ -193,6 +207,7 @@
     {
       "id": 15,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "Huda plays the piano very well, ______?",
       "options": [
         "does she",
@@ -206,6 +221,7 @@
     {
       "id": 16,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "They never arrive on time, ______?",
       "options": [
         "do they",
@@ -219,6 +235,7 @@
     {
       "id": 17,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "Your brother went to Hebron University, ______?",
       "options": [
         "did he",
@@ -232,6 +249,7 @@
     {
       "id": 18,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "We shouldn't park here, ______?",
       "options": [
         "shouldn't we",
@@ -245,6 +263,7 @@
     {
       "id": 19,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "'______ the window?' 'Omar. He hit it with a ball.'",
       "options": [
         "Who broke",
@@ -258,6 +277,7 @@
     {
       "id": 20,
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "'Who ______ at the party?' 'I met two old friends.'",
       "options": [
         "you met",

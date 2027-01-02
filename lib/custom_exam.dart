@@ -245,6 +245,10 @@ class ExamRequest {
     for (final u in units) u: [u, ?_arabicNames[u]].join(' '),
   });
 
+  /// The same for units of the book, which are also known by their lessons:
+  /// "سورة يوسف" gives the unit it is in. Unit labels to what names them.
+  Set<String> unitsNamed(Map<String, String> names) => _mentioned(text, names);
+
   /// The subject the request names, if exactly one fits.
   Subject? subjectAmong(List<Subject> subjects) {
     final names = _mentioned(text, {for (final s in subjects) s.id: s.name});

@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "(Reading: Coincidence) How long had it been since Susan last thought about Jan before talking to her old school friend?",
       "options": [
         "A few months",
@@ -24,6 +25,7 @@
     {
       "id": 2,
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "(Reading: Coincidence) How did the speaker and Jan recognize each other?",
       "options": [
         "their eyes met",
@@ -37,6 +39,7 @@
     {
       "id": 3,
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "(Reading: Misunderstanding) How often does the company organize a day of meeting for those who work from home?",
       "options": [
         "Once a month",
@@ -50,6 +53,7 @@
     {
       "id": 4,
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "(Reading: Misunderstanding) What was the purpose of the meetings organised by the company?",
       "options": [
         "To review performance",
@@ -63,6 +67,7 @@
     {
       "id": 5,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "He posted the invitations to the party ______ to ensure everyone could come.",
       "options": [
         "in advance",
@@ -74,6 +79,7 @@
     {
       "id": 6,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The contract needs to be signed ______.",
       "options": [
         "on writing",
@@ -85,6 +91,7 @@
     {
       "id": 7,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "The ______ reviewed the checklist before landing.",
       "options": [
         "co-author",
@@ -96,6 +103,7 @@
     {
       "id": 8,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "She realized she had been ______ by incorrect information.",
       "options": [
         "misled",
@@ -107,6 +115,7 @@
     {
       "id": 9,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "______ can reduce stress and anxiety at work.",
       "options": [
         "Job application",
@@ -118,6 +127,7 @@
     {
       "id": 10,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "She was worried about the long-term effects of ______ on her health.",
       "options": [
         "overwork",
@@ -129,6 +139,7 @@
     {
       "id": 11,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The ______ of the project to the new team was completed smoothly.",
       "options": [
         "handover",
@@ -140,6 +151,7 @@
     {
       "id": 12,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The tickets for the concert are ______ now.",
       "options": [
         "on receipt",
@@ -151,6 +163,7 @@
     {
       "id": 13,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The company invested in ______ before launching the new product.",
       "options": [
         "market research",
@@ -162,6 +175,7 @@
     {
       "id": 14,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "I'm glad that it was an accident and that you didn't do it ______.",
       "options": [
         "on market",
@@ -174,6 +188,7 @@
       "id": 15,
       "unit": "Grammar",
       "topic": "english-participles",
+      "lesson": "english-grammar",
       "text": "The ______ news arrived just as we were preparing for the party.",
       "options": [
         "disappointed",
@@ -186,6 +201,7 @@
       "id": 16,
       "unit": "Grammar",
       "topic": "english-participles",
+      "lesson": "english-grammar",
       "text": "The ______ lake looked beautiful under the winter sun.",
       "options": [
         "frozen",
@@ -198,6 +214,7 @@
       "id": 17,
       "unit": "Grammar",
       "topic": "english-modals",
+      "lesson": "english-u4",
       "text": "They ______ arrive later than expected due to traffic.",
       "options": [
         "may",
@@ -210,6 +227,7 @@
       "id": 18,
       "unit": "Grammar",
       "topic": "english-modals",
+      "lesson": "english-u4",
       "text": "We ______ need to buy more supplies if the current ones last.",
       "options": [
         "will probably",
@@ -222,6 +240,7 @@
       "id": 19,
       "unit": "Grammar",
       "topic": "english-modals",
+      "lesson": "english-u7",
       "text": "He ______ apologized for the misunderstanding instead of ignoring it.",
       "options": [
         "should",
@@ -234,12 +253,14 @@
       "id": 20,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "Read the two stories:\n\nCoincidence: A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\nMisunderstanding: About three or four times a year, a company that I do some work for organizes a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\nComplete the table for the two stories: characters, place and kind of story.",
       "model_answer": "First story: characters: Susan (the narrator), Jan, an old school friend / place: on a train in London / kind: a coincidence.\nSecond story: characters: the narrator, a stranger (mistaken for her colleague Dan) / place: the breakfast room of a hotel / kind: a misunderstanding."
     },
     {
       "id": 21,
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "Read the two stories:\n\nCoincidence: A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\nMisunderstanding: About three or four times a year, a company that I do some work for organizes a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\nTrue or False: Jan had been living in Italy for over five years.",
       "options": [
         "True",
@@ -251,6 +272,7 @@
     {
       "id": 22,
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "Read the two stories:\n\nCoincidence: A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\nMisunderstanding: About three or four times a year, a company that I do some work for organizes a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\nTrue or False: The narrator arrived at the hotel early in the morning and went straight to bed.",
       "options": [
         "True",
@@ -263,12 +285,14 @@
       "id": 23,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\n1. What are the three main reasons for including a sport in the Olympics?\n2. Why is global popularity important for a sport to be part of the Olympic Games?",
       "model_answer": "1. a. Global popularity  b. Its competitive nature  c. The potential for audience engagement.\n2. It ensures that athletes from various parts of the world have the opportunity to compete, which makes the Olympics a truly international event."
     },
     {
       "id": 24,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\nTrue or False: A sport must have a narrow following across different countries to be included in the Olympics.",
       "options": [
         "True",
@@ -280,6 +304,7 @@
     {
       "id": 25,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\nTrue or False: Audience engagement is a key factor in selecting sports for the Olympics.",
       "options": [
         "True",
@@ -292,6 +317,7 @@
       "id": 26,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\nComplete:\n1. A sport must demonstrate ______, ______ and ______ to ensure it is competitive for the Olympics.\n2. The Olympics aim to fascinate viewers by showcasing sports that are ______ to watch.",
       "model_answer": "1. skill, strength and strategy\n2. exciting"
     },
@@ -299,12 +325,14 @@
       "id": 27,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\nWhat do these refer to?\n1. reason ('Another important reason', paragraph 2)\n2. This ('This is because the Olympics aim to fascinate...', paragraph 3)",
       "model_answer": "1. a reason for including a game in the Olympics\n2. the fact that sports which are exciting to watch are more likely to be chosen"
     },
     {
       "id": 28,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "She enjoys her evening ______ of reading before bed. (everyday things we do regularly)",
       "options": [
         "impatient",
@@ -319,6 +347,7 @@
     {
       "id": 29,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "Don't be ______, you'll get your turn. (not wanting to wait)",
       "options": [
         "impatient",
@@ -333,6 +362,7 @@
     {
       "id": 30,
       "unit": "Vocabulary",
+      "lesson": "english-u4",
       "text": "There was no need to ______, everything is under control. (frightened)",
       "options": [
         "impatient",
@@ -347,6 +377,7 @@
     {
       "id": 31,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "Don't ______ your health; it's important to eat well. (ignore)",
       "options": [
         "impatient",
@@ -361,6 +392,7 @@
     {
       "id": 32,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "The customer was ______ by the poor service at the restaurant. (made very angry)",
       "options": [
         "impatient",
@@ -375,6 +407,7 @@
     {
       "id": 33,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "There's no ______ in worrying about things you can't control.",
       "options": [
         "claims",
@@ -389,6 +422,7 @@
     {
       "id": 34,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "They plan to ______ food to the homeless.",
       "options": [
         "claims",
@@ -403,6 +437,7 @@
     {
       "id": 35,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "The company ______ that its product is the best on the market.",
       "options": [
         "claims",
@@ -417,6 +452,7 @@
     {
       "id": 36,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "The email ______ the deadline for the project.",
       "options": [
         "claims",
@@ -431,6 +467,7 @@
     {
       "id": 37,
       "unit": "Vocabulary",
+      "lesson": "english-u4",
       "text": "The sizes of the shirts ______ from small to extra-large.",
       "options": [
         "claims",
@@ -445,6 +482,7 @@
     {
       "id": 38,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "They ______ a neighbour, who needed a place to stay after a house fire, in their flat.",
       "options": [
         "catch up",
@@ -459,6 +497,7 @@
     {
       "id": 39,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "She ______ the book to the next reader in the club.",
       "options": [
         "catch up",
@@ -473,6 +512,7 @@
     {
       "id": 40,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "He sent an email to ______ on updates from his team.",
       "options": [
         "catch up",
@@ -487,6 +527,7 @@
     {
       "id": 41,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "It's a surprise birthday party, so I don't want her to ______ about it.",
       "options": [
         "catch up",
@@ -501,6 +542,7 @@
     {
       "id": 42,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "This book is ______ readers of all ages.",
       "options": [
         "catch up",
@@ -517,6 +559,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-tenses",
+      "lesson": "english-grammar",
       "text": "Complete with the correct tense:\n1. ______ she usually ______ a taxi to work? (take) No, she ______ today because of a strike. (drive)\n2. My mum ______ dinner when the doorbell ______, and her friend arrived with a surprise. (cook / ring)\n3. They ______ iPhone 15 yet. It's very expensive. (not, buy)\n4. My grandmother ______ my name. She's 90 years old. (not / remember)\n5. She ______ just ______ her homework when her friend called her; she didn't answer the phone as she ______ a movie. (finish / watch)",
       "model_answer": "1. Does ... take / is driving\n2. was cooking / rang\n3. haven't bought\n4. doesn't remember\n5. had ... finished / was watching",
       "lab": {
@@ -533,6 +576,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-ving",
+      "lesson": "english-u2",
       "text": "Complete with the infinitive or -ing form:\n1. Although he studied hard for the exam, he failed ______ the score he wanted. (achieve)\n2. She stopped ______ photos when she saw him, but he stopped ______ his shoelace. (take / tie)\n3. They didn't mind ______ the noise from the construction next door. (hear)",
       "model_answer": "1. to achieve\n2. taking / to tie\n3. hearing",
       "explanation": "stop + -ing = no longer do; stop + to = stop in order to do."
@@ -542,6 +586,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-relative",
+      "lesson": "english-grammar",
       "text": "Rewrite using reduced relative clauses:\n1. The book that was written by a famous author became a bestseller.\n2. The player who ran the fastest during the game was awarded the MVP prize.",
       "model_answer": "1. The book written by a famous author became a bestseller.\n2. The player running the fastest during the game was awarded the MVP prize."
     },
@@ -550,6 +595,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-reported",
+      "lesson": "english-u5",
       "text": "Report the following:\n1. 'Who is your favourite author?' My teacher asked me ...\n2. 'Will you be attending the workshop?' The doctor asked the nurses ...\n3. 'What time does the meeting start?' The participants asked the organizer ...",
       "model_answer": "1. My teacher asked me who my favourite author was.\n2. The doctor asked the nurses if/whether they would be attending the workshop.\n3. The participants asked the organizer what time the meeting started."
     },
@@ -558,6 +604,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-rewrite",
+      "lesson": "english-grammar",
       "text": "Rewrite keeping the same meaning:\n1. 'Don't talk to strangers.' Parents often warn their children ...\n2. 'I didn't take the opportunity to study abroad when I had the chance.' She regrets ...",
       "model_answer": "1. Parents often warn their children not to talk to strangers.\n2. She regrets not taking (not having taken) the opportunity to study abroad when she had the chance."
     },
@@ -566,6 +613,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-future",
+      "lesson": "english-u4",
       "text": "Complete with going to, present continuous or will:\n1. I ______ a day off work tomorrow, but I ______ still ______ my emails in the morning. (take / check)\n2. My neighbour says that he ______ to a new house by the end of the month. (move)\n3. The school announced that they ______ a special assembly to celebrate the students' achievements next month. (hold)",
       "model_answer": "1. am taking / will (still) check\n2. is moving (is going to move)\n3. are holding (are going to hold)",
       "explanation": "Present continuous / going to for arrangements and plans; will for a decision or prediction."
@@ -575,6 +623,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-tags",
+      "lesson": "english-u5",
       "text": "Add question tags:\n1. I'd never reveal the secret, no matter what, ______?\n2. She put the keys on the kitchen counter before leaving for work yesterday, ______?\n3. We're struggling to live, ______?\n4. My friend looks worried about her result, ______?",
       "model_answer": "1. would I?\n2. didn't she?\n3. aren't we?\n4. doesn't she?"
     },
@@ -583,6 +632,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-correct",
+      "lesson": "english-grammar",
       "text": "Correct the mistake (one in each sentence):\n1. My sister would hate feeling left out during a conversation.\n2. They need to get the documents sign before the deadline.\n3. I had my laptop repair by a professional.\n4. We should saved money for emergencies and also invest wisely for the future.",
       "model_answer": "1. feeling → to feel (would hate + to)\n2. sign → signed\n3. repair → repaired\n4. saved → save"
     },
@@ -590,6 +640,7 @@
       "id": 51,
       "type": "written",
       "unit": "Writing",
+      "lesson": "english-writing",
       "text": "Write a three-paragraph essay (choose one):\n1. How a Tawjihi student can manage his time effectively: (1) the reasons that force a Tawjihi student to be more organised, (2) things he should do to be more organised, (3) things he shouldn't do.\n2. ICT businesses could be the best hope for the economic future of Palestine: (1) difficulties that new investments and businesses face in Palestine, (2) benefits of internet-based businesses for Palestine, (3) suggestions and recommendations.",
       "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing."
     }

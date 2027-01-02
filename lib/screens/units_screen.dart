@@ -2,8 +2,10 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../book_units.dart';
 import '../lab.dart';
 import '../models.dart';
+import '../regions.dart';
 import '../store.dart';
 import '../ui.dart';
 import 'most_repeated_screen.dart';
@@ -51,6 +53,7 @@ class UnitsView extends StatefulWidget {
 
 class _UnitsViewState extends State<UnitsView> {
   late Future<List<PracticeItem>> _items = loadSubjectItems(widget.subject);
+  bool _byBook = true;
 
   @override
   Widget build(BuildContext context) => Loader<List<PracticeItem>>(
@@ -63,6 +66,9 @@ class _UnitsViewState extends State<UnitsView> {
   Widget _map(BuildContext context, List<PracticeItem> items) {
     final theme = Theme.of(context);
     final stats = Store.instance.stats;
+    final gaza = Store.instance.region == Region.gaza;
+    final sections = Store.instance.bookUnits.of(widget.subject.id, Store.instance.region);
+    final byBook = _byBook && sections.isNotEmpty;
     final units = <String, List<PracticeItem>>{};
     for (final i in items) {
       units.putIfAbsent(i.unit, () => []).add(i);
@@ -127,9 +133,28 @@ class _UnitsViewState extends State<UnitsView> {
           'اضغط على وحدة لتتدرّب على أسئلتها من كل السنوات، ويظهر الحل بعد كل سؤال.',
           style: theme.textTheme.bodySmall,
         ),
-        const SizedBox(height: 8),
+        if (sections.isNotEmpty)
+          UnitOrder(byBook: byBook, gaza: gaza, onChanged: (v) => setState(() => _byBook = v))
+        else
+          const SizedBox(height: 8),
         RegionNotes(widget.subject.id),
-        for (final name in names) _UnitTile(name: name, items: units[name]!),
+        if (byBook)
+          for (final (:section, :units) in sortByBook(sections, items)) ...[
+            Padding(
+              padding: const EdgeInsets.only(top: 12, bottom: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(section.title, style: theme.textTheme.titleMedium),
+                  if (section.note case final note?) Text(note, style: theme.textTheme.bodySmall),
+                ],
+              ),
+            ),
+            for (final MapEntry(key: unit, value: items) in units.entries)
+              _UnitTile(name: unit.label, contents: unit.contents, items: items),
+          ]
+        else
+          for (final name in names) _UnitTile(name: name, items: units[name]!),
         if (Store.instance.exemptTopics(widget.subject.id) case final exempt when exempt.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text(ExemptMark.label, style: theme.textTheme.titleLarge),
@@ -168,8 +193,9 @@ class _UnitsViewState extends State<UnitsView> {
 
 class _UnitTile extends StatelessWidget {
   final String name;
+  final String? contents;
   final List<PracticeItem> items;
-  const _UnitTile({required this.name, required this.items});
+  const _UnitTile({required this.name, this.contents, required this.items});
 
   @override
   Widget build(BuildContext context) {
@@ -185,11 +211,12 @@ class _UnitTile extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: Card(
         child: ListTile(
-          onTap: () => startPractice(context, name, practiceOrder(items)),
-          title: Text(name),
+          onTap: () => startPractice(context, unitText(name), practiceOrder(items)),
+          title: Text(unitText(name)),
           subtitle: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (contents case final text?) Text(unitText(text), style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: 6),
               LinearProgressIndicator(
                 value: pct / 100,

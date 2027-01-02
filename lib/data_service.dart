@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
+import 'book_units.dart';
 import 'models.dart';
 import 'most_repeated.dart';
 import 'regions.dart';
@@ -42,6 +43,16 @@ class DataService {
       return Exemptions.fromJson(await _load('regions.json'));
     } catch (_) {
       return Exemptions.none;
+    }
+  }
+
+  /// The units of the Arabic and English books. Without the file those
+  /// subjects are listed by skill only.
+  Future<BookUnits> bookUnits() async {
+    try {
+      return BookUnits.fromJson(await _load('book_units.json'));
+    } catch (_) {
+      return BookUnits.none;
     }
   }
 

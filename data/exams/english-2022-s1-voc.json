@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "A police officer was injured while he was ______.",
       "options": [
         "on duty",
@@ -22,6 +23,7 @@
     {
       "id": 2,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "I don't think this house would be suitable ______ a large family.",
       "options": [
         "of",
@@ -33,6 +35,7 @@
     {
       "id": 3,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Samia works with small businesses to make online ______ profitable.",
       "options": [
         "upmarket",
@@ -44,6 +47,7 @@
     {
       "id": 4,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Scientists think they are beginning to ______ in the fight against cancer.",
       "options": [
         "break through",
@@ -55,6 +59,7 @@
     {
       "id": 5,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "I am not sure yet, but I ______ catch the 8:30 train.",
       "options": [
         "will probably",
@@ -66,6 +71,7 @@
     {
       "id": 6,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "Don't drive like a crazy man. We ______ an accident.",
       "options": [
         "are having",
@@ -77,6 +83,7 @@
     {
       "id": 7,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "I promise I ______ learn the poem by heart.",
       "options": [
         "am going to",
@@ -88,6 +95,7 @@
     {
       "id": 8,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "Samar has a fever. She ______ go to school tomorrow.",
       "options": [
         "may not",
@@ -100,12 +108,14 @@
       "id": 9,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u4",
       "text": "Read the two texts:\n\nText A - As a parent, I'm becoming increasingly worried about the effect communications technology is having on young people. My fourteen-year-old son seems to spend hours every day texting or chatting online. He says he's going to do his homework, but an hour or two later still hasn’t started it, and I can't help feeling that he's wasting so much time on this instead of doing useful things, or even just being with his friends and communicating with real people.\nText B – A recent study in the US found that nearly a quarter of teenagers use social media sites at least ten times a day and 75% own mobile phones. The results show that texting is now the main form of communication for young people. The figures obviously vary between countries, but the one thing we can predict is that they will continue to rise. Inevitably, this has led to panic among parents, teachers and other adults. But are these fears justified? Not according to Dr Lehane, who has studied exactly how young people are using technology. \"If you look back, 'she says, 'you find the same panic reaction from older people to the growth of the telephone or television. Often it comes from a fear of something they don’t understand, but our research indicates that young people are quite capable of telling the difference between the online world and the real one, they're also aware of the possible negative effects of technology\".\n\n1. What is the parent worried about in text A?\n2. How is the son wasting most of his time?\n3. What is the effect of the rising figures of the study on parents and teachers?",
       "model_answer": "1. The effect communications technology is having on young people (her son).\n2. He spends hours every day texting or chatting online.\n3. It has led to panic among parents, teachers and other adults."
     },
     {
       "id": 10,
       "unit": "Reading",
+      "lesson": "english-u4",
       "text": "Read the two texts:\n\nText A - As a parent, I'm becoming increasingly worried about the effect communications technology is having on young people. My fourteen-year-old son seems to spend hours every day texting or chatting online. He says he's going to do his homework, but an hour or two later still hasn’t started it, and I can't help feeling that he's wasting so much time on this instead of doing useful things, or even just being with his friends and communicating with real people.\nText B – A recent study in the US found that nearly a quarter of teenagers use social media sites at least ten times a day and 75% own mobile phones. The results show that texting is now the main form of communication for young people. The figures obviously vary between countries, but the one thing we can predict is that they will continue to rise. Inevitably, this has led to panic among parents, teachers and other adults. But are these fears justified? Not according to Dr Lehane, who has studied exactly how young people are using technology. \"If you look back, 'she says, 'you find the same panic reaction from older people to the growth of the telephone or television. Often it comes from a fear of something they don’t understand, but our research indicates that young people are quite capable of telling the difference between the online world and the real one, they're also aware of the possible negative effects of technology\".\n\nTrue or False: According to the study, 75% of people use social media sites at least ten times a day.",
       "options": [
         "True",
@@ -117,6 +127,7 @@
     {
       "id": 11,
       "unit": "Reading",
+      "lesson": "english-u4",
       "text": "Read the two texts:\n\nText A - As a parent, I'm becoming increasingly worried about the effect communications technology is having on young people. My fourteen-year-old son seems to spend hours every day texting or chatting online. He says he's going to do his homework, but an hour or two later still hasn’t started it, and I can't help feeling that he's wasting so much time on this instead of doing useful things, or even just being with his friends and communicating with real people.\nText B – A recent study in the US found that nearly a quarter of teenagers use social media sites at least ten times a day and 75% own mobile phones. The results show that texting is now the main form of communication for young people. The figures obviously vary between countries, but the one thing we can predict is that they will continue to rise. Inevitably, this has led to panic among parents, teachers and other adults. But are these fears justified? Not according to Dr Lehane, who has studied exactly how young people are using technology. \"If you look back, 'she says, 'you find the same panic reaction from older people to the growth of the telephone or television. Often it comes from a fear of something they don’t understand, but our research indicates that young people are quite capable of telling the difference between the online world and the real one, they're also aware of the possible negative effects of technology\".\n\nTrue or False: According to the study, the main form of communication for young people is texting.",
       "options": [
         "True",
@@ -128,6 +139,7 @@
     {
       "id": 12,
       "unit": "Reading",
+      "lesson": "english-u4",
       "text": "Read the two texts:\n\nText A - As a parent, I'm becoming increasingly worried about the effect communications technology is having on young people. My fourteen-year-old son seems to spend hours every day texting or chatting online. He says he's going to do his homework, but an hour or two later still hasn’t started it, and I can't help feeling that he's wasting so much time on this instead of doing useful things, or even just being with his friends and communicating with real people.\nText B – A recent study in the US found that nearly a quarter of teenagers use social media sites at least ten times a day and 75% own mobile phones. The results show that texting is now the main form of communication for young people. The figures obviously vary between countries, but the one thing we can predict is that they will continue to rise. Inevitably, this has led to panic among parents, teachers and other adults. But are these fears justified? Not according to Dr Lehane, who has studied exactly how young people are using technology. \"If you look back, 'she says, 'you find the same panic reaction from older people to the growth of the telephone or television. Often it comes from a fear of something they don’t understand, but our research indicates that young people are quite capable of telling the difference between the online world and the real one, they're also aware of the possible negative effects of technology\".\n\nTrue or False: The figures of the study are the same in all countries.",
       "options": [
         "True",
@@ -139,6 +151,7 @@
     {
       "id": 13,
       "unit": "Reading",
+      "lesson": "english-u4",
       "text": "Read the two texts:\n\nText A - As a parent, I'm becoming increasingly worried about the effect communications technology is having on young people. My fourteen-year-old son seems to spend hours every day texting or chatting online. He says he's going to do his homework, but an hour or two later still hasn’t started it, and I can't help feeling that he's wasting so much time on this instead of doing useful things, or even just being with his friends and communicating with real people.\nText B – A recent study in the US found that nearly a quarter of teenagers use social media sites at least ten times a day and 75% own mobile phones. The results show that texting is now the main form of communication for young people. The figures obviously vary between countries, but the one thing we can predict is that they will continue to rise. Inevitably, this has led to panic among parents, teachers and other adults. But are these fears justified? Not according to Dr Lehane, who has studied exactly how young people are using technology. \"If you look back, 'she says, 'you find the same panic reaction from older people to the growth of the telephone or television. Often it comes from a fear of something they don’t understand, but our research indicates that young people are quite capable of telling the difference between the online world and the real one, they're also aware of the possible negative effects of technology\".\n\nTrue or False: Young people can differentiate between the online world and the real one.",
       "options": [
         "True",
@@ -151,6 +164,7 @@
       "id": 14,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u4",
       "text": "Read the two texts:\n\nText A - As a parent, I'm becoming increasingly worried about the effect communications technology is having on young people. My fourteen-year-old son seems to spend hours every day texting or chatting online. He says he's going to do his homework, but an hour or two later still hasn’t started it, and I can't help feeling that he's wasting so much time on this instead of doing useful things, or even just being with his friends and communicating with real people.\nText B – A recent study in the US found that nearly a quarter of teenagers use social media sites at least ten times a day and 75% own mobile phones. The results show that texting is now the main form of communication for young people. The figures obviously vary between countries, but the one thing we can predict is that they will continue to rise. Inevitably, this has led to panic among parents, teachers and other adults. But are these fears justified? Not according to Dr Lehane, who has studied exactly how young people are using technology. \"If you look back, 'she says, 'you find the same panic reaction from older people to the growth of the telephone or television. Often it comes from a fear of something they don’t understand, but our research indicates that young people are quite capable of telling the difference between the online world and the real one, they're also aware of the possible negative effects of technology\".\n\nWhat do these refer to?\n1. his ('do his homework', Text A)\n2. it ('still hasn't started it', Text A)\n3. they ('they will continue to rise', Text B)\n4. she ('she says', Text B)",
       "model_answer": "1. the son's (the fourteen-year-old son)\n2. his homework\n3. the figures\n4. Dr Lehane"
     },
@@ -158,6 +172,7 @@
       "id": 15,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u4",
       "text": "Read the two texts:\n\nText A - As a parent, I'm becoming increasingly worried about the effect communications technology is having on young people. My fourteen-year-old son seems to spend hours every day texting or chatting online. He says he's going to do his homework, but an hour or two later still hasn’t started it, and I can't help feeling that he's wasting so much time on this instead of doing useful things, or even just being with his friends and communicating with real people.\nText B – A recent study in the US found that nearly a quarter of teenagers use social media sites at least ten times a day and 75% own mobile phones. The results show that texting is now the main form of communication for young people. The figures obviously vary between countries, but the one thing we can predict is that they will continue to rise. Inevitably, this has led to panic among parents, teachers and other adults. But are these fears justified? Not according to Dr Lehane, who has studied exactly how young people are using technology. \"If you look back, 'she says, 'you find the same panic reaction from older people to the growth of the telephone or television. Often it comes from a fear of something they don’t understand, but our research indicates that young people are quite capable of telling the difference between the online world and the real one, they're also aware of the possible negative effects of technology\".\n\nComplete:\n1. The parent in Text A prefers her son to ______ and ______ instead of wasting his time.\n2. Young people are aware of the ______ of technology.",
       "model_answer": "1. do useful things / be with his friends, communicating with real people\n2. possible negative effects"
     },
@@ -165,12 +180,14 @@
       "id": 16,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (a young researcher):\n\nIt’s now more than 16 years since I started studying Physics. Sixteen years of working day and night – that's nearly half my life, said Rio, a young researcher. Some may say that I might have faced some problems and obstacles that made me get bored of that. Yes – I faced many, but never felt unsafe or got stuck. The fact is exactly the opposite, difficulties and problems often improved my way of thinking and developed my progress ever. Physics, the number one reason that kicked me out of my comfortable life, has constantly changed my attitude toward life, but the one thing that has not changed is my love of understanding, in depth, the parts of the world around us. Since I was a child, I have loved inventing, understanding and repairing technical and mechanical objects. Again, not everything is easy all the time, success needs talent, ambition and much more hard work is also needed to be a successful researcher. Recently, another important thing that has made me feel more confident is to look after a dozen students, it is being a team leader. This in fact gives me a great pleasure and sense of responsibility. Would I make the same choice if I had my life over again? Yes – to be honest there was never really any question of abandoning my dream of becoming a researcher despite all obstacles.\n\n1. How long has the young researcher been studying Physics?\n2. How did difficulties and problems affect Rio?\n3. What is needed to be a successful researcher?\n4. What was Rio's main dream?",
       "model_answer": "1. For more than 16 years.\n2. They improved his way of thinking and developed his progress.\n3. Talent, ambition and much hard work.\n4. To become a researcher."
     },
     {
       "id": 17,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (a young researcher):\n\nIt’s now more than 16 years since I started studying Physics. Sixteen years of working day and night – that's nearly half my life, said Rio, a young researcher. Some may say that I might have faced some problems and obstacles that made me get bored of that. Yes – I faced many, but never felt unsafe or got stuck. The fact is exactly the opposite, difficulties and problems often improved my way of thinking and developed my progress ever. Physics, the number one reason that kicked me out of my comfortable life, has constantly changed my attitude toward life, but the one thing that has not changed is my love of understanding, in depth, the parts of the world around us. Since I was a child, I have loved inventing, understanding and repairing technical and mechanical objects. Again, not everything is easy all the time, success needs talent, ambition and much more hard work is also needed to be a successful researcher. Recently, another important thing that has made me feel more confident is to look after a dozen students, it is being a team leader. This in fact gives me a great pleasure and sense of responsibility. Would I make the same choice if I had my life over again? Yes – to be honest there was never really any question of abandoning my dream of becoming a researcher despite all obstacles.\n\nTrue or False: Rio didn't face any problem while studying physics.",
       "options": [
         "True",
@@ -182,6 +199,7 @@
     {
       "id": 18,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (a young researcher):\n\nIt’s now more than 16 years since I started studying Physics. Sixteen years of working day and night – that's nearly half my life, said Rio, a young researcher. Some may say that I might have faced some problems and obstacles that made me get bored of that. Yes – I faced many, but never felt unsafe or got stuck. The fact is exactly the opposite, difficulties and problems often improved my way of thinking and developed my progress ever. Physics, the number one reason that kicked me out of my comfortable life, has constantly changed my attitude toward life, but the one thing that has not changed is my love of understanding, in depth, the parts of the world around us. Since I was a child, I have loved inventing, understanding and repairing technical and mechanical objects. Again, not everything is easy all the time, success needs talent, ambition and much more hard work is also needed to be a successful researcher. Recently, another important thing that has made me feel more confident is to look after a dozen students, it is being a team leader. This in fact gives me a great pleasure and sense of responsibility. Would I make the same choice if I had my life over again? Yes – to be honest there was never really any question of abandoning my dream of becoming a researcher despite all obstacles.\n\nTrue or False: Being a team leader made Rio feel less confident.",
       "options": [
         "True",
@@ -193,6 +211,7 @@
     {
       "id": 19,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (a young researcher):\n\nIt’s now more than 16 years since I started studying Physics. Sixteen years of working day and night – that's nearly half my life, said Rio, a young researcher. Some may say that I might have faced some problems and obstacles that made me get bored of that. Yes – I faced many, but never felt unsafe or got stuck. The fact is exactly the opposite, difficulties and problems often improved my way of thinking and developed my progress ever. Physics, the number one reason that kicked me out of my comfortable life, has constantly changed my attitude toward life, but the one thing that has not changed is my love of understanding, in depth, the parts of the world around us. Since I was a child, I have loved inventing, understanding and repairing technical and mechanical objects. Again, not everything is easy all the time, success needs talent, ambition and much more hard work is also needed to be a successful researcher. Recently, another important thing that has made me feel more confident is to look after a dozen students, it is being a team leader. This in fact gives me a great pleasure and sense of responsibility. Would I make the same choice if I had my life over again? Yes – to be honest there was never really any question of abandoning my dream of becoming a researcher despite all obstacles.\n\nTrue or False: Nothing stopped Rio from becoming a researcher.",
       "options": [
         "True",
@@ -205,12 +224,14 @@
       "id": 20,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (a young researcher):\n\nIt’s now more than 16 years since I started studying Physics. Sixteen years of working day and night – that's nearly half my life, said Rio, a young researcher. Some may say that I might have faced some problems and obstacles that made me get bored of that. Yes – I faced many, but never felt unsafe or got stuck. The fact is exactly the opposite, difficulties and problems often improved my way of thinking and developed my progress ever. Physics, the number one reason that kicked me out of my comfortable life, has constantly changed my attitude toward life, but the one thing that has not changed is my love of understanding, in depth, the parts of the world around us. Since I was a child, I have loved inventing, understanding and repairing technical and mechanical objects. Again, not everything is easy all the time, success needs talent, ambition and much more hard work is also needed to be a successful researcher. Recently, another important thing that has made me feel more confident is to look after a dozen students, it is being a team leader. This in fact gives me a great pleasure and sense of responsibility. Would I make the same choice if I had my life over again? Yes – to be honest there was never really any question of abandoning my dream of becoming a researcher despite all obstacles.\n\nComplete:\n1. Physics has changed Rio's ______.\n2. Rio is now about ______ years old.\n3. Being a team leader gives Rio ______ and ______.\nWhat do these refer to? 4. many ('I faced many')  5. This ('This in fact gives me a great pleasure')",
       "model_answer": "1. attitude toward life\n2. about 32 or a little more (16 years is nearly half his life)\n3. a great pleasure / a sense of responsibility\n4. problems and obstacles\n5. looking after a dozen students (being a team leader)"
     },
     {
       "id": 21,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "I liked the music, it was an odd ______ of Jazz and Opera. (mixture)",
       "options": [
         "routine",
@@ -225,6 +246,7 @@
     {
       "id": 22,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "You can't do it alone, discuss it with your ______. (someone you work with)",
       "options": [
         "routine",
@@ -239,6 +261,7 @@
     {
       "id": 23,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Amjad was suffering from a complete ______ of confidence that caused his failure. (not having)",
       "options": [
         "routine",
@@ -253,6 +276,7 @@
     {
       "id": 24,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "His morning ______ starts with a cup of tea followed by a shower. (something we do regularly)",
       "options": [
         "routine",
@@ -267,6 +291,7 @@
     {
       "id": 25,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "The school has a system of ______ to encourage good behaviour. (giving good things)",
       "options": [
         "routine",
@@ -281,6 +306,7 @@
     {
       "id": 26,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "They let me have the computer set on ______ for thirty days.",
       "options": [
         "employment",
@@ -295,6 +321,7 @@
     {
       "id": 27,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "There are limited ______ opportunities in Palestine; it is hard to find a job.",
       "options": [
         "employment",
@@ -309,6 +336,7 @@
     {
       "id": 28,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "Dr. Sami is equally famous in the ______ of Politics and Science.",
       "options": [
         "employment",
@@ -323,6 +351,7 @@
     {
       "id": 29,
       "unit": "Vocabulary",
+      "lesson": "english-u4",
       "text": "Many smokers who are ______ to nicotine can't cut down easily.",
       "options": [
         "employment",
@@ -337,6 +366,7 @@
     {
       "id": 30,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "Sarah worked hard but she was ______ not to be chosen.",
       "options": [
         "employment",
@@ -351,6 +381,7 @@
     {
       "id": 31,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "I felt quite excited when the plane ______ safely.",
       "options": [
         "breaks down",
@@ -365,6 +396,7 @@
     {
       "id": 32,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "The job ______ to be harder than we thought.",
       "options": [
         "breaks down",
@@ -379,6 +411,7 @@
     {
       "id": 33,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Rescue crews are ______ in case of any problem.",
       "options": [
         "breaks down",
@@ -393,6 +426,7 @@
     {
       "id": 34,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "After his long absence through illness, he had to meet his friends to ______ with them.",
       "options": [
         "breaks down",
@@ -407,6 +441,7 @@
     {
       "id": 35,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The printing machine often ______; you need to buy a new one.",
       "options": [
         "breaks down",
@@ -422,6 +457,7 @@
       "id": 36,
       "type": "written",
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "Complete using behave / rated / operation / paid / charge with co-, mis-, over- or under-:\n1. We want to thank you for your ______ and support.\n2. I don't think it's as good as people say; the book is very ______.\n3. Most of the staff are disappointed since they are overworked but ______.\n4. Generally speaking, kids often ______ when they are bored or tired.\n5. Don't buy things online. They often ______ you.",
       "model_answer": "1. co-operation\n2. overrated\n3. underpaid\n4. misbehave\n5. overcharge"
     },
@@ -429,6 +465,7 @@
       "id": 37,
       "type": "written",
       "unit": "Grammar",
+      "lesson": "english-grammar",
       "text": "Complete with the correct tense:\n1. My son ______ (not start) work yet. He is still at university.\n2. What ______ you ______ (do) when the headmaster entered the class?\n3. After Rami ______ (read) the letter, he burned it.\n4. Please be quiet! I ______ (study) for the exam.\n5. Nancy usually ______ (tell) us funny stories.",
       "model_answer": "1. hasn't started\n2. were ... doing\n3. had read\n4. am studying\n5. tells",
       "lab": {
@@ -444,6 +481,7 @@
       "id": 38,
       "type": "written",
       "unit": "Grammar",
+      "lesson": "english-grammar",
       "text": "Rewrite using the words in brackets:\n1. 'Did you watch the latest film?' (My friend asked me)\n2. Omar is in hospital. He didn't listen to the doctor's advice. (He wishes)\n3. 'Don't cross the road when the light is red.' (The teacher warned the children)\n4. I didn't follow my mother's advice. (I should)\n5. You'd better edit the article before you publish it. (causative structure)",
       "model_answer": "1. My friend asked me if/whether I had watched the latest film.\n2. He wishes he had listened to the doctor's advice.\n3. The teacher warned the children not to cross the road when the light is/was red.\n4. I should have followed my mother's advice.\n5. You'd better have/get the article edited before you publish it."
     },
@@ -451,6 +489,7 @@
       "id": 39,
       "type": "written",
       "unit": "Grammar",
+      "lesson": "english-grammar",
       "text": "Complete with a, an, the or – (no article):\n1. Have you finished with ___ book I lent you last week?\n2. I need ___ new computer. This one keeps crashing.\n3. Experts say that ___ coffee can be good for your health.\n4. My neighbour is ___ honest person. He always tells the truth.",
       "model_answer": "1. the\n2. a\n3. – (no article)\n4. an"
     },
@@ -458,6 +497,7 @@
       "id": 40,
       "type": "written",
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "Complete with to + infinitive or -ing:\n1. She refused ______ more about her personal life. (say)\n2. I still remember ______ Aya Sofya Mosque in Istanbul. (visit)\n3. Ayman avoided ______ us about his future. (tell)",
       "model_answer": "1. to say\n2. visiting\n3. telling"
     },
@@ -465,6 +505,7 @@
       "id": 41,
       "type": "written",
       "unit": "Grammar",
+      "lesson": "english-u5",
       "text": "Add question tags:\n1. The boys never came late, ______?\n2. Mum will be happy to see you, ______?\n3. Murad always forgets his homework, ______?",
       "model_answer": "1. did they?\n2. won't she?\n3. doesn't he?"
     },
@@ -472,6 +513,7 @@
       "id": 42,
       "type": "written",
       "unit": "Grammar",
+      "lesson": "english-grammar",
       "text": "Do as required:\n1. The baby saw her mother. She stopped crying. (join using as soon as)\n2. How often / you / post pictures on social media? (make a question)",
       "model_answer": "1. As soon as the baby saw her mother, she stopped crying.\n2. How often do you post pictures on social media?"
     },
@@ -479,6 +521,7 @@
       "id": 43,
       "type": "written",
       "unit": "Grammar",
+      "lesson": "english-grammar",
       "text": "Correct the mistake (one in each sentence):\n1. We decided buying a new house near the park.\n2. You should stop for a rest. You have worked for a long time.\n3. It is getting dark. We should leave an hour ago.\n4. There aren't much information about this country.",
       "model_answer": "1. buying → to buy\n2. have worked → have been working\n3. should leave → should have left\n4. aren't → isn't",
       "lab": {
@@ -494,6 +537,7 @@
       "id": 44,
       "type": "written",
       "unit": "Writing",
+      "lesson": "english-writing",
       "text": "Choose one:\n1. All Tech. Institution has started registration for a course about Online Marketing. Write a letter requesting more information: why you are writing, your experience in the field, and ask about the studying system, costs, length and qualifications required. Start with 'Dear Director of All Tech. Institution' and end with 'Yours sincerely, Majid Ahmad'.\n2. You are Alaa. Write an email to your friend Wafa telling them about a funny story that happened to you: who the people were, what happened, where and when, and how you felt.",
       "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing."
     }

@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "Look at those dark clouds! It ______.",
       "options": [
         "rains",
@@ -24,6 +25,7 @@
     {
       "id": 2,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "We ______ to Amman on Sunday. The tickets are already booked.",
       "options": [
         "might travel",
@@ -37,6 +39,7 @@
     {
       "id": 3,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "'The phone is ringing.' 'OK, I ______ it.'",
       "options": [
         "answered",
@@ -50,6 +53,7 @@
     {
       "id": 4,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "I'm not sure yet, but I ______ go to the party.",
       "options": [
         "won't",
@@ -63,6 +67,7 @@
     {
       "id": 5,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "She has trained harder than anyone else, so she ______ win the race.",
       "options": [
         "may well",
@@ -76,6 +81,7 @@
     {
       "id": 6,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "The team has lost every game this year, so it ______ win the cup.",
       "options": [
         "is going to",
@@ -89,6 +95,7 @@
     {
       "id": 7,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "Don't worry about your bags. I ______ you carry them.",
       "options": [
         "helped",
@@ -102,6 +109,7 @@
     {
       "id": 8,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "I've decided what I want to do in life. I ______ a nurse.",
       "options": [
         "became",
@@ -115,6 +123,7 @@
     {
       "id": 9,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "'Tea or coffee?' 'I ______ tea, please.'",
       "options": [
         "will have",
@@ -128,6 +137,7 @@
     {
       "id": 10,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "Slow down! You ______ into that car!",
       "options": [
         "crash",
@@ -141,6 +151,7 @@
     {
       "id": 11,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "I ______ Dr Nabil at 4 p.m. tomorrow. It's written in my diary.",
       "options": [
         "saw",
@@ -154,6 +165,7 @@
     {
       "id": 12,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "Scientists are certain that temperatures ______ to rise in the next fifty years.",
       "options": [
         "may not continue",
@@ -167,6 +179,7 @@
     {
       "id": 13,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "We can't make any plans yet because my father ______ have to work on Friday.",
       "options": [
         "is",
@@ -180,6 +193,7 @@
     {
       "id": 14,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "Take a jacket with you. It ______ be cold later, but I'm not certain.",
       "options": [
         "can't",
@@ -193,6 +207,7 @@
     {
       "id": 15,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "He hasn't studied at all, so he ______ pass the exam.",
       "options": [
         "is going to",
@@ -206,6 +221,7 @@
     {
       "id": 16,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "The next train to arrive at platform 2 ______ the 9.15 from Cairo.",
       "options": [
         "will be",
@@ -219,6 +235,7 @@
     {
       "id": 17,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "I promise I ______ anyone your secret.",
       "options": [
         "don't tell",
@@ -232,6 +249,7 @@
     {
       "id": 18,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "The bus has already left. We ______ be at school on time now.",
       "options": [
         "will",
@@ -245,6 +263,7 @@
     {
       "id": 19,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "Amal ______ study medicine. She made that decision two years ago.",
       "options": [
         "is going to",
@@ -258,6 +277,7 @@
     {
       "id": 20,
       "unit": "Grammar",
+      "lesson": "english-u4",
       "text": "If you don't apply for the job, you obviously ______ get it.",
       "options": [
         "won't",

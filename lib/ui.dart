@@ -13,8 +13,9 @@ Future<Catalog>? _catalog;
 Future<Catalog> loadCatalog({bool refresh = false}) {
   if (refresh || _catalog == null) {
     // Exempt topics come first, so no list is built without them.
-    _catalog = (data.catalog(), data.exemptions()).wait.then((r) {
-      final (c, exemptions) = r;
+    _catalog = (data.catalog(), data.exemptions(), data.bookUnits()).wait.then((r) {
+      final (c, exemptions, bookUnits) = r;
+      Store.instance.bookUnits = bookUnits;
       Store.instance.setExemptions(exemptions);
       Store.instance.setPublished({for (final s in c.subjects) for (final e in s.exams) e.id});
       return c;
@@ -153,6 +154,10 @@ final _ltrRun = RegExp(r'[^\u0600-\u06FF\s][^\u0600-\u06FF]*[^\u0600-\u06FF\s]|[
 /// as left-to-right text (Unicode LRE … PDF).
 String bidi(String text) =>
     text.replaceAllMapped(_ltrRun, (m) => '\u202A${m[0]}\u202C');
+
+/// A name that is all English, such as "Only a game?", keeps its last mark in
+/// place on an Arabic page. Any other name is left as it is.
+String unitText(String text) => _arabic.hasMatch(text) ? text : '\u202A$text\u202C';
 
 /// Exams already fetched in this session, shared by practice screens.
 final _exams = <String, Future<Exam>>{};
@@ -314,6 +319,27 @@ class RegionNotes extends StatelessWidget {
         ),
       ),
   ]);
+}
+
+/// Chooses between the units of the book, or of the Gaza packet, and skills.
+class UnitOrder extends StatelessWidget {
+  final bool byBook, gaza;
+  final ValueChanged<bool> onChanged;
+  const UnitOrder({super.key, required this.byBook, required this.gaza, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: SegmentedButton<bool>(
+      segments: [
+        ButtonSegment(value: true, label: Text(gaza ? 'حسب الرزمة' : 'حسب الكتاب')),
+        const ButtonSegment(value: false, label: Text('حسب المهارة')),
+      ],
+      selected: {byBook},
+      showSelectedIcon: false,
+      onSelectionChanged: (s) => onChanged(s.single),
+    ),
+  );
 }
 
 /// A question's text and figure, shared by the exam and practice screens.

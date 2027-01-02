@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "This course is ______. You don't have to take it.",
       "options": [
         "optional",
@@ -24,6 +25,7 @@
     {
       "id": 2,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "It's easy to make friends with ______ people who enjoy the same things as you.",
       "options": [
         "reluctant",
@@ -37,6 +39,7 @@
     {
       "id": 3,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "She has great ______ and could become an excellent singer one day.",
       "options": [
         "excuse",
@@ -50,6 +53,7 @@
     {
       "id": 4,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "'I was tired' is not a good ______ for missing the lesson.",
       "options": [
         "factor",
@@ -63,6 +67,7 @@
     {
       "id": 5,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "He gets up at six, has breakfast and walks to work. That is his daily ______.",
       "options": [
         "routine",
@@ -76,6 +81,7 @@
     {
       "id": 6,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "The car was ______ in the mud and we couldn't move it.",
       "options": [
         "stuck",
@@ -89,6 +95,7 @@
     {
       "id": 7,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "All students are encouraged to ______ in the school activities.",
       "options": [
         "neglect",
@@ -102,6 +109,7 @@
     {
       "id": 8,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "The cost of living is an important ______ when you choose a university.",
       "options": [
         "stranger",
@@ -115,6 +123,7 @@
     {
       "id": 9,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "We have ______ by email since she moved to Canada.",
       "options": [
         "kept in touch",
@@ -128,6 +137,7 @@
     {
       "id": 10,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "What a ______! We met in Istanbul, and neither of us knew the other was there.",
       "options": [
         "routine",
@@ -141,6 +151,7 @@
     {
       "id": 11,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "I had never seen anyone at the party before. They were all ______ to me.",
       "options": [
         "colleagues",
@@ -154,6 +165,7 @@
     {
       "id": 12,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "When my cousins visit Nablus, we ______ them up in our house.",
       "options": [
         "put",
@@ -167,6 +179,7 @@
     {
       "id": 13,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "I haven't seen you for months! Let's have coffee and ______ with each other's news.",
       "options": [
         "take part",
@@ -180,6 +193,7 @@
     {
       "id": 14,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "At first we thought he was joking, but it ______ that he was serious.",
       "options": [
         "caught up",
@@ -193,6 +207,7 @@
     {
       "id": 15,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "He was ______ to talk about the accident, so we didn't ask him again.",
       "options": [
         "worth",
@@ -206,6 +221,7 @@
     {
       "id": 16,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "Football is fun, but don't ______ your studies because of it.",
       "options": [
         "outweigh",
@@ -219,6 +235,7 @@
     {
       "id": 17,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "The plan was very ______, and people argued about it for weeks.",
       "options": [
         "co-ordinated",
@@ -232,6 +249,7 @@
     {
       "id": 18,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "It isn't ______ repairing this old computer. A new one is cheaper.",
       "options": [
         "capable",
@@ -245,6 +263,7 @@
     {
       "id": 19,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "The advantages of this job ______ the disadvantages, so I'm going to accept it.",
       "options": [
         "reveal",
@@ -258,6 +277,7 @@
     {
       "id": 20,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "She loves what she does. ______ is more important to her than a high salary.",
       "options": [
         "Job description",

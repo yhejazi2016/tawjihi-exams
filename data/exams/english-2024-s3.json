@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "(Reading: Coincidence) How long had it been since Susan last thought about Jan before talking to her old school friend?",
       "options": [
         "A few months",
@@ -24,6 +25,7 @@
     {
       "id": 2,
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "(Reading: Coincidence) How did the speaker and Jan recognize each other?",
       "options": [
         "their eyes met",
@@ -37,6 +39,7 @@
     {
       "id": 3,
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "(Reading: Misunderstanding) How often does the company organize a day of meeting for those who work from home?",
       "options": [
         "Once a month",
@@ -50,6 +53,7 @@
     {
       "id": 4,
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "(Reading: Misunderstanding) What was the purpose of the meetings organised by the company?",
       "options": [
         "To review performance",
@@ -63,6 +67,7 @@
     {
       "id": 5,
       "unit": "Reading",
+      "lesson": "english-r3",
       "text": "(Reading: The Nakba) How many Palestinians were forced to leave their homes as a result of the Nakba?",
       "options": [
         "over 700,000",
@@ -76,6 +81,7 @@
     {
       "id": 6,
       "unit": "Reading",
+      "lesson": "english-r3",
       "text": "(Reading: The Nakba) Where do most Palestinians living abroad settle?",
       "options": [
         "Palestine itself",
@@ -89,6 +95,7 @@
     {
       "id": 7,
       "unit": "Reading",
+      "lesson": "english-r3",
       "text": "(Reading: The Nakba) What became a \"home from home\" for many displaced Palestinians?",
       "options": [
         "refugee camps",
@@ -102,6 +109,7 @@
     {
       "id": 8,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "He posted the invitations to the party ______ to ensure everyone could come.",
       "options": [
         "in advance",
@@ -113,6 +121,7 @@
     {
       "id": 9,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "The ______ reviewed the checklist before landing.",
       "options": [
         "co-author",
@@ -124,6 +133,7 @@
     {
       "id": 10,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "______ can reduce stress and anxiety at work.",
       "options": [
         "Job application",
@@ -135,6 +145,7 @@
     {
       "id": 11,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "She was worried about the long-term effects of ______ on her health.",
       "options": [
         "overwork",
@@ -146,6 +157,7 @@
     {
       "id": 12,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The ______ of the project to the new team was completed smoothly.",
       "options": [
         "handover",
@@ -158,6 +170,7 @@
       "id": 13,
       "unit": "Grammar",
       "topic": "english-participles",
+      "lesson": "english-grammar",
       "text": "The ______ lake looked beautiful under the winter sun.",
       "options": [
         "frozen",
@@ -170,6 +183,7 @@
       "id": 14,
       "unit": "Grammar",
       "topic": "english-modals",
+      "lesson": "english-u4",
       "text": "They ______ arrive later than expected due to traffic.",
       "options": [
         "may",
@@ -182,6 +196,7 @@
       "id": 15,
       "unit": "Grammar",
       "topic": "english-modals",
+      "lesson": "english-u7",
       "text": "He ______ apologized for the misunderstanding instead of ignoring it.",
       "options": [
         "should",
@@ -194,6 +209,7 @@
       "id": 16,
       "unit": "Grammar",
       "topic": "english-tenses",
+      "lesson": "english-u1",
       "text": "We must wake her. She ______ for 15 hours.",
       "options": [
         "has slept",
@@ -214,6 +230,7 @@
       "id": 17,
       "unit": "Grammar",
       "topic": "english-tenses",
+      "lesson": "english-u1",
       "text": "Don't interrupt me! I ______ about my exam now.",
       "options": [
         "am thinking",
@@ -234,6 +251,7 @@
       "id": 18,
       "unit": "Grammar",
       "topic": "english-tenses",
+      "lesson": "english-u1",
       "text": "I have already ______ my homework. I'm ready to go for a walk with you.",
       "options": [
         "finished",
@@ -254,6 +272,7 @@
       "id": 19,
       "unit": "Grammar",
       "topic": "english-tenses",
+      "lesson": "english-u1",
       "text": "My parents ______ roller-skates because they are dangerous.",
       "options": [
         "doesn't like",
@@ -273,6 +292,7 @@
     {
       "id": 20,
       "unit": "Romeo and Juliet",
+      "lesson": "english-romeo",
       "text": "Lady Capulet and Lady Montague are wise because they ______.",
       "options": [
         "try to prevent their husbands from joining the fight",
@@ -286,6 +306,7 @@
     {
       "id": 21,
       "unit": "Romeo and Juliet",
+      "lesson": "english-romeo",
       "text": "Tybalt doesn't attack Romeo at the Capulets' party because ______.",
       "options": [
         "Romeo runs away",
@@ -299,6 +320,7 @@
     {
       "id": 22,
       "unit": "Romeo and Juliet",
+      "lesson": "english-romeo",
       "text": "When Romeo arrives during the fight in the street, ______.",
       "options": [
         "Tybalt gives him a hug",
@@ -312,6 +334,7 @@
     {
       "id": 23,
       "unit": "King Lear",
+      "lesson": "english-lear",
       "text": "Cordelia refuses to flatter her father as her sisters have done because she ______.",
       "options": [
         "finds them insincere and doesn't want to boast as they do",
@@ -325,6 +348,7 @@
     {
       "id": 24,
       "unit": "King Lear",
+      "lesson": "english-lear",
       "text": "Lear begins to fear that he ______ after he experiences Goneril's poor treatment.",
       "options": [
         "will love poor treatment",
@@ -338,6 +362,7 @@
     {
       "id": 25,
       "unit": "King Lear",
+      "lesson": "english-lear",
       "text": "After confessing to poisoning Regan, Goneril ______.",
       "options": [
         "is arrested and imprisoned",
@@ -351,6 +376,7 @@
     {
       "id": 26,
       "unit": "King Lear",
+      "lesson": "english-lear",
       "text": "Goneril and Regan's comments about Lear's age and judgment reveal that they ______.",
       "options": [
         "care about their father's well-being",
@@ -364,6 +390,7 @@
     {
       "id": 27,
       "unit": "King Lear",
+      "lesson": "english-lear",
       "text": "Edmund ______ to make the pretended fight with Edgar seem more real.",
       "options": [
         "breaks the furniture in the room",
@@ -378,12 +405,14 @@
       "id": 28,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "Read the two stories:\n\nCoincidence: A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\nMisunderstanding: About three or four times a year, a company that I do some work for organizes a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\nComplete the table for the two stories: characters, place and kind of story.",
       "model_answer": "First story: characters: Susan (the narrator), Jan, an old school friend / place: on a train in London / kind: a coincidence.\nSecond story: characters: the narrator, a stranger (mistaken for her colleague Dan) / place: the breakfast room of a hotel / kind: a misunderstanding."
     },
     {
       "id": 29,
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "Read the two stories:\n\nCoincidence: A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\nMisunderstanding: About three or four times a year, a company that I do some work for organizes a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\nTrue or False: Jan had been living in Italy for over five years.",
       "options": [
         "True",
@@ -395,6 +424,7 @@
     {
       "id": 30,
       "unit": "Reading",
+      "lesson": "english-u3",
       "text": "Read the two stories:\n\nCoincidence: A couple of years ago, I was talking to an old school friend that I’d kept in touch with when she mentioned another person called Jan, who had been in the same class as us. Neither of us had heard from her, or even thought about her, for over ten years. I didn’t give the conversation another thought until three days later, when I was working in London for two days. As I was travelling to the office, I saw a woman on the train. Our eyes met and we seemed to recognise each other. ‘Excuse me,’ she said, ‘but are you Susan?’ It was, of course, Jan. As it turned out, she was only visiting London for a few days and was about to return to Italy, where she had lived for over five years.\nMisunderstanding: About three or four times a year, a company that I do some work for organizes a day of meetings for those of us that work from home. They put us up in a hotel and it’s a good chance for colleagues who don’t meet that often to catch up with each other. The last time this happened, I arrived at the hotel quite late and went straight to bed. The next morning, I walked into the breakfast room and saw my old colleague Dan, a short man with a bald head, standing with his back to me. ‘Good morning, Dan,’ I said, patting him on the head in a friendly way. Unfortunately, the man who turned to face me wasn’t Dan at all, but a complete stranger. To make things worse, he was a rather formal man who didn’t see the funny side of the situation. ‘I’m sorry to say that you may have made an error,’ he said.\n\nTrue or False: The narrator arrived at the hotel early in the morning and went straight to bed.",
       "options": [
         "True",
@@ -407,12 +437,14 @@
       "id": 31,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-r3",
       "text": "Read the text (the Nakba):\n\nIt’s estimated that, as a result of the Nakba, over 700,000 Palestinians were forced to leave their homes in 1948 and 1949 (about 80% of the original population), with more to follow. Today, there are more Palestinians living abroad than in Palestine itself, mostly in Jordan or other Arab states but also in the USA, Europe and other non-Arab countries.\nAt the time, I don’t think we completely realised the full scale of this Diaspora, but I do remember our home in New York became a meeting place for many displaced Palestinians, mostly young men. My aunt would cook them Palestinian food and it became a ‘home from home’ for them. In return, they would have to suffer her insistent questioning about their backgrounds. What town or village were they from? Who were their relatives?\nThese kinds of questions have always been part of normal conversation among Palestinians, but I now realise the deeper importance that they had after 1948. It was a way to reassure ourselves that these places had not disappeared, as if simply by naming them they could be preserved in reality. The constant discussions about people’s origins and backgrounds were a way of returning to their homeland, at least in imagination.\nWhat people sometimes forget is that for us, the idea of return was a very real one. ‘It’s our home,’ people would say, ‘so how is it possible that we won’t be going back soon? Surely the rest of the world can see how unfairly we’ve been treated, and won’t allow it to continue.'\n\n1. What was the significance of the author's home in New York during that time?\n2. What kind of questions did the author's aunt ask the displaced Palestinians? (three)\n3. Why was the idea of return significant for Palestinians? (two)",
       "model_answer": "1. It became a meeting place for many displaced Palestinians, a 'home from home' for them.\n2. a. What town or village were they from?  b. Who were their relatives?  c. Questions about their backgrounds/origins.\n3. a. Palestine was their home, so they could not imagine not going back soon.\n   b. They believed the world could see how unfairly they had been treated and would not allow it to continue."
     },
     {
       "id": 32,
       "unit": "Reading",
+      "lesson": "english-r3",
       "text": "Read the text (the Nakba):\n\nIt’s estimated that, as a result of the Nakba, over 700,000 Palestinians were forced to leave their homes in 1948 and 1949 (about 80% of the original population), with more to follow. Today, there are more Palestinians living abroad than in Palestine itself, mostly in Jordan or other Arab states but also in the USA, Europe and other non-Arab countries.\nAt the time, I don’t think we completely realised the full scale of this Diaspora, but I do remember our home in New York became a meeting place for many displaced Palestinians, mostly young men. My aunt would cook them Palestinian food and it became a ‘home from home’ for them. In return, they would have to suffer her insistent questioning about their backgrounds. What town or village were they from? Who were their relatives?\nThese kinds of questions have always been part of normal conversation among Palestinians, but I now realise the deeper importance that they had after 1948. It was a way to reassure ourselves that these places had not disappeared, as if simply by naming them they could be preserved in reality. The constant discussions about people’s origins and backgrounds were a way of returning to their homeland, at least in imagination.\nWhat people sometimes forget is that for us, the idea of return was a very real one. ‘It’s our home,’ people would say, ‘so how is it possible that we won’t be going back soon? Surely the rest of the world can see how unfairly we’ve been treated, and won’t allow it to continue.'\n\nTrue or False: Conversations about people's origins and backgrounds were a common occurrence among Palestinians.",
       "options": [
         "True",
@@ -424,6 +456,7 @@
     {
       "id": 33,
       "unit": "Reading",
+      "lesson": "english-r3",
       "text": "Read the text (the Nakba):\n\nIt’s estimated that, as a result of the Nakba, over 700,000 Palestinians were forced to leave their homes in 1948 and 1949 (about 80% of the original population), with more to follow. Today, there are more Palestinians living abroad than in Palestine itself, mostly in Jordan or other Arab states but also in the USA, Europe and other non-Arab countries.\nAt the time, I don’t think we completely realised the full scale of this Diaspora, but I do remember our home in New York became a meeting place for many displaced Palestinians, mostly young men. My aunt would cook them Palestinian food and it became a ‘home from home’ for them. In return, they would have to suffer her insistent questioning about their backgrounds. What town or village were they from? Who were their relatives?\nThese kinds of questions have always been part of normal conversation among Palestinians, but I now realise the deeper importance that they had after 1948. It was a way to reassure ourselves that these places had not disappeared, as if simply by naming them they could be preserved in reality. The constant discussions about people’s origins and backgrounds were a way of returning to their homeland, at least in imagination.\nWhat people sometimes forget is that for us, the idea of return was a very real one. ‘It’s our home,’ people would say, ‘so how is it possible that we won’t be going back soon? Surely the rest of the world can see how unfairly we’ve been treated, and won’t allow it to continue.'\n\nTrue or False: Discussing people's origins and backgrounds served as a way to maintain a connection to their homeland.",
       "options": [
         "True",
@@ -435,6 +468,7 @@
     {
       "id": 34,
       "unit": "Reading",
+      "lesson": "english-r3",
       "text": "Read the text (the Nakba):\n\nIt’s estimated that, as a result of the Nakba, over 700,000 Palestinians were forced to leave their homes in 1948 and 1949 (about 80% of the original population), with more to follow. Today, there are more Palestinians living abroad than in Palestine itself, mostly in Jordan or other Arab states but also in the USA, Europe and other non-Arab countries.\nAt the time, I don’t think we completely realised the full scale of this Diaspora, but I do remember our home in New York became a meeting place for many displaced Palestinians, mostly young men. My aunt would cook them Palestinian food and it became a ‘home from home’ for them. In return, they would have to suffer her insistent questioning about their backgrounds. What town or village were they from? Who were their relatives?\nThese kinds of questions have always been part of normal conversation among Palestinians, but I now realise the deeper importance that they had after 1948. It was a way to reassure ourselves that these places had not disappeared, as if simply by naming them they could be preserved in reality. The constant discussions about people’s origins and backgrounds were a way of returning to their homeland, at least in imagination.\nWhat people sometimes forget is that for us, the idea of return was a very real one. ‘It’s our home,’ people would say, ‘so how is it possible that we won’t be going back soon? Surely the rest of the world can see how unfairly we’ve been treated, and won’t allow it to continue.'\n\nTrue or False: The idea of return to Palestine was deeply ingrained in the Palestinian consciousness.",
       "options": [
         "True",
@@ -446,6 +480,7 @@
     {
       "id": 35,
       "unit": "Reading",
+      "lesson": "english-r3",
       "text": "Read the text (the Nakba):\n\nIt’s estimated that, as a result of the Nakba, over 700,000 Palestinians were forced to leave their homes in 1948 and 1949 (about 80% of the original population), with more to follow. Today, there are more Palestinians living abroad than in Palestine itself, mostly in Jordan or other Arab states but also in the USA, Europe and other non-Arab countries.\nAt the time, I don’t think we completely realised the full scale of this Diaspora, but I do remember our home in New York became a meeting place for many displaced Palestinians, mostly young men. My aunt would cook them Palestinian food and it became a ‘home from home’ for them. In return, they would have to suffer her insistent questioning about their backgrounds. What town or village were they from? Who were their relatives?\nThese kinds of questions have always been part of normal conversation among Palestinians, but I now realise the deeper importance that they had after 1948. It was a way to reassure ourselves that these places had not disappeared, as if simply by naming them they could be preserved in reality. The constant discussions about people’s origins and backgrounds were a way of returning to their homeland, at least in imagination.\nWhat people sometimes forget is that for us, the idea of return was a very real one. ‘It’s our home,’ people would say, ‘so how is it possible that we won’t be going back soon? Surely the rest of the world can see how unfairly we’ve been treated, and won’t allow it to continue.'\n\nTrue or False: The author believes that the rest of the world has done enough to address the injustices faced by Palestinians.",
       "options": [
         "True",
@@ -457,6 +492,7 @@
     {
       "id": 36,
       "unit": "Reading",
+      "lesson": "english-r3",
       "text": "Read the text (the Nakba):\n\nIt’s estimated that, as a result of the Nakba, over 700,000 Palestinians were forced to leave their homes in 1948 and 1949 (about 80% of the original population), with more to follow. Today, there are more Palestinians living abroad than in Palestine itself, mostly in Jordan or other Arab states but also in the USA, Europe and other non-Arab countries.\nAt the time, I don’t think we completely realised the full scale of this Diaspora, but I do remember our home in New York became a meeting place for many displaced Palestinians, mostly young men. My aunt would cook them Palestinian food and it became a ‘home from home’ for them. In return, they would have to suffer her insistent questioning about their backgrounds. What town or village were they from? Who were their relatives?\nThese kinds of questions have always been part of normal conversation among Palestinians, but I now realise the deeper importance that they had after 1948. It was a way to reassure ourselves that these places had not disappeared, as if simply by naming them they could be preserved in reality. The constant discussions about people’s origins and backgrounds were a way of returning to their homeland, at least in imagination.\nWhat people sometimes forget is that for us, the idea of return was a very real one. ‘It’s our home,’ people would say, ‘so how is it possible that we won’t be going back soon? Surely the rest of the world can see how unfairly we’ve been treated, and won’t allow it to continue.'\n\nTrue or False: Naming the towns and villages where displaced Palestinians came from was a way to ensure they were remembered.",
       "options": [
         "True",
@@ -469,12 +505,14 @@
       "id": 37,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\n1. What are the three main reasons for including a sport in the Olympics?\n2. Why is global popularity important for a sport to be part of the Olympic Games?",
       "model_answer": "1. a. Global popularity  b. Its competitive nature  c. The potential for audience engagement.\n2. It ensures that athletes from various parts of the world have the opportunity to compete, which makes the Olympics a truly international event."
     },
     {
       "id": 38,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\nTrue or False: A sport must have a narrow following across different countries to be included in the Olympics.",
       "options": [
         "True",
@@ -486,6 +524,7 @@
     {
       "id": 39,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\nTrue or False: Audience engagement is a key factor in selecting sports for the Olympics.",
       "options": [
         "True",
@@ -498,6 +537,7 @@
       "id": 40,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\nComplete:\n1. A sport must demonstrate ______, ______ and ______ to ensure it is competitive for the Olympics.\n2. The Olympics aim to fascinate viewers by showcasing sports that are ______ to watch.",
       "model_answer": "1. skill, strength and strategy\n2. exciting"
     },
@@ -505,12 +545,14 @@
       "id": 41,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (the Olympic Games):\n\nWhen selecting a game to be included in the Olympic Games, one of the main reasons is its global popularity. A sport must have a broad following across different countries and continents, ensuring that athletes from various parts of the world have the opportunity to compete. This helps to make the Olympics a truly international event, showcasing sports that are enjoyed by people everywhere.\nAnother important reason for including a game in the Olympics is its competitive nature. The sport must have clear rules and regulations that allow for fair competition. It should also be challenging, requiring athletes to demonstrate skill, strength, and strategy. This ensures that the Olympic Games remain a distinguished event where only the best athletes can compete and win.\nFinally, the potential for audience engagement plays a key role in deciding whether a game should be included in the Olympics. Sports that are exciting to watch, either in person or on television, are more likely to be chosen. This is because the Olympics aim to fascinate and inspire viewers around the world, encouraging them to take an interest in different sports and to support their favorite athletes.\n\nWhat do these refer to?\n1. reason ('Another important reason', paragraph 2)\n2. This ('This is because the Olympics aim to fascinate...', paragraph 3)",
       "model_answer": "1. a reason for including a game in the Olympics\n2. the fact that sports which are exciting to watch are more likely to be chosen"
     },
     {
       "id": 42,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "Match with the meaning: everyday things we do regularly",
       "options": [
         "impatient",
@@ -525,6 +567,7 @@
     {
       "id": 43,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "Match with the meaning: not wanting to wait",
       "options": [
         "impatient",
@@ -539,6 +582,7 @@
     {
       "id": 44,
       "unit": "Vocabulary",
+      "lesson": "english-u4",
       "text": "Match with the meaning: frightened",
       "options": [
         "impatient",
@@ -553,6 +597,7 @@
     {
       "id": 45,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "Match with the meaning: ignore",
       "options": [
         "impatient",
@@ -567,6 +612,7 @@
     {
       "id": 46,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "Match with the meaning: made very angry",
       "options": [
         "impatient",
@@ -581,6 +627,7 @@
     {
       "id": 47,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "There's no ______ in worrying about things you can't control.",
       "options": [
         "claims",
@@ -595,6 +642,7 @@
     {
       "id": 48,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "They plan to ______ food to the homeless.",
       "options": [
         "claims",
@@ -609,6 +657,7 @@
     {
       "id": 49,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "The company ______ that its product is the best on the market.",
       "options": [
         "claims",
@@ -623,6 +672,7 @@
     {
       "id": 50,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "The email ______ the deadline for the project.",
       "options": [
         "claims",
@@ -637,6 +687,7 @@
     {
       "id": 51,
       "unit": "Vocabulary",
+      "lesson": "english-u4",
       "text": "The sizes of the shirts ______ from small to extra-large.",
       "options": [
         "claims",
@@ -653,6 +704,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-tenses",
+      "lesson": "english-u3",
       "text": "Circle the correct answer: Mr Smith (retire / retired) last year after he (had been / has been) with his company for over 30 years.",
       "model_answer": "retired ... had been",
       "explanation": "Past simple for 'last year'; past perfect for the earlier, longer period.",
@@ -670,6 +722,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-reported",
+      "lesson": "english-u2",
       "text": "Complete with to + infinitive or -ing form:\n1. Don't you mind ______ away from your family for such a long time? (be)\n2. Finally, I remembered ______ your book! Here it is. (bring)\n3. The manager promised ______ the report as soon as possible. (read)\n4. Our neighbours apologized for ______ such noise. (make)",
       "model_answer": "1. being\n2. to bring\n3. to read\n4. making",
       "explanation": "mind + -ing; remember + to (remember, then do it); promise + to; preposition + -ing."
@@ -679,6 +732,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-reported",
+      "lesson": "english-u5",
       "text": "Report the following:\n1. 'Who is your favourite author?' My teacher asked me ...\n2. 'Will you be attending the workshop?' The doctor asked the nurses ...\n3. 'What time does the meeting start?' The participants asked the organizer ...",
       "model_answer": "1. My teacher asked me who my favourite author was.\n2. The doctor asked the nurses if/whether they would be attending the workshop.\n3. The participants asked the organizer what time the meeting started."
     },
@@ -687,6 +741,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-tags",
+      "lesson": "english-u5",
       "text": "Add question tags:\n1. I'd never reveal the secret, no matter what, ______?\n2. We're struggling to live, ______?",
       "model_answer": "1. would I?\n2. aren't we?",
       "explanation": "'never' makes the sentence negative, so the tag is positive."
@@ -694,6 +749,7 @@
     {
       "id": 56,
       "unit": "Romeo and Juliet",
+      "lesson": "english-romeo",
       "text": "(Romeo and Juliet) True or False: Women were allowed to act during Shakespeare's time.",
       "options": [
         "True",
@@ -705,6 +761,7 @@
     {
       "id": 57,
       "unit": "Romeo and Juliet",
+      "lesson": "english-romeo",
       "text": "(Romeo and Juliet) True or False: Romeo has more reasons to love Tybalt than hate him.",
       "options": [
         "True",
@@ -716,6 +773,7 @@
     {
       "id": 58,
       "unit": "Romeo and Juliet",
+      "lesson": "english-romeo",
       "text": "(Romeo and Juliet) True or False: Romeo predicts his fate and what will happen to him from the beginning of the story.",
       "options": [
         "True",
@@ -727,6 +785,7 @@
     {
       "id": 59,
       "unit": "Romeo and Juliet",
+      "lesson": "english-romeo",
       "text": "(Romeo and Juliet) True or False: Friar Lawrence asks the Nurse to help Juliet take the liquid.",
       "options": [
         "True",
@@ -739,12 +798,14 @@
       "id": 60,
       "type": "written",
       "unit": "Romeo and Juliet",
+      "lesson": "english-romeo",
       "text": "(Romeo and Juliet) Read the quotation: \"A member of my family died here today. And so I shall give you a hard punishment that will make you all sorry for my loss.\"\n1. Who says these words?  2. To whom?  3. Who is the member of his family?  4. What happened to him?  5. Why is the person given a hard punishment?",
       "model_answer": "1. Prince Escalus.\n2. To Lord Capulet and Lord Montague (the two families).\n3. Mercutio.\n4. He was killed by Tybalt in the street fight.\n5. Because Romeo killed Tybalt (and the families broke the peace again), so Romeo is banished from Verona."
     },
     {
       "id": 61,
       "unit": "King Lear",
+      "lesson": "english-lear",
       "text": "(King Lear) True or False: The King of France loves Cordelia for her money.",
       "options": [
         "True",
@@ -756,6 +817,7 @@
     {
       "id": 62,
       "unit": "King Lear",
+      "lesson": "english-lear",
       "text": "(King Lear) True or False: Edgar tells Lear and Kent who he really is.",
       "options": [
         "True",
@@ -767,6 +829,7 @@
     {
       "id": 63,
       "unit": "King Lear",
+      "lesson": "english-lear",
       "text": "(King Lear) True or False: Lear feels ashamed of the way he behaves towards Cordelia.",
       "options": [
         "True",
@@ -778,6 +841,7 @@
     {
       "id": 64,
       "unit": "King Lear",
+      "lesson": "english-lear",
       "text": "(King Lear) True or False: The Duke of Albany arrests Edmund because he doesn't lead the army well.",
       "options": [
         "True",
@@ -790,6 +854,7 @@
       "id": 65,
       "type": "written",
       "unit": "King Lear",
+      "lesson": "english-lear",
       "text": "(King Lear) Read the quotation: \"Love you as a daughter should love her father, no more and no less.\"\n1. Who says these words?  2. To whom?  3. When does the speaker say that?  4. What are the results of these words?",
       "model_answer": "1. Cordelia.\n2. To her father, King Lear.\n3. When Lear divides his kingdom and asks his daughters to say how much they love him.\n4. Lear gets angry, disowns her and gives her share to Goneril and Regan; Kent is banished for defending her; Burgundy refuses to marry her and the King of France marries her."
     },
@@ -797,6 +862,7 @@
       "id": 66,
       "type": "written",
       "unit": "Writing",
+      "lesson": "english-writing",
       "text": "Part A: Your friend Amir is facing a problem in organizing his time and studying for his final exams. Write a short email to your friend giving him some advice on how to organise his time effectively and be ready for his exams.",
       "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing.\nIdeas: make a weekly timetable; divide study into short sessions with breaks; start with difficult subjects; revise with past papers; sleep well and avoid phone distractions."
     },
@@ -804,6 +870,7 @@
       "id": 67,
       "type": "written",
       "unit": "Writing",
+      "lesson": "english-writing",
       "text": "Part B (choose one):\n1. Write a three-paragraph essay about the New Year resolutions you will make: (1) the mistakes or habits you want to change, (2) the reasons and how the changes will help you, (3) the steps that will help you stick to them.\n2. 'Money can provide comfort and opportunities, but true happiness often comes from relationships, personal growth and experiences.' Write a three-paragraph essay discussing this saying and give your opinion.",
       "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing."
     }

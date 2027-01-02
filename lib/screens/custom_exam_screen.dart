@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../book_units.dart';
 import '../custom_exam.dart';
 import '../models.dart';
 import '../regions.dart';
@@ -50,6 +51,9 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
   int? _minutes;
   bool _starting = false;
 
+  /// Chooses by the units of the book and not by skill.
+  bool _byBook = true;
+
   bool get _forStudents => widget.teacher != null;
 
   /// Whether a teacher's exam leaves out what Gaza students are exempt from.
@@ -59,6 +63,21 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
   bool _choice = false;
 
   bool _exempt(PracticeItem i) => Store.instance.exemptions.covers(i.key);
+
+  /// Empty when the subject's questions are already sorted by the book's units.
+  List<UnitSection> get _sections => Store.instance.bookUnits.of(
+    widget.subject.id,
+    _choice ? (_gaza ? Region.gaza : Region.westbank) : Store.instance.region,
+  );
+
+  /// The questions under the unit names the student chooses from, in order.
+  List<PracticeItem> _named(List<PracticeItem> bank) => !_byBook || _sections.isEmpty
+      ? bank
+      : [
+          for (final (section: _, :units) in sortByBook(_sections, bank))
+            for (final MapEntry(key: unit, value: items) in units.entries)
+              for (final i in items) PracticeItem(i.exam, i.index, i.question, bookUnit: unit.label),
+        ];
 
   Future<void> _check(List<PracticeItem> bank, List<PracticeItem> picked, int minutes) async {
     final exam = await Navigator.push<SharedExam>(
@@ -86,9 +105,21 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
     final bank = await loadSubjectItems(widget.subject, withExempt: _forStudents);
     _choice = _forStudents && bank.any(_exempt);
     final request = widget.request;
-    if (request != null) _units.addAll(request.unitsAmong({for (final i in bank) i.unit}));
+    if (request != null) {
+      // "القواعد" asks for a skill, "القدس بوصلة ومجد" for a unit of the book.
+      _units.addAll(request.unitsAmong({for (final i in bank) i.unit}));
+      _byBook = _units.isEmpty;
+      if (_byBook) {
+        final listed = {for (final i in _named(bank)) i.unit};
+        _units.addAll(request.unitsNamed({
+          for (final s in _sections)
+            for (final u in s.units)
+              if (listed.contains(u.label)) u.label: '${u.title} ${u.contents ?? ''}',
+        }));
+      }
+    }
     // Multiple choice is marked by the app, so it comes first when there is enough of it.
-    final enough = matchingQuestions(bank, units: _units, kind: QuestionKind.mcq).length >= _count;
+    final enough = matchingQuestions(_named(bank), units: _units, kind: QuestionKind.mcq).length >= _count;
     _kind = request?.kind ?? (enough ? QuestionKind.mcq : QuestionKind.all);
     return bank;
   }
@@ -116,7 +147,7 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
 
   String _title() => switch (_units.length) {
     0 => 'اختبار في كل الوحدات',
-    1 || 2 => 'اختبار في ${_units.join(' و')}',
+    1 || 2 => 'اختبار في ${_units.map(unitText).join(' و')}',
     final n => 'اختبار في $n وحدات',
   };
 
@@ -126,10 +157,13 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
     body: Loader<List<PracticeItem>>(
       future: _bank,
       onRetry: () => setState(() => _bank = _load()),
-      builder: (bank) => _form(context, [
-        for (final i in bank)
-          if (!_forStudents || !_gaza || !_exempt(i)) i,
-      ]),
+      builder: (bank) => _form(
+        context,
+        _named([
+          for (final i in bank)
+            if (!_forStudents || !_gaza || !_exempt(i)) i,
+        ]),
+      ),
     ),
   );
 
@@ -139,7 +173,9 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
     for (final i in matchingQuestions(bank, kind: _kind)) {
       perUnit[i.unit] = perUnit[i.unit]! + 1;
     }
-    final names = perUnit.keys.toList()..sort((a, b) => perUnit[b]!.compareTo(perUnit[a]!));
+    final names = perUnit.keys.toList();
+    // The book's units keep its order; the others start with the largest.
+    if (!_byBook || _sections.isEmpty) names.sort((a, b) => perUnit[b]!.compareTo(perUnit[a]!));
     final matching = matchingQuestions(bank, units: _units, kind: _kind);
     final available = min(matching.length, ExamRequest.maxCount);
     final count = min(_count, available);
@@ -186,6 +222,15 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
                 ),
               ],
               heading('الوحدات', 'اختر وحدة أو أكثر، أو اترك «كل الوحدات».'),
+              if (_sections.isNotEmpty)
+                UnitOrder(
+                  byBook: _byBook,
+                  gaza: _choice ? _gaza : Store.instance.region == Region.gaza,
+                  onChanged: (v) => setState(() {
+                    _byBook = v;
+                    _units.clear();
+                  }),
+                ),
               Wrap(
                 spacing: 8,
                 runSpacing: 4,
@@ -197,7 +242,7 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
                   ),
                   for (final u in names)
                     FilterChip(
-                      label: Text('$u (${perUnit[u]})'),
+                      label: Text('${unitText(u)} (${perUnit[u]})'),
                       selected: _units.contains(u),
                       onSelected: perUnit[u] == 0 && !_units.contains(u)
                           ? null

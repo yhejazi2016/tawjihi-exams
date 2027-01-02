@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "There is a ______ of clean water in the area, so people have to buy it.",
       "options": [
         "sector",
@@ -24,6 +25,7 @@
     {
       "id": 2,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "After years of research, the scientists finally made a ______.",
       "options": [
         "cutback",
@@ -37,6 +39,7 @@
     {
       "id": 3,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The company needs more lorries to ______ its products around the country.",
       "options": [
         "neglect",
@@ -50,6 +53,7 @@
     {
       "id": 4,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Before you start a business, do some ______ to find out what people want to buy.",
       "options": [
         "market research",
@@ -63,6 +67,7 @@
     {
       "id": 5,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "My uncle is away ______. He is meeting customers in Dubai.",
       "options": [
         "in business",
@@ -76,6 +81,7 @@
     {
       "id": 6,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "You must pay half of the rent ______, before you move in.",
       "options": [
         "in danger",
@@ -89,6 +95,7 @@
     {
       "id": 7,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "He borrowed too much money and now he is ______.",
       "options": [
         "on sale",
@@ -102,6 +109,7 @@
     {
       "id": 8,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Hurry up! We have to be ______. The train won't wait for us.",
       "options": [
         "on time",
@@ -115,6 +123,7 @@
     {
       "id": 9,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Mobile phones must be switched off during ______ and landing.",
       "options": [
         "standby",
@@ -128,6 +137,7 @@
     {
       "id": 10,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "If this machine stops working, we have another one on ______.",
       "options": [
         "takeoff",
@@ -141,6 +151,7 @@
     {
       "id": 11,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The workers are worried about the ______ of their factory by a foreign company.",
       "options": [
         "breakthrough",
@@ -154,6 +165,7 @@
     {
       "id": 12,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "The prefix 'over-' in 'overcooked' means ______.",
       "options": [
         "wrongly",
@@ -167,6 +179,7 @@
     {
       "id": 13,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "The meat was ______ and still red in the middle.",
       "options": [
         "overrated",
@@ -180,6 +193,7 @@
     {
       "id": 14,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "Nurses work long hours for little money. Many people think they are ______.",
       "options": [
         "underpaid",
@@ -193,6 +207,7 @@
     {
       "id": 15,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "The taxi driver ______ us. The ride should cost 20 shekels, not 50.",
       "options": [
         "misheard",
@@ -206,6 +221,7 @@
     {
       "id": 16,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "He plays football as an ______, so he doesn't get any money for it.",
       "options": [
         "adviser",
@@ -219,6 +235,7 @@
     {
       "id": 17,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "Everyone was ______ by his rude comments.",
       "options": [
         "motivated",
@@ -232,6 +249,7 @@
     {
       "id": 18,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "The judges chose the winner according to strict ______.",
       "options": [
         "criteria",
@@ -245,6 +263,7 @@
     {
       "id": 19,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "Your decision should be ______, not based on your personal feelings.",
       "options": [
         "objective",
@@ -258,6 +277,7 @@
     {
       "id": 20,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Several ______ organisations sent food and medicine after the earthquake.",
       "options": [
         "overconfident",
