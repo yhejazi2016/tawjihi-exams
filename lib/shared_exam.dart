@@ -32,6 +32,9 @@ class Audience {
   ].join(' · ');
 }
 
+/// How many sections a teacher can keep.
+const maxSections = 20;
+
 /// An exam a teacher put together for their students. It cannot be changed
 /// once it has a code, so every student gets the same questions in the same
 /// order. Their first results reach the teacher (see exam_results.dart).
@@ -48,6 +51,9 @@ class SharedExam {
   /// Why the admin returned it.
   final String note;
 
+  /// The teacher's sections it was sent to; the student says which is theirs.
+  final List<String> sections;
+
   /// How many students' results have arrived.
   final int results;
 
@@ -59,6 +65,7 @@ class SharedExam {
       created = DateTime.parse(j['created']).toLocal(),
       keys = List<String>.from(j['questions']),
       results = j['results'] ?? 0,
+      sections = List<String>.from(j['sections'] ?? const []),
       audience = Audience.fromJson(j),
       status = j['status'] ?? 'published',
       note = j['note'] ?? '';
@@ -83,6 +90,7 @@ class SharedExam {
     duration: duration,
     created: created,
     keys: keys,
+    sections: sections,
   );
 }
 
@@ -130,12 +138,28 @@ class SharedExamService {
     required int duration,
     required List<String> keys,
     Audience audience = const Audience.myClass(),
+    List<String> sections = const [],
   }) async => SharedExam.fromJson(
     (await ReviewService.call(
       'reviewer/exams',
       code: teacher,
-      body: {'subject': subject, 'title': title, 'duration': duration, 'questions': keys, ...audience.toJson()},
+      body: {
+        'subject': subject,
+        'title': title,
+        'duration': duration,
+        'questions': keys,
+        ...audience.toJson(),
+        if (!audience.all) 'sections': sections,
+      },
     ))['exam'],
+  );
+
+  /// The sections the teacher keeps to choose from.
+  static Future<List<String>> sections(String teacher) async =>
+      List<String>.from((await ReviewService.call('reviewer/exams/sections', code: teacher))['sections']);
+
+  static Future<List<String>> saveSections(String teacher, List<String> sections) async => List<String>.from(
+    (await ReviewService.call('reviewer/exams/sections', code: teacher, body: {'sections': sections}))['sections'],
   );
 
   static Future<void> delete(String teacher, String code) =>

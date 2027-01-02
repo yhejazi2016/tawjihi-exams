@@ -33,7 +33,7 @@ String? studentName(String input) {
 }
 
 /// Sends a student's first result in a teacher's exam to that teacher: the
-/// name they typed and the score, never the answers. An exam whose name was
+/// name they typed, their section and the score, never the answers. An exam whose name was
 /// not asked for, such as one solved before this existed, is never sent.
 /// Kept on the device while offline. Not part of the backup file, which may
 /// pass through other apps.
@@ -51,13 +51,16 @@ class ExamReports extends ChangeNotifier {
   final http.Client _client;
   bool _sending = false;
 
-  static const _key = 'examReports', _nameKey = 'studentName';
+  static const _key = 'examReports', _nameKey = 'studentName', _sectionKey = 'studentSection';
 
-  /// By exam id: {name, state, result?}.
+  /// By exam id: {name, section?, state, result?}.
   final _reports = <String, Map<String, dynamic>>{};
 
   /// The name typed last, to offer again.
   String get lastName => _p.getString(_nameKey) ?? '';
+
+  /// The section chosen last, to offer again where the exam has it.
+  String get lastSection => _p.getString(_sectionKey) ?? '';
 
   ReportState? stateOf(String examId) {
     final state = _reports[examId]?['state'];
@@ -69,9 +72,12 @@ class ExamReports extends ChangeNotifier {
   /// Whether [a] is the attempt that goes to the teacher.
   bool isReported(Attempt a) => _reports[a.examId]?['result']?['attempt'] == a.finishedAt.millisecondsSinceEpoch;
 
-  Future<void> setName(String examId, String name) async {
-    _reports[examId] = {'name': name, 'state': ReportState.solving.name};
+  /// [section] is null when the exam has none, and empty when the student's
+  /// own is not among them.
+  Future<void> setName(String examId, String name, {String? section}) async {
+    _reports[examId] = {'name': name, 'section': ?section, 'state': ReportState.solving.name};
     await _p.setString(_nameKey, name);
+    if (section != null && section.isNotEmpty) await _p.setString(_sectionKey, section);
     await _save();
   }
 
@@ -120,6 +126,7 @@ class ExamReports extends ChangeNotifier {
                 'device': _device,
                 'code': id.substring(CustomExam.teacherPrefix.length),
                 'name': r['name'],
+                'section': ?r['section'],
                 ...result,
               }),
             )
@@ -159,6 +166,9 @@ class ExamReports extends ChangeNotifier {
 class ExamResult {
   final int id;
   final String name;
+
+  /// Empty when the exam has no sections, or the student did not find theirs.
+  final String section;
   final int mcqCorrect, mcqTotal, writtenCorrect, writtenTotal;
 
   /// Written answers the student has not marked yet; left out of the score.
@@ -168,6 +178,7 @@ class ExamResult {
   ExamResult.fromJson(Map<String, dynamic> j)
     : id = j['id'],
       name = j['name'],
+      section = j['section'] ?? '',
       mcqCorrect = j['mcq_correct'],
       mcqTotal = j['mcq_total'],
       writtenCorrect = j['written_correct'],
@@ -183,6 +194,9 @@ class ExamResult {
     for (final r in (await ReviewService.call('reviewer/exams/results?code=$code', code: teacher))['results'] as List)
       ExamResult.fromJson(r),
   ];
+
+  static Future<void> move(String teacher, int id, String section) =>
+      ReviewService.call('reviewer/exams/results/move', code: teacher, body: {'id': id, 'section': section});
 
   static Future<void> delete(String teacher, int id) =>
       ReviewService.call('reviewer/exams/results/delete', code: teacher, body: {'id': id});

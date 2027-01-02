@@ -32,6 +32,9 @@ class CustomExam {
   /// Answered by shading circles on an answer sheet (see bubble_exam.dart).
   final bool bubbleSheet;
 
+  /// Sections the student chooses theirs from, in an exam from their teacher.
+  final List<String> sections;
+
   CustomExam({
     required this.id,
     required this.subjectId,
@@ -40,6 +43,7 @@ class CustomExam {
     required this.created,
     required this.keys,
     this.bubbleSheet = false,
+    this.sections = const [],
   });
 
   static const type = 'custom';
@@ -96,6 +100,7 @@ class CustomExam {
     'c': created.millisecondsSinceEpoch,
     'q': keys,
     if (bubbleSheet) 'b': true,
+    if (sections.isNotEmpty) 'g': sections,
   };
 
   factory CustomExam.fromJson(Map<String, dynamic> j) => CustomExam(
@@ -106,6 +111,7 @@ class CustomExam {
     created: DateTime.fromMillisecondsSinceEpoch(j['c']),
     keys: List<String>.from(j['q']),
     bubbleSheet: j['b'] ?? false,
+    sections: List<String>.from(j['g'] ?? const []),
   );
 }
 

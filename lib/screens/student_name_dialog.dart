@@ -4,23 +4,36 @@ import 'package:url_launcher/url_launcher.dart';
 import '../exam_results.dart';
 import 'about_screen.dart';
 
-/// Asks for the student's name before a teacher's exam starts, and says who
-/// will see it. Returns null when the student goes back.
-Future<String?> askStudentName(BuildContext context, {required String initial}) => showDialog<String>(
+/// What the student says of themselves. The section is null when the exam has
+/// none, and empty when theirs is not among them.
+typedef StudentEntry = ({String name, String? section});
+
+/// Asks for the student's name, and their section if the exam has any, before
+/// a teacher's exam starts, and says who will see them. Returns null when the
+/// student goes back.
+Future<StudentEntry?> askStudentName(
+  BuildContext context, {
+  required String initial,
+  List<String> sections = const [],
+  String lastSection = '',
+}) => showDialog<StudentEntry>(
   context: context,
-  builder: (_) => _StudentNameDialog(initial),
+  builder: (_) => _StudentNameDialog(initial, sections, lastSection),
 );
 
 class _StudentNameDialog extends StatefulWidget {
-  final String initial;
-  const _StudentNameDialog(this.initial);
+  final String initial, lastSection;
+  final List<String> sections;
+  const _StudentNameDialog(this.initial, this.sections, this.lastSection);
   @override
   State<_StudentNameDialog> createState() => _StudentNameDialogState();
 }
 
 class _StudentNameDialogState extends State<_StudentNameDialog> {
   late final _name = TextEditingController(text: widget.initial);
+  late String? _section = widget.sections.contains(widget.lastSection) ? widget.lastSection : null;
   String? _error;
+  bool _noSection = false;
 
   @override
   void dispose() {
@@ -30,7 +43,14 @@ class _StudentNameDialogState extends State<_StudentNameDialog> {
 
   void _start() {
     final name = studentName(_name.text);
-    name == null ? setState(() => _error = 'اكتب اسمك') : Navigator.pop(context, name);
+    final noSection = widget.sections.isNotEmpty && _section == null;
+    if (name == null || noSection) {
+      return setState(() {
+        _error = name == null ? 'اكتب اسمك' : null;
+        _noSection = noSection;
+      });
+    }
+    Navigator.pop(context, (name: name, section: _section));
   }
 
   @override
@@ -54,9 +74,31 @@ class _StudentNameDialogState extends State<_StudentNameDialog> {
             errorText: _error,
           ),
         ),
+        if (widget.sections.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text('ما شعبتك؟', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final s in [...widget.sections, ''])
+                ChoiceChip(
+                  label: Text(s.isEmpty ? 'شعبتي ليست هنا' : s),
+                  selected: _section == s,
+                  onSelected: (_) => setState(() {
+                    _section = s;
+                    _noSection = false;
+                  }),
+                ),
+            ],
+          ),
+          if (_noSection)
+            Text('اختر شعبتك', style: TextStyle(color: Theme.of(context).colorScheme.error)),
+        ],
         const SizedBox(height: 12),
-        const Text(
-          'عند التسليم يصل اسمك وعلامة محاولتك الأولى وتاريخها إلى المعلم الذي أرسل الاختبار. '
+        Text(
+          'عند التسليم يصل اسمك ${widget.sections.isEmpty ? '' : 'وشعبتك '}وعلامة محاولتك الأولى وتاريخها إلى المعلم الذي أرسل الاختبار. '
           'لا تصل إليه إجاباتك، ولا يرى نتيجتك طالب آخر.\n\n'
           'إذا لم ترد إرسالها فارجع، واستعمل وضع التدريب.',
         ),
