@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../models.dart';
+import '../screens/paper_sheet.dart';
 import '../review_service.dart';
 import '../shared_exam.dart';
 import '../ui.dart';
@@ -140,6 +141,12 @@ class _MyExamsScreenState extends State<MyExamsScreen> {
     ),
   );
 
+  Widget _pdfButton(SharedExam e, String subject) => TextButton.icon(
+    onPressed: () => showPaperSheet(context, () async => paperOf(await loadCustomExam(e.toCustom()), subject)),
+    icon: const Icon(Icons.picture_as_pdf_outlined),
+    label: const Text('ملف PDF'),
+  );
+
   /// It has no code to send: students find it in its subject.
   Widget _publicCard(BuildContext context, SharedExam e, Catalog catalog) {
     final theme = Theme.of(context);
@@ -171,13 +178,16 @@ class _MyExamsScreenState extends State<MyExamsScreen> {
               ],
             ),
             if (e.note.isNotEmpty) ...[const SizedBox(height: 4), Text('ملاحظة الإدارة: ${e.note}')],
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                onPressed: () => _delete(e),
-                icon: const Icon(Icons.delete_outline),
-                label: const Text('حذف'),
-              ),
+            Wrap(
+              spacing: 4,
+              children: [
+                _pdfButton(e, catalog.subjectLabel(e.subjectId)),
+                TextButton.icon(
+                  onPressed: () => _delete(e),
+                  icon: const Icon(Icons.delete_outline),
+                  label: const Text('حذف'),
+                ),
+              ],
             ),
           ],
         ),
@@ -230,6 +240,7 @@ class _MyExamsScreenState extends State<MyExamsScreen> {
                   icon: const Icon(Icons.copy),
                   label: const Text('نسخ'),
                 ),
+                _pdfButton(e, subject),
                 TextButton.icon(
                   onPressed: () => _delete(e),
                   icon: const Icon(Icons.delete_outline),

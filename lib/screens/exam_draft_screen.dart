@@ -1,12 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../custom_exam.dart';
+import '../exam_paper.dart';
 import '../models.dart';
 import '../regions.dart';
 import '../review_service.dart';
 import '../shared_exam.dart';
 import '../ui.dart';
 import 'audience_picker.dart';
+import 'paper_sheet.dart';
 import 'reviewer_screen.dart';
 
 /// The teacher reads the questions picked for their students, swaps or drops
@@ -87,6 +89,22 @@ class _ExamDraftScreenState extends State<ExamDraftScreen> {
     }
   }
 
+  /// The exam as it stands, on paper. It needs no code for that.
+  Future<void> _print() async {
+    final title = _title.text.trim();
+    if (title.isEmpty) return _say('اكتب اسم الاختبار');
+    final questions = [for (final i in _items) i.question];
+    await showPaperSheet(
+      context,
+      () async => ExamPaper(
+        title: title,
+        subject: (await loadCatalog()).subjectLabel(widget.subject.id),
+        minutes: widget.minutes,
+        questions: questions,
+      ),
+    );
+  }
+
   Future<void> _leave() async {
     final sure = await showDialog<bool>(
       context: context,
@@ -111,7 +129,17 @@ class _ExamDraftScreenState extends State<ExamDraftScreen> {
         if (!didPop && !_sending) _leave();
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('راجع الأسئلة')),
+        appBar: AppBar(
+          title: const Text('راجع الأسئلة'),
+          actions: [
+            TextButton.icon(
+              style: TextButton.styleFrom(foregroundColor: theme.appBarTheme.foregroundColor),
+              onPressed: _sending || _items.isEmpty ? null : _print,
+              icon: const Icon(Icons.picture_as_pdf_outlined),
+              label: const Text('ملف PDF'),
+            ),
+          ],
+        ),
         body: ListView.builder(
           padding: const EdgeInsets.all(16),
           itemCount: _items.length + 2,

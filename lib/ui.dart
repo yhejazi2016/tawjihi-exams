@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'custom_exam.dart';
 import 'data_service.dart';
 import 'math_text.dart';
 import 'models.dart';
@@ -172,7 +173,11 @@ ExamSummary? findExam(Catalog catalog, String id) =>
 /// The questions of an exam found with [findExam].
 Future<Exam> fetchExam(String id) async {
   final custom = Store.instance.customExam(id);
-  if (custom == null) return data.exam(id);
+  return custom == null ? data.exam(id) : loadCustomExam(custom);
+}
+
+/// The questions of an exam put together from the bank.
+Future<Exam> loadCustomExam(CustomExam custom) async {
   var items = await loadItems(await loadCatalog(), custom.keys);
   if (items.length < custom.keys.length) {
     // A teacher's exam may hold questions published since the app was opened.
