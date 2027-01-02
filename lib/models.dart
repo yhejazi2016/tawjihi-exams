@@ -262,8 +262,15 @@ class Attempt {
   final String examId;
   final DateTime finishedAt;
   final int seconds;
-  final Map<int, int> answers; // question index -> chosen option
-  final int correct;
+
+  /// Question index -> chosen option; for a written question, the student's
+  /// own mark (1 right, 0 wrong), given after the exam.
+  final Map<int, int> answers;
+
+  /// Written questions the student answered -> what they typed, empty when
+  /// they solved it on paper.
+  final Map<int, String> written;
+  int correct;
   final int total;
 
   Attempt({
@@ -271,17 +278,25 @@ class Attempt {
     required this.finishedAt,
     required this.seconds,
     required this.answers,
+    this.written = const {},
     required this.correct,
     required this.total,
   });
 
-  double get percent => total == 0 ? 0 : correct * 100 / total;
+  /// Written answers the student has not compared with the model answer yet.
+  int get pending => written.keys.where((i) => !answers.containsKey(i)).length;
+
+  /// Questions the score is out of: all but the [pending] ones.
+  int get graded => total - pending;
+
+  double get percent => graded == 0 ? 0 : correct * 100 / graded;
 
   Map<String, dynamic> toJson() => {
         'examId': examId,
         'finishedAt': finishedAt.toIso8601String(),
         'seconds': seconds,
         'answers': answers.map((k, v) => MapEntry('$k', v)),
+        if (written.isNotEmpty) 'written': written.map((k, v) => MapEntry('$k', v)),
         'correct': correct,
         'total': total,
       };
@@ -291,6 +306,7 @@ class Attempt {
         finishedAt: DateTime.parse(j['finishedAt']),
         seconds: j['seconds'],
         answers: (j['answers'] as Map).map((k, v) => MapEntry(int.parse(k), v as int)),
+        written: (j['written'] as Map? ?? const {}).map((k, v) => MapEntry(int.parse(k), v as String)),
         correct: j['correct'],
         total: j['total'],
       );

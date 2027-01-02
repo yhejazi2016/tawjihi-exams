@@ -209,7 +209,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
   }
 
   /// A written question: the student solves it on paper, opens the model
-  /// answer and marks themselves, as in the exam screen.
+  /// answer and marks themselves. In an exam this waits for the review.
   List<Widget> _written(BuildContext context, Question q, int? chosen) {
     final theme = Theme.of(context);
     final model = q.modelAnswer ?? q.explanation ?? '';

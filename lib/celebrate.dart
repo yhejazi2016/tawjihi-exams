@@ -226,7 +226,7 @@ class ResultCheer extends StatefulWidget {
 class _ResultCheerState extends State<ResultCheer> {
   /// Best percentage before this attempt, or null on the first try.
   late final double? _before = Store.instance.attempts
-      .where((a) => a.examId == widget.attempt.examId && !identical(a, widget.attempt))
+      .where((a) => a.examId == widget.attempt.examId && a.pending == 0 && !identical(a, widget.attempt))
       .fold<double?>(null, (best, a) => best == null ? a.percent : max(best, a.percent));
 
   bool get _newBest => _before != null && widget.attempt.percent > _before;

@@ -98,14 +98,10 @@ void main() {
     await t.tap(find.byTooltip('التالي'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
-    await t.tap(find.text('عرض الحل النموذجي'));
-    await t.pump();
-    await t.tap(find.text('أصبت'));
-    await t.pump();
-    expect(_confetti, findsOneWidget);
-    await t.pump(const Duration(seconds: 2));
+    await t.tap(find.text('حللته على ورقة'));
     await t.pump();
     expect(_confetti, findsNothing);
+    await t.pumpWidget(const SizedBox());
   });
 
   testWidgets('result: a new personal best is celebrated, a lower score is not', (t) async {
