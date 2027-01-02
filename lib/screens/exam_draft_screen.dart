@@ -10,6 +10,7 @@ import '../ui.dart';
 import 'audience_picker.dart';
 import 'paper_sheet.dart';
 import 'reviewer_screen.dart';
+import 'section_picker.dart';
 
 /// The teacher reads the questions picked for their students, swaps or drops
 /// any of them, names the exam, says who it is for and gets its code. Pops the [SharedExam].
@@ -39,6 +40,7 @@ class _ExamDraftScreenState extends State<ExamDraftScreen> {
   late final _title = TextEditingController(text: widget.title);
   late final _items = [...widget.picked];
   Audience _audience = const Audience.myClass();
+  List<String> _sections = const [];
   bool _changed = false, _sending = false;
 
   @override
@@ -80,6 +82,7 @@ class _ExamDraftScreenState extends State<ExamDraftScreen> {
         duration: widget.minutes,
         keys: [for (final i in _items) i.key],
         audience: _audience,
+        sections: _sections,
       );
       if (mounted) Navigator.pop(context, exam);
     } on ReviewError catch (e) {
@@ -200,8 +203,19 @@ class _ExamDraftScreenState extends State<ExamDraftScreen> {
           value: _audience,
           items: _items,
           region: widget.region,
-          onChanged: _sending ? null : (a) => setState(() => _audience = a),
+          onChanged: _sending ? null : (a) => setState(() {
+            _audience = a;
+            _sections = const [];
+          }),
         ),
+        if (!_audience.all) ...[
+          const SizedBox(height: 12),
+          SectionPicker(
+            teacher: widget.teacher,
+            value: _sections,
+            onChanged: _sending ? null : (s) => setState(() => _sections = s),
+          ),
+        ],
       ],
     ),
   );

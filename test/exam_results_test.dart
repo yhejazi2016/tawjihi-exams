@@ -5,9 +5,11 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tawjihi_exams/custom_exam.dart';
 import 'package:tawjihi_exams/exam_results.dart';
 import 'package:tawjihi_exams/models.dart';
 import 'package:tawjihi_exams/screens/exam_results_screen.dart';
+import 'package:tawjihi_exams/screens/section_picker.dart';
 import 'package:tawjihi_exams/screens/student_name_dialog.dart';
 import 'package:tawjihi_exams/shared_exam.dart';
 import 'package:tawjihi_exams/store.dart';
@@ -122,9 +124,9 @@ void main() {
   });
 
   testWidgets('the student is told who sees the name, and must write one', (t) async {
-    String? name;
+    StudentEntry? entry;
     await t.pumpWidget(MaterialApp(
-      home: Builder(builder: (c) => TextButton(onPressed: () async => name = await askStudentName(c, initial: ''), child: const Text('x'))),
+      home: Builder(builder: (c) => TextButton(onPressed: () async => entry = await askStudentName(c, initial: ''), child: const Text('x'))),
     ));
     await t.tap(find.text('x'));
     await t.pumpAndSettle();
@@ -135,7 +137,101 @@ void main() {
     await t.enterText(find.byType(TextField), 'ليلى');
     await t.tap(find.text('ابدأ الامتحان'));
     await t.pumpAndSettle();
-    expect(name, 'ليلى');
+    expect(entry, (name: 'ليلى', section: null));
+  });
+
+  testWidgets('the student chooses a section, or says it is not listed', (t) async {
+    StudentEntry? entry;
+    await t.pumpWidget(MaterialApp(
+      home: Builder(builder: (c) => TextButton(
+        onPressed: () async => entry = await askStudentName(c, initial: 'ليلى', sections: ['أ', 'ب'], lastSection: 'قديمة'),
+        child: const Text('x'))),
+    ));
+    await t.tap(find.text('x'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('ابدأ الامتحان'));
+    await t.pump();
+    expect(find.text('اختر شعبتك'), findsOneWidget);
+    await t.tap(find.text('ب'));
+    await t.tap(find.text('ابدأ الامتحان'));
+    await t.pumpAndSettle();
+    expect(entry, (name: 'ليلى', section: 'ب'));
+    await t.tap(find.text('x'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('شعبتي ليست هنا'));
+    await t.tap(find.text('ابدأ الامتحان'));
+    await t.pumpAndSettle();
+    expect(entry, (name: 'ليلى', section: ''));
+  });
+
+  test('the section goes with the result and is offered again', () async {
+    await store.examReports.setName(id, 'ليلى', section: 'علمي أ');
+    await store.addAttempt(attempt(1000), exam: exam);
+    await settle();
+    expect(sent.single['section'], 'علمي أ');
+    expect((await reports()).lastSection, 'علمي أ');
+  });
+
+  test('an exam keeps its sections on the device', () {
+    final custom = CustomExam(id: id, subjectId: 's', title: 't', duration: 5, created: DateTime(2027), keys: const ['a#0'], sections: const ['أ']);
+    expect(CustomExam.fromJson(jsonDecode(jsonEncode(custom.toJson()))).sections, ['أ']);
+  });
+
+  testWidgets('results are grouped by section, each with its average', (t) async {
+    final shared = SharedExam.fromJson({
+      'code': 'K7M2QX', 'subject': 'math', 'title': 'اختبار', 'duration': 40, 'created': '2026-12-29T10:00:00.000Z',
+      'questions': ['math-2025-s1#0'], 'sections': ['علمي أ', 'علمي ب', 'علمي ج'],
+    });
+    ExamResult row(int id, String section, int correct) => ExamResult.fromJson({
+      'id': id, 'name': 'طالب $id', 'section': section, 'mcq_correct': correct, 'mcq_total': 10, 'written_correct': 0,
+      'written_total': 0, 'pending': 0, 'created': '2027-01-02T10:00:00.000Z'});
+    t.view
+      ..physicalSize = const Size(900, 2400)
+      ..devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(MaterialApp(
+      home: ExamResultsScreen(exam: shared, code: 'c', load: (_, _) async => [
+        row(1, 'علمي ب', 4), row(2, 'علمي أ', 9), row(3, '', 1), row(4, 'علمي ب', 6)]),
+    ));
+    await t.pumpAndSettle();
+    expect([for (final l in t.widgetList<ListTile>(find.byType(ListTile))) (l.title as Text).data], ['طالب 2', 'طالب 1', 'طالب 4', 'طالب 3']);
+    expect(find.text('عدد الطلاب: 4 · المتوسط: 50%'), findsOneWidget);
+    expect(find.text('عدد الطلاب: 2 · المتوسط: 50%'), findsOneWidget);
+    expect(find.text('عدد الطلاب: 1 · المتوسط: 90%'), findsOneWidget);
+    expect(find.text('لم تصل نتيجة بعد'), findsOneWidget);
+    expect(find.text('دون شعبة'), findsOneWidget);
+    await t.tap(find.byTooltip('نقل أو حذف').first);
+    await t.pumpAndSettle();
+    expect(find.text('نقل إلى علمي ب'), findsOneWidget);
+    expect(find.text('نقل إلى علمي أ'), findsNothing);
+  });
+
+  testWidgets('a teacher adds a section, picks it and removes it', (t) async {
+    var all = ['علمي أ'];
+    var value = <String>[];
+    await t.pumpWidget(MaterialApp(home: Scaffold(body: StatefulBuilder(
+      builder: (_, set) => SectionPicker(
+        teacher: 'c', value: value, onChanged: (v) => set(() => value = v),
+        load: (_) async => all, save: (_, next) async => all = next)))));
+    await t.pumpAndSettle();
+    await t.tap(find.text('إضافة شعبة'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField), 'علمي أ');
+    await t.tap(find.text('إضافة'));
+    await t.pump();
+    expect(find.text('هذه الشعبة موجودة'), findsOneWidget);
+    await t.enterText(find.byType(TextField), ' تقوية ');
+    await t.tap(find.text('إضافة'));
+    await t.pumpAndSettle();
+    expect((all.join('|'), value.join('|')), ('علمي أ|تقوية', 'تقوية'));
+    await t.tap(find.text('علمي أ'));
+    await t.pumpAndSettle();
+    expect(value, ['علمي أ', 'تقوية']);
+    await t.tap(find.byTooltip('حذف الشعبة').last);
+    await t.pumpAndSettle();
+    await t.tap(find.text('حذف'));
+    await t.pumpAndSettle();
+    expect((all.join('|'), value.join('|')), ('علمي أ', 'علمي أ'));
   });
 
   testWidgets('the teacher sees each score, with written marks apart', (t) async {

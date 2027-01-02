@@ -20,9 +20,14 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
   Future<void> _start(Exam exam, {required bool resume}) async {
     final store = Store.instance;
     if (store.needsStudentName(exam.id)) {
-      final name = await askStudentName(context, initial: store.examReports.lastName);
-      if (name == null) return;
-      await store.examReports.setName(exam.id, name);
+      final student = await askStudentName(
+        context,
+        initial: store.examReports.lastName,
+        sections: store.customExam(exam.id)?.sections ?? const [],
+        lastSection: store.examReports.lastSection,
+      );
+      if (student == null) return;
+      await store.examReports.setName(exam.id, student.name, section: student.section);
     }
     if (!resume) await Store.instance.clearProgress(exam.id);
     if (!mounted) return;

@@ -6,7 +6,10 @@
 //   GET  /exams/public?subject=math                             ->  {exams}  (students)
 //   GET  /reviewer/exams                                        ->  {exams}  (teacher)
 //   POST /reviewer/exams {subject, title, duration, questions,
-//                         audience?, branches?, region?}        ->  {exam}   (teacher)
+//                         audience?, branches?, region?,
+//                         sections?}                            ->  {exam}   (teacher)
+//   GET  /reviewer/exams/sections                               ->  {sections}  (teacher)
+//   POST /reviewer/exams/sections {sections}                    ->  {sections}  (teacher)
 //   POST /reviewer/exams/delete {code}                          ->  {ok}     (teacher)
 //   GET  /admin/exams                                           ->  {exams}  (admin)
 //   POST /admin/exams/publish {codes}                           ->  {published}  (admin)
@@ -24,6 +27,8 @@ export const MAX_TITLE = 80;
 const MAX_PER_TEACHER = 100;
 const MAX_LISTED = 200;
 const MAX_NOTE = 1000;
+const MAX_SECTIONS = 20;
+const MAX_SECTION = 30;
 // The alphabet of the sign-in codes; the shorter length tells the two apart.
 const CODE_CHARS = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 const CODE = new RegExp(`^[${CODE_CHARS}]{6}$`);
@@ -43,7 +48,20 @@ export function parseSharedExam(body: any) {
   // Exam ids start with their subject id.
   const valid = (q: unknown) => typeof q === 'string' && /^[a-z0-9-]{3,64}#\d{1,3}$/.test(q) && q.split('-')[0] === subject;
   if (!questions.every(valid) || new Set(questions).size < questions.length) throw new ReportError(400, 'أسئلة الاختبار غير صالحة');
-  return { subject, title, duration: duration as number, questions: questions as string[], ...parseAudience(body) };
+  const audience = parseAudience(body);
+  // One for all students takes no names, so it has no sections either.
+  const sections = audience.audience === 'class' ? parseSections(body.sections ?? []) : [];
+  return { subject, title, duration: duration as number, questions: questions as string[], ...audience, sections };
+}
+
+/** Names of sections or groups, tidied. Students read them. */
+export function parseSections(value: unknown): string[] {
+  if (!Array.isArray(value) || value.length > MAX_SECTIONS) throw new ReportError(400, `الحد الأقصى ${MAX_SECTIONS} شعبة`);
+  const names = value.map((s) => (typeof s === 'string' ? s.replace(/[\p{Cc}\p{Cf}]/gu, ' ').replace(/\s+/g, ' ').trim() : ''));
+  if (names.some((s) => !s)) throw new ReportError(400, 'اكتب اسم الشعبة');
+  if (names.some((s) => s.length > MAX_SECTION)) throw new ReportError(400, `اسم الشعبة أطول من ${MAX_SECTION} حرفاً`);
+  if (new Set(names).size < names.length) throw new ReportError(400, 'يوجد شعبتان بالاسم نفسه');
+  return names;
 }
 
 /** Versions of the app from before this choice send none: a class exam. */
@@ -59,11 +77,12 @@ function parseAudience(body: any) {
   return { audience: 'all' as const, branches: [...new Set<string>(branches)], region: region as string };
 }
 
-const FIELDS = 'e.code, e.subject, e.title, e.duration, e.questions, e.created, e.audience, e.branches, e.region, e.status, e.note';
+const FIELDS = 'e.code, e.subject, e.title, e.duration, e.questions, e.created, e.audience, e.branches, e.region, e.status, e.note, e.sections';
 const toJson = (row: any) => ({
   ...row,
   questions: JSON.parse(row.questions),
   branches: row.branches ? row.branches.split(',') : [],
+  sections: JSON.parse(row.sections ?? '[]'),
 });
 
 /** Stops working when the teacher deletes the exam or the admin stops the teacher. */
@@ -164,6 +183,7 @@ export async function handleTeacherExams(
     if (!me.subjects.split(',').includes(e.subject)) throw new ReportError(403, 'هذا المبحث ليس من مباحثك');
     // The title goes to students, and the sign-in code must not.
     if (await isSignInCode(e.title)) throw new ReportError(400, 'اكتب اسم الاختبار');
+    for (const s of e.sections) if (await isSignInCode(s)) throw new ReportError(400, 'اكتب اسم الشعبة');
     const count = await db.prepare('SELECT COUNT(*) AS n FROM shared_exams WHERE reviewer = ?1').bind(me.id).first<number>('n');
     if (count! >= MAX_PER_TEACHER) throw new ReportError(429, `لديك ${MAX_PER_TEACHER} اختبار. احذف اختباراً قديماً ثم أضف غيره`);
     const created = new Date().toISOString();
@@ -172,16 +192,25 @@ export async function handleTeacherExams(
       const code = newCode();
       const res = await db
         .prepare(
-          `INSERT INTO shared_exams (code, reviewer, subject, title, duration, questions, created, audience, branches, region, status)
-           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11) ON CONFLICT (code) DO NOTHING`,
+          `INSERT INTO shared_exams (code, reviewer, subject, title, duration, questions, created, audience, branches, region, status, sections)
+           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12) ON CONFLICT (code) DO NOTHING`,
         )
-        .bind(code, me.id, e.subject, e.title, e.duration, JSON.stringify(e.questions), created, e.audience, e.branches.join(','), e.region, status)
+        .bind(code, me.id, e.subject, e.title, e.duration, JSON.stringify(e.questions), created, e.audience, e.branches.join(','), e.region, status, JSON.stringify(e.sections))
         .run();
       if (!res.meta.changes) continue;
       if (e.audience === 'all') notify?.({ type: 'exam', name: me.name, subject: e.subject, title: e.title, count: e.questions.length });
       return { exam: { code, ...e, created, status, note: '' } };
     }
     throw new ReportError(503, 'تعذّر إنشاء الرمز. حاول مجدداً');
+  }
+  if (route === 'GET /reviewer/exams/sections') {
+    return { sections: JSON.parse((await db.prepare('SELECT sections FROM reviewers WHERE id = ?1').bind(me.id).first<string>('sections'))!) };
+  }
+  if (route === 'POST /reviewer/exams/sections') {
+    const sections = parseSections(((await req.json()) as any)?.sections);
+    for (const s of sections) if (await isSignInCode(s)) throw new ReportError(400, 'اكتب اسم الشعبة');
+    await db.prepare('UPDATE reviewers SET sections = ?1 WHERE id = ?2').bind(JSON.stringify(sections), me.id).run();
+    return { sections };
   }
   if (route === 'POST /reviewer/exams/delete') {
     const code = ((await req.json()) as any)?.code;

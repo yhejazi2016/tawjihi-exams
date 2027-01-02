@@ -46,6 +46,38 @@ class _ExamResultsScreenState extends State<ExamResultsScreen> {
     }
   }
 
+  Future<void> _move(ExamResult r, String section) async {
+    try {
+      await ExamResult.move(widget.code, r.id, section);
+      if (mounted) _reload();
+    } on ReviewError catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    }
+  }
+
+  static String _summary(List<ExamResult> results) {
+    final percents = [for (final r in results) ?r.percent];
+    return [
+      'عدد الطلاب: ${results.length}',
+      if (percents.isNotEmpty) 'المتوسط: ${(percents.reduce((a, b) => a + b) / percents.length).round()}%',
+    ].join(' · ');
+  }
+
+  /// The results of one section under its name.
+  List<Widget> _group(ThemeData theme, String section, List<ExamResult> results) => [
+    Padding(
+      padding: const EdgeInsets.only(top: 12, bottom: 4),
+      child: Row(
+        children: [
+          Expanded(child: Text(section.isEmpty ? 'دون شعبة' : section, style: theme.textTheme.titleMedium)),
+          Text(results.isEmpty ? 'لم تصل نتيجة بعد' : _summary(results), style: theme.textTheme.bodyMedium),
+        ],
+      ),
+    ),
+    const Divider(height: 8),
+    for (final r in results) _row(theme, r),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -58,20 +90,17 @@ class _ExamResultsScreenState extends State<ExamResultsScreen> {
         future: _future,
         onRetry: _reload,
         builder: (results) {
-          final percents = [for (final r in results) ?r.percent];
+          final sections = widget.exam.sections;
+          final others = [for (final r in results) if (!sections.contains(r.section)) r];
           final hasWritten = results.any((r) => r.writtenTotal > 0);
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
               Text(widget.exam.title, style: theme.textTheme.titleLarge),
-              if (percents.isNotEmpty)
-                Text(
-                  'عدد الطلاب: ${results.length} · المتوسط: ${(percents.reduce((a, b) => a + b) / percents.length).round()}%',
-                  style: theme.textTheme.bodyLarge,
-                ),
+              if (results.isNotEmpty) Text(_summary(results), style: theme.textTheme.bodyLarge),
               const SizedBox(height: 8),
               Text(
-                'تظهر هنا المحاولة الأولى لكل طالب، بالاسم الذي كتبه بنفسه. النتائج لك وحدك لمتابعة طلابك، فلا تنشرها.'
+                'تظهر هنا المحاولة الأولى لكل طالب، بالاسم ${sections.isEmpty ? 'الذي كتبه' : 'والشعبة اللذين كتبهما'} بنفسه. النتائج لك وحدك لمتابعة طلابك، فلا تنشرها.'
                 '${hasWritten ? ' الأسئلة الكتابية يقيّمها الطالب بنفسه بعد التسليم، فتتغيّر علامته عندما يقيّمها.' : ''}',
                 style: theme.textTheme.bodySmall,
               ),
@@ -81,7 +110,12 @@ class _ExamResultsScreenState extends State<ExamResultsScreen> {
                   padding: EdgeInsets.only(top: 32),
                   child: EmptyState(Icons.groups_outlined, 'لم تصل نتيجة بعد. تظهر هنا عندما يسلّم طالب الاختبار.'),
                 ),
-              for (final r in results) _row(theme, r),
+              if (sections.isEmpty)
+                for (final r in results) _row(theme, r)
+              else if (results.isNotEmpty) ...[
+                for (final s in sections) ..._group(theme, s, [for (final r in results) if (r.section == s) r]),
+                if (others.isNotEmpty) ..._group(theme, '', others),
+              ],
             ],
           );
         },
@@ -119,7 +153,18 @@ class _ExamResultsScreenState extends State<ExamResultsScreen> {
                 Text('${r.correct} من ${r.graded}', style: theme.textTheme.bodySmall),
               ],
             ),
-            IconButton(tooltip: 'حذف النتيجة', onPressed: () => _delete(r), icon: const Icon(Icons.delete_outline)),
+            if (widget.exam.sections.isEmpty)
+              IconButton(tooltip: 'حذف النتيجة', onPressed: () => _delete(r), icon: const Icon(Icons.delete_outline))
+            else
+              PopupMenuButton<VoidCallback>(
+                tooltip: 'نقل أو حذف',
+                onSelected: (action) => action(),
+                itemBuilder: (_) => [
+                  for (final s in widget.exam.sections)
+                    if (s != r.section) PopupMenuItem(value: () => _move(r, s), child: Text('نقل إلى $s')),
+                  PopupMenuItem(value: () => _delete(r), child: const Text('حذف النتيجة')),
+                ],
+              ),
           ],
         ),
       ),
