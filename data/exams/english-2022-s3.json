@@ -382,7 +382,15 @@
       "unit": "Grammar",
       "topic": "english-tenses",
       "text": "Complete with the correct tense:\n1. The hotel was full, so I was glad that we ______ a room in advance. (book)\n2. My father ______ his lunch for more than an hour. (have)\n3. I ______ you for half an hour. Where ______ you ______? (call / be)\n4. I ______ this kind of music you are listening to particularly. (not enjoy)\n5. ______ you ______ about changing your current job? (think)",
-      "model_answer": "1. had booked\n2. has been having\n3. have been calling / have ... been\n4. don't enjoy\n5. Are ... thinking (Have ... been thinking)"
+      "model_answer": "1. had booked\n2. has been having\n3. have been calling / have ... been\n4. don't enjoy\n5. Are ... thinking (Have ... been thinking)",
+      "lab": {
+        "kind": "tense",
+        "verb": "have-lunch",
+        "tense": "perfect-continuous",
+        "who": "she",
+        "from": "My father ______ his lunch for more than an hour. (have)",
+        "note": "have هنا فعل يجري وليس ملكية، فيأتي مستمراً."
+      }
     },
     {
       "id": 33,
@@ -438,7 +446,15 @@
       "unit": "Grammar",
       "topic": "english-correct",
       "text": "Correct the mistake (one in each sentence):\n1. Don't worry. I'm sure the economic situation might improve soon.\n2. Freezing vegetables are not as good as fresh ones.\n3. Some houses in Japan used to be made of papers.\n4. He is known for his cared work with disadvantaged children.\n5. We are having three bedrooms in our house.",
-      "model_answer": "1. might → will (I'm sure)\n2. Freezing → Frozen\n3. papers → paper\n4. cared → caring\n5. are having → have (state verb)"
+      "model_answer": "1. might → will (I'm sure)\n2. Freezing → Frozen\n3. papers → paper\n4. cared → caring\n5. are having → have (state verb)",
+      "lab": {
+        "kind": "tense",
+        "verb": "have-own",
+        "tense": "present-continuous",
+        "who": "they",
+        "from": "We are having three bedrooms in our house.",
+        "note": "have هنا بمعنى يملك، وهو فعل حالة، فلا يأتي في زمن مستمر."
+      }
     },
     {
       "id": 40,

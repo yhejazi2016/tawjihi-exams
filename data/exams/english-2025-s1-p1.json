@@ -144,7 +144,15 @@
         "are looking"
       ],
       "answer": 0,
-      "explanation": "'look' (seem) is a stative verb here."
+      "explanation": "'look' (seem) is a stative verb here.",
+      "lab": {
+        "kind": "tense",
+        "verb": "look-seem",
+        "tense": "present-continuous",
+        "who": "they",
+        "from": "That dress fits you perfectly. You ______ great.",
+        "note": "look هنا بمعنى يبدو، وهو فعل حالة، فلا يأتي في زمن مستمر."
+      }
     },
     {
       "id": 13,
@@ -156,7 +164,15 @@
         "had had"
       ],
       "answer": 1,
-      "explanation": "Past perfect for the earlier action: had had."
+      "explanation": "Past perfect for the earlier action: had had.",
+      "lab": {
+        "kind": "tense",
+        "verb": "have-lunch",
+        "tense": "past-perfect",
+        "who": "they",
+        "from": "After the family ______ breakfast, they went to the zoo.",
+        "note": "الفطور سبق الذهاب: had + had."
+      }
     },
     {
       "id": 14,
@@ -551,7 +567,15 @@
       "unit": "Grammar",
       "topic": "english-tenses",
       "text": "Complete with the correct tense of the verbs in brackets:\n1. The company ______ its financial targets for the third quarter yet. (not / meet)\n2. ______ you ______ of selling your car? I'm interested in buying it. (think)\n3. They saw an accident while they ______ for the bus. (wait)\n4. Honey never ______ and it has natural antibacterial properties. (spoil)\n5. I ______ her immediately although it was dark. (recognize)",
-      "model_answer": "1. hasn't met\n2. Are you thinking (or: Have you been thinking)\n3. were waiting\n4. spoils\n5. recognized"
+      "model_answer": "1. hasn't met\n2. Are you thinking (or: Have you been thinking)\n3. were waiting\n4. spoils\n5. recognized",
+      "lab": {
+        "kind": "tense",
+        "verb": "wait",
+        "tense": "past-continuous",
+        "who": "they",
+        "from": "They saw an accident while they ______ for the bus. (wait)",
+        "note": "الانتظار كان يجري حين رأوا الحادث."
+      }
     },
     {
       "id": 50,
@@ -599,7 +623,15 @@
       "unit": "Grammar",
       "topic": "english-correct",
       "text": "Correct the mistake in each sentence:\n1. He refused paying the fine, so he was sent to the jail.\n2. It took me a while to get used to wake up early for work.\n3. That car nearly hit you. You should look before crossing.\n4. As soon as we arrive at the station, the train left.",
-      "model_answer": "1. paying → to pay\n2. wake → waking\n3. should look → should have looked\n4. arrive → arrived"
+      "model_answer": "1. paying → to pay\n2. wake → waking\n3. should look → should have looked\n4. arrive → arrived",
+      "lab": {
+        "kind": "tense",
+        "verb": "wait",
+        "tense": "past-simple",
+        "who": "they",
+        "from": "As soon as we arrive at the station, the train left.",
+        "note": "حدثان متتاليان في الماضي، فكلاهما ماضٍ بسيط. الزمن نفسه بفعل مشابه."
+      }
     },
     {
       "id": 56,

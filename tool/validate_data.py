@@ -111,6 +111,19 @@ def diptote_errors(lab):
     return []
 
 
+def tense_errors(lab, question):
+    """An English sentence in a tense. test/tenses_test.dart also checks that the lab has it."""
+    tenses = ("present-simple", "present-continuous", "perfect-simple", "perfect-continuous",
+              "past-simple", "past-continuous", "past-perfect")
+    if not lab.get("verb") or lab.get("tense") not in tenses:
+        return [f"the experiment needs a verb, and a tense out of {', '.join(tenses)}"]
+    if lab.get("who", "she") not in ("i", "she", "they"):
+        return ["who must be i, she or they"]
+    if lab.get("from", "") not in question["text"]:
+        return ["from must be copied from the text of the question"]
+    return []
+
+
 def genetics_errors(lab):
     """A cross. test/genetics_test.dart also opens each one and checks its solution."""
     traits = lab.get("traits") or []
@@ -131,12 +144,14 @@ def genetics_errors(lab):
     return []
 
 
-def lab_errors(lab, subject):
+def lab_errors(lab, subject, question):
     """The experiment a question opens (see README)."""
     if lab.get("kind") == "circuit":
         return circuit_errors(lab)
     if lab.get("kind") == "diptote":
         return diptote_errors(lab)
+    if lab.get("kind") == "tense":
+        return tense_errors(lab, question)
     if lab.get("kind") == "genetics":
         return genetics_errors(lab)
     if lab.get("kind") == "secant":
@@ -196,7 +211,7 @@ for subject in index["subjects"]:
             if not image and FIGURE.search(q["text"]):
                 print(f"Warning: {summary['id']} Q{n} refers to a figure but has no image")
             if "lab" in q:
-                errors += [f"{summary['id']} Q{n}: {e}" for e in lab_errors(q["lab"], subject["id"])]
+                errors += [f"{summary['id']} Q{n}: {e}" for e in lab_errors(q["lab"], subject["id"], q)]
             kind = q.get("type", "mcq")
             if kind == "written":
                 if not str(q.get("model_answer", "")).strip():

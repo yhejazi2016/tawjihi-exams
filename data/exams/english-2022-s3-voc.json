@@ -405,7 +405,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Complete with the correct tense:\n1. Listen! Someone ______ on the door. (knock)\n2. The manager ______ to the meeting yesterday. (not go)\n3. While I ______, I suddenly fell asleep. (study)\n4. He ______ with friends for too long. He needs to find a house of his own. (stay)",
-      "model_answer": "1. is knocking\n2. didn't go\n3. was studying\n4. has been staying"
+      "model_answer": "1. is knocking\n2. didn't go\n3. was studying\n4. has been staying",
+      "lab": {
+        "kind": "tense",
+        "verb": "study",
+        "tense": "past-continuous",
+        "who": "i",
+        "from": "While I ______, I suddenly fell asleep. (study)",
+        "note": "الدراسة كانت تجري حين غلبه النوم."
+      }
     },
     {
       "id": 35,
@@ -433,7 +441,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Correct the mistake (one in each sentence):\n1. Ahmad is not looking very well today.\n2. We had many interesting experience during our holiday.\n3. I know you don't like documentary films, but I'm sure you may enjoy this one.\n4. I'd like buying some new shoes, please.\n5. After Sami had painted the walls, he has a rest.",
-      "model_answer": "1. is not looking → doesn't look\n2. experience → experiences\n3. may → will (I'm sure)\n4. buying → to buy\n5. has → had"
+      "model_answer": "1. is not looking → doesn't look\n2. experience → experiences\n3. may → will (I'm sure)\n4. buying → to buy\n5. has → had",
+      "lab": {
+        "kind": "tense",
+        "verb": "look-seem",
+        "tense": "present-continuous",
+        "who": "she",
+        "from": "Ahmad is not looking very well today.",
+        "note": "look هنا بمعنى يبدو، وهو فعل حالة، فلا يأتي في زمن مستمر."
+      }
     },
     {
       "id": 39,

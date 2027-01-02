@@ -16,7 +16,9 @@ import 'screens/genetics_screen.dart';
 import 'screens/mag_force_screen.dart';
 import 'screens/secant_screen.dart';
 import 'screens/circuit_screen.dart';
+import 'screens/tenses_screen.dart';
 import 'secant.dart';
+import 'tenses.dart';
 
 /// The lab: experiments the student runs inside the app, offline. To add one,
 /// add it to [experiments] and teach [labScreen] its `kind`.
@@ -122,6 +124,15 @@ final experiments = [
     () => const DiptoteScreen(),
     topics: {'arabic-diptotes'},
   ),
+  Experiment(
+    'tense',
+    'english',
+    'الأزمنة',
+    'غيّر زمن الجملة، وخمّن صيغة الفعل، ثم شاهد الجملة والخط الزمني يتغيران',
+    Icons.timeline,
+    () => const TensesScreen(),
+    topics: {'english-tenses'},
+  ),
 ];
 
 List<Experiment> experimentsOf(String subjectId) => [
@@ -154,6 +165,11 @@ Widget? labScreen(Map<String, dynamic>? lab) {
       'circuit' => CircuitScreen(preset: Circuit.fromJson(lab!), note: lab['note'] as String?),
       'diptote' => DiptoteScreen(preset: Phrase.fromJson(lab!), note: lab['note'] as String?),
       'genetics' => GeneticsScreen(preset: Cross.fromJson(lab!), note: lab['note'] as String?),
+      'tense' => TensesScreen(
+        preset: Sentence.fromJson(lab!),
+        from: lab['from'] as String?,
+        note: lab['note'] as String?,
+      ),
       _ => null,
     };
   } catch (_) {

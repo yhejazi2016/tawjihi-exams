@@ -537,7 +537,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Complete with the correct tense:\n1. She doesn't typically watch TV, but she ______ this new series and loves it. (watch)\n2. Ali ______ his leg while he was skiing in Switzerland. (break)\n3. His parents ______ to London before he joined school. (move)\n4. Although our manager ______ three cars, all of them are extremely old. (have)\n5. ______ you ever ______ sushi in a Palestinian restaurant? (try)",
-      "model_answer": "1. is watching\n2. broke\n3. had moved\n4. has\n5. Have ... tried"
+      "model_answer": "1. is watching\n2. broke\n3. had moved\n4. has\n5. Have ... tried",
+      "lab": {
+        "kind": "tense",
+        "verb": "have-own",
+        "tense": "present-continuous",
+        "who": "she",
+        "from": "Although our manager ______ three cars, all of them are extremely old. (have)",
+        "note": "have هنا بمعنى يملك، وهو فعل حالة، فلا يأتي في زمن مستمر."
+      }
     },
     {
       "id": 47,
@@ -586,7 +594,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Correct the mistake in each sentence:\n1. I am thinking that the prices of gold will fall very soon.\n2. Please, fasten your seat belts. The plane may land in a few minutes.\n3. By the time we arrived, they have been finishing the meal.\n4. I called him as soon as I was hearing the news.\n5. He regrets be late for the meeting.",
-      "model_answer": "1. am thinking → think\n2. may land → is going to land (will land)\n3. have been finishing → had finished\n4. was hearing → heard\n5. be → being"
+      "model_answer": "1. am thinking → think\n2. may land → is going to land (will land)\n3. have been finishing → had finished\n4. was hearing → heard\n5. be → being",
+      "lab": {
+        "kind": "tense",
+        "verb": "eat",
+        "tense": "past-perfect",
+        "who": "they",
+        "from": "By the time we arrived, they have been finishing the meal.",
+        "note": "الانتهاء سبق الوصول، فهو ماضٍ تام. الزمن نفسه بفعل مشابه."
+      }
     },
     {
       "id": 54,

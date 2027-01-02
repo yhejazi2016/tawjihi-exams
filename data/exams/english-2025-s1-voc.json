@@ -177,7 +177,15 @@
         "borrow"
       ],
       "answer": 0,
-      "explanation": "Past perfect for the earlier action."
+      "explanation": "Past perfect for the earlier action.",
+      "lab": {
+        "kind": "tense",
+        "verb": "write",
+        "tense": "past-perfect",
+        "who": "i",
+        "from": "I was reading the book that I ______ from the library.",
+        "note": "الاستعارة سبقت القراءة، فهي ماضٍ تام. الزمن نفسه بفعل مشابه."
+      }
     },
     {
       "id": 16,
@@ -188,7 +196,15 @@
         "have"
       ],
       "answer": 0,
-      "explanation": "Present continuous for an action happening now."
+      "explanation": "Present continuous for an action happening now.",
+      "lab": {
+        "kind": "tense",
+        "verb": "have-lunch",
+        "tense": "present-continuous",
+        "who": "i",
+        "from": "I ______ my lunch now, so I'll call you later.",
+        "note": "have هنا فعل يجري وليس ملكية، فيأتي مستمراً."
+      }
     },
     {
       "id": 17,
@@ -539,7 +555,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Complete with the correct tense:\n1. Vegetarians ______ meat. (not, eat)\n2. He usually dislikes cold weather, but he ______ the snow on this trip. (enjoy)\n3. It was warm so I ______ off my coat. (take)\n4. Timaa' burnt her hand while she ______ the dinner. (cook)\n5. He ______ never ______ sushi before. (try)",
-      "model_answer": "1. don't eat\n2. is enjoying\n3. took\n4. was cooking\n5. has ... tried"
+      "model_answer": "1. don't eat\n2. is enjoying\n3. took\n4. was cooking\n5. has ... tried",
+      "lab": {
+        "kind": "tense",
+        "verb": "cook",
+        "tense": "past-continuous",
+        "who": "she",
+        "from": "Timaa' burnt her hand while she ______ the dinner. (cook)",
+        "note": "الطبخ كان يجري حين احترقت يدها."
+      }
     },
     {
       "id": 47,
@@ -574,7 +598,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Correct the mistake in each sentence:\n1. I am not knowing her. She's a person I have never seen before.\n2. Would you mind to help me do the dishes?\n3. It's getting dark. We should leave half an hour ago.\n4. For sure, I am not telling anyone the secret.\n5. He felt much better after he took the medicine.",
-      "model_answer": "1. am not knowing → don't know\n2. to help → helping\n3. should leave → should have left\n4. am not telling → won't tell\n5. took → had taken"
+      "model_answer": "1. am not knowing → don't know\n2. to help → helping\n3. should leave → should have left\n4. am not telling → won't tell\n5. took → had taken",
+      "lab": {
+        "kind": "tense",
+        "verb": "know",
+        "tense": "present-continuous",
+        "who": "i",
+        "from": "I am not knowing her.",
+        "note": "know فعل حالة، فلا يأتي في زمن مستمر."
+      }
     },
     {
       "id": 52,

@@ -631,7 +631,15 @@
       "unit": "Grammar",
       "topic": "english-tenses",
       "text": "Complete with the correct tense:\n1. Don't pass. The men ______ to move this huge rock. (try)\n2. The mechanic ______ my car since the morning and he still needs more time. (repair)\n3. I'm very sorry, you rang the doorbell while I ______. (sleep)\n4. We ______ all the water before we were halfway up the mountain. (finish)\n5. She attends lectures in the morning, and in the afternoons, she ______ in the library. (study)",
-      "model_answer": "1. are trying\n2. has been repairing\n3. was sleeping\n4. had finished\n5. studies"
+      "model_answer": "1. are trying\n2. has been repairing\n3. was sleeping\n4. had finished\n5. studies",
+      "lab": {
+        "kind": "tense",
+        "verb": "repair",
+        "tense": "perfect-continuous",
+        "who": "she",
+        "from": "The mechanic ______ my car since the morning and he still needs more time. (repair)",
+        "note": "since و still تدلان على فعل لم ينتهِ."
+      }
     },
     {
       "id": 54,

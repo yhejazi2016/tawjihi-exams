@@ -456,7 +456,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Complete with the correct tense:\n1. Rania ______ (feel) a little better after she had taken the medicine.\n2. The house is dirty. We ______ (not clean) it for weeks.\n3. We ______ (watch) television when the power went off.\n4. What ______ you ______ (do) at the moment?\n5. It ______ (snow) all day. I wonder when it will stop.",
-      "model_answer": "1. felt\n2. haven't cleaned\n3. were watching\n4. are ... doing\n5. has been snowing"
+      "model_answer": "1. felt\n2. haven't cleaned\n3. were watching\n4. are ... doing\n5. has been snowing",
+      "lab": {
+        "kind": "tense",
+        "verb": "repair",
+        "tense": "perfect-continuous",
+        "who": "she",
+        "from": "It ______ (snow) all day. I wonder when it will stop.",
+        "note": "all day والثلج لم يتوقف: فعل ما زال مستمراً. الزمن نفسه بفعل مشابه."
+      }
     },
     {
       "id": 40,
@@ -498,7 +506,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Correct the mistake (one in each sentence):\n1. While I was doing my homework, someone knocks on the door.\n2. Fatima raises chicken in her yard.\n3. I am sure scientists are going to find a solution to the problem of climate change.\n4. Linda offered looking after my baby while I was preparing dinner.\n5. I didn't tell him about the accident yet.",
-      "model_answer": "1. knocks → knocked\n2. chicken → chickens\n3. are going to find → will find (a belief about the future)\n4. looking → to look\n5. didn't tell → haven't told"
+      "model_answer": "1. knocks → knocked\n2. chicken → chickens\n3. are going to find → will find (a belief about the future)\n4. looking → to look\n5. didn't tell → haven't told",
+      "lab": {
+        "kind": "tense",
+        "verb": "study",
+        "tense": "past-continuous",
+        "who": "i",
+        "from": "While I was doing my homework, someone knocks on the door.",
+        "note": "الحدث القصير ماضٍ بسيط، والطويل الذي قُطع ماضٍ مستمر."
+      }
     },
     {
       "id": 46,

@@ -430,7 +430,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Complete with the correct tense:\n1. My son ______ (not start) work yet. He is still at university.\n2. What ______ you ______ (do) when the headmaster entered the class?\n3. After Rami ______ (read) the letter, he burned it.\n4. Please be quiet! I ______ (study) for the exam.\n5. Nancy usually ______ (tell) us funny stories.",
-      "model_answer": "1. hasn't started\n2. were ... doing\n3. had read\n4. am studying\n5. tells"
+      "model_answer": "1. hasn't started\n2. were ... doing\n3. had read\n4. am studying\n5. tells",
+      "lab": {
+        "kind": "tense",
+        "verb": "write",
+        "tense": "past-perfect",
+        "who": "she",
+        "from": "After Rami ______ (read) the letter, he burned it.",
+        "note": "القراءة سبقت الحرق، فهي ماضٍ تام. الزمن نفسه بفعل مشابه."
+      }
     },
     {
       "id": 38,
@@ -472,7 +480,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Correct the mistake (one in each sentence):\n1. We decided buying a new house near the park.\n2. You should stop for a rest. You have worked for a long time.\n3. It is getting dark. We should leave an hour ago.\n4. There aren't much information about this country.",
-      "model_answer": "1. buying → to buy\n2. have worked → have been working\n3. should leave → should have left\n4. aren't → isn't"
+      "model_answer": "1. buying → to buy\n2. have worked → have been working\n3. should leave → should have left\n4. aren't → isn't",
+      "lab": {
+        "kind": "tense",
+        "verb": "work",
+        "tense": "perfect-continuous",
+        "who": "i",
+        "from": "You should stop for a rest. You have worked for a long time.",
+        "note": "العمل ما زال مستمراً، فنقول have been working."
+      }
     },
     {
       "id": 44,

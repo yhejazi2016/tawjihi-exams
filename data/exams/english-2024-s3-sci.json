@@ -518,7 +518,15 @@
       "unit": "Grammar",
       "topic": "english-tenses",
       "text": "Complete with the correct tense:\n1. ______ she usually ______ a taxi to work? (take) No, she ______ today because of a strike. (drive)\n2. My mum ______ dinner when the doorbell ______, and her friend arrived with a surprise. (cook / ring)\n3. They ______ iPhone 15 yet. It's very expensive. (not, buy)\n4. My grandmother ______ my name. She's 90 years old. (not / remember)\n5. She ______ just ______ her homework when her friend called her; she didn't answer the phone as she ______ a movie. (finish / watch)",
-      "model_answer": "1. Does ... take / is driving\n2. was cooking / rang\n3. haven't bought\n4. doesn't remember\n5. had ... finished / was watching"
+      "model_answer": "1. Does ... take / is driving\n2. was cooking / rang\n3. haven't bought\n4. doesn't remember\n5. had ... finished / was watching",
+      "lab": {
+        "kind": "tense",
+        "verb": "cook",
+        "tense": "past-continuous",
+        "who": "she",
+        "from": "My mum ______ dinner when the doorbell ______, and her friend arrived with a surprise. (cook / ring)",
+        "note": "الطبخ كان يجري حين رن الجرس."
+      }
     },
     {
       "id": 44,

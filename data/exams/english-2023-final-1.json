@@ -621,7 +621,15 @@
       "unit": "Grammar",
       "topic": "english-tenses",
       "text": "Complete the sentences with the correct tense of the verbs in brackets:\n1. Currently, I ____ of buying a new phone. I ____ this old one for four years. (think / have)\n2. I ____ on my communication skills for a year but still need more practice. (work)\n3. Did anyone call me while I ____? (sleep)\n4. We ____ happy after we had lost the race. (not feel)",
-      "model_answer": "1. am thinking / have had\n2. have been working\n3. was sleeping\n4. didn't feel"
+      "model_answer": "1. am thinking / have had\n2. have been working\n3. was sleeping\n4. didn't feel",
+      "lab": {
+        "kind": "tense",
+        "verb": "have-own",
+        "tense": "perfect-simple",
+        "who": "i",
+        "from": "I ____ this old one for four years. (think / have)",
+        "note": "have هنا بمعنى يملك، وهو فعل حالة، فلا يأتي في زمن مستمر."
+      }
     },
     {
       "id": 54,
@@ -669,7 +677,15 @@
       "unit": "Grammar",
       "topic": "english-correct",
       "text": "Correct the following sentences (there is one mistake in each):\n1. Sara has already booked a ticket. She's going to travel to France next week.\n2. I've just missed the 7:30 bus, but it's OK. I'm going to wait for the next one.\n3. She felt like to scream at him, but she didn't want to lose her self-control.\n4. You aren't looking 15 years old; you seem older.\n5. We were able to stay at the hotel since we were reserving a room in advance.",
-      "model_answer": "1. She's travelling (fixed arrangement: the ticket is booked).\n2. I'll wait (decision made at the moment of speaking).\n3. felt like screaming.\n4. You don't look (stative verb).\n5. had reserved."
+      "model_answer": "1. She's travelling (fixed arrangement: the ticket is booked).\n2. I'll wait (decision made at the moment of speaking).\n3. felt like screaming.\n4. You don't look (stative verb).\n5. had reserved.",
+      "lab": {
+        "kind": "tense",
+        "verb": "look-seem",
+        "tense": "present-continuous",
+        "who": "i",
+        "from": "You aren't looking 15 years old; you seem older.",
+        "note": "look هنا بمعنى يبدو، وهو فعل حالة، فلا يأتي في زمن مستمر."
+      }
     },
     {
       "id": 60,

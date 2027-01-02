@@ -449,7 +449,15 @@
       "unit": "Grammar",
       "topic": "english-tenses",
       "text": "Complete with the correct tense:\n1. When the boys ______ at the cinema, the film ______ already ______. (arrive / start)\n2. ______ you ______ when Mr Kareem is coming back? He isn't in his office. (know)\n3. Mr Ali ______ (mark) the exams all morning, but he ______ them all. (not read)\n4. Ahmad can't come to our meeting. He ______ the car to the garage at 5 p.m. (take)\n5. A: 'Sami, I can't go out because I haven't got any money.' B: 'Don't worry, I ______ you some.' (lend)\n6. Muna ______ to turn on her tablet PC, but it ______. I think she needs a charger. (try / not work)",
-      "model_answer": "1. arrived / had ... started\n2. Do ... know\n3. has been marking / hasn't read\n4. is taking\n5. will lend ('ll lend)\n6. has tried (tried) / isn't working (didn't work)"
+      "model_answer": "1. arrived / had ... started\n2. Do ... know\n3. has been marking / hasn't read\n4. is taking\n5. will lend ('ll lend)\n6. has tried (tried) / isn't working (didn't work)",
+      "lab": {
+        "kind": "tense",
+        "verb": "write",
+        "tense": "perfect-continuous",
+        "who": "she",
+        "from": "Mr Ali ______ (mark) the exams all morning, but he ______ them all. (not read)",
+        "note": "all morning تدل على فعل بدأ وما زال مستمراً. الزمن نفسه بفعل مشابه."
+      }
     },
     {
       "id": 40,
