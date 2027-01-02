@@ -4,12 +4,15 @@ import 'review_service.dart';
 
 /// An exam a teacher put together for their students. It cannot be changed
 /// once it has a code, so every student gets the same questions in the same
-/// order. Results stay on the student's device.
+/// order. Their first results reach the teacher (see exam_results.dart).
 class SharedExam {
   final String code, subjectId, title;
   final int duration;
   final DateTime created;
   final List<String> keys;
+
+  /// How many students' results have arrived.
+  final int results;
 
   SharedExam.fromJson(Map<String, dynamic> j)
     : code = j['code'],
@@ -17,7 +20,8 @@ class SharedExam {
       title = j['title'],
       duration = j['duration'],
       created = DateTime.parse(j['created']).toLocal(),
-      keys = List<String>.from(j['questions']);
+      keys = List<String>.from(j['questions']),
+      results = j['results'] ?? 0;
 
   static const _app = 'https://yhejazi2016.github.io/tawjihi-exams/app/';
 

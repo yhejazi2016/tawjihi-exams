@@ -109,7 +109,8 @@ class AboutScreen extends StatelessWidget {
           Text(
             'يرسل التطبيق نتيجة أول إجابة لك عن كل سؤال (صحيحة أو خاطئة)، دون اسمك أو أي معرّف لجهازك، '
             'لنعرف الأسئلة والوحدات التي يصعب فهمها على الطلاب. '
-            'وما تكتبه للمعلم الذكي أو ترفعه للخرائط المفاهيمية يُرسل إلى خدمة ذكاء اصطناعي لتجيبك.',
+            'وما تكتبه للمعلم الذكي أو ترفعه للخرائط المفاهيمية يُرسل إلى خدمة ذكاء اصطناعي لتجيبك. '
+            'وإذا حللت اختباراً أرسله معلمك، وصل إليه الاسم الذي تكتبه وعلامة محاولتك الأولى.',
             style: theme.textTheme.bodyMedium,
           ),
           Align(
@@ -124,7 +125,7 @@ class AboutScreen extends StatelessWidget {
           ListTile(
             contentPadding: EdgeInsets.zero,
             title: const Text('معرّف هذا الجهاز'),
-            subtitle: Text('${Store.instance.deviceId}\nأرسله إلينا إذا أردت حذف بلاغاتك وسجل استخدامك.'),
+            subtitle: Text('${Store.instance.deviceId}\nأرسله إلينا إذا أردت حذف بلاغاتك ونتائجك عند معلميك وسجل استخدامك.'),
             trailing: const Icon(Icons.copy),
             onTap: () async {
               await Clipboard.setData(ClipboardData(text: Store.instance.deviceId));

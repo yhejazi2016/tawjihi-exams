@@ -19,13 +19,15 @@
 //   POST /admin/reviews/status {reviewer, exam, question, status}  ->  {updated} (admin)
 //
 // The questions teachers write themselves are in teacher_questions.ts, and the
-// exams they send to their students in shared_exams.ts. Reading questions out of
+// exams they send to their students in shared_exams.ts, with the students'
+// results in exam_results.ts. Reading questions out of
 // a teacher's file is in extract.ts.
 //
 // A teacher signs in with a private code sent as a bearer token. The admin
 // routes use the same GitHub check as the error reports. A teacher's name
 // reaches students only after the teacher agrees to it in their own page.
 
+import { addResult } from './exam_results.ts';
 import { ReportError, requireAdmin, STATUSES, target, type ReportEnv } from './reports.ts';
 import { handleTeacherExams, sharedExam } from './shared_exams.ts';
 import { authors, handleAdmin, handleTeacher, myQuestions } from './teacher_questions.ts';
@@ -175,6 +177,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
     return { reviewers: results.map((r) => ({ ...r, subjects: r.subjects.split(',') })) };
   }
   if (route === 'POST /reviewers/requests') return addRequest(req, env, notify);
+  if (route === 'POST /exams/results') return addResult(await req.json(), env, (text) => isSignInCode(text, env));
   if (route === 'GET /exams/shared') return sharedExam(url.searchParams.get('code'), env);
   if (route === 'GET /reviews') {
     const exam = url.searchParams.get('exam') ?? '';
@@ -321,6 +324,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
     await db.batch([
       db.prepare('DELETE FROM reviews WHERE reviewer = ?1').bind(id),
       db.prepare('DELETE FROM teacher_questions WHERE reviewer = ?1').bind(id),
+      db.prepare('DELETE FROM exam_results WHERE exam IN (SELECT code FROM shared_exams WHERE reviewer = ?1)').bind(id),
       db.prepare('DELETE FROM shared_exams WHERE reviewer = ?1').bind(id),
       db.prepare('DELETE FROM extract_turns WHERE reviewer = ?1').bind(id),
       db.prepare('DELETE FROM reviewers WHERE id = ?1').bind(id),

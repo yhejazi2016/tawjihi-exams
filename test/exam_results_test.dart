@@ -1,0 +1,158 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tawjihi_exams/exam_results.dart';
+import 'package:tawjihi_exams/models.dart';
+import 'package:tawjihi_exams/screens/exam_results_screen.dart';
+import 'package:tawjihi_exams/screens/student_name_dialog.dart';
+import 'package:tawjihi_exams/shared_exam.dart';
+import 'package:tawjihi_exams/store.dart';
+
+const id = 'custom-t-K7M2QX';
+final store = Store.instance;
+
+/// Two multiple-choice questions and two written ones.
+final exam = Exam.fromJson({
+  'id': id, 'subject': 's', 'title': 't', 'year': 2026,
+  'questions': [
+    for (var i = 1; i <= 2; i++) {'id': i, 'unit': 'و', 'text': 'س$i', 'options': ['أ', 'ب'], 'answer': 0},
+    for (var i = 3; i <= 4; i++) {'id': i, 'type': 'written', 'unit': 'و', 'text': 'س$i', 'model_answer': 'ح'},
+  ],
+});
+
+Attempt attempt(int ms) => Attempt(
+  examId: id, finishedAt: DateTime.fromMillisecondsSinceEpoch(ms), seconds: 60,
+  answers: {0: 0, 1: 1}, written: {2: 'سر', 3: ''}, correct: 1, total: 4);
+
+void main() {
+  late List<Map<String, dynamic>> sent;
+  late int status;
+  late bool recorded;
+
+  Future<ExamReports> reports() async => ExamReports(
+    await SharedPreferences.getInstance(), 'device-one', base: 'https://x/',
+    client: MockClient((req) async {
+      if (status == 0) throw http.ClientException('offline');
+      sent.add(jsonDecode(req.body));
+      return http.Response(jsonEncode({'recorded': recorded}), status);
+    }),
+  );
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    sent = [];
+    status = 200;
+    recorded = true;
+    store.stats = {};
+    await store.init();
+    store.examReports = await reports();
+  });
+
+  Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 20));
+
+  test('a name needs letters', () {
+    expect(studentName('  ليلى   أحمد '), 'ليلى أحمد');
+    for (final bad in ['', '  ', '1234', 'ل', 'ا' * 61]) {
+      expect(studentName(bad), isNull, reason: bad);
+    }
+  });
+
+  test('the first attempt is sent, then again when written answers are marked', () async {
+    expect(store.needsStudentName(id), isTrue);
+    expect(store.needsStudentName('math-2025-s1'), isFalse);
+    await store.examReports.setName(id, 'ليلى');
+    expect(store.needsStudentName(id), isFalse);
+    final a = attempt(1000);
+    await store.addAttempt(a, exam: exam);
+    await settle();
+    expect(sent.single, {
+      'device': 'device-one', 'code': 'K7M2QX', 'name': 'ليلى', 'attempt': 1000,
+      'mcq_correct': 1, 'mcq_total': 2, 'written_correct': 0, 'written_total': 2, 'pending': 2,
+    });
+    expect(store.examReports.stateOf(id), ReportState.sent);
+    await store.markWritten(exam, a, 2, true, {});
+    await settle();
+    expect([sent.last['written_correct'], sent.last['pending'], sent.last['attempt']], [1, 1, 1000]);
+
+    await store.addAttempt(attempt(2000), exam: exam);
+    await settle();
+    expect(sent, hasLength(2));
+  });
+
+  test('a result waits for the internet, also after the app is closed', () async {
+    status = 0;
+    await store.examReports.setName(id, 'ليلى');
+    await store.addAttempt(attempt(1000), exam: exam);
+    await settle();
+    expect(store.examReports.stateOf(id), ReportState.waiting);
+    status = 404; // a server that does not know the route yet
+    var again = await reports();
+    await again.send();
+    expect(again.stateOf(id), ReportState.waiting);
+    status = 200;
+    again = await reports();
+    await again.send();
+    expect(again.stateOf(id), ReportState.sent);
+  });
+
+  test('a stopped exam and an earlier result end the sending', () async {
+    status = 410;
+    await store.examReports.setName(id, 'ليلى');
+    await store.addAttempt(attempt(1000), exam: exam);
+    await settle();
+    expect(store.examReports.stateOf(id), ReportState.refused);
+    await store.examReports.forget(id);
+    status = 200;
+    recorded = false;
+    await store.examReports.setName(id, 'ليلى');
+    await store.examReports.report(exam, attempt(3000));
+    await settle();
+    expect(store.examReports.stateOf(id), ReportState.earlier);
+  });
+
+  test('nothing is sent without a name, such as for an exam solved before', () async {
+    await store.addAttempt(attempt(1000), exam: exam);
+    await settle();
+    expect(sent, isEmpty);
+    expect(store.needsStudentName(id), isFalse);
+  });
+
+  testWidgets('the student is told who sees the name, and must write one', (t) async {
+    String? name;
+    await t.pumpWidget(MaterialApp(
+      home: Builder(builder: (c) => TextButton(onPressed: () async => name = await askStudentName(c, initial: ''), child: const Text('x'))),
+    ));
+    await t.tap(find.text('x'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('إلى المعلم الذي أرسل الاختبار'), findsOneWidget);
+    await t.tap(find.text('ابدأ الامتحان'));
+    await t.pump();
+    expect(find.text('اكتب اسمك'), findsOneWidget);
+    await t.enterText(find.byType(TextField), 'ليلى');
+    await t.tap(find.text('ابدأ الامتحان'));
+    await t.pumpAndSettle();
+    expect(name, 'ليلى');
+  });
+
+  testWidgets('the teacher sees each score, with written marks apart', (t) async {
+    final shared = SharedExam.fromJson({
+      'code': 'K7M2QX', 'subject': 'math', 'title': 'اختبار', 'duration': 40, 'created': '2026-12-29T10:00:00.000Z', 'questions': ['math-2025-s1#0'],
+    });
+    await t.pumpWidget(MaterialApp(
+      home: ExamResultsScreen(exam: shared, code: 'c', load: (_, _) async => [
+        ExamResult.fromJson({'id': 1, 'name': 'ليلى', 'mcq_correct': 8, 'mcq_total': 10, 'written_correct': 1, 'written_total': 4, 'pending': 2, 'created': '2027-01-02T10:00:00.000Z'}),
+        ExamResult.fromJson({'id': 2, 'name': 'عمر', 'mcq_correct': 0, 'mcq_total': 0, 'written_correct': 0, 'written_total': 3, 'pending': 3, 'created': '2027-01-02T10:00:00.000Z'}),
+      ]),
+    ));
+    await t.pumpAndSettle();
+    expect(find.text('75%'), findsOneWidget);
+    expect(find.text('9 من 12'), findsOneWidget);
+    expect(find.textContaining('كتابية بتقييم الطالب: 1 من 2'), findsOneWidget);
+    expect(find.text('—'), findsOneWidget);
+    expect(find.textContaining('المتوسط: 75%'), findsOneWidget);
+  });
+}

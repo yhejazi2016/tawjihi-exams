@@ -8,6 +8,7 @@ import 'answer_stats.dart';
 import 'backup.dart';
 import 'custom_exam.dart';
 import 'daily_goal.dart';
+import 'exam_results.dart';
 import 'mindmap.dart';
 import 'models.dart';
 import 'regions.dart';
@@ -118,6 +119,9 @@ class Store extends ChangeNotifier {
   /// of most-missed questions.
   late AnswerQueue answerQueue;
 
+  /// Results in teachers' exams, on their way to the teacher.
+  late ExamReports examReports;
+
   /// Random id that lets the tutor server count daily questions per device.
   late String deviceId;
 
@@ -141,6 +145,7 @@ class Store extends ChangeNotifier {
       deviceId = List.generate(24, (_) => 'abcdefghijklmnopqrstuvwxyz0123456789'[r.nextInt(36)]).join();
       await _p.setString('deviceId', deviceId);
     }
+    examReports = ExamReports(_p, deviceId);
     final goal = _p.getString('dailyGoal');
     dailyGoal = goal == null ? DailyGoal() : DailyGoal.fromJson(jsonDecode(goal));
     attempts = [
@@ -278,6 +283,7 @@ class Store extends ChangeNotifier {
       await recordExam(exam, a.answers);
     }
     await _p.setStringList('attempts', [for (final x in attempts) jsonEncode(x.toJson())]);
+    if (exam != null) await examReports.report(exam, a);
     notifyListeners();
   }
 
@@ -306,6 +312,7 @@ class Store extends ChangeNotifier {
     if (first) await answerQueue.add([(exam.examIdOf(i), q.id, right)]);
     await _p.setStringList('attempts', [for (final x in attempts) jsonEncode(x.toJson())]);
     await _saveStats();
+    await examReports.report(exam, a);
     notifyListeners();
   }
 
@@ -331,6 +338,13 @@ class Store extends ChangeNotifier {
     return null;
   }
 
+  /// Whether to ask for the student's name: the teacher gets the first
+  /// attempt only, and nothing solved before the student was told of it.
+  bool needsStudentName(String examId) =>
+      examId.startsWith(CustomExam.teacherPrefix) &&
+      examReports.nameFor(examId) == null &&
+      !attempts.any((a) => a.examId == examId);
+
   /// A teacher's exam opened again keeps its place and its attempts.
   Future<void> addCustomExam(CustomExam exam) async {
     if (customExam(exam.id) != null) return;
@@ -345,6 +359,7 @@ class Store extends ChangeNotifier {
     attempts.removeWhere((a) => a.examId == id);
     favorites.remove(id);
     await clearProgress(id);
+    await examReports.forget(id);
     await _p.setStringList('attempts', [for (final x in attempts) jsonEncode(x.toJson())]);
     await _p.setStringList('favorites', favorites);
     await _saveCustomExams();

@@ -7,8 +7,9 @@
 //   POST /reviewer/exams/delete {code}                          ->  {ok}     (teacher)
 //
 // An exam cannot be edited: whoever opens the code, now or later, gets the
-// same questions in the same order. Students' results never come here.
+// same questions in the same order. Students' results are in exam_results.ts.
 
+import { handleResults } from './exam_results.ts';
 import { ReportError, type ReportEnv } from './reports.ts';
 
 export const MAX_QUESTIONS = 50;
@@ -63,7 +64,8 @@ export async function handleTeacherExams(
   const db = env.DB;
   if (route === 'GET /reviewer/exams') {
     const { results } = await db
-      .prepare(`SELECT ${FIELDS} FROM shared_exams e WHERE e.reviewer = ?1 ORDER BY e.created DESC`)
+      .prepare(`SELECT ${FIELDS}, (SELECT COUNT(*) FROM exam_results WHERE exam = e.code) AS results
+         FROM shared_exams e WHERE e.reviewer = ?1 ORDER BY e.created DESC`)
       .bind(me.id)
       .all();
     return { exams: results.map(toJson) };
@@ -92,8 +94,13 @@ export async function handleTeacherExams(
   if (route === 'POST /reviewer/exams/delete') {
     const code = ((await req.json()) as any)?.code;
     if (typeof code !== 'string') throw new ReportError(400, 'الاختبار غير معروف');
-    await db.prepare('DELETE FROM shared_exams WHERE code = ?1 AND reviewer = ?2').bind(code, me.id).run();
+    await db.batch([
+      db
+        .prepare('DELETE FROM exam_results WHERE exam IN (SELECT code FROM shared_exams WHERE code = ?1 AND reviewer = ?2)')
+        .bind(code, me.id),
+      db.prepare('DELETE FROM shared_exams WHERE code = ?1 AND reviewer = ?2').bind(code, me.id),
+    ]);
     return { ok: true };
   }
-  return null;
+  return handleResults(route, req, env, me);
 }

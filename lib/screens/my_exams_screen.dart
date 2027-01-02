@@ -7,6 +7,7 @@ import '../review_service.dart';
 import '../shared_exam.dart';
 import '../ui.dart';
 import 'custom_exam_screen.dart';
+import 'exam_results_screen.dart';
 
 /// The exams a teacher made for their students, each with its code and link.
 class MyExamsScreen extends StatefulWidget {
@@ -58,12 +59,20 @@ class _MyExamsScreenState extends State<MyExamsScreen> {
     if (mounted) _say(done);
   }
 
+  Future<void> _results(SharedExam exam) async {
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(builder: (_) => ExamResultsScreen(exam: exam, code: widget.code)),
+    );
+    if (mounted) setState(() => _future = _load());
+  }
+
   Future<void> _delete(SharedExam exam) async {
     final sure = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
         title: const Text('حذف الاختبار؟'),
-        content: const Text('يتوقف الرمز والرابط نهائياً. ومن فتح الاختبار من قبل يبقى عنده.'),
+        content: const Text('يتوقف الرمز والرابط نهائياً. ومن فتح الاختبار من قبل يبقى عنده. وتُحذف نتائج الطلاب فيه.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c), child: const Text('إلغاء')),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('حذف')),
@@ -98,7 +107,7 @@ class _MyExamsScreenState extends State<MyExamsScreen> {
           children: [
             Text(
               'كوّن اختباراً من أسئلة مبحثك وأرسل رابطه أو رمزه إلى طلابك، فيفتح كل طالب الأسئلة نفسها بالترتيب نفسه. '
-              'تبقى نتيجة الطالب على جهازه، ولا تصل إليك.',
+              'يكتب الطالب اسمه قبل أن يبدأ، وتصل إليك علامة محاولته الأولى.',
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.6),
             ),
             const SizedBox(height: 12),
@@ -148,6 +157,11 @@ class _MyExamsScreenState extends State<MyExamsScreen> {
                   onPressed: () => SharePlus.instance.share(ShareParams(text: e.message(subject))),
                   icon: const Icon(Icons.share),
                   label: const Text('إرسال'),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () => _results(e),
+                  icon: const Icon(Icons.groups_outlined),
+                  label: Text('النتائج (${e.results})'),
                 ),
                 TextButton.icon(
                   onPressed: () => _copy(e.message(subject), 'نُسخت الرسالة وفيها الرابط والرمز'),

@@ -16,6 +16,7 @@ Future<void> main() async {
   await TutorService.loadAvailable();
   unawaited(TutorService.refreshAvailable());
   unawaited(Store.instance.answerQueue.send());
+  unawaited(Store.instance.examReports.send());
   if (kIsWeb) TeacherExamScreen.fromLink = examCode(Uri.base.toString());
   runApp(const TawjihiApp());
 }
