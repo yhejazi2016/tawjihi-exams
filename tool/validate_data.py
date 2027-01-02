@@ -232,6 +232,9 @@ regions = json.loads((root / "regions.json").read_text(encoding="utf-8"))
 subjects = {s["id"] for s in index["subjects"]}
 published = {e["id"]: (s["id"], e.get("count", 0)) for s in index["subjects"] for e in s["exams"]}
 topics = {}
+for s in regions.get("hidden_subjects", []):
+    if s not in subjects:
+        errors.append(f"regions: hidden_subjects: unknown subject {s}")
 for t in regions["topics"]:
     if t["id"] in topics:
         errors.append(f"regions: topic {t['id']} appears twice")

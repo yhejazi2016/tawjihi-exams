@@ -151,7 +151,7 @@ class _Home extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = Store.instance;
     final branch = catalog.branches.where((b) => b.id == store.branch).firstOrNull;
-    final subjects = catalog.subjects.where((s) => s.branches.contains(store.branch)).toList();
+    final subjects = store.subjectsOf(catalog);
     final recent = [
       for (final id in store.recentExamIds.take(5))
         ?findExam(catalog, id),
@@ -301,7 +301,7 @@ class _Tutor extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final subjects = catalog.subjects.where((s) => s.branches.contains(Store.instance.branch)).toList();
+    final subjects = Store.instance.subjectsOf(catalog);
     final theme = Theme.of(context);
     void chat([Subject? s]) =>
         Navigator.push(context, MaterialPageRoute(builder: (_) => TutorScreen(subject: s, subjects: subjects)));

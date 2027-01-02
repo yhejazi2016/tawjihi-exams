@@ -53,6 +53,20 @@ void main() {
     expect(store.region, Region.gaza);
   });
 
+  test('Christian education shows in every branch list for the West Bank only', () async {
+    final catalog = Catalog.fromJson(jsonDecode(File('data/index.json').readAsStringSync()));
+    await start();
+    store.setExemptions(Exemptions.fromJson(jsonDecode(File('data/regions.json').readAsStringSync())));
+    for (final b in catalog.branches) {
+      await store.setBranch(b.id);
+      final all = [for (final s in catalog.subjects) if (s.branches.contains(b.id)) s.id];
+      await store.setRegion(Region.westbank);
+      expect([for (final s in store.subjectsOf(catalog)) s.id], all, reason: b.id);
+      await store.setRegion(Region.gaza);
+      expect([for (final s in store.subjectsOf(catalog)) s.id], [...all]..remove('christian'), reason: b.id);
+    }
+  });
+
   test('a topic can leave out a branch', () async {
     await start({'branch': 'sharia', 'region': 'gaza'});
     expect(store.isExempt('i#0'), isFalse);
