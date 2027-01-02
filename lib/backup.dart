@@ -107,6 +107,10 @@ class Backup {
     'answers': {
       for (final MapEntry(:key, :value) in (v['answers'] as Map).entries) '${int.parse(key)}': value as int,
     },
+    if (v['written'] != null)
+      'written': {
+        for (final MapEntry(:key, :value) in (v['written'] as Map).entries) '${int.parse(key)}': value as String,
+      },
     'flagged': List<int>.from(v['flagged']),
     'remaining': v['remaining'] as int,
     if (v['counted'] != null) 'counted': List<int>.from(v['counted']),

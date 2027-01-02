@@ -281,16 +281,45 @@ class Store extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Records the student's own mark for a written question of a finished exam.
+  /// [undo] holds the question's record from before its first mark, so that a
+  /// student who changes the mark on the same screen is not counted twice.
+  Future<void> markWritten(Exam exam, Attempt a, int i, bool right, Map<int, QuestionStat?> undo) async {
+    final q = exam.questions[i];
+    final mark = right ? q.answer : 1 - q.answer;
+    final previous = a.answers[i];
+    if (previous == mark) return;
+    final key = exam.keyOf(i);
+    final first = !stats.containsKey(key);
+    if (undo.containsKey(i)) {
+      final before = undo[i];
+      before == null ? stats.remove(key) : stats[key] = QuestionStat.fromJson(before.toJson());
+    } else {
+      final before = stats[key];
+      undo[i] = before == null ? null : QuestionStat.fromJson(before.toJson());
+    }
+    if (previous == q.answer) a.correct--;
+    if (right) a.correct++;
+    a.answers[i] = mark;
+    _record(key, exam.subjectId, q.unit, right);
+    // Everything above is done at once; only saving is waited for.
+    if (first) await answerQueue.add([(exam.examIdOf(i), q.id, right)]);
+    await _p.setStringList('attempts', [for (final x in attempts) jsonEncode(x.toJson())]);
+    await _saveStats();
+    notifyListeners();
+  }
+
   /// Exams solved most recently, newest first, without repeats.
   List<String> get recentExamIds {
     final seen = <String>{};
     return [for (final a in attempts) if (seen.add(a.examId)) a.examId];
   }
 
+  /// Leaves out attempts whose written answers are not all marked yet.
   Attempt? bestFor(String examId) {
     Attempt? best;
     for (final a in attempts) {
-      if (a.examId == examId && (best == null || a.correct > best.correct)) best = a;
+      if (a.examId == examId && a.pending == 0 && (best == null || a.correct > best.correct)) best = a;
     }
     return best;
   }
@@ -337,17 +366,19 @@ class Store extends ChangeNotifier {
   /// that a long exam solved over several days counts on each of them.
   /// Changing an answer, or erasing it and answering again, does not count
   /// again.
-  Future<void> saveProgress(String examId, Map<int, int> answers, Set<int> flagged, int remaining) async {
+  Future<void> saveProgress(String examId, Map<int, int> answers, Set<int> flagged, int remaining,
+      {Map<int, String> written = const {}}) async {
     final before = progress(examId);
     final counted = {
       ...?(before?['counted'] as List?)?.cast<int>(),
       for (final k in (before?['answers'] as Map? ?? const {}).keys) int.parse(k),
     };
-    final added = answers.keys.where(counted.add).length;
+    final added = [...answers.keys, ...written.keys].where(counted.add).length;
     final saved = _p.setString(
       '$_progressPrefix$examId',
       jsonEncode({
         'answers': answers.map((k, v) => MapEntry('$k', v)),
+        if (written.isNotEmpty) 'written': written.map((k, v) => MapEntry('$k', v)),
         'flagged': flagged.toList(),
         'remaining': remaining,
         'counted': counted.toList(),
@@ -398,8 +429,13 @@ class Store extends ChangeNotifier {
     };
 
     String sitting(Attempt a) => '${a.examId} ${a.finishedAt.toIso8601String()}';
-    final sittings = {for (final a in attempts) sitting(a)};
-    attempts = [...attempts, for (final a in b.attempts) if (sittings.add(sitting(a))) a]
+    final sittings = {for (final a in attempts) sitting(a): a};
+    for (final a in b.attempts) {
+      final ours = sittings[sitting(a)];
+      // Of the same attempt, keep the one with more written answers marked.
+      if (ours == null || a.pending < ours.pending) sittings[sitting(a)] = a;
+    }
+    attempts = [...sittings.values]
       ..sort((x, y) => y.finishedAt.compareTo(x.finishedAt));
 
     final ids = {for (final c in customExams) c.id};

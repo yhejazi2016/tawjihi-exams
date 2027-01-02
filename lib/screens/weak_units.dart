@@ -19,11 +19,13 @@ class WeakUnitsCard extends StatelessWidget {
     final missed = <String, List<int>>{};
     for (var i = 0; i < exam.questions.length; i++) {
       if (Store.instance.isExempt(exam.keyOf(i))) continue;
+      // Not marked by the student yet, so neither right nor wrong.
+      if (attempt.written.containsKey(i) && !attempt.answers.containsKey(i)) continue;
       final unit = exam.questions[i].unit ?? 'أخرى';
       total[unit] = (total[unit] ?? 0) + 1;
       if (attempt.answers[i] != exam.questions[i].answer) missed.putIfAbsent(unit, () => []).add(i);
     }
-    if (total.isEmpty) return const SizedBox.shrink();
+    if (total.isEmpty || (missed.isEmpty && attempt.pending > 0)) return const SizedBox.shrink();
     if (total.length == 1 && total.containsKey('أخرى')) return const SizedBox.shrink();
 
     final units = missed.keys.toList()
