@@ -2,18 +2,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../custom_exam.dart';
 import '../models.dart';
+import '../regions.dart';
 import '../review_service.dart';
 import '../shared_exam.dart';
 import '../ui.dart';
+import 'audience_picker.dart';
 import 'reviewer_screen.dart';
 
 /// The teacher reads the questions picked for their students, swaps or drops
-/// any of them, names the exam and gets its code. Pops the [SharedExam].
+/// any of them, names the exam, says who it is for and gets its code. Pops the [SharedExam].
 class ExamDraftScreen extends StatefulWidget {
   final Subject subject;
   final String teacher, title;
   final int minutes;
   final List<PracticeItem> picked, bank;
+
+  /// Where the questions are for, or null when it makes no difference.
+  final Region? region;
   const ExamDraftScreen({
     super.key,
     required this.subject,
@@ -22,6 +27,7 @@ class ExamDraftScreen extends StatefulWidget {
     required this.minutes,
     required this.picked,
     required this.bank,
+    this.region,
   });
   @override
   State<ExamDraftScreen> createState() => _ExamDraftScreenState();
@@ -30,6 +36,7 @@ class ExamDraftScreen extends StatefulWidget {
 class _ExamDraftScreenState extends State<ExamDraftScreen> {
   late final _title = TextEditingController(text: widget.title);
   late final _items = [...widget.picked];
+  Audience _audience = const Audience.myClass();
   bool _changed = false, _sending = false;
 
   @override
@@ -61,6 +68,7 @@ class _ExamDraftScreenState extends State<ExamDraftScreen> {
   Future<void> _send() async {
     final title = _title.text.trim();
     if (title.isEmpty) return _say('اكتب اسم الاختبار');
+    if (_audience.all && _audience.branches.isEmpty) return _say('اختر فرعاً واحداً على الأقل');
     setState(() => _sending = true);
     try {
       final exam = await SharedExamService.create(
@@ -69,6 +77,7 @@ class _ExamDraftScreenState extends State<ExamDraftScreen> {
         title: title,
         duration: widget.minutes,
         keys: [for (final i in _items) i.key],
+        audience: _audience,
       );
       if (mounted) Navigator.pop(context, exam);
     } on ReviewError catch (e) {
@@ -123,8 +132,15 @@ class _ExamDraftScreenState extends State<ExamDraftScreen> {
             child: FilledButton.icon(
               style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
               onPressed: _sending || _items.isEmpty ? null : _send,
-              icon: const Icon(Icons.link),
-              label: Text(_sending ? 'جارٍ الإنشاء...' : 'أنشئ الاختبار ورابطه', style: const TextStyle(fontSize: 18)),
+              icon: Icon(_audience.all ? Icons.publish : Icons.link),
+              label: Text(
+                _sending
+                    ? 'جارٍ الإنشاء...'
+                    : _audience.all
+                    ? 'أرسل الاختبار للنشر'
+                    : 'أنشئ الاختبار ورابطه',
+                style: const TextStyle(fontSize: 18),
+              ),
             ),
           ),
         ),
@@ -150,6 +166,14 @@ class _ExamDraftScreenState extends State<ExamDraftScreen> {
         const SizedBox(height: 8),
         Text('${questionsCount(_items.length)} · ${widget.minutes} دقيقة', style: theme.textTheme.titleMedium),
         Text('لا يمكن تعديل الاختبار بعد إنشائه، حتى يحلّ الجميع الأسئلة نفسها.', style: theme.textTheme.bodySmall),
+        const SizedBox(height: 16),
+        AudiencePicker(
+          subject: widget.subject,
+          value: _audience,
+          items: _items,
+          region: widget.region,
+          onChanged: _sending ? null : (a) => setState(() => _audience = a),
+        ),
       ],
     ),
   );

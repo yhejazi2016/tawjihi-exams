@@ -6,6 +6,7 @@
 //   GET  /reviewer/exams/results?code=ABC234    ->  {results}  (the exam's teacher)
 //   POST /reviewer/exams/results/delete {id}    ->  {ok}       (the exam's teacher)
 //
+// Only for exams sent by code: one offered to all students takes no names.
 // Only the first attempt counts. It is sent again when the student marks their
 // written answers; "recorded" is false for any other attempt.
 
@@ -39,7 +40,7 @@ export async function addResult(body: any, env: ReportEnv, isSignInCode: (text: 
   const exam = await env.DB.prepare(
     `SELECT json_array_length(e.questions) AS questions,
             (SELECT COUNT(*) FROM exam_results WHERE exam = e.code AND device <> ?2) AS others
-     FROM shared_exams e JOIN reviewers r ON r.id = e.reviewer WHERE e.code = ?1 AND r.active = 1`,
+     FROM shared_exams e JOIN reviewers r ON r.id = e.reviewer WHERE e.code = ?1 AND e.audience = 'class' AND r.active = 1`,
   )
     .bind(r.code, r.device)
     .first<{ questions: number; others: number }>();

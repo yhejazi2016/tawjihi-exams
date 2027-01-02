@@ -54,6 +54,11 @@ test('the teacher gets the first attempt, and its marks as the student gives the
   await assert.rejects(send({ mcq_total: 3 }), { status: 400 });
   await assert.rejects(send({ code: 'BBBBBB' }), { status: 410 });
   await assert.rejects(send({ name: ahmad.code }), { status: 400 });
+
+  // One offered to all students takes no names.
+  const body = { subject: 'math', title: 'للجميع', duration: 40, questions: ['math-2025-s1#0'], audience: 'all', branches: ['science'] };
+  const open = (await call(ahmad.code, 'POST', '/reviewer/exams', body)).exam;
+  await assert.rejects(send({ code: open.code, mcq_total: 1, written_total: 0, pending: 0 }), { status: 410 });
 });
 
 test('nobody but the teacher who sent the exam reads or deletes results', async (t) => {

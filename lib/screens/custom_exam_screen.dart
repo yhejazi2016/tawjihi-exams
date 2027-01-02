@@ -55,6 +55,9 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
   /// Whether a teacher's exam leaves out what Gaza students are exempt from.
   late bool _gaza = Store.instance.region != Region.westbank;
 
+  /// The subject has topics Gaza students are exempt from, so the teacher chooses.
+  bool _choice = false;
+
   bool _exempt(PracticeItem i) => Store.instance.exemptions.covers(i.key);
 
   Future<void> _check(List<PracticeItem> bank, List<PracticeItem> picked, int minutes) async {
@@ -68,6 +71,11 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
           minutes: minutes,
           picked: picked,
           bank: bank,
+          region: !_choice
+              ? null
+              : _gaza
+              ? Region.gaza
+              : Region.westbank,
         ),
       ),
     );
@@ -76,6 +84,7 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
 
   Future<List<PracticeItem>> _load() async {
     final bank = await loadSubjectItems(widget.subject, withExempt: _forStudents);
+    _choice = _forStudents && bank.any(_exempt);
     final request = widget.request;
     if (request != null) _units.addAll(request.unitsAmong({for (final i in bank) i.unit}));
     // Multiple choice is marked by the app, so it comes first when there is enough of it.
@@ -120,12 +129,11 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
       builder: (bank) => _form(context, [
         for (final i in bank)
           if (!_forStudents || !_gaza || !_exempt(i)) i,
-      ], choice: _forStudents && bank.any(_exempt)),
+      ]),
     ),
   );
 
-  /// [choice]: the subject has topics Gaza students are exempt from.
-  Widget _form(BuildContext context, List<PracticeItem> bank, {required bool choice}) {
+  Widget _form(BuildContext context, List<PracticeItem> bank) {
     final theme = Theme.of(context);
     final perUnit = <String, int>{for (final i in bank) i.unit: 0};
     for (final i in matchingQuestions(bank, kind: _kind)) {
@@ -156,7 +164,7 @@ class _CustomExamScreenState extends State<CustomExamScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
             children: [
-              if (choice) ...[
+              if (_choice) ...[
                 heading(
                   'لمن الاختبار؟',
                   _gaza ? 'دون الموضوعات المعفى منها طلاب غزة.' : 'من المنهاج كاملاً، وفيه موضوعات معفى منها طلاب غزة.',

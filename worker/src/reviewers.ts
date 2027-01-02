@@ -12,14 +12,14 @@
 //   POST /admin/reviewers {id?, name, school?, subjects, phone?, active?}  ->  {id, code?}  (admin)
 //   POST /admin/reviewers/code {id}                         ->  {code}           (admin)
 //   POST /admin/reviewers/delete {id}                       ->  {ok}             (admin)
-//   GET  /admin/reviewers/requests                          ->  {requests, questions}  (admin; questions is a count)
+//   GET  /admin/reviewers/requests                          ->  {requests, questions, exams}  (admin; the last two are counts)
 //   POST /admin/reviewers/requests/accept {id}              ->  {code}           (admin)
 //   POST /admin/reviewers/requests/reject {id}              ->  {ok}             (admin)
 //   GET  /admin/reviews?status=open|closed                  ->  {reviews}        (admin)
 //   POST /admin/reviews/status {reviewer, exam, question, status}  ->  {updated} (admin)
 //
 // The questions teachers write themselves are in teacher_questions.ts, and the
-// exams they send to their students in shared_exams.ts, with the students'
+// exams they make for students in shared_exams.ts, with the students'
 // results in exam_results.ts. Reading questions out of
 // a teacher's file is in extract.ts.
 //
@@ -29,7 +29,7 @@
 
 import { addResult } from './exam_results.ts';
 import { ReportError, requireAdmin, STATUSES, target, type ReportEnv } from './reports.ts';
-import { handleTeacherExams, sharedExam } from './shared_exams.ts';
+import { handleAdminExams, handleTeacherExams, publicExams, sharedExam, waitingExams } from './shared_exams.ts';
 import { authors, handleAdmin, handleTeacher, myQuestions } from './teacher_questions.ts';
 import type { Notify } from './telegram.ts';
 
@@ -179,6 +179,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
   if (route === 'POST /reviewers/requests') return addRequest(req, env, notify);
   if (route === 'POST /exams/results') return addResult(await req.json(), env, (text) => isSignInCode(text, env));
   if (route === 'GET /exams/shared') return sharedExam(url.searchParams.get('code'), env);
+  if (route === 'GET /exams/public') return publicExams(url.searchParams.get('subject'), env);
   if (route === 'GET /reviews') {
     const exam = url.searchParams.get('exam') ?? '';
     if (!/^[a-z0-9-]{3,64}$/.test(exam)) throw new ReportError(400, 'النموذج غير صالح');
@@ -249,7 +250,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
       return { ok: true };
     }
     const signInCode = (text: unknown) => isSignInCode(text, env);
-    if (url.pathname.startsWith('/reviewer/exams')) return handleTeacherExams(route, req, env, me, signInCode);
+    if (url.pathname.startsWith('/reviewer/exams')) return handleTeacherExams(route, req, env, me, signInCode, notify);
     return handleTeacher(route, req, env, me, signInCode, notify);
   }
 
@@ -290,7 +291,7 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
       .prepare('SELECT id, name, school, subjects, phone, created FROM reviewer_requests ORDER BY created')
       .all<{ subjects: string }>();
     const questions = await db.prepare("SELECT COUNT(*) AS n FROM teacher_questions WHERE status = 'open'").first<number>('n');
-    return { requests: results.map((r) => ({ ...r, subjects: r.subjects.split(',') })), questions };
+    return { requests: results.map((r) => ({ ...r, subjects: r.subjects.split(',') })), questions, exams: await waitingExams(env) };
   }
   if (route === 'POST /admin/reviewers/requests/accept') {
     const id = parseId(((await req.json()) as any)?.id);
@@ -352,5 +353,6 @@ export async function handleReviewers(req: Request, url: URL, env: ReportEnv, no
       .run();
     return { updated: res.meta.changes };
   }
+  if (url.pathname.startsWith('/admin/exams')) return handleAdminExams(route, req, env);
   return handleAdmin(route, req, url, env);
 }

@@ -216,9 +216,11 @@ class _QuizScreenState extends State<QuizScreen> {
           context: context,
           builder: (c) => AlertDialog(
             title: const Text('الخروج من الامتحان؟'),
-            content: Text(Store.instance.customExam(exam.id) == null
-                ? 'تُحفظ إجاباتك والوقت المتبقي، وتستطيع المتابعة لاحقاً.'
-                : 'تُحفظ إجاباتك والوقت المتبقي، وتستطيع المتابعة لاحقاً من «اختباراتي» في صفحة المادة.'),
+            content: Text(switch (Store.instance.customExam(exam.id)?.summary) {
+              null => 'تُحفظ إجاباتك والوقت المتبقي، وتستطيع المتابعة لاحقاً.',
+              final s =>
+                'تُحفظ إجاباتك والوقت المتبقي، وتستطيع المتابعة لاحقاً من «${s.isForAll ? s.label : 'اختباراتي'}» في صفحة المادة.',
+            }),
             actions: [
               TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('البقاء')),
               FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('خروج')),

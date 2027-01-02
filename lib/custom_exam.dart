@@ -47,6 +47,9 @@ class CustomExam {
   /// Starts the id of an exam that came from a teacher; its code follows.
   static const teacherPrefix = 'custom-t-';
 
+  /// The same for an exam published to all students.
+  static const publicPrefix = 'custom-p-';
+
   ExamSummary get summary => ExamSummary(
     id: id,
     subjectId: subjectId,
