@@ -1,7 +1,9 @@
 // Teachers who review the questions of their subject (worker/src/reviewers.ts):
 // accept the teachers who ask to join, or add one, and send them a private code, then approve or decline the
 // changes they ask for. Approving edits the question in the repository. The
-// questions they write themselves are published from here too.
+// questions they write themselves, and their exams for all students, are
+// published from here too.
+import { examCard } from './public_exams.js';
 import { LETTERS, ServerView } from './server_view.js';
 import { esc } from './stats.js';
 import { buildCommit, cleanImage, neededExams, toQuestion } from './teacher_sets.js';
@@ -63,28 +65,35 @@ export class ReviewersView extends ServerView {
     this.onRequests = options.onRequests;
     this.closed = false; // the requested changes shown
     this.answered = false; // the teachers' questions shown
+    this.settled = false; // the exams for all students shown
   }
 
   post(path, body) {
     return this.call(path, { method: 'POST', body: JSON.stringify(body) });
   }
 
+  isTest(row) {
+    return row.name === TEST_TEACHER;
+  }
+
   async load() {
     if (!this.ready('صفحة المعلمين')) return;
     this.root.innerHTML = '<p class="muted">جارٍ التحميل...</p>';
     try {
-      const [{ reviewers }, { requests, questions: waiting }, { reviews }, { questions }, extracts] = await Promise.all([
+      const [{ reviewers }, { requests, questions: waiting, exams: waitingExams = 0 }, { reviews }, { questions }, extracts, offered] = await Promise.all([
         this.call('admin/reviewers'),
         this.call('admin/reviewers/requests'),
         this.call(`admin/reviews?status=${this.closed ? 'closed' : 'open'}`),
         this.call(`admin/questions?status=${this.answered ? 'closed' : 'open'}`),
         this.call('admin/extracts').catch(() => null), // only a line of figures
+        this.call('admin/exams').catch((e) => ({ error: e.message })), // the rest of the page works without them
       ]);
       this.extracts = extracts;
       this.reviewers = reviewers;
       this.joining = requests;
       this.waiting = waiting;
-      this.onRequests(requests.length + waiting);
+      this.onRequests(requests.length + waiting + waitingExams);
+      this.offered = offered;
       this.questions = questions;
       this.requests = reviews;
       await this.loadExams([...reviews.map((r) => r.exam), ...questions.flatMap((q) => q.edit_exam ?? [])]);
@@ -118,7 +127,11 @@ export class ReviewersView extends ServerView {
   }
 
   render() {
-    const bulk = this.answered ? 0 : this.questions.filter((q) => q.name !== TEST_TEACHER).length;
+    const offered = this.offered.exams ?? [];
+    const exams = offered.filter((e) => (e.status !== 'open') === this.settled);
+    const bulk =
+      (this.answered ? 0 : this.questions.filter((q) => !this.isTest(q)).length) +
+      offered.filter((e) => e.status === 'open' && !this.isTest(e)).length;
     this.root.innerHTML = `
       ${this.joining.length ? '<div class="card joining"><h2>طلبات الانضمام</h2></div>' : ''}
       <div class="card">
@@ -140,6 +153,21 @@ export class ReviewersView extends ServerView {
       </div>
       <div class="written">${
         this.questions.length ? '' : `<div class="card muted">${this.answered ? 'لم يُنشر أو يُعد أي سؤال بعد.' : 'لا توجد أسئلة جديدة.'}</div>`
+      }</div>
+      <div class="card row between">
+        <div class="row">
+          <b>اختبارات لكل الطلاب</b>
+          <button class="e-open${this.settled ? '' : ' primary'}">بانتظار النشر</button>
+          <button class="e-settled${this.settled ? ' primary' : ''}">منشورة ومُعادة</button>
+        </div>
+        <button class="reload">تحديث</button>
+      </div>
+      <div class="offered">${
+        this.offered.error
+          ? `<div class="card muted">تعذر تحميل الاختبارات: ${esc(this.offered.error)}</div>`
+          : exams.length
+            ? ''
+            : `<div class="card muted">${this.settled ? 'لم يُنشر أو يُعد أي اختبار بعد.' : 'لا توجد اختبارات جديدة.'}</div>`
       }</div>
       <div class="card row between">
         <div class="row">
@@ -166,6 +194,12 @@ export class ReviewersView extends ServerView {
     if (all) all.onclick = () => this.busy(all, () => this.publishAll());
     this.root.querySelector('.q-open').onclick = pickQuestions(false);
     this.root.querySelector('.q-answered').onclick = pickQuestions(true);
+    const pickExams = (settled) => () => {
+      this.settled = settled;
+      this.render();
+    };
+    this.root.querySelector('.e-open').onclick = pickExams(false);
+    this.root.querySelector('.e-settled').onclick = pickExams(true);
     this.root.querySelectorAll('.reload').forEach((b) => (b.onclick = () => this.load()));
     const teachers = this.root.querySelector('.teachers');
     this.root.querySelector('.add').onclick = () => {
@@ -174,6 +208,7 @@ export class ReviewersView extends ServerView {
     for (const j of this.joining) this.root.querySelector('.joining').append(this.joinRow(j));
     for (const t of this.reviewers) teachers.append(this.teacherRow(t));
     for (const q of this.questions) this.root.querySelector('.written').append(this.writtenCard(q));
+    for (const e of exams) this.root.querySelector('.offered').append(examCard(this, e));
     for (const r of this.requests) this.root.querySelector('.requests').append(this.requestCard(r));
   }
 
@@ -345,7 +380,7 @@ export class ReviewersView extends ServerView {
         ${status ? `<span class="badge${row.status === 'returned' ? ' low' : ''}">${status}</span>` : ''}
       </div>
       <p class="muted">${row.edit_exam ? 'صححه' : 'كتبه'} ${esc(row.name)} · ${esc(day(row.created))}</p>
-      ${row.name === TEST_TEACHER ? '<p class="notes">حساب فحص جوجل بلاي: لا يُنشر مع «نشر الكل».</p>' : ''}
+      ${this.isTest(row) ? '<p class="notes">حساب فحص جوجل بلاي: لا يُنشر مع «نشر الكل».</p>' : ''}
       ${this.bodyHtml(q, { open: true })}
       ${JSON.stringify(q).includes('$') ? '<p class="muted">ما بين علامتي $ صيغة رياضية، وتظهر في التطبيق مرسومة كما في الكتاب.</p>' : ''}
       ${row.edit_exam && row.image_removed && !row.has_image ? '<p class="muted">أزال المعلم صورة السؤال.</p>' : ''}
@@ -376,7 +411,13 @@ export class ReviewersView extends ServerView {
     };
     el.querySelector('.return').onclick = () => {
       actions.hidden = true;
-      el.append(this.returnForm(row));
+      el.append(
+        this.returnForm({
+          hint: 'يرى المعلم ملاحظتك في صفحته، ويستطيع تعديل السؤال وإرساله من جديد.',
+          submit: (note) => this.post('admin/questions/return', { id: row.id, note }),
+          done: 'أُعيد السؤال إلى المعلم مع ملاحظتك.',
+        }),
+      );
     };
     return el;
   }
@@ -394,20 +435,20 @@ export class ReviewersView extends ServerView {
     }
   }
 
-  returnForm(row) {
+  returnForm({ hint, submit, done }) {
     const el = document.createElement('form');
     el.className = 'edit-question';
     el.innerHTML = `
       <label>ما المطلوب من المعلم؟ <textarea name="note" rows="3" maxlength="1000" required></textarea></label>
       <div class="row"><button class="primary">إرسال</button><button type="button" class="cancel">إلغاء</button></div>
-      <p class="muted">يرى المعلم ملاحظتك في صفحته، ويستطيع تعديل السؤال وإرساله من جديد.</p>`;
+      <p class="muted">${esc(hint)}</p>`;
     el.querySelector('.cancel').onclick = () => this.render();
     el.onsubmit = (e) => {
       e.preventDefault();
       this.busy(el.querySelector('.primary'), async () => {
-        await this.post('admin/questions/return', { id: row.id, note: el.elements.note.value });
+        await submit(el.elements.note.value);
         await this.load();
-        this.toast('أُعيد السؤال إلى المعلم مع ملاحظتك.', 'ok');
+        this.toast(done, 'ok');
       });
     };
     return el;
@@ -415,11 +456,26 @@ export class ReviewersView extends ServerView {
 
   /** Everything waiting now, including what arrived after the page was opened. */
   async publishAll() {
-    const { questions } = await this.call('admin/questions?status=open');
-    await this.publishRows(questions.filter((q) => q.name !== TEST_TEACHER).map((row) => ({ row, question: toQuestion(row) })));
+    const [{ questions }, { exams }] = await Promise.all([this.call('admin/questions?status=open'), this.call('admin/exams')]);
+    const codes = exams.filter((e) => e.status === 'open' && !this.isTest(e)).map((e) => e.code);
+    const published = codes.length ? (await this.post('admin/exams/publish', { codes })).published : 0;
+    const first = published ? `نُشرت اختبارات لكل الطلاب: ${published}. تظهر لهم الآن.` : '';
+    const rows = questions.filter((q) => !this.isTest(q)).map((row) => ({ row, question: toQuestion(row) }));
+    if (rows.length) {
+      try {
+        return await this.publishRows(rows, first);
+      } catch (e) {
+        if (!published) throw e;
+        await this.load();
+        throw new Error(`${first}\nلكن الأسئلة لم تُنشر: ${e.message}`);
+      }
+    }
+    await this.load();
+    this.toast(first || 'لا يوجد جديد للنشر.', 'ok');
   }
 
-  async publishRows(chosen) {
+  /** `first` starts the message shown at the end. */
+  async publishRows(chosen, first = '') {
     if (this.publishing) throw new Error('انتظر حتى يكتمل النشر السابق.');
     this.publishing = true;
     let done, left;
@@ -462,7 +518,7 @@ export class ReviewersView extends ServerView {
       this.publishing = false;
     }
     await this.load();
-    const message = [done ? `نُشر: ${done}. يظهر في التطبيق خلال 10 دقائق تقريباً.` : '', ...left].filter(Boolean).join('\n');
+    const message = [first, done ? `${first ? 'نُشرت أسئلة' : 'نُشر'}: ${done}. يظهر في التطبيق خلال 10 دقائق تقريباً.` : '', ...left].filter(Boolean).join('\n');
     this.toast(message, left.length ? 'error' : 'ok');
   }
 

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../custom_exam.dart';
 import '../models.dart';
+import '../shared_exam.dart';
 import '../store.dart';
 import '../ui.dart';
 import 'bubble_exam_screen.dart';
@@ -12,7 +13,10 @@ import 'units_screen.dart';
 /// A subject's exams, filterable by year and type.
 class ExamsScreen extends StatefulWidget {
   final Subject subject;
-  const ExamsScreen({super.key, required this.subject});
+
+  /// Gets the exams teachers offer to all students.
+  final Future<List<SharedExam>> Function(String subjectId) offered;
+  const ExamsScreen({super.key, required this.subject, this.offered = SharedExamService.forAll});
   @override
   State<ExamsScreen> createState() => _ExamsScreenState();
 }
@@ -21,9 +25,52 @@ class _ExamsScreenState extends State<ExamsScreen> {
   int? _year;
   String? _type;
 
+  /// Null while loading, or when the server could not be reached.
+  List<SharedExam>? _offered;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadOffered();
+  }
+
+  Future<void> _loadOffered() async {
+    if (_failed) setState(() => _failed = false);
+    try {
+      final exams = await widget.offered(widget.subject.id);
+      if (mounted) setState(() => _offered = exams);
+    } catch (_) {
+      // The rest of the subject does not need the internet.
+      if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  /// Exams for all students of this branch and region, newest first. Without
+  /// the server, those the student opened before.
+  List<CustomExam> _forAll() {
+    final store = Store.instance;
+    return switch (_offered) {
+      final exams? => [
+        for (final e in exams)
+          if (e.audience.includes(branch: store.branch, region: store.region)) e.toCustom(),
+      ],
+      null => [
+        for (final c in store.customExams)
+          if (c.subjectId == widget.subject.id && c.summary.isForAll) c,
+      ],
+    };
+  }
+
   @override
   Widget build(BuildContext context) =>
       ListenableBuilder(listenable: Store.instance, builder: (context, _) => _screen(context));
+
+  /// On the device, so it opens without internet and its results stay in the
+  /// student's record even if the teacher deletes it.
+  Future<void> _keep(CustomExam? exam) async {
+    if (exam != null) await Store.instance.addCustomExam(exam);
+  }
 
   Future<void> _remove(ExamSummary exam) async {
     final ok = await showDialog<bool>(
@@ -43,19 +90,26 @@ class _ExamsScreenState extends State<ExamsScreen> {
   Widget _screen(BuildContext context) {
     final own = [
       for (final c in Store.instance.customExams)
-        if (c.subjectId == widget.subject.id) c.summary,
+        if (c.subjectId == widget.subject.id && !c.summary.isForAll) c.summary,
     ];
     final showOwn = _type == CustomExam.type && own.isNotEmpty;
-    final all = widget.subject.exams;
+    final forAll = {for (final c in _forAll()) c.id: c};
+    final all = [...widget.subject.exams, for (final c in forAll.values) c.summary];
+    const order = {'teachers': 1, 'practice': 2};
     final years = {for (final e in all) e.year}.toList()..sort((a, b) => b.compareTo(a));
     final type = _type == CustomExam.type ? null : _type;
     final exams = showOwn
         ? own
-        : (all.where((e) => (_year == null || e.year == _year) && (type == null || (e.isPractice ? 'practice' : e.type) == type)).toList()
-            // Practice sets go below the real papers.
-            ..sort((a, b) => a.isPractice != b.isPractice ? (a.isPractice ? 1 : -1) : b.year.compareTo(a.year)));
+        : (all.where((e) => (_year == null || e.year == _year) && (type == null || e.section == type)).toList()
+            // Below the real papers come what teachers made, then practice sets.
+            ..sort((a, b) {
+              final section = (order[a.section] ?? 0) - (order[b.section] ?? 0);
+              if (section != 0) return section;
+              if (a.isForAll && b.isForAll) return forAll[b.id]!.created.compareTo(forAll[a.id]!.created);
+              return a.isForAll != b.isForAll ? (a.isForAll ? -1 : 1) : b.year.compareTo(a.year);
+            }));
 
-    if (all.isEmpty) {
+    if (widget.subject.exams.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(widget.subject.name)),
         body: const EmptyState(Icons.hourglass_empty, 'لم تُضف نماذج لهذه المادة بعد. تابعنا قريباً'),
@@ -96,6 +150,7 @@ class _ExamsScreenState extends State<ExamsScreen> {
                         (null, 'الكل'),
                         ('trial', 'تجريبي'),
                         ('final', 'وزاري'),
+                        ('teachers', 'من المعلمين'),
                         if (all.any((e) => e.isPractice)) ('practice', 'تدريبي'),
                         if (own.isNotEmpty) (CustomExam.type, 'اختباراتي'),
                       ])
@@ -121,9 +176,19 @@ class _ExamsScreenState extends State<ExamsScreen> {
                     ],
                   ),
                 ),
+                if (type == 'teachers' && _failed)
+                  ListTile(
+                    leading: const Icon(Icons.wifi_off),
+                    title: const Text('تعذّر تحميل اختبارات المعلمين الجديدة'),
+                    trailing: TextButton(onPressed: _loadOffered, child: const Text('إعادة')),
+                  ),
                 Expanded(
                   child: exams.isEmpty
-                        ? const EmptyState(Icons.filter_alt_off, 'لا توجد نماذج بهذه الفلاتر')
+                        ? type == 'teachers' && _year == null
+                          ? _offered == null && !_failed
+                            ? const Center(child: CircularProgressIndicator())
+                            : const EmptyState(Icons.assignment_ind_outlined, 'لا توجد اختبارات من المعلمين لفرعك في هذه المادة بعد')
+                          : const EmptyState(Icons.filter_alt_off, 'لا توجد نماذج بهذه الفلاتر')
                         : ListView.separated(
                             // Room for the button below.
                             padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
@@ -135,8 +200,12 @@ class _ExamsScreenState extends State<ExamsScreen> {
                               final fav = Store.instance.isFavorite(e.id);
                               return ExamTile(
                                 exam: e,
-                                onTap: () => openExam(context, e),
-                                trailing: e.isCustom ? IconButton(
+                                created: forAll[e.id]?.created,
+                                onTap: () async {
+                                  await _keep(forAll[e.id]);
+                                  if (context.mounted) openExam(context, e);
+                                },
+                                trailing: e.isCustom && !e.isForAll ? IconButton(
                                   tooltip: 'حذف الاختبار',
                                   icon: const Icon(Icons.delete_outline),
                                   onPressed: () => _remove(e),
@@ -146,7 +215,10 @@ class _ExamsScreenState extends State<ExamsScreen> {
                                     fav ? Icons.star : Icons.star_border,
                                     color: fav ? Colors.amber : null,
                                   ),
-                                  onPressed: () => Store.instance.toggleFavorite(e.id),
+                                  onPressed: () async {
+                                    await _keep(forAll[e.id]);
+                                    await Store.instance.toggleFavorite(e.id);
+                                  },
                                 ),
                               );
                             },
