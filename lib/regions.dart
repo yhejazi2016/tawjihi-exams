@@ -38,12 +38,16 @@ class Exemptions {
 
   /// Advice for Gaza students of a subject.
   final List<RegionNote> notes;
+
+  /// Subjects Gaza students do not see in the lists of their branch.
+  final Set<String> hiddenSubjects;
   const Exemptions(
     this.topics,
     this.questions, {
     this.extraTopics = const {},
     this.extraQuestions = const {},
     this.notes = const [],
+    this.hiddenSubjects = const {},
   });
 
   static const none = Exemptions({}, {});
@@ -69,7 +73,9 @@ class Exemptions {
     }, notes: [
       for (final n in j['notes'] as List? ?? const [])
         (subjectId: n['subject'], branches: {...List<String>.from(n['branches'])}, text: n['text']),
-    ]);
+    ], hiddenSubjects: {
+      ...List<String>.from(j['hidden_subjects'] ?? const []),
+    });
   }
 
   bool covers(String key, {String? branch}) {

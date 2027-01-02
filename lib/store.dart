@@ -36,6 +36,12 @@ class Store extends ChangeNotifier {
   /// The region only matters once some topic is exempt.
   bool get usesRegions => !exemptions.isEmpty;
 
+  /// The subjects of the student's branch, without those hidden in Gaza.
+  List<Subject> subjectsOf(Catalog catalog) => [
+    for (final s in catalog.subjects)
+      if (s.branches.contains(branch) && !(region == Region.gaza && exemptions.hiddenSubjects.contains(s.id))) s,
+  ];
+
   /// Whether this student is not examined in the question.
   bool isExempt(String key) => region == Region.gaza && exemptions.covers(key, branch: branch);
 

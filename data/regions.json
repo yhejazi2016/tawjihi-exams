@@ -1,4 +1,7 @@
 {
+ "hidden_subjects": [
+  "christian"
+ ],
  "topics": [
   {
    "id": "physics-impulse-graph",
