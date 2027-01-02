@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "My parents agreed ______ me a new laptop.",
       "options": [
         "buy",
@@ -24,6 +25,7 @@
     {
       "id": 2,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "I really enjoy ______ to old songs.",
       "options": [
         "to listening",
@@ -37,6 +39,7 @@
     {
       "id": 3,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "The doctor told him ______ so much sugar.",
       "options": [
         "don't eat",
@@ -50,6 +53,7 @@
     {
       "id": 4,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "We were tired, so we stopped ______ a rest.",
       "options": [
         "to have",
@@ -63,6 +67,7 @@
     {
       "id": 5,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "The noise was terrible until they finally stopped ______ the drums.",
       "options": [
         "play",
@@ -76,6 +81,7 @@
     {
       "id": 6,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "Please remember ______ the door before you leave.",
       "options": [
         "lock",
@@ -89,6 +95,7 @@
     {
       "id": 7,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "I clearly remember ______ this film when I was a child.",
       "options": [
         "to watching",
@@ -102,6 +109,7 @@
     {
       "id": 8,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "Hello. I'd like ______ to the manager, please.",
       "options": [
         "to speaking",
@@ -115,6 +123,7 @@
     {
       "id": 9,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "She is very good at ______ difficult problems.",
       "options": [
         "solve",
@@ -128,6 +137,7 @@
     {
       "id": 10,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "They insisted on ______ for the meal.",
       "options": [
         "paid",
@@ -141,6 +151,7 @@
     {
       "id": 11,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "He refused ______ any questions about the accident.",
       "options": [
         "to answer",
@@ -154,6 +165,7 @@
     {
       "id": 12,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "After years of hard work, he finally managed ______ his own company.",
       "options": [
         "to starting",
@@ -167,6 +179,7 @@
     {
       "id": 13,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "I love my village. I'd hate ______ in a big noisy city.",
       "options": [
         "lived",
@@ -180,6 +193,7 @@
     {
       "id": 14,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "The teacher spoke to us about ______ late for the exam.",
       "options": [
         "are",
@@ -193,6 +207,7 @@
     {
       "id": 15,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "My little brother keeps ______ me questions while I'm studying.",
       "options": [
         "asking",
@@ -206,6 +221,7 @@
     {
       "id": 16,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "She promised ______ late again.",
       "options": [
         "not being",
@@ -219,6 +235,7 @@
     {
       "id": 17,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "Would you mind ______ the window? It's very hot in here.",
       "options": [
         "to open",
@@ -232,6 +249,7 @@
     {
       "id": 18,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "You should give up ______ junk food if you want to be healthy.",
       "options": [
         "eating",
@@ -245,6 +263,7 @@
     {
       "id": 19,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "Experts advise students ______ regular breaks while they are revising.",
       "options": [
         "to take",
@@ -258,6 +277,7 @@
     {
       "id": 20,
       "unit": "Grammar",
+      "lesson": "english-u2",
       "text": "Thank you for ______ me with my homework.",
       "options": [
         "helped",

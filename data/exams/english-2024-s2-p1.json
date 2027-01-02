@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "(Reading: comfort zone) What is a comfort zone according to the text?",
       "options": [
         "A psychological state where people feel discomfort and not in control of their environment",
@@ -24,6 +25,7 @@
     {
       "id": 2,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "(Reading: comfort zone) Some examples of things people believe they have enough of when they are in their comfort zone are ______.",
       "options": [
         "love, food, talent, and time",
@@ -37,6 +39,7 @@
     {
       "id": 3,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "(Reading: comfort zone) One advantage of staying in our comfort zone is that it ______.",
       "options": [
         "leads to new experiences",
@@ -50,6 +53,7 @@
     {
       "id": 4,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "(Reading: comfort zone) What can happen when we return to our comfort zone after pushing ourselves outside of it?",
       "options": [
         "We experience constant anxiety",
@@ -63,6 +67,7 @@
     {
       "id": 5,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "(Reading: comfort zone) Why is stepping outside of our comfort zone important?",
       "options": [
         "It limits our growth and development",
@@ -76,6 +81,7 @@
     {
       "id": 6,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "The firefighter rushed to the scene immediately upon being called while ______.",
       "options": [
         "on duty",
@@ -87,6 +93,7 @@
     {
       "id": 7,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "The babysitter had to call the parents when their children started to ______ and refused to listen.",
       "options": [
         "mislead",
@@ -98,6 +105,7 @@
     {
       "id": 8,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "She received an invitation for an interview after submitting her ______ form.",
       "options": [
         "job application",
@@ -109,6 +117,7 @@
     {
       "id": 9,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "He developed a ______ strategy to target new customers in the digital age.",
       "options": [
         "marketing",
@@ -120,6 +129,7 @@
     {
       "id": 10,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The medical team is on ______, ready to respond to emergencies.",
       "options": [
         "stand by",
@@ -131,6 +141,7 @@
     {
       "id": 11,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The driver's careless behavior put everyone in the car ______.",
       "options": [
         "in danger",
@@ -142,6 +153,7 @@
     {
       "id": 12,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Please inspect the goods ______ to ensure they are in good condition.",
       "options": [
         "on receipt",
@@ -153,6 +165,7 @@
     {
       "id": 13,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "Your health should be a ______; make time for exercise and proper nutrition.",
       "options": [
         "low priority",
@@ -164,6 +177,7 @@
     {
       "id": 14,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "The mechanic was accused of ______ customers for unnecessary repairs.",
       "options": [
         "overcharging",
@@ -175,6 +189,7 @@
     {
       "id": 15,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "She often doubts her abilities and appears ______ in social situations.",
       "options": [
         "underconfident",
@@ -187,6 +202,7 @@
       "id": 16,
       "unit": "Grammar",
       "topic": "english-participles",
+      "lesson": "english-grammar",
       "text": "After hours of negotiation, they finally reached a ______ compromise that satisfied both parties.",
       "options": [
         "convincing",
@@ -199,6 +215,7 @@
       "id": 17,
       "unit": "Grammar",
       "topic": "english-participles",
+      "lesson": "english-grammar",
       "text": "The museum displayed a collection of rare and ______ artifacts from ancient civilizations.",
       "options": [
         "importing",
@@ -211,6 +228,7 @@
       "id": 18,
       "unit": "Grammar",
       "topic": "english-modals",
+      "lesson": "english-u4",
       "text": "The current economic situation is difficult; it ______ be a good idea to invest in new projects.",
       "options": [
         "may not",
@@ -223,6 +241,7 @@
       "id": 19,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u7",
       "text": "Read the text (young sports stars):\n\nAre today’s young sports stars overpaid? It’s an opinion you’ll often hear repeated, especially in the world of football. The figures are astonishing. When the Welsh player Gareth Bale joined Real Madrid in 2013, his reported salary was around £250,000 a week or, if you prefer, £13 million a year. So every week he earns as much as the average Real supporter makes in ten years. This may be an extreme example, but there are a lot more footballers around the world earning almost as much.\nIt’s a situation that makes some people very angry, but those who are infuriated by it often forget what players have to do to get to the top, and the risks involved. A new book by Wayne Barton tells the story of some of those who fell on the way up. These are young men who achieved the dream of playing for the famous club Manchester United, but only had short careers, often because of injuries. Take young Tony Gill, for example, who was on his way to becoming a regular first team player when he hurt his leg and was never able to recover, or the young forward Deiniol Graham, who broke his arm and never played professionally again.\nThe list of these tragedies goes on, but the story that stands out is that of Giuliano Maiorana. At the age of 19, he was playing for an amateur team in Cambridgeshire, England when he was noticed by one of Manchester United’s many scouts, who was searching the lower levels of football for promising young players. At first Giuliano thought the offer of a trial for the world-famous Manchester club was a joke. It wasn’t – only months later, he played his first match at United’s home ground, Old Trafford. He still remembers the mixture of excitement and terror he felt.\nUnfortunately, he didn’t get on well with the manager, and was soon playing in the reserve team. It was in a reserve match two years later that his knee was badly damaged. Soon, at the age of 24, his career was finished. For seven years after that, he couldn’t even watch football. He now works for his family’s business back in Cambridge, moving furniture, and says that he now wishes he hadn’t been so good at football when he was young.\n\n1. What is Wayne Barton's book about?\n2. Why are sports stars' salaries astonishing?",
       "model_answer": "1. The story of young men who achieved the dream of playing for Manchester United but had short careers, often because of injuries.\n2. Because they are huge: Gareth Bale earned about £250,000 a week, as much as the average supporter makes in ten years."
     },
@@ -230,6 +249,7 @@
       "id": 20,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u7",
       "text": "Read the text (young sports stars):\n\nAre today’s young sports stars overpaid? It’s an opinion you’ll often hear repeated, especially in the world of football. The figures are astonishing. When the Welsh player Gareth Bale joined Real Madrid in 2013, his reported salary was around £250,000 a week or, if you prefer, £13 million a year. So every week he earns as much as the average Real supporter makes in ten years. This may be an extreme example, but there are a lot more footballers around the world earning almost as much.\nIt’s a situation that makes some people very angry, but those who are infuriated by it often forget what players have to do to get to the top, and the risks involved. A new book by Wayne Barton tells the story of some of those who fell on the way up. These are young men who achieved the dream of playing for the famous club Manchester United, but only had short careers, often because of injuries. Take young Tony Gill, for example, who was on his way to becoming a regular first team player when he hurt his leg and was never able to recover, or the young forward Deiniol Graham, who broke his arm and never played professionally again.\nThe list of these tragedies goes on, but the story that stands out is that of Giuliano Maiorana. At the age of 19, he was playing for an amateur team in Cambridgeshire, England when he was noticed by one of Manchester United’s many scouts, who was searching the lower levels of football for promising young players. At first Giuliano thought the offer of a trial for the world-famous Manchester club was a joke. It wasn’t – only months later, he played his first match at United’s home ground, Old Trafford. He still remembers the mixture of excitement and terror he felt.\nUnfortunately, he didn’t get on well with the manager, and was soon playing in the reserve team. It was in a reserve match two years later that his knee was badly damaged. Soon, at the age of 24, his career was finished. For seven years after that, he couldn’t even watch football. He now works for his family’s business back in Cambridge, moving furniture, and says that he now wishes he hadn’t been so good at football when he was young.\n\n3. According to paragraph two, why are top footballers paid so much? (three)\n4. How was the relationship between Giuliano and the manager?",
       "model_answer": "3. a. Because of what players have to do to get to the top.\n   b. Because of the risks involved, such as injuries.\n   c. Because many have short careers.\n4. Bad: he didn't get on well with the manager."
     },
@@ -237,12 +257,14 @@
       "id": 21,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u7",
       "text": "Read the text (young sports stars):\n\nAre today’s young sports stars overpaid? It’s an opinion you’ll often hear repeated, especially in the world of football. The figures are astonishing. When the Welsh player Gareth Bale joined Real Madrid in 2013, his reported salary was around £250,000 a week or, if you prefer, £13 million a year. So every week he earns as much as the average Real supporter makes in ten years. This may be an extreme example, but there are a lot more footballers around the world earning almost as much.\nIt’s a situation that makes some people very angry, but those who are infuriated by it often forget what players have to do to get to the top, and the risks involved. A new book by Wayne Barton tells the story of some of those who fell on the way up. These are young men who achieved the dream of playing for the famous club Manchester United, but only had short careers, often because of injuries. Take young Tony Gill, for example, who was on his way to becoming a regular first team player when he hurt his leg and was never able to recover, or the young forward Deiniol Graham, who broke his arm and never played professionally again.\nThe list of these tragedies goes on, but the story that stands out is that of Giuliano Maiorana. At the age of 19, he was playing for an amateur team in Cambridgeshire, England when he was noticed by one of Manchester United’s many scouts, who was searching the lower levels of football for promising young players. At first Giuliano thought the offer of a trial for the world-famous Manchester club was a joke. It wasn’t – only months later, he played his first match at United’s home ground, Old Trafford. He still remembers the mixture of excitement and terror he felt.\nUnfortunately, he didn’t get on well with the manager, and was soon playing in the reserve team. It was in a reserve match two years later that his knee was badly damaged. Soon, at the age of 24, his career was finished. For seven years after that, he couldn’t even watch football. He now works for his family’s business back in Cambridge, moving furniture, and says that he now wishes he hadn’t been so good at football when he was young.\n\nComplete the table (injury / result) for Tony Gill, Deiniol Graham and Giuliano Maiorana.",
       "model_answer": "Tony Gill: hurt his leg / was never able to recover.\nDeiniol Graham: broke his arm / never played professionally again.\nGiuliano Maiorana: his knee was badly damaged / his career was finished at 24."
     },
     {
       "id": 22,
       "unit": "Reading",
+      "lesson": "english-u7",
       "text": "Read the text (young sports stars):\n\nAre today’s young sports stars overpaid? It’s an opinion you’ll often hear repeated, especially in the world of football. The figures are astonishing. When the Welsh player Gareth Bale joined Real Madrid in 2013, his reported salary was around £250,000 a week or, if you prefer, £13 million a year. So every week he earns as much as the average Real supporter makes in ten years. This may be an extreme example, but there are a lot more footballers around the world earning almost as much.\nIt’s a situation that makes some people very angry, but those who are infuriated by it often forget what players have to do to get to the top, and the risks involved. A new book by Wayne Barton tells the story of some of those who fell on the way up. These are young men who achieved the dream of playing for the famous club Manchester United, but only had short careers, often because of injuries. Take young Tony Gill, for example, who was on his way to becoming a regular first team player when he hurt his leg and was never able to recover, or the young forward Deiniol Graham, who broke his arm and never played professionally again.\nThe list of these tragedies goes on, but the story that stands out is that of Giuliano Maiorana. At the age of 19, he was playing for an amateur team in Cambridgeshire, England when he was noticed by one of Manchester United’s many scouts, who was searching the lower levels of football for promising young players. At first Giuliano thought the offer of a trial for the world-famous Manchester club was a joke. It wasn’t – only months later, he played his first match at United’s home ground, Old Trafford. He still remembers the mixture of excitement and terror he felt.\nUnfortunately, he didn’t get on well with the manager, and was soon playing in the reserve team. It was in a reserve match two years later that his knee was badly damaged. Soon, at the age of 24, his career was finished. For seven years after that, he couldn’t even watch football. He now works for his family’s business back in Cambridge, moving furniture, and says that he now wishes he hadn’t been so good at football when he was young.\n\nTrue or False: The average Real supporter makes as much in a week as Gareth Bale earns in a year.",
       "options": [
         "True",
@@ -254,6 +276,7 @@
     {
       "id": 23,
       "unit": "Reading",
+      "lesson": "english-u7",
       "text": "Read the text (young sports stars):\n\nAre today’s young sports stars overpaid? It’s an opinion you’ll often hear repeated, especially in the world of football. The figures are astonishing. When the Welsh player Gareth Bale joined Real Madrid in 2013, his reported salary was around £250,000 a week or, if you prefer, £13 million a year. So every week he earns as much as the average Real supporter makes in ten years. This may be an extreme example, but there are a lot more footballers around the world earning almost as much.\nIt’s a situation that makes some people very angry, but those who are infuriated by it often forget what players have to do to get to the top, and the risks involved. A new book by Wayne Barton tells the story of some of those who fell on the way up. These are young men who achieved the dream of playing for the famous club Manchester United, but only had short careers, often because of injuries. Take young Tony Gill, for example, who was on his way to becoming a regular first team player when he hurt his leg and was never able to recover, or the young forward Deiniol Graham, who broke his arm and never played professionally again.\nThe list of these tragedies goes on, but the story that stands out is that of Giuliano Maiorana. At the age of 19, he was playing for an amateur team in Cambridgeshire, England when he was noticed by one of Manchester United’s many scouts, who was searching the lower levels of football for promising young players. At first Giuliano thought the offer of a trial for the world-famous Manchester club was a joke. It wasn’t – only months later, he played his first match at United’s home ground, Old Trafford. He still remembers the mixture of excitement and terror he felt.\nUnfortunately, he didn’t get on well with the manager, and was soon playing in the reserve team. It was in a reserve match two years later that his knee was badly damaged. Soon, at the age of 24, his career was finished. For seven years after that, he couldn’t even watch football. He now works for his family’s business back in Cambridge, moving furniture, and says that he now wishes he hadn’t been so good at football when he was young.\n\nTrue or False: The writer realizes that being a professional footballer is not an easy life.",
       "options": [
         "True",
@@ -265,6 +288,7 @@
     {
       "id": 24,
       "unit": "Reading",
+      "lesson": "english-u7",
       "text": "Read the text (young sports stars):\n\nAre today’s young sports stars overpaid? It’s an opinion you’ll often hear repeated, especially in the world of football. The figures are astonishing. When the Welsh player Gareth Bale joined Real Madrid in 2013, his reported salary was around £250,000 a week or, if you prefer, £13 million a year. So every week he earns as much as the average Real supporter makes in ten years. This may be an extreme example, but there are a lot more footballers around the world earning almost as much.\nIt’s a situation that makes some people very angry, but those who are infuriated by it often forget what players have to do to get to the top, and the risks involved. A new book by Wayne Barton tells the story of some of those who fell on the way up. These are young men who achieved the dream of playing for the famous club Manchester United, but only had short careers, often because of injuries. Take young Tony Gill, for example, who was on his way to becoming a regular first team player when he hurt his leg and was never able to recover, or the young forward Deiniol Graham, who broke his arm and never played professionally again.\nThe list of these tragedies goes on, but the story that stands out is that of Giuliano Maiorana. At the age of 19, he was playing for an amateur team in Cambridgeshire, England when he was noticed by one of Manchester United’s many scouts, who was searching the lower levels of football for promising young players. At first Giuliano thought the offer of a trial for the world-famous Manchester club was a joke. It wasn’t – only months later, he played his first match at United’s home ground, Old Trafford. He still remembers the mixture of excitement and terror he felt.\nUnfortunately, he didn’t get on well with the manager, and was soon playing in the reserve team. It was in a reserve match two years later that his knee was badly damaged. Soon, at the age of 24, his career was finished. For seven years after that, he couldn’t even watch football. He now works for his family’s business back in Cambridge, moving furniture, and says that he now wishes he hadn’t been so good at football when he was young.\n\nTrue or False: Tony Gill was a regular first team player with Manchester United.",
       "options": [
         "True",
@@ -277,6 +301,7 @@
       "id": 25,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u7",
       "text": "Read the text (young sports stars):\n\nAre today’s young sports stars overpaid? It’s an opinion you’ll often hear repeated, especially in the world of football. The figures are astonishing. When the Welsh player Gareth Bale joined Real Madrid in 2013, his reported salary was around £250,000 a week or, if you prefer, £13 million a year. So every week he earns as much as the average Real supporter makes in ten years. This may be an extreme example, but there are a lot more footballers around the world earning almost as much.\nIt’s a situation that makes some people very angry, but those who are infuriated by it often forget what players have to do to get to the top, and the risks involved. A new book by Wayne Barton tells the story of some of those who fell on the way up. These are young men who achieved the dream of playing for the famous club Manchester United, but only had short careers, often because of injuries. Take young Tony Gill, for example, who was on his way to becoming a regular first team player when he hurt his leg and was never able to recover, or the young forward Deiniol Graham, who broke his arm and never played professionally again.\nThe list of these tragedies goes on, but the story that stands out is that of Giuliano Maiorana. At the age of 19, he was playing for an amateur team in Cambridgeshire, England when he was noticed by one of Manchester United’s many scouts, who was searching the lower levels of football for promising young players. At first Giuliano thought the offer of a trial for the world-famous Manchester club was a joke. It wasn’t – only months later, he played his first match at United’s home ground, Old Trafford. He still remembers the mixture of excitement and terror he felt.\nUnfortunately, he didn’t get on well with the manager, and was soon playing in the reserve team. It was in a reserve match two years later that his knee was badly damaged. Soon, at the age of 24, his career was finished. For seven years after that, he couldn’t even watch football. He now works for his family’s business back in Cambridge, moving furniture, and says that he now wishes he hadn’t been so good at football when he was young.\n\nWhat do these refer to?\n1. It (line 1: 'It's an opinion you'll often hear')\n2. those (paragraph 2: 'those who are infuriated by it')\n3. who (paragraph 3: 'one of Manchester United's many scouts, who was searching')\n4. career (paragraph 4: 'his career was finished')",
       "model_answer": "1. the opinion that young sports stars are overpaid\n2. people\n3. one of Manchester United's scouts\n4. Giuliano Maiorana's (football) career"
     },
@@ -284,12 +309,14 @@
       "id": 26,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (comfort zone):\n\nA comfort zone is a psychological state where people feel at ease and in control of their environment, experiencing low levels of anxiety and stress. It's like being in a familiar and safe space where we believe we have enough of everything we need, like love, food, talent, and time. However, staying in our comfort zone can limit our growth and development .\nThere are advantages of staying in our comfort zone. For example, when we stick to familiar activities, we can draw on our past experiences and perform tasks we know well. This can increase our confidence and limit anxiety. Familiar tasks also come with less risk, as we know how to handle them. Returning to our comfort zone after pushing ourselves outside of it can help us recharge and recover before facing more challenging situations. Additionally, routine tasks in our comfort zone require less energy and allow us to focus on more demanding work.\nOn the other hand, there are also reasons to step out of our comfort zone. Leaving our comfort zone can lead to personal growth and new experiences. It can help us overcome fears and expand our boundaries. Stepping outside of our comfort zone once can make it easier to do it again in the future. While it may be uncomfortable and uncertain, pushing ourselves outside of our comfort zone can lead to amazing outcomes. It's important to find a balance between pushing our boundaries and having a relaxing space to retreat to when we need to recharge.\nIn conclusion, a comfort zone is a familiar and safe psychological state where we feel in control and at ease. While staying in our comfort zone has its benefits, stepping outside of it can lead to personal growth and new experiences. It's important to find a balance between pushing our boundaries and having a space to retreat to when we need to recharge. So, don't be afraid to step out of your comfort zone and embrace new challenges!\n\n1. What do routine tasks in our comfort zone require/allow? (two)\n2. In conclusion, what advice is given regarding the comfort zone? (two)",
       "model_answer": "1. a. They require less energy.\n   b. They allow us to focus on more demanding work.\n2. a. Find a balance between pushing our boundaries and having a space to retreat to.\n   b. Don't be afraid to step out of your comfort zone and embrace new challenges."
     },
     {
       "id": 27,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (comfort zone):\n\nA comfort zone is a psychological state where people feel at ease and in control of their environment, experiencing low levels of anxiety and stress. It's like being in a familiar and safe space where we believe we have enough of everything we need, like love, food, talent, and time. However, staying in our comfort zone can limit our growth and development .\nThere are advantages of staying in our comfort zone. For example, when we stick to familiar activities, we can draw on our past experiences and perform tasks we know well. This can increase our confidence and limit anxiety. Familiar tasks also come with less risk, as we know how to handle them. Returning to our comfort zone after pushing ourselves outside of it can help us recharge and recover before facing more challenging situations. Additionally, routine tasks in our comfort zone require less energy and allow us to focus on more demanding work.\nOn the other hand, there are also reasons to step out of our comfort zone. Leaving our comfort zone can lead to personal growth and new experiences. It can help us overcome fears and expand our boundaries. Stepping outside of our comfort zone once can make it easier to do it again in the future. While it may be uncomfortable and uncertain, pushing ourselves outside of our comfort zone can lead to amazing outcomes. It's important to find a balance between pushing our boundaries and having a relaxing space to retreat to when we need to recharge.\nIn conclusion, a comfort zone is a familiar and safe psychological state where we feel in control and at ease. While staying in our comfort zone has its benefits, stepping outside of it can lead to personal growth and new experiences. It's important to find a balance between pushing our boundaries and having a space to retreat to when we need to recharge. So, don't be afraid to step out of your comfort zone and embrace new challenges!\n\nTrue or False: Staying in our comfort zone can limit our growth and development.",
       "options": [
         "True",
@@ -301,6 +328,7 @@
     {
       "id": 28,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (comfort zone):\n\nA comfort zone is a psychological state where people feel at ease and in control of their environment, experiencing low levels of anxiety and stress. It's like being in a familiar and safe space where we believe we have enough of everything we need, like love, food, talent, and time. However, staying in our comfort zone can limit our growth and development .\nThere are advantages of staying in our comfort zone. For example, when we stick to familiar activities, we can draw on our past experiences and perform tasks we know well. This can increase our confidence and limit anxiety. Familiar tasks also come with less risk, as we know how to handle them. Returning to our comfort zone after pushing ourselves outside of it can help us recharge and recover before facing more challenging situations. Additionally, routine tasks in our comfort zone require less energy and allow us to focus on more demanding work.\nOn the other hand, there are also reasons to step out of our comfort zone. Leaving our comfort zone can lead to personal growth and new experiences. It can help us overcome fears and expand our boundaries. Stepping outside of our comfort zone once can make it easier to do it again in the future. While it may be uncomfortable and uncertain, pushing ourselves outside of our comfort zone can lead to amazing outcomes. It's important to find a balance between pushing our boundaries and having a relaxing space to retreat to when we need to recharge.\nIn conclusion, a comfort zone is a familiar and safe psychological state where we feel in control and at ease. While staying in our comfort zone has its benefits, stepping outside of it can lead to personal growth and new experiences. It's important to find a balance between pushing our boundaries and having a space to retreat to when we need to recharge. So, don't be afraid to step out of your comfort zone and embrace new challenges!\n\nTrue or False: Stepping outside the comfort zone once can make it more difficult to do it again in the future.",
       "options": [
         "True",
@@ -312,6 +340,7 @@
     {
       "id": 29,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (comfort zone):\n\nA comfort zone is a psychological state where people feel at ease and in control of their environment, experiencing low levels of anxiety and stress. It's like being in a familiar and safe space where we believe we have enough of everything we need, like love, food, talent, and time. However, staying in our comfort zone can limit our growth and development .\nThere are advantages of staying in our comfort zone. For example, when we stick to familiar activities, we can draw on our past experiences and perform tasks we know well. This can increase our confidence and limit anxiety. Familiar tasks also come with less risk, as we know how to handle them. Returning to our comfort zone after pushing ourselves outside of it can help us recharge and recover before facing more challenging situations. Additionally, routine tasks in our comfort zone require less energy and allow us to focus on more demanding work.\nOn the other hand, there are also reasons to step out of our comfort zone. Leaving our comfort zone can lead to personal growth and new experiences. It can help us overcome fears and expand our boundaries. Stepping outside of our comfort zone once can make it easier to do it again in the future. While it may be uncomfortable and uncertain, pushing ourselves outside of our comfort zone can lead to amazing outcomes. It's important to find a balance between pushing our boundaries and having a relaxing space to retreat to when we need to recharge.\nIn conclusion, a comfort zone is a familiar and safe psychological state where we feel in control and at ease. While staying in our comfort zone has its benefits, stepping outside of it can lead to personal growth and new experiences. It's important to find a balance between pushing our boundaries and having a space to retreat to when we need to recharge. So, don't be afraid to step out of your comfort zone and embrace new challenges!\n\nTrue or False: Familiar tasks in the comfort zone require more energy and attention than more demanding work.",
       "options": [
         "True",
@@ -324,12 +353,14 @@
       "id": 30,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (comfort zone):\n\nA comfort zone is a psychological state where people feel at ease and in control of their environment, experiencing low levels of anxiety and stress. It's like being in a familiar and safe space where we believe we have enough of everything we need, like love, food, talent, and time. However, staying in our comfort zone can limit our growth and development .\nThere are advantages of staying in our comfort zone. For example, when we stick to familiar activities, we can draw on our past experiences and perform tasks we know well. This can increase our confidence and limit anxiety. Familiar tasks also come with less risk, as we know how to handle them. Returning to our comfort zone after pushing ourselves outside of it can help us recharge and recover before facing more challenging situations. Additionally, routine tasks in our comfort zone require less energy and allow us to focus on more demanding work.\nOn the other hand, there are also reasons to step out of our comfort zone. Leaving our comfort zone can lead to personal growth and new experiences. It can help us overcome fears and expand our boundaries. Stepping outside of our comfort zone once can make it easier to do it again in the future. While it may be uncomfortable and uncertain, pushing ourselves outside of our comfort zone can lead to amazing outcomes. It's important to find a balance between pushing our boundaries and having a relaxing space to retreat to when we need to recharge.\nIn conclusion, a comfort zone is a familiar and safe psychological state where we feel in control and at ease. While staying in our comfort zone has its benefits, stepping outside of it can lead to personal growth and new experiences. It's important to find a balance between pushing our boundaries and having a space to retreat to when we need to recharge. So, don't be afraid to step out of your comfort zone and embrace new challenges!\n\nWhat do these refer to?\n1. them ('we know how to handle them')\n2. it ('Stepping outside of our comfort zone once can make it easier to do it again')",
       "model_answer": "1. familiar tasks\n2. stepping outside our comfort zone"
     },
     {
       "id": 31,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "Choose the word that replaces the underlined part: It was a (strange and unexpected event) that we both applied for the same job and ended up working together.",
       "options": [
         "guarantee",
@@ -344,6 +375,7 @@
     {
       "id": 32,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "Choose the word that replaces the underlined part: As a recent graduate, she is exploring (job possibilities for the future) in various industries.",
       "options": [
         "guarantee",
@@ -358,6 +390,7 @@
     {
       "id": 33,
       "unit": "Vocabulary",
+      "lesson": "english-vocabulary",
       "text": "Choose the word that replaces the underlined part: The contract contains (a way to be sure) that the building will be finished within 6 months.",
       "options": [
         "guarantee",
@@ -372,6 +405,7 @@
     {
       "id": 34,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "Choose the word that replaces the underlined part: Despite his lack of experience, he decided to enter the (non-professional) surfing competition.",
       "options": [
         "guarantee",
@@ -386,6 +420,7 @@
     {
       "id": 35,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "Choose the word that replaces the underlined part: The teacher supported her students (from the beginning to the end) of the school year.",
       "options": [
         "guarantee",
@@ -400,6 +435,7 @@
     {
       "id": 36,
       "unit": "Vocabulary",
+      "lesson": "english-vocabulary",
       "text": "She is widely ______ as one of the most talented artists of her generation.",
       "options": [
         "disappointed",
@@ -414,6 +450,7 @@
     {
       "id": 37,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The ______ charity raises funds to support education, healthcare, and disaster relief.",
       "options": [
         "disappointed",
@@ -428,6 +465,7 @@
     {
       "id": 38,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "The students were ______ with their low grades after studying tirelessly for the exam.",
       "options": [
         "disappointed",
@@ -442,6 +480,7 @@
     {
       "id": 39,
       "unit": "Vocabulary",
+      "lesson": "english-u4",
       "text": "The teacher imposed strict ______ on cell phone usage during class hours.",
       "options": [
         "disappointed",
@@ -456,6 +495,7 @@
     {
       "id": 40,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "The judge's ruling was based on ______ evidence presented in the court.",
       "options": [
         "disappointed",
@@ -470,6 +510,7 @@
     {
       "id": 41,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Let's ______ our feedback to the management team during the next staff meeting.",
       "options": [
         "taking off",
@@ -484,6 +525,7 @@
     {
       "id": 42,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Passengers were asked to fasten their seatbelts as the plane prepared for ______.",
       "options": [
         "taking off",
@@ -498,6 +540,7 @@
     {
       "id": 43,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "The customer was ______ the service she received at the restaurant.",
       "options": [
         "taking off",
@@ -512,6 +555,7 @@
     {
       "id": 44,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "Don't ______ what others think; just be yourself.",
       "options": [
         "taking off",
@@ -526,6 +570,7 @@
     {
       "id": 45,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "During our holiday we ______ a hidden waterfall that took our breath away.",
       "options": [
         "taking off",
@@ -542,6 +587,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-tenses",
+      "lesson": "english-grammar",
       "text": "Complete with the correct tense:\n1. That car ______ a very strange noise. ______ you ______ it's all right? (make / think)\n2. She can't go to the movie. She ______ her homework yet. (not do)\n3. Amir, why don't you take some time off? You ______ too hard lately. (work)\n4. He ______ us to go out in the boat yesterday because a strong wind ______. (not allow / blow)\n5. My mother ______ that honesty is always the best policy. (believe)",
       "model_answer": "1. is making / Do ... think\n2. hasn't done\n3. have been working\n4. didn't allow / was blowing\n5. believes",
       "lab": {
@@ -558,6 +604,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-ving",
+      "lesson": "english-u2",
       "text": "Complete with the infinitive or -ing form:\n1. The team managed ______ a solution after hours of brainstorming. (find)\n2. The workers stopped ______ for a moment before continuing with their tasks. (rest)\n3. They didn't give up ______ for justice. (fight)",
       "model_answer": "1. to find\n2. to rest\n3. fighting"
     },
@@ -566,6 +613,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-reported",
+      "lesson": "english-u5",
       "text": "Report:\n1. \"How much did the concert ticket cost?\" The customer asked ...\n2. \"Is there any interesting news on social media these days?\" My friend asked us ...\n3. \"Can you imagine life without the internet?\" The teacher asked the students ...",
       "model_answer": "1. The customer asked how much the concert ticket had cost.\n2. My friend asked us if there was any interesting news on social media those days.\n3. The teacher asked the students if (whether) they could imagine life without the internet."
     },
@@ -574,6 +622,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-rewrite",
+      "lesson": "english-grammar",
       "text": "Rewrite keeping the same meaning:\n1. \"Don't put too much sugar in your tea.\" The doctor warned the old lady ...\n2. It's a good idea to use letters and numbers while choosing your password. The website advised us that ...\n3. I forgot to water the plants and they died. I wish ...\n4. Mary didn't prepare for the interview, so she didn't get the job. Mary regrets ...",
       "model_answer": "1. The doctor warned the old lady not to put (against putting) too much sugar in her tea.\n2. The website advised us that we should (had better) use letters and numbers when choosing our password.\n3. I wish I hadn't forgotten to water the plants.\n4. Mary regrets not preparing (not having prepared) for the interview."
     },
@@ -582,6 +631,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-future",
+      "lesson": "english-u4",
       "text": "Complete with going to, present continuous or will:\n1. The University ______ new specialized subjects next year. (open)\n2. I ______ my friend Muna for coffee this afternoon. I reserved a table. (meet)\n3. There's no milk. – Really? In that case I ______ and get some. (go)",
       "model_answer": "1. is going to open\n2. am meeting\n3. will go"
     },
@@ -590,6 +640,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-tags",
+      "lesson": "english-u5",
       "text": "Add tag questions:\n1. We often watch TV in the afternoons, ...?\n2. It's been a long day, ...?\n3. It won't be hard to convince her, ...?\n4. She never talks behind people's backs, ...?",
       "model_answer": "1. don't we?\n2. hasn't it?\n3. will it?\n4. does she?"
     },
@@ -598,6 +649,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-relative",
+      "lesson": "english-grammar",
       "text": "Rewrite using reduced relative clauses:\n1. The man who fell down on the floor was a worker at the factory.\n2. The project which has been completed ahead of schedule impressed the client.",
       "model_answer": "1. The man falling down on the floor was a worker at the factory.\n2. The project completed ahead of schedule impressed the client."
     },
@@ -606,6 +658,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-correct",
+      "lesson": "english-grammar",
       "text": "Correct the mistake in each sentence:\n1. He should have apologize for his mistake instead of ignoring it.\n2. Who did phone, Ahmad? – Jamal.\n3. I'll try to finish this project, but I couldn't be able to.\n4. What subjects have you studied last year?\n5. She has her bank account check before making any purchase.",
       "model_answer": "1. apologize → apologized\n2. Who did phone → Who phoned\n3. couldn't → may not\n4. have you studied → did you study\n5. check → checked",
       "lab": {
@@ -621,6 +674,7 @@
       "id": 54,
       "type": "written",
       "unit": "Writing",
+      "lesson": "english-writing",
       "text": "Write ONE of the following:\n1. Write a summary of the results of a questionnaire about the use of social networking sites by boys and girls.\n2. You have started a business. Reply to your British friend Olivia Down's email (From: Sara Mohammad, Subject: Starting up in business): greet her and ask what she is doing now; tell her about your business, what it is and why you chose it; how it will help you have a better life.",
       "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing.\nSummary: introduce the survey; compare boys and girls using the figures; conclusion.\nEmail: email header; friendly greeting and questions; describe your business and reasons; benefits for your future; friendly closing."
     }

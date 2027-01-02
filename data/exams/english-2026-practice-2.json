@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "When I arrived at the hotel, I ______ straight to bed.",
       "options": [
         "was going",
@@ -24,6 +25,7 @@
     {
       "id": 2,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "He fell while he ______ the wall.",
       "options": [
         "was climbing",
@@ -37,6 +39,7 @@
     {
       "id": 3,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "I ______ the exam easily because I had studied hard.",
       "options": [
         "pass",
@@ -50,6 +53,7 @@
     {
       "id": 4,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "The bananas that I ______ the week before were going brown.",
       "options": [
         "was buying",
@@ -63,6 +67,7 @@
     {
       "id": 5,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "While we were having dinner, the lights suddenly ______ out.",
       "options": [
         "go",
@@ -76,6 +81,7 @@
     {
       "id": 6,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "By the time we got to the station, the train ______.",
       "options": [
         "leaves",
@@ -89,6 +95,7 @@
     {
       "id": 7,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "What ______ when the teacher came into the room?",
       "options": [
         "have you done",
@@ -102,6 +109,7 @@
     {
       "id": 8,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "As soon as the bell rang, everyone ______ the building.",
       "options": [
         "has left",
@@ -115,6 +123,7 @@
     {
       "id": 9,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "I didn't recognise him at first because he ______ his hair.",
       "options": [
         "cuts",
@@ -128,6 +137,7 @@
     {
       "id": 10,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "It ______ heavily when we left the house, so we took our umbrellas.",
       "options": [
         "was raining",
@@ -141,6 +151,7 @@
     {
       "id": 11,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "She was angry because somebody ______ her bike without asking.",
       "options": [
         "was taken",
@@ -154,6 +165,7 @@
     {
       "id": 12,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "While I ______ for my keys, I found an old photo of my grandfather.",
       "options": [
         "look",
@@ -167,6 +179,7 @@
     {
       "id": 13,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "He had never flown in a plane before he ______ to Turkey last summer.",
       "options": [
         "was travelling",
@@ -180,6 +193,7 @@
     {
       "id": 14,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "When I went in, everyone was laughing because Sami ______ a joke.",
       "options": [
         "had just told",
@@ -193,6 +207,7 @@
     {
       "id": 15,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "The children ______ in the garden when it started to snow.",
       "options": [
         "were playing",
@@ -206,6 +221,7 @@
     {
       "id": 16,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "I ______ my homework two hours ago.",
       "options": [
         "have finished",
@@ -219,6 +235,7 @@
     {
       "id": 17,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "She took a taxi and ______ at the station just in time.",
       "options": [
         "arrived",
@@ -232,6 +249,7 @@
     {
       "id": 18,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "After they ______ the match, the players celebrated with their fans.",
       "options": [
         "have won",
@@ -245,6 +263,7 @@
     {
       "id": 19,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "Where ______ when you lost your phone?",
       "options": [
         "are you going",
@@ -258,6 +277,7 @@
     {
       "id": 20,
       "unit": "Grammar",
+      "lesson": "english-u3",
       "text": "We were lost because we ______ to bring a map.",
       "options": [
         "forget",

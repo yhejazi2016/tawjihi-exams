@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Reading",
+      "lesson": "english-u1",
       "text": "(Reading: comfort zone) Self-help books encourage stepping outside the comfort zone because this helps with ______.",
       "options": [
         "staying in familiar routines",
@@ -24,6 +25,7 @@
     {
       "id": 2,
       "unit": "Reading",
+      "lesson": "english-u1",
       "text": "(Reading: comfort zone) ______ are some examples of self-improvement mentioned in the text.",
       "options": [
         "Learning something new, becoming more creative, and getting fit",
@@ -37,6 +39,7 @@
     {
       "id": 3,
       "unit": "Reading",
+      "lesson": "english-u1",
       "text": "(Reading: comfort zone) When people try something new, they will most likely ______.",
       "options": [
         "never do it again",
@@ -50,6 +53,7 @@
     {
       "id": 4,
       "unit": "Reading",
+      "lesson": "english-u1",
       "text": "(Reading: comfort zone) After doing something different, people may feel it wasn't a problem because ______.",
       "options": [
         "it wasn't as hard as they expected",
@@ -63,6 +67,7 @@
     {
       "id": 5,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The train was delayed but luckily, we arrived ______ to catch our trip.",
       "options": [
         "on time",
@@ -74,6 +79,7 @@
     {
       "id": 6,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "______ is the key factor for many employees when deciding whether to stay with a company or seek new opportunities.",
       "options": [
         "Job application",
@@ -85,6 +91,7 @@
     {
       "id": 7,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "Did you leave the door open ______ or was it a mistake?",
       "options": [
         "on purpose",
@@ -96,6 +103,7 @@
     {
       "id": 8,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The ______ in technology allowed the team to create a distinct new app.",
       "options": [
         "breakthrough",
@@ -107,6 +115,7 @@
     {
       "id": 9,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The hotel is ______. It provides five-star exclusive services.",
       "options": [
         "marketing",
@@ -118,6 +127,7 @@
     {
       "id": 10,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "______ request, the restaurant will prepare vegetarian options for customers with dietary restrictions.",
       "options": [
         "In",
@@ -130,6 +140,7 @@
       "id": 11,
       "unit": "Grammar",
       "topic": "english-ving",
+      "lesson": "english-u2",
       "text": "You can go. I don't mind ______ alone.",
       "options": [
         "to be",
@@ -142,6 +153,7 @@
       "id": 12,
       "unit": "Grammar",
       "topic": "english-ving",
+      "lesson": "english-u2",
       "text": "The hikers were exhausted, yet they stopped ______ some pictures.",
       "options": [
         "to take",
@@ -154,6 +166,7 @@
       "id": 13,
       "unit": "Grammar",
       "topic": "english-modals",
+      "lesson": "english-u8",
       "text": "When she got home yesterday, she found some flowers. Her husband ______ them.",
       "options": [
         "must buy",
@@ -166,6 +179,7 @@
       "id": 14,
       "unit": "Grammar",
       "topic": "english-modals",
+      "lesson": "english-u4",
       "text": "You certainly ______ like that film. It's very frightening. Let's choose another one.",
       "options": [
         "won't",
@@ -178,6 +192,7 @@
       "id": 15,
       "unit": "Grammar",
       "topic": "english-future",
+      "lesson": "english-u4",
       "text": "We are ______ a barbecue tomorrow. It's all planned, so I hope it won't rain.",
       "options": [
         "going to have",
@@ -190,6 +205,7 @@
       "id": 16,
       "unit": "Grammar",
       "topic": "english-future",
+      "lesson": "english-u4",
       "text": "Will you lend me some money? I promise I ______ give it back to you tomorrow.",
       "options": [
         "will",
@@ -201,6 +217,7 @@
     {
       "id": 17,
       "unit": "Grammar",
+      "lesson": "english-grammar",
       "text": "As soon as he started his speech, everyone ______ silent.",
       "options": [
         "keep",
@@ -221,6 +238,7 @@
       "id": 18,
       "unit": "Grammar",
       "topic": "english-tenses",
+      "lesson": "english-u1",
       "text": "He ______ happy, yet I know he's struggling inside.",
       "options": [
         "looks",
@@ -241,12 +259,14 @@
       "id": 19,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u1",
       "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nComplete the table with the reasons:\n1. Feeling safe inside comfort zones: a. ... b. ...\n2. People avoid trying new experiences: a. ... b. ... c. ...",
       "model_answer": "1. a. They have a set of routines and known abilities.\n   b. They are confident they can manage and are unlikely to be challenged by anything unexpected or worrying.\n2. a. They may be afraid of failing.\n   b. They are unsure how to begin.\n   c. They think 'This is the way I am and I'll never change'."
     },
     {
       "id": 20,
       "unit": "Reading",
+      "lesson": "english-u1",
       "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nTrue or False: Everyone has a comfort zone, whether they realize it or not.",
       "options": [
         "True",
@@ -258,6 +278,7 @@
     {
       "id": 21,
       "unit": "Reading",
+      "lesson": "english-u1",
       "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nTrue or False: Comfort zones provide many benefits, especially in case of being stressed.",
       "options": [
         "True",
@@ -269,6 +290,7 @@
     {
       "id": 22,
       "unit": "Reading",
+      "lesson": "english-u1",
       "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nTrue or False: People who never leave their comfort zones can reach their full potential.",
       "options": [
         "True",
@@ -280,6 +302,7 @@
     {
       "id": 23,
       "unit": "Reading",
+      "lesson": "english-u1",
       "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nTrue or False: Most people find it easy to step outside their comfort zones.",
       "options": [
         "True",
@@ -292,6 +315,7 @@
       "id": 24,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u1",
       "text": "Read the text (comfort zones):\n\nYour comfort zone is, as the name suggests, the area where you feel comfortable. We all have one, whether we know it or not: it’s the set of routines and known abilities that make us feel safe because we’re confident that we can manage and are unlikely to be challenged by anything unexpected or worrying. Obviously, staying inside your comfort zone has many benefits, especially at times when you’re feeling under stress.\nOn the other hand, we’re often told in ‘self-help’ books that it’s a good idea to do things that are outside our comfort zones. In fact, many studies have shown that an important factor in helping people feel positive about themselves is the feeling that they are developing and making progress in their lives. You won’t reach your full potential if you only do what you know you are able to do. We all want to improve ourselves, for example by learning something new, becoming more creative or getting fit.\nUnfortunately, people often get stuck in their comfort zones and don’t feel able to try different things. There are various possible reasons for this. They may be afraid of failing or unsure how to begin. Many people think ‘This is the way I am and I’ll never change’, using this as an excuse for not trying something new. Whatever the reason may be, it’s sometimes necessary to force yourself to do something you’d rather not do. Once you’ve made the effort, though, the door to new experiences will be open and you’ll probably wonder why you thought it was a problem.\n\nWhat do these words refer to?\n1. one (paragraph 1: 'We all have one')\n2. their (paragraph 2: 'outside our comfort zones... people feel positive about themselves... their lives')\n3. this (paragraph 3: 'using this as an excuse')",
       "model_answer": "1. a comfort zone\n2. people's\n3. the thought 'This is the way I am and I'll never change'"
     },
@@ -299,12 +323,14 @@
       "id": 25,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (The world of work):\n\nMany young people have a dream job that they hope to achieve in the future. In today's world of work, some of the most popular career choices include becoming an IT programmer, a doctor, or a graphic designer. These careers attract young people because they offer good career prospects, opportunities for creativity, and financial stability. At the same time, each job comes with its own disadvantages, which must also be considered.\nOne of the most in-demand careers today is that of an IT programmer, who creates software, websites, and applications. This job is highly rewarding, as technology continues to grow, making IT programming a job with strong employment opportunities. However, being IT programmers means spending long hours in front of screens, some health problems and finally the field requires constant learning.\nA doctor is another common career choice, as it allows people to help others while earning a high income. Although becoming a doctor requires many years of study, the effort is worth it due to the respect and stability the job offers. On the other hand, doctors face high levels of responsibility and must handle stressful situations, such as life-and-death decisions.\nA graphic designer, on the other hand, is perfect for creative individuals who enjoy working on artistic projects. Even though some graphic designers may have a low income when starting, their earnings can increase as they gain experience. However, the field is highly competitive, and many designers struggle to find stable jobs.\nChoosing a career is not just about passion but also about being able to make a living. Some people follow their fantasy jobs without considering financial stability, which may lead to disappointment. Others neglect their true interests and choose jobs only for the money. The best option is to find a balance between passion, job security, and financial success. With careful planning and dedication, young people can achieve their dream job and build a successful future.\n\n1. What is an IT programmer required to create? (three things)\n2. Who is a graphic designer's career suitable for?",
       "model_answer": "1. Software, websites and applications.\n2. Creative individuals who enjoy working on artistic projects."
     },
     {
       "id": 26,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (The world of work):\n\nMany young people have a dream job that they hope to achieve in the future. In today's world of work, some of the most popular career choices include becoming an IT programmer, a doctor, or a graphic designer. These careers attract young people because they offer good career prospects, opportunities for creativity, and financial stability. At the same time, each job comes with its own disadvantages, which must also be considered.\nOne of the most in-demand careers today is that of an IT programmer, who creates software, websites, and applications. This job is highly rewarding, as technology continues to grow, making IT programming a job with strong employment opportunities. However, being IT programmers means spending long hours in front of screens, some health problems and finally the field requires constant learning.\nA doctor is another common career choice, as it allows people to help others while earning a high income. Although becoming a doctor requires many years of study, the effort is worth it due to the respect and stability the job offers. On the other hand, doctors face high levels of responsibility and must handle stressful situations, such as life-and-death decisions.\nA graphic designer, on the other hand, is perfect for creative individuals who enjoy working on artistic projects. Even though some graphic designers may have a low income when starting, their earnings can increase as they gain experience. However, the field is highly competitive, and many designers struggle to find stable jobs.\nChoosing a career is not just about passion but also about being able to make a living. Some people follow their fantasy jobs without considering financial stability, which may lead to disappointment. Others neglect their true interests and choose jobs only for the money. The best option is to find a balance between passion, job security, and financial success. With careful planning and dedication, young people can achieve their dream job and build a successful future.\n\nTrue or False: IT programming has low employment opportunities.",
       "options": [
         "True",
@@ -316,6 +342,7 @@
     {
       "id": 27,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (The world of work):\n\nMany young people have a dream job that they hope to achieve in the future. In today's world of work, some of the most popular career choices include becoming an IT programmer, a doctor, or a graphic designer. These careers attract young people because they offer good career prospects, opportunities for creativity, and financial stability. At the same time, each job comes with its own disadvantages, which must also be considered.\nOne of the most in-demand careers today is that of an IT programmer, who creates software, websites, and applications. This job is highly rewarding, as technology continues to grow, making IT programming a job with strong employment opportunities. However, being IT programmers means spending long hours in front of screens, some health problems and finally the field requires constant learning.\nA doctor is another common career choice, as it allows people to help others while earning a high income. Although becoming a doctor requires many years of study, the effort is worth it due to the respect and stability the job offers. On the other hand, doctors face high levels of responsibility and must handle stressful situations, such as life-and-death decisions.\nA graphic designer, on the other hand, is perfect for creative individuals who enjoy working on artistic projects. Even though some graphic designers may have a low income when starting, their earnings can increase as they gain experience. However, the field is highly competitive, and many designers struggle to find stable jobs.\nChoosing a career is not just about passion but also about being able to make a living. Some people follow their fantasy jobs without considering financial stability, which may lead to disappointment. Others neglect their true interests and choose jobs only for the money. The best option is to find a balance between passion, job security, and financial success. With careful planning and dedication, young people can achieve their dream job and build a successful future.\n\nTrue or False: The effort of becoming a doctor is worth it because of the respect the job offers.",
       "options": [
         "True",
@@ -327,6 +354,7 @@
     {
       "id": 28,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (The world of work):\n\nMany young people have a dream job that they hope to achieve in the future. In today's world of work, some of the most popular career choices include becoming an IT programmer, a doctor, or a graphic designer. These careers attract young people because they offer good career prospects, opportunities for creativity, and financial stability. At the same time, each job comes with its own disadvantages, which must also be considered.\nOne of the most in-demand careers today is that of an IT programmer, who creates software, websites, and applications. This job is highly rewarding, as technology continues to grow, making IT programming a job with strong employment opportunities. However, being IT programmers means spending long hours in front of screens, some health problems and finally the field requires constant learning.\nA doctor is another common career choice, as it allows people to help others while earning a high income. Although becoming a doctor requires many years of study, the effort is worth it due to the respect and stability the job offers. On the other hand, doctors face high levels of responsibility and must handle stressful situations, such as life-and-death decisions.\nA graphic designer, on the other hand, is perfect for creative individuals who enjoy working on artistic projects. Even though some graphic designers may have a low income when starting, their earnings can increase as they gain experience. However, the field is highly competitive, and many designers struggle to find stable jobs.\nChoosing a career is not just about passion but also about being able to make a living. Some people follow their fantasy jobs without considering financial stability, which may lead to disappointment. Others neglect their true interests and choose jobs only for the money. The best option is to find a balance between passion, job security, and financial success. With careful planning and dedication, young people can achieve their dream job and build a successful future.\n\nTrue or False: Graphic designers always earn a high income from the beginning.",
       "options": [
         "True",
@@ -338,6 +366,7 @@
     {
       "id": 29,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (The world of work):\n\nMany young people have a dream job that they hope to achieve in the future. In today's world of work, some of the most popular career choices include becoming an IT programmer, a doctor, or a graphic designer. These careers attract young people because they offer good career prospects, opportunities for creativity, and financial stability. At the same time, each job comes with its own disadvantages, which must also be considered.\nOne of the most in-demand careers today is that of an IT programmer, who creates software, websites, and applications. This job is highly rewarding, as technology continues to grow, making IT programming a job with strong employment opportunities. However, being IT programmers means spending long hours in front of screens, some health problems and finally the field requires constant learning.\nA doctor is another common career choice, as it allows people to help others while earning a high income. Although becoming a doctor requires many years of study, the effort is worth it due to the respect and stability the job offers. On the other hand, doctors face high levels of responsibility and must handle stressful situations, such as life-and-death decisions.\nA graphic designer, on the other hand, is perfect for creative individuals who enjoy working on artistic projects. Even though some graphic designers may have a low income when starting, their earnings can increase as they gain experience. However, the field is highly competitive, and many designers struggle to find stable jobs.\nChoosing a career is not just about passion but also about being able to make a living. Some people follow their fantasy jobs without considering financial stability, which may lead to disappointment. Others neglect their true interests and choose jobs only for the money. The best option is to find a balance between passion, job security, and financial success. With careful planning and dedication, young people can achieve their dream job and build a successful future.\n\nTrue or False: Some people neglect their true interests and choose jobs only for money.",
       "options": [
         "True",
@@ -350,6 +379,7 @@
       "id": 30,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (The world of work):\n\nMany young people have a dream job that they hope to achieve in the future. In today's world of work, some of the most popular career choices include becoming an IT programmer, a doctor, or a graphic designer. These careers attract young people because they offer good career prospects, opportunities for creativity, and financial stability. At the same time, each job comes with its own disadvantages, which must also be considered.\nOne of the most in-demand careers today is that of an IT programmer, who creates software, websites, and applications. This job is highly rewarding, as technology continues to grow, making IT programming a job with strong employment opportunities. However, being IT programmers means spending long hours in front of screens, some health problems and finally the field requires constant learning.\nA doctor is another common career choice, as it allows people to help others while earning a high income. Although becoming a doctor requires many years of study, the effort is worth it due to the respect and stability the job offers. On the other hand, doctors face high levels of responsibility and must handle stressful situations, such as life-and-death decisions.\nA graphic designer, on the other hand, is perfect for creative individuals who enjoy working on artistic projects. Even though some graphic designers may have a low income when starting, their earnings can increase as they gain experience. However, the field is highly competitive, and many designers struggle to find stable jobs.\nChoosing a career is not just about passion but also about being able to make a living. Some people follow their fantasy jobs without considering financial stability, which may lead to disappointment. Others neglect their true interests and choose jobs only for the money. The best option is to find a balance between passion, job security, and financial success. With careful planning and dedication, young people can achieve their dream job and build a successful future.\n\nComplete:\n1. The three jobs attract young people because they offer ______, ______ and ______.\n2. IT programming is a highly ______ job because technology continues to grow.\n3. A well-planned career choice can help young people to build a ______.",
       "model_answer": "1. good career prospects / opportunities for creativity / financial stability\n2. rewarding\n3. successful future"
     },
@@ -357,12 +387,14 @@
       "id": 31,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (The world of work):\n\nMany young people have a dream job that they hope to achieve in the future. In today's world of work, some of the most popular career choices include becoming an IT programmer, a doctor, or a graphic designer. These careers attract young people because they offer good career prospects, opportunities for creativity, and financial stability. At the same time, each job comes with its own disadvantages, which must also be considered.\nOne of the most in-demand careers today is that of an IT programmer, who creates software, websites, and applications. This job is highly rewarding, as technology continues to grow, making IT programming a job with strong employment opportunities. However, being IT programmers means spending long hours in front of screens, some health problems and finally the field requires constant learning.\nA doctor is another common career choice, as it allows people to help others while earning a high income. Although becoming a doctor requires many years of study, the effort is worth it due to the respect and stability the job offers. On the other hand, doctors face high levels of responsibility and must handle stressful situations, such as life-and-death decisions.\nA graphic designer, on the other hand, is perfect for creative individuals who enjoy working on artistic projects. Even though some graphic designers may have a low income when starting, their earnings can increase as they gain experience. However, the field is highly competitive, and many designers struggle to find stable jobs.\nChoosing a career is not just about passion but also about being able to make a living. Some people follow their fantasy jobs without considering financial stability, which may lead to disappointment. Others neglect their true interests and choose jobs only for the money. The best option is to find a balance between passion, job security, and financial success. With careful planning and dedication, young people can achieve their dream job and build a successful future.\n\nComplete the diagram with two disadvantages of each job: IT programmer, doctor, graphic designer.",
       "model_answer": "IT programmer: long hours in front of screens; health problems; constant learning (any two).\nDoctor: high levels of responsibility; stressful situations such as life-and-death decisions.\nGraphic designer: low income at the start; highly competitive field, hard to find stable jobs."
     },
     {
       "id": 32,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "Choose the word that replaces the underlined part: It was (very surprising) to see how much progress the city had made in just a few years.",
       "options": [
         "restrictions",
@@ -377,6 +409,7 @@
     {
       "id": 33,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "Choose the word that replaces the underlined part: She was (hitting gently) the dog on the head to calm it down.",
       "options": [
         "restrictions",
@@ -391,6 +424,7 @@
     {
       "id": 34,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "Choose the word that replaces the underlined part: The chef prepared a special (complete group) of dishes for the dinner party.",
       "options": [
         "restrictions",
@@ -405,6 +439,7 @@
     {
       "id": 35,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Choose the word that replaces the underlined part: Even though they didn't succeed on their first (try), they were determined to keep going.",
       "options": [
         "restrictions",
@@ -419,6 +454,7 @@
     {
       "id": 36,
       "unit": "Vocabulary",
+      "lesson": "english-u4",
       "text": "Choose the word that replaces the underlined part: Players have always faced significant (limits) on their freedom of movement in sport.",
       "options": [
         "restrictions",
@@ -433,6 +469,7 @@
     {
       "id": 37,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "After losing his job, he moved to the countryside to ______ by farming.",
       "options": [
         "expatriates",
@@ -447,6 +484,7 @@
     {
       "id": 38,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "She shared a ______ story about her childhood during the meeting.",
       "options": [
         "expatriates",
@@ -461,6 +499,7 @@
     {
       "id": 39,
       "unit": "Vocabulary",
+      "lesson": "english-u8",
       "text": "Many ______ celebrate their national holidays even while living abroad.",
       "options": [
         "expatriates",
@@ -475,6 +514,7 @@
     {
       "id": 40,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "He got his car ______ in the mud after a heavy rainstorm.",
       "options": [
         "expatriates",
@@ -489,6 +529,7 @@
     {
       "id": 41,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "The ______ theater group put on a fantastic performance despite having no formal training.",
       "options": [
         "expatriates",
@@ -503,6 +544,7 @@
     {
       "id": 42,
       "unit": "Vocabulary",
+      "lesson": "english-u8",
       "text": "She was ______ organizing the event last weekend.",
       "options": [
         "handing over",
@@ -517,6 +559,7 @@
     {
       "id": 43,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "The journalist ______ a list of names in the newspaper that helped uncover the full story.",
       "options": [
         "handing over",
@@ -531,6 +574,7 @@
     {
       "id": 44,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "The coach ______ the injured player from the next game.",
       "options": [
         "handing over",
@@ -545,6 +589,7 @@
     {
       "id": 45,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "______ the company to the next generation was a sad moment for the founder.",
       "options": [
         "handing over",
@@ -559,6 +604,7 @@
     {
       "id": 46,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "My friend couldn't ______ the two job offers because both positives and negatives are the same.",
       "options": [
         "handing over",
@@ -574,6 +620,7 @@
       "id": 47,
       "type": "written",
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "Match the prefixes (mis- / co- / under- / over-) with the words (worked / charged / writer / behaving), then complete:\n1. He has edited several books and been a ______ of around 50 books.\n2. The employees were ______ after participating in several projects with definite deadlines.\n3. I was always getting in trouble for ______ at school.\n4. The mechanic ______ me for the repairs, which I thought was very generous of him.",
       "model_answer": "1. co-writer\n2. overworked\n3. misbehaving\n4. undercharged"
     },
@@ -582,6 +629,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-tenses",
+      "lesson": "english-grammar",
       "text": "Complete with the correct tense:\n1. What time ______ the train ______ on Sundays? (leave)\n2. I ______ to you from Canada right now. (write)\n3. About four years ago, Ali ______ to become a restaurant manager. (decide)\n4. They ______ a movie at a cinema before it was released on DVD. (watch)\n5. We ______ any complaints so far. (not/have)",
       "model_answer": "1. does ... leave\n2. am writing\n3. decided\n4. had watched\n5. haven't had",
       "lab": {
@@ -598,6 +646,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-reported",
+      "lesson": "english-u5",
       "text": "Report:\n1. \"Have you finished the project yet?\" My teacher questioned ...\n2. \"Why is she having a party this evening?\" He asked her neighbour ...\n3. \"You'd better not buy that house, it's very old.\" Our lawyer advised us against ...",
       "model_answer": "1. My teacher questioned whether (if) I had finished the project yet.\n2. He asked her neighbour why she was having a party that evening.\n3. Our lawyer advised us against buying that house because it was very old."
     },
@@ -606,6 +655,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-rewrite",
+      "lesson": "english-u7",
       "text": "Rewrite using the words in brackets:\n1. Ali left his job two years ago and felt sorry for that. (Ali wishes)\n2. She didn't go to the meeting and lost the contract. (She regrets)",
       "model_answer": "1. Ali wishes he hadn't left his job two years ago.\n2. She regrets not going (not having gone) to the meeting."
     },
@@ -614,6 +664,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-causative",
+      "lesson": "english-u6",
       "text": "Rewrite using a causative (have/get + object + past participle):\n1. They asked the waiter to bring extra napkins.\n2. You need to ask your classmate to help you write the report.",
       "model_answer": "1. They had (got) extra napkins brought.\n2. You need to have (get) the report written with your classmate's help. (Also accepted: have your classmate help you write it.)"
     },
@@ -622,6 +673,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-rewrite",
+      "lesson": "english-grammar",
       "text": "Rewrite keeping the same meaning:\n1. \"It's a good idea to prepare your presentation before the lecture.\" My supervisor told me that ...\n2. Julie told the secret, and the speaker is blaming her for it. She should ...",
       "model_answer": "1. My supervisor told me that I had better (should) prepare my presentation before the lecture.\n2. She shouldn't have told the secret."
     },
@@ -630,6 +682,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-tags",
+      "lesson": "english-u5",
       "text": "Add tag questions:\n1. She doesn't work hard enough to get promotion, ...?\n2. They had had a big dinner before watching the movie, ...?\n3. It's never happened before, ...?",
       "model_answer": "1. does she?\n2. hadn't they?\n3. has it?"
     },
@@ -638,6 +691,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-correct",
+      "lesson": "english-grammar",
       "text": "Correct the mistake in each sentence:\n1. I'm getting used to work from home.\n2. We were hearing a loud noise while we were sleeping.\n3. Look at those dark clouds! It may rain soon.\n4. They managed getting the tickets, but they didn't find parking.\n5. They don't object to pay local taxes.",
       "model_answer": "1. work → working\n2. were hearing → heard\n3. may rain → is going to rain\n4. getting → to get\n5. pay → paying",
       "lab": {
@@ -653,6 +707,7 @@
       "id": 55,
       "type": "written",
       "unit": "Writing",
+      "lesson": "english-writing",
       "text": "Write ONE of the following:\n1. Write a summary of the questionnaire results about buying smartphones online: price affects 75% of men highly, 65% of women not at all; 40% of men are very confident in the quality, 45% of women not very confident; 60% of men are OK to buy online again, 55% of women won't; 80% of men and 77% of women pay by credit card.\n2. You are Khalid, you have started a new online business. Write an email to your friend Moath about the qualifications and personal qualities needed to be a successful businessman (time management, punctuality, working under pressure, keeping promises, trust).",
       "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing.\nSummary: an introduction naming the survey and who answered; compare men and women for each question using percentages and expressions like 'the majority', 'while', 'whereas', 'compared to'; a short conclusion on the main difference.\nEmail: informal greeting; thank him and mention your new business; the qualities with examples; closing and your name."
     }

@@ -1,0 +1,512 @@
+{
+  "note": "وحدات كتاب الضفة ورزمة غزة للمادتين اللتين تُصنّف أسئلتهما حسب المهارة؛ انظر README.",
+  "subjects": {
+    "arabic": {
+      "westbank": [
+        {
+          "title": "المطالعة والقواعد والعروض",
+          "units": [
+            {
+              "n": 1,
+              "title": "اشتدّي أزمة تنفرجي",
+              "contents": "سورة يوسف · الممنوع من الصرف (1) · البحر الوافر",
+              "lessons": ["arabic-yusuf", "arabic-diptotes1", "arabic-wafir"]
+            },
+            {
+              "n": 2,
+              "title": "غروب الأندلس",
+              "contents": "رسالة إلى صديق قديم · الممنوع من الصرف (2)",
+              "lessons": ["arabic-ghurub", "arabic-sadiq", "arabic-diptotes2"]
+            },
+            {
+              "n": 3,
+              "title": "كم حياة ستعيش؟",
+              "contents": "الإعلال · البحر الطويل",
+              "lessons": ["arabic-hayat", "arabic-ilal", "arabic-tawil"]
+            },
+            {
+              "n": 4,
+              "title": "القدس بوصلة ومجد",
+              "contents": "الإبدال",
+              "lessons": ["arabic-quds", "arabic-ibdal"]
+            },
+            {
+              "n": 5,
+              "title": "التواصل في العالم الافتراضي وآدابه",
+              "contents": "اسم الفعل · البحر البسيط",
+              "lessons": ["arabic-tawasul", "arabic-ismfil", "arabic-basit"]
+            },
+            {
+              "n": 6,
+              "title": "أنا وليلى",
+              "contents": "معاني الواو والفاء",
+              "lessons": ["arabic-layla", "arabic-wawfa"]
+            },
+            {
+              "n": 7,
+              "title": "أمرني خليلي",
+              "contents": "الحديث الشريف · المدينة المحاصرة · معاني ما ومَن",
+              "lessons": ["arabic-hadith", "arabic-madina", "arabic-mawman"]
+            },
+            {
+              "n": 8,
+              "title": "مرافعات أمام ضمير غائب",
+              "contents": "وصية لاجئ · معاني لا واللام · الجمل التي لها محل من الإعراب · البحر الخفيف",
+              "lessons": ["arabic-murafaat", "arabic-wasiyya", "arabic-lalam", "arabic-jumal", "arabic-khafif"]
+            }
+          ]
+        },
+        {
+          "title": "الأدب والبلاغة",
+          "note": "للفرعين الأدبي والشرعي.",
+          "units": [
+            {
+              "n": 1,
+              "title": "المدارس الشعرية الحديثة",
+              "contents": "الإحياء · المهجر والديوان وأبولو · شعر التفعيلة",
+              "lessons": ["arabic-ihya", "arabic-mahjar", "arabic-tafila"]
+            },
+            {
+              "n": 2,
+              "title": "اتجاهات الشعر العربي المعاصر",
+              "contents": "الوطني · القومي · ما لم تقله زرقاء اليمامة",
+              "lessons": ["arabic-watani", "arabic-qawmi", "arabic-zarqa"]
+            },
+            {
+              "n": 3,
+              "title": "من ظواهر الشعر العربي المعاصر",
+              "contents": "الاغتراب · غريب على الخليج",
+              "lessons": ["arabic-ightirab", "arabic-gharib"]
+            },
+            {
+              "n": 4,
+              "title": "الشعر الفلسطيني الحديث",
+              "contents": "أبد الصبار · جفرا الوطن المسبي",
+              "lessons": ["arabic-palestinian", "arabic-abad", "arabic-jafra"]
+            },
+            {
+              "n": 5,
+              "title": "البلاغة: التشبيه",
+              "contents": "المفرد · التمثيلي · الضمني",
+              "lessons": ["arabic-simile1", "arabic-simile-tamthili", "arabic-simile-dimni", "arabic-simile-mix"]
+            },
+            {
+              "n": 6,
+              "title": "من النثر الأدبي الحديث",
+              "contents": "القصة: نافخ الدواليب · الرواية: الطنطورية · المسرحية: مغامرة رأس المملوك جابر",
+              "lessons": ["arabic-qissa", "arabic-nafikh", "arabic-riwaya", "arabic-tantoura", "arabic-masrah", "arabic-jabir"]
+            },
+            {
+              "n": 7,
+              "title": "البلاغة: الاستعارة",
+              "contents": "الحقيقة والمجاز · الاستعارة المكنية · الاستعارة التصريحية",
+              "lessons": ["arabic-haqiqa", "arabic-makniyya", "arabic-tasrihiyya", "arabic-istiara"]
+            }
+          ]
+        },
+        {
+          "title": "أسئلة عامة",
+          "note": "لا تتبع وحدة واحدة.",
+          "units": [
+            {
+              "title": "نصوص خارجية",
+              "contents": "فهم نص أو أبيات لم تدرسها",
+              "lessons": ["arabic-texts"]
+            },
+            {
+              "title": "قواعد متنوّعة",
+              "contents": "إعراب وتصويب وتحويل يجمع أكثر من درس",
+              "lessons": ["arabic-grammar"]
+            },
+            {
+              "title": "التعبير والكتابة",
+              "lessons": ["arabic-writing"]
+            },
+            {
+              "title": "دروس ليست في كتابك الحالي",
+              "contents": "المدينة الذكية · رام الله · البومة في غرفة بعيدة",
+              "lessons": ["arabic-old-book", "arabic-bouma"]
+            }
+          ]
+        }
+      ],
+      "gaza": [
+        {
+          "title": "المطالعة والقواعد والعروض",
+          "units": [
+            {
+              "n": 1,
+              "title": "اشتدّي أزمة تنفرجي",
+              "contents": "سورة يوسف · الممنوع من الصرف (1) · البحر الوافر",
+              "lessons": ["arabic-yusuf", "arabic-diptotes1", "arabic-wafir"]
+            },
+            {
+              "n": 2,
+              "title": "مسرحية غروب الأندلس",
+              "contents": "رسالة إلى صديق قديم · الممنوع من الصرف (2)",
+              "lessons": ["arabic-ghurub", "arabic-sadiq", "arabic-diptotes2"]
+            },
+            {
+              "n": 3,
+              "title": "القدس بوصلة ومجد",
+              "contents": "أنا وليلى · معاني الواو والفاء",
+              "lessons": ["arabic-quds", "arabic-layla", "arabic-wawfa"]
+            },
+            {
+              "n": 4,
+              "title": "أمرني خليلي",
+              "contents": "الحديث الشريف · معاني ما ومَن",
+              "lessons": ["arabic-hadith", "arabic-mawman"]
+            },
+            {
+              "n": 5,
+              "title": "مرافعات أمام ضمير غائب",
+              "contents": "وصية لاجئ · معاني لا واللام",
+              "lessons": ["arabic-murafaat", "arabic-wasiyya", "arabic-lalam"]
+            },
+            {
+              "n": 6,
+              "title": "البومة في غرفة بعيدة",
+              "contents": "البحر البسيط",
+              "lessons": ["arabic-bouma", "arabic-basit"]
+            }
+          ]
+        },
+        {
+          "title": "الأدب والبلاغة",
+          "note": "للفرعين الأدبي والشرعي.",
+          "units": [
+            {
+              "n": 1,
+              "title": "المدارس الشعرية الحديثة والاتجاه الوطني",
+              "contents": "الإحياء · شعر التفعيلة · الاتجاه الوطني · التشبيه المفرد",
+              "lessons": ["arabic-ihya", "arabic-tafila", "arabic-watani", "arabic-simile1"]
+            },
+            {
+              "n": 2,
+              "title": "الاتجاه القومي والشعر الفلسطيني",
+              "contents": "ما لم تقله زرقاء اليمامة · أبد الصبار · التشبيه التمثيلي",
+              "lessons": ["arabic-qawmi", "arabic-zarqa", "arabic-palestinian", "arabic-abad", "arabic-simile-tamthili", "arabic-simile-mix"]
+            },
+            {
+              "n": 3,
+              "title": "القصة والمسرحية والاستعارة",
+              "contents": "نافخ الدواليب · مغامرة رأس المملوك جابر · الحقيقة والمجاز · الاستعارة",
+              "lessons": ["arabic-qissa", "arabic-nafikh", "arabic-masrah", "arabic-jabir", "arabic-haqiqa", "arabic-makniyya", "arabic-tasrihiyya", "arabic-istiara"]
+            }
+          ]
+        },
+        {
+          "title": "دروس من الكتاب ليست في رزمتك",
+          "note": "لا درس لها في رزمة غزة، ولم يرد لها إعفاء مؤكد، فتبقى في تدريبك.",
+          "units": [
+            {
+              "title": "كم حياة ستعيش؟",
+              "lessons": ["arabic-hayat"]
+            },
+            {
+              "title": "التواصل في العالم الافتراضي وآدابه",
+              "lessons": ["arabic-tawasul"]
+            },
+            {
+              "title": "المدينة المحاصرة",
+              "lessons": ["arabic-madina"]
+            },
+            {
+              "title": "الإعلال والإبدال",
+              "lessons": ["arabic-ilal", "arabic-ibdal"]
+            },
+            {
+              "title": "اسم الفعل",
+              "lessons": ["arabic-ismfil"]
+            },
+            {
+              "title": "الجمل التي لها محل من الإعراب",
+              "lessons": ["arabic-jumal"]
+            },
+            {
+              "title": "البحران الطويل والخفيف",
+              "lessons": ["arabic-tawil", "arabic-khafif"]
+            },
+            {
+              "title": "المهجر والديوان وأبولو",
+              "lessons": ["arabic-mahjar"]
+            },
+            {
+              "title": "الاغتراب وغريب على الخليج",
+              "lessons": ["arabic-ightirab", "arabic-gharib"]
+            },
+            {
+              "title": "جفرا الوطن المسبي",
+              "lessons": ["arabic-jafra"]
+            },
+            {
+              "title": "الرواية والطنطورية",
+              "lessons": ["arabic-riwaya", "arabic-tantoura"]
+            },
+            {
+              "title": "التشبيه الضمني",
+              "lessons": ["arabic-simile-dimni"]
+            }
+          ]
+        },
+        {
+          "title": "أسئلة عامة",
+          "note": "لا تتبع وحدة واحدة.",
+          "units": [
+            {
+              "title": "نصوص خارجية",
+              "contents": "فهم نص أو أبيات لم تدرسها",
+              "lessons": ["arabic-texts"]
+            },
+            {
+              "title": "قواعد متنوّعة",
+              "contents": "إعراب وتصويب وتحويل يجمع أكثر من درس",
+              "lessons": ["arabic-grammar"]
+            },
+            {
+              "title": "التعبير والكتابة",
+              "lessons": ["arabic-writing"]
+            },
+            {
+              "title": "دروس ليست في كتابك الحالي",
+              "contents": "المدينة الذكية · رام الله",
+              "lessons": ["arabic-old-book"]
+            }
+          ]
+        }
+      ]
+    },
+    "english": {
+      "westbank": [
+        {
+          "title": "Pupil's Book",
+          "units": [
+            {
+              "n": 1,
+              "title": "A new start",
+              "contents": "Present tenses · get used to",
+              "lessons": ["english-u1"]
+            },
+            {
+              "n": 2,
+              "title": "Under pressure",
+              "contents": "to + infinitive / -ing · on + noun",
+              "lessons": ["english-u2"]
+            },
+            {
+              "n": 3,
+              "title": "A funny thing happened",
+              "contents": "Past tenses · phrasal verbs · co- and mis-",
+              "lessons": ["english-u3"]
+            },
+            {
+              "n": 4,
+              "title": "The shrinking world",
+              "contents": "will, going to, may, might",
+              "lessons": ["english-u4"]
+            },
+            {
+              "n": 5,
+              "title": "The world of work",
+              "contents": "Reported questions · question tags · job + noun",
+              "lessons": ["english-u5"]
+            },
+            {
+              "n": 6,
+              "title": "In business",
+              "contents": "Reported orders and advice · have something done · nouns from phrasal verbs",
+              "lessons": ["english-u6"]
+            },
+            {
+              "n": 7,
+              "title": "Only a game?",
+              "contents": "wish, regret, should have · over- and under-",
+              "lessons": ["english-u7"]
+            },
+            {
+              "n": 8,
+              "title": "Different places, different ways",
+              "contents": "must have, might have, could have · preposition + -ing",
+              "lessons": ["english-u8"]
+            }
+          ]
+        },
+        {
+          "title": "Reading Plus",
+          "note": "للفرع الأدبي.",
+          "units": [
+            {
+              "n": 1,
+              "title": "Making changes",
+              "lessons": ["english-r1"]
+            },
+            {
+              "n": 2,
+              "title": "Money talks",
+              "lessons": ["english-r2"]
+            },
+            {
+              "n": 3,
+              "title": "Past history?",
+              "lessons": ["english-r3"]
+            }
+          ]
+        },
+        {
+          "title": "Literature",
+          "note": "للفرع الأدبي.",
+          "units": [
+            {
+              "title": "Romeo and Juliet",
+              "lessons": ["english-romeo"]
+            },
+            {
+              "title": "King Lear",
+              "lessons": ["english-lear"]
+            }
+          ]
+        },
+        {
+          "title": "أسئلة عامة",
+          "note": "لا تتبع وحدة واحدة.",
+          "units": [
+            {
+              "title": "نصوص خارجية",
+              "contents": "Reading passages you have not studied",
+              "lessons": ["english-texts"]
+            },
+            {
+              "title": "قواعد متنوّعة",
+              "contents": "Questions that mix several grammar points",
+              "lessons": ["english-grammar"]
+            },
+            {
+              "title": "مفردات عامة",
+              "lessons": ["english-vocabulary"]
+            },
+            {
+              "title": "الكتابة",
+              "contents": "Writing",
+              "lessons": ["english-writing"]
+            }
+          ]
+        }
+      ],
+      "gaza": [
+        {
+          "title": "وحدات الرزمة",
+          "units": [
+            {
+              "n": 1,
+              "title": "A new start",
+              "contents": "Present tenses · get used to",
+              "lessons": ["english-u1"]
+            },
+            {
+              "n": 2,
+              "title": "Making changes",
+              "contents": "Reading Plus · للفرع الأدبي",
+              "lessons": ["english-r1"]
+            },
+            {
+              "n": 3,
+              "title": "A funny thing happened",
+              "contents": "Past tenses · phrasal verbs · co- and mis-",
+              "lessons": ["english-u3"]
+            },
+            {
+              "n": 4,
+              "title": "The world of work",
+              "contents": "Reported questions · question tags · job + noun",
+              "lessons": ["english-u5"]
+            },
+            {
+              "n": 5,
+              "title": "In business",
+              "contents": "Reported orders and advice · have something done · nouns from phrasal verbs",
+              "lessons": ["english-u6"]
+            },
+            {
+              "n": 6,
+              "title": "Only a game?",
+              "contents": "wish, regret, should have · over- and under-",
+              "lessons": ["english-u7"]
+            },
+            {
+              "n": 7,
+              "title": "Past history?",
+              "contents": "Reading Plus · للفرع الأدبي",
+              "lessons": ["english-r3"]
+            }
+          ]
+        },
+        {
+          "title": "Literature",
+          "note": "للفرع الأدبي.",
+          "units": [
+            {
+              "title": "Romeo and Juliet",
+              "lessons": ["english-romeo"]
+            },
+            {
+              "title": "King Lear",
+              "lessons": ["english-lear"]
+            }
+          ]
+        },
+        {
+          "title": "وحدات من الكتاب ليست في رزمتك",
+          "note": "لا درس لها في رزمة غزة، ولم يرد لها إعفاء مؤكد، فتبقى في تدريبك.",
+          "units": [
+            {
+              "title": "Under pressure",
+              "contents": "to + infinitive / -ing · on + noun",
+              "lessons": ["english-u2"]
+            },
+            {
+              "title": "The shrinking world",
+              "contents": "will, going to, may, might",
+              "lessons": ["english-u4"]
+            },
+            {
+              "title": "Different places, different ways",
+              "contents": "must have, might have, could have · preposition + -ing",
+              "lessons": ["english-u8"]
+            },
+            {
+              "title": "Money talks",
+              "contents": "Reading Plus · للفرع الأدبي",
+              "lessons": ["english-r2"]
+            }
+          ]
+        },
+        {
+          "title": "أسئلة عامة",
+          "note": "لا تتبع وحدة واحدة.",
+          "units": [
+            {
+              "title": "نصوص خارجية",
+              "contents": "Reading passages you have not studied",
+              "lessons": ["english-texts"]
+            },
+            {
+              "title": "قواعد متنوّعة",
+              "contents": "Questions that mix several grammar points",
+              "lessons": ["english-grammar"]
+            },
+            {
+              "title": "مفردات عامة",
+              "lessons": ["english-vocabulary"]
+            },
+            {
+              "title": "الكتابة",
+              "contents": "Writing",
+              "lessons": ["english-writing"]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

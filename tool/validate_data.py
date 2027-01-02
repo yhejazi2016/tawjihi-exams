@@ -313,7 +313,38 @@ for exam_id, (subject_id, _) in published.items():
         if "topic" in q and ideas.get(q["topic"], {}).get("subject") != subject_id:
             errors.append(f"{exam_id} Q{n}: {q['topic']} is not a topic of {subject_id}")
 
+# The units of the book and the Gaza packet, for subjects sorted by skill (see README).
+books = json.loads((root / "book_units.json").read_text(encoding="utf-8"))["subjects"]
+unsorted = []
+for subject_id, regions_of in books.items():
+    if subject_id not in subjects:
+        errors.append(f"book_units: unknown subject {subject_id}")
+    asked = {}
+    for exam_id, (s, _) in published.items():
+        path = root / "exams" / f"{exam_id}.json"
+        if s == subject_id and path.exists():
+            for n, q in enumerate(json.loads(path.read_text(encoding="utf-8"))["questions"], 1):
+                if "lesson" in q:
+                    asked.setdefault(q["lesson"], f"{exam_id} Q{n}")
+                else:
+                    unsorted.append(f"{exam_id} Q{n}")
+    if set(regions_of) != {"gaza", "westbank"}:
+        errors.append(f"book_units: {subject_id}: needs gaza and westbank")
+    for region, sections in regions_of.items():
+        units = [u for s in sections for u in s["units"]]
+        lessons = [x for u in units for x in u["lessons"]]
+        labels = [(u.get("n"), u["title"]) for u in units]
+        if not all(str(x.get("title", "")).strip() for x in [*sections, *units]) or len(set(labels)) != len(labels):
+            errors.append(f"book_units: {subject_id}, {region}: every section and unit needs a title of its own")
+        for x in sorted({x for x in lessons if lessons.count(x) > 1}):
+            errors.append(f"book_units: {subject_id}, {region}: {x} is in two units")
+        for x in sorted(set(asked) - set(lessons)):
+            errors.append(f"{asked[x]}: {x} is in no unit of {subject_id}, {region}")
+
 if errors:
     print("\n".join(errors))
     sys.exit(1)
+if unsorted:
+    # Listed in the app as "أسئلة أخرى", so an exam from the upload panel still gets published.
+    print(f"Without a lesson of book_units.json: {len(unsorted)}, from {unsorted[0]}")
 print("Exam data OK")

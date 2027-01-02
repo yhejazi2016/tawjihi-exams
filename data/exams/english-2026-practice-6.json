@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Grammar",
+      "lesson": "english-u6",
       "text": "My watch has stopped. I need to ______.",
       "options": [
         "have repaired it",
@@ -24,6 +25,7 @@
     {
       "id": 2,
       "unit": "Grammar",
+      "lesson": "english-u6",
       "text": "The kitchen looks old. We're going to get it ______ next month.",
       "options": [
         "redecorate",
@@ -37,6 +39,7 @@
     {
       "id": 3,
       "unit": "Grammar",
+      "lesson": "english-u6",
       "text": "Your hair is too long. You should ______ before the interview.",
       "options": [
         "get it cut",
@@ -50,6 +53,7 @@
     {
       "id": 4,
       "unit": "Grammar",
+      "lesson": "english-u6",
       "text": "She ______ her eyes tested last week because she couldn't read the board.",
       "options": [
         "had",
@@ -63,6 +67,7 @@
     {
       "id": 5,
       "unit": "Grammar",
+      "lesson": "english-u6",
       "text": "The manager leaves at two, so I must have these letters ______ before then.",
       "options": [
         "signed",
@@ -76,6 +81,7 @@
     {
       "id": 6,
       "unit": "Grammar",
+      "lesson": "english-u6",
       "text": "They don't clean the office themselves. They ______ every evening.",
       "options": [
         "have cleaned it",
@@ -89,6 +95,7 @@
     {
       "id": 7,
       "unit": "Grammar",
+      "lesson": "english-u6",
       "text": "There's a problem with my laptop. I'm going to have ______ by an expert.",
       "options": [
         "checked it",
@@ -102,6 +109,7 @@
     {
       "id": 8,
       "unit": "Grammar",
+      "lesson": "english-u7",
       "text": "I failed the test. I wish I ______ harder.",
       "options": [
         "have studied",
@@ -115,6 +123,7 @@
     {
       "id": 9,
       "unit": "Grammar",
+      "lesson": "english-u7",
       "text": "He feels ill now. He wishes he ______ so much cake.",
       "options": [
         "doesn't eat",
@@ -128,6 +137,7 @@
     {
       "id": 10,
       "unit": "Grammar",
+      "lesson": "english-u7",
       "text": "She regrets ______ her job. She can't find another one.",
       "options": [
         "leaving",
@@ -141,6 +151,7 @@
     {
       "id": 11,
       "unit": "Grammar",
+      "lesson": "english-u7",
       "text": "They regret ______ the tickets earlier, because now there are none left.",
       "options": [
         "buying",
@@ -154,6 +165,7 @@
     {
       "id": 12,
       "unit": "Grammar",
+      "lesson": "english-u7",
       "text": "We came all this way, but the museum is closed. I wish we ______ the opening times first.",
       "options": [
         "had checked",
@@ -167,6 +179,7 @@
     {
       "id": 13,
       "unit": "Grammar",
+      "lesson": "english-u7",
       "text": "I didn't take my father's advice. I wish I ______ to him.",
       "options": [
         "have listened",
@@ -180,6 +193,7 @@
     {
       "id": 14,
       "unit": "Grammar",
+      "lesson": "english-u7",
       "text": "He regrets ______ rude to his best friend yesterday.",
       "options": [
         "was",
@@ -193,6 +207,7 @@
     {
       "id": 15,
       "unit": "Grammar",
+      "lesson": "english-u7",
       "text": "You ______ me that you were coming. I would have cooked more food.",
       "options": [
         "shouldn't have told",
@@ -206,6 +221,7 @@
     {
       "id": 16,
       "unit": "Grammar",
+      "lesson": "english-u7",
       "text": "Yesterday we were stuck in traffic for two hours. We ______ that road.",
       "options": [
         "shouldn't take",
@@ -219,6 +235,7 @@
     {
       "id": 17,
       "unit": "Grammar",
+      "lesson": "english-u7",
       "text": "I know you were angry, but you ______ at your little sister.",
       "options": [
         "shouldn't have shout",
@@ -232,6 +249,7 @@
     {
       "id": 18,
       "unit": "Grammar",
+      "lesson": "english-u8",
       "text": "The ground is wet this morning. It ______ during the night.",
       "options": [
         "can't have rained",
@@ -245,6 +263,7 @@
     {
       "id": 19,
       "unit": "Grammar",
+      "lesson": "english-u8",
       "text": "He ______ the race, but he fell a few metres from the finish line.",
       "options": [
         "can have won",
@@ -258,6 +277,7 @@
     {
       "id": 20,
       "unit": "Grammar",
+      "lesson": "english-u8",
       "text": "Nobody knows why Salma didn't come. She ______ the bus, but I'm not sure.",
       "options": [
         "might missed",

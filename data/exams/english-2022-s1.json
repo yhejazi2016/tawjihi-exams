@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "The manual explains what to do if a ______ is injured and in need of medical attention.",
       "options": [
         "co-worker",
@@ -22,6 +23,7 @@
     {
       "id": 2,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "I'm only glad that it was an accident and that he didn't do it ______.",
       "options": [
         "on time",
@@ -33,6 +35,7 @@
     {
       "id": 3,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "Two town guides are ______ to make visitors feel really welcome.",
       "options": [
         "on duty",
@@ -44,6 +47,7 @@
     {
       "id": 4,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "Living under the rule of law is an important safeguard against ______ of power.",
       "options": [
         "misheard",
@@ -55,6 +59,7 @@
     {
       "id": 5,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "Sometimes people ______ some goods by giving them high value even though in reality they are not.",
       "options": [
         "overrate",
@@ -66,6 +71,7 @@
     {
       "id": 6,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "You have to apply for this job ______, not by phone or email.",
       "options": [
         "in writing",
@@ -77,6 +83,7 @@
     {
       "id": 7,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "In urban areas, there are now more ______ for women with high school education.",
       "options": [
         "job descriptions",
@@ -88,6 +95,7 @@
     {
       "id": 8,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "They had to do ______ then advertise the products.",
       "options": [
         "market research",
@@ -99,6 +107,7 @@
     {
       "id": 9,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "We were spending too much so we have had to introduce some ______.",
       "options": [
         "cutbacks",
@@ -110,6 +119,7 @@
     {
       "id": 10,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Even though the bus was late leaving, we arrived ______.",
       "options": [
         "on time",
@@ -122,6 +132,7 @@
       "id": 11,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u6",
       "text": "Read the text (ICT businesses in Palestine):\n\nInformation and Communications Technology businesses could be the best hope for the economic future of Palestine, according to experts inside and outside the country. A recent report said that the ICT sector makes up over 5% of the Palestinian economy.\nWhy ICT? For Mustafa Jawad, the 23-year-old head of an online graphic design company, the answer is simple: ‘For an ICT start-up, all you need is a computer and a connection. You can distribute your final product by exporting it to the Internet cloud.’ There are still problems, though. The main one is a lack of 3G networks in Palestine, because access to the necessary wavebands is not available yet.\nMustafa was always good at art and languages, and when he finished school everyone advised him to study English at university. Instead, he taught himself how to programme and started making his own software programmes. His first attempt was a game, which was so popular with his fellow students that he decided starting his own company might be a real possibility.\nHis big breakthrough came when he attended a ‘start-up weekend’ in Ramallah. He managed to get a small amount of financial support, which gave him the time to develop more ideas. Perhaps more importantly, he met other business people, both Palestinian and from other countries. He learnt a lot about the practical side of running a business and about how to get his products noticed.\nMustafa is currently working on a programme that makes the teaching of chemistry in schools more fun. He has already had interest from within Palestine and from other countries in the Arab world. Like a lot of other young Palestinian business people, he wants to do something positive to help his country, but he stresses that his company isn’t a humanitarian operation. 'It's a business,’ he says, ‘and the aim is to get good returns on the investment.’\n\n1. Who said that ICT could be the best hope for the economic future of Palestine?\n2. How did Mustafa Jawad behave against others' wishes?\n3. When did Jawad's great achievement (breakthrough) become a reality?\n4. Mention the benefits Mustafa gained from attending the start-up weekend in Ramallah.",
       "model_answer": "1. Experts inside and outside the country.\n2. Everyone advised him to study English at university; instead, he taught himself how to programme and started making his own software.\n3. When he attended a 'start-up weekend' in Ramallah.\n4. He got a small amount of financial support (which gave him time to develop more ideas), he met other business people, both Palestinian and from other countries, and he learnt about the practical side of running a business and how to get his products noticed."
     },
@@ -129,12 +140,14 @@
       "id": 12,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u6",
       "text": "Read the text (ICT businesses in Palestine):\n\nInformation and Communications Technology businesses could be the best hope for the economic future of Palestine, according to experts inside and outside the country. A recent report said that the ICT sector makes up over 5% of the Palestinian economy.\nWhy ICT? For Mustafa Jawad, the 23-year-old head of an online graphic design company, the answer is simple: ‘For an ICT start-up, all you need is a computer and a connection. You can distribute your final product by exporting it to the Internet cloud.’ There are still problems, though. The main one is a lack of 3G networks in Palestine, because access to the necessary wavebands is not available yet.\nMustafa was always good at art and languages, and when he finished school everyone advised him to study English at university. Instead, he taught himself how to programme and started making his own software programmes. His first attempt was a game, which was so popular with his fellow students that he decided starting his own company might be a real possibility.\nHis big breakthrough came when he attended a ‘start-up weekend’ in Ramallah. He managed to get a small amount of financial support, which gave him the time to develop more ideas. Perhaps more importantly, he met other business people, both Palestinian and from other countries. He learnt a lot about the practical side of running a business and about how to get his products noticed.\nMustafa is currently working on a programme that makes the teaching of chemistry in schools more fun. He has already had interest from within Palestine and from other countries in the Arab world. Like a lot of other young Palestinian business people, he wants to do something positive to help his country, but he stresses that his company isn’t a humanitarian operation. 'It's a business,’ he says, ‘and the aim is to get good returns on the investment.’\n\nComplete:\n1. The Internet cloud is the place where you can ______.\n2. A ______ and a ______ are needed for an ICT start-up.\n3. Mustafa makes sure that his firm is a ______.",
       "model_answer": "1. distribute your final product (by exporting it)\n2. computer / connection\n3. business (not a humanitarian operation)"
     },
     {
       "id": 13,
       "unit": "Reading",
+      "lesson": "english-u6",
       "text": "Read the text (ICT businesses in Palestine):\n\nInformation and Communications Technology businesses could be the best hope for the economic future of Palestine, according to experts inside and outside the country. A recent report said that the ICT sector makes up over 5% of the Palestinian economy.\nWhy ICT? For Mustafa Jawad, the 23-year-old head of an online graphic design company, the answer is simple: ‘For an ICT start-up, all you need is a computer and a connection. You can distribute your final product by exporting it to the Internet cloud.’ There are still problems, though. The main one is a lack of 3G networks in Palestine, because access to the necessary wavebands is not available yet.\nMustafa was always good at art and languages, and when he finished school everyone advised him to study English at university. Instead, he taught himself how to programme and started making his own software programmes. His first attempt was a game, which was so popular with his fellow students that he decided starting his own company might be a real possibility.\nHis big breakthrough came when he attended a ‘start-up weekend’ in Ramallah. He managed to get a small amount of financial support, which gave him the time to develop more ideas. Perhaps more importantly, he met other business people, both Palestinian and from other countries. He learnt a lot about the practical side of running a business and about how to get his products noticed.\nMustafa is currently working on a programme that makes the teaching of chemistry in schools more fun. He has already had interest from within Palestine and from other countries in the Arab world. Like a lot of other young Palestinian business people, he wants to do something positive to help his country, but he stresses that his company isn’t a humanitarian operation. 'It's a business,’ he says, ‘and the aim is to get good returns on the investment.’\n\nTrue or False: The shortage of 3G is the only obstacle facing ICT businesses.",
       "options": [
         "True",
@@ -146,6 +159,7 @@
     {
       "id": 14,
       "unit": "Reading",
+      "lesson": "english-u6",
       "text": "Read the text (ICT businesses in Palestine):\n\nInformation and Communications Technology businesses could be the best hope for the economic future of Palestine, according to experts inside and outside the country. A recent report said that the ICT sector makes up over 5% of the Palestinian economy.\nWhy ICT? For Mustafa Jawad, the 23-year-old head of an online graphic design company, the answer is simple: ‘For an ICT start-up, all you need is a computer and a connection. You can distribute your final product by exporting it to the Internet cloud.’ There are still problems, though. The main one is a lack of 3G networks in Palestine, because access to the necessary wavebands is not available yet.\nMustafa was always good at art and languages, and when he finished school everyone advised him to study English at university. Instead, he taught himself how to programme and started making his own software programmes. His first attempt was a game, which was so popular with his fellow students that he decided starting his own company might be a real possibility.\nHis big breakthrough came when he attended a ‘start-up weekend’ in Ramallah. He managed to get a small amount of financial support, which gave him the time to develop more ideas. Perhaps more importantly, he met other business people, both Palestinian and from other countries. He learnt a lot about the practical side of running a business and about how to get his products noticed.\nMustafa is currently working on a programme that makes the teaching of chemistry in schools more fun. He has already had interest from within Palestine and from other countries in the Arab world. Like a lot of other young Palestinian business people, he wants to do something positive to help his country, but he stresses that his company isn’t a humanitarian operation. 'It's a business,’ he says, ‘and the aim is to get good returns on the investment.’\n\nTrue or False: The text shows that Mustafa is a self-reliant person as he taught himself to be a programmer.",
       "options": [
         "True",
@@ -157,6 +171,7 @@
     {
       "id": 15,
       "unit": "Reading",
+      "lesson": "english-u6",
       "text": "Read the text (ICT businesses in Palestine):\n\nInformation and Communications Technology businesses could be the best hope for the economic future of Palestine, according to experts inside and outside the country. A recent report said that the ICT sector makes up over 5% of the Palestinian economy.\nWhy ICT? For Mustafa Jawad, the 23-year-old head of an online graphic design company, the answer is simple: ‘For an ICT start-up, all you need is a computer and a connection. You can distribute your final product by exporting it to the Internet cloud.’ There are still problems, though. The main one is a lack of 3G networks in Palestine, because access to the necessary wavebands is not available yet.\nMustafa was always good at art and languages, and when he finished school everyone advised him to study English at university. Instead, he taught himself how to programme and started making his own software programmes. His first attempt was a game, which was so popular with his fellow students that he decided starting his own company might be a real possibility.\nHis big breakthrough came when he attended a ‘start-up weekend’ in Ramallah. He managed to get a small amount of financial support, which gave him the time to develop more ideas. Perhaps more importantly, he met other business people, both Palestinian and from other countries. He learnt a lot about the practical side of running a business and about how to get his products noticed.\nMustafa is currently working on a programme that makes the teaching of chemistry in schools more fun. He has already had interest from within Palestine and from other countries in the Arab world. Like a lot of other young Palestinian business people, he wants to do something positive to help his country, but he stresses that his company isn’t a humanitarian operation. 'It's a business,’ he says, ‘and the aim is to get good returns on the investment.’\n\nTrue or False: Jawad restricted his aims to helping his country.",
       "options": [
         "True",
@@ -168,6 +183,7 @@
     {
       "id": 16,
       "unit": "Reading",
+      "lesson": "english-u6",
       "text": "Read the text (ICT businesses in Palestine):\n\nInformation and Communications Technology businesses could be the best hope for the economic future of Palestine, according to experts inside and outside the country. A recent report said that the ICT sector makes up over 5% of the Palestinian economy.\nWhy ICT? For Mustafa Jawad, the 23-year-old head of an online graphic design company, the answer is simple: ‘For an ICT start-up, all you need is a computer and a connection. You can distribute your final product by exporting it to the Internet cloud.’ There are still problems, though. The main one is a lack of 3G networks in Palestine, because access to the necessary wavebands is not available yet.\nMustafa was always good at art and languages, and when he finished school everyone advised him to study English at university. Instead, he taught himself how to programme and started making his own software programmes. His first attempt was a game, which was so popular with his fellow students that he decided starting his own company might be a real possibility.\nHis big breakthrough came when he attended a ‘start-up weekend’ in Ramallah. He managed to get a small amount of financial support, which gave him the time to develop more ideas. Perhaps more importantly, he met other business people, both Palestinian and from other countries. He learnt a lot about the practical side of running a business and about how to get his products noticed.\nMustafa is currently working on a programme that makes the teaching of chemistry in schools more fun. He has already had interest from within Palestine and from other countries in the Arab world. Like a lot of other young Palestinian business people, he wants to do something positive to help his country, but he stresses that his company isn’t a humanitarian operation. 'It's a business,’ he says, ‘and the aim is to get good returns on the investment.’\n\nTrue or False: The ICT sector forms less than one-fifth of the Palestinian economy.",
       "options": [
         "True",
@@ -180,6 +196,7 @@
       "id": 17,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u6",
       "text": "Read the text (ICT businesses in Palestine):\n\nInformation and Communications Technology businesses could be the best hope for the economic future of Palestine, according to experts inside and outside the country. A recent report said that the ICT sector makes up over 5% of the Palestinian economy.\nWhy ICT? For Mustafa Jawad, the 23-year-old head of an online graphic design company, the answer is simple: ‘For an ICT start-up, all you need is a computer and a connection. You can distribute your final product by exporting it to the Internet cloud.’ There are still problems, though. The main one is a lack of 3G networks in Palestine, because access to the necessary wavebands is not available yet.\nMustafa was always good at art and languages, and when he finished school everyone advised him to study English at university. Instead, he taught himself how to programme and started making his own software programmes. His first attempt was a game, which was so popular with his fellow students that he decided starting his own company might be a real possibility.\nHis big breakthrough came when he attended a ‘start-up weekend’ in Ramallah. He managed to get a small amount of financial support, which gave him the time to develop more ideas. Perhaps more importantly, he met other business people, both Palestinian and from other countries. He learnt a lot about the practical side of running a business and about how to get his products noticed.\nMustafa is currently working on a programme that makes the teaching of chemistry in schools more fun. He has already had interest from within Palestine and from other countries in the Arab world. Like a lot of other young Palestinian business people, he wants to do something positive to help his country, but he stresses that his company isn’t a humanitarian operation. 'It's a business,’ he says, ‘and the aim is to get good returns on the investment.’\n\nWhat do these refer to?\n1. 5% (paragraph 1)\n2. Instead (paragraph 3)\n3. more importantly (paragraph 4)\n4. It ('It's a business', last paragraph)",
       "model_answer": "1. the share of the ICT sector in the Palestinian economy\n2. instead of studying English at university\n3. meeting other business people, Palestinian and from other countries\n4. his company"
     },
@@ -187,6 +204,7 @@
       "id": 18,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (making friends):\n\nFriends have a huge impact on your happiness. Good friends relieve stress, provide comfort and joy, and even strengthen your health. But close friendships don't just happen. Friendships require some work to maintain and help them grow. Here are some tips you can follow to be a great friend.\n1. ______: Sometimes when you have known people for a long time, you can start to take them for granted. This doesn't have to be the case. Always thank your friend when he or she does something for you. Return favors when your friend goes out of his or her way to help you.\n2. ______: A good friendship should be two-sided and hopefully, you have a friend who shows interest in you as well. When your friend talks to you about something that's going on in his or her life. Take the time to really hear what they're saying, and offer advice only if they ask for it.\n3. ______: This seems simple, but you have to both constantly show each other that you can be trusted and depended on as friends. Don't gossip about your friend. That will hurt your friend's feelings and damage the relationship. Keep secrets safe. If your friend tells you something personal, don't share it with other people.\n4. ______: If one friend moves far away, keep in touch. People often move far away to go to different schools or move to a new career. That doesn't mean the friendship has to end. Call your friend regularly. It's a good idea to schedule video chats online.\n\nChoose the best title (a–d) for each tip: a. Be interested  b. Show appreciation  c. Maintain contact  d. Build trust",
       "model_answer": "Tip 1: b (Show appreciation)\nTip 2: a (Be interested)\nTip 3: d (Build trust)\nTip 4: c (Maintain contact)"
     },
@@ -194,6 +212,7 @@
       "id": 19,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (making friends):\n\nFriends have a huge impact on your happiness. Good friends relieve stress, provide comfort and joy, and even strengthen your health. But close friendships don't just happen. Friendships require some work to maintain and help them grow. Here are some tips you can follow to be a great friend.\n1. ______: Sometimes when you have known people for a long time, you can start to take them for granted. This doesn't have to be the case. Always thank your friend when he or she does something for you. Return favors when your friend goes out of his or her way to help you.\n2. ______: A good friendship should be two-sided and hopefully, you have a friend who shows interest in you as well. When your friend talks to you about something that's going on in his or her life. Take the time to really hear what they're saying, and offer advice only if they ask for it.\n3. ______: This seems simple, but you have to both constantly show each other that you can be trusted and depended on as friends. Don't gossip about your friend. That will hurt your friend's feelings and damage the relationship. Keep secrets safe. If your friend tells you something personal, don't share it with other people.\n4. ______: If one friend moves far away, keep in touch. People often move far away to go to different schools or move to a new career. That doesn't mean the friendship has to end. Call your friend regularly. It's a good idea to schedule video chats online.\n\nMention three features of good friends.",
       "model_answer": "1. They relieve stress.\n2. They provide comfort and joy.\n3. They even strengthen your health."
     },
@@ -201,6 +220,7 @@
       "id": 20,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (making friends):\n\nFriends have a huge impact on your happiness. Good friends relieve stress, provide comfort and joy, and even strengthen your health. But close friendships don't just happen. Friendships require some work to maintain and help them grow. Here are some tips you can follow to be a great friend.\n1. ______: Sometimes when you have known people for a long time, you can start to take them for granted. This doesn't have to be the case. Always thank your friend when he or she does something for you. Return favors when your friend goes out of his or her way to help you.\n2. ______: A good friendship should be two-sided and hopefully, you have a friend who shows interest in you as well. When your friend talks to you about something that's going on in his or her life. Take the time to really hear what they're saying, and offer advice only if they ask for it.\n3. ______: This seems simple, but you have to both constantly show each other that you can be trusted and depended on as friends. Don't gossip about your friend. That will hurt your friend's feelings and damage the relationship. Keep secrets safe. If your friend tells you something personal, don't share it with other people.\n4. ______: If one friend moves far away, keep in touch. People often move far away to go to different schools or move to a new career. That doesn't mean the friendship has to end. Call your friend regularly. It's a good idea to schedule video chats online.\n\nWrite the solution for each situation (two each):\n1. My friend has done much for me as we have known each other for roughly ten years. I never say a word for him.\n2. I don't catch up with my old friend very often because he has moved to live in a new city.\n3. My friend is angry with me because I don't give him enough attention.",
       "model_answer": "1. a. Thank your friend when he does something for you.  b. Return favours.\n2. a. Call your friend regularly.  b. Schedule video chats online.\n3. a. Take the time to really hear what he is saying.  b. Offer advice only if he asks for it."
     },
@@ -208,12 +228,14 @@
       "id": 21,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (making friends):\n\nFriends have a huge impact on your happiness. Good friends relieve stress, provide comfort and joy, and even strengthen your health. But close friendships don't just happen. Friendships require some work to maintain and help them grow. Here are some tips you can follow to be a great friend.\n1. ______: Sometimes when you have known people for a long time, you can start to take them for granted. This doesn't have to be the case. Always thank your friend when he or she does something for you. Return favors when your friend goes out of his or her way to help you.\n2. ______: A good friendship should be two-sided and hopefully, you have a friend who shows interest in you as well. When your friend talks to you about something that's going on in his or her life. Take the time to really hear what they're saying, and offer advice only if they ask for it.\n3. ______: This seems simple, but you have to both constantly show each other that you can be trusted and depended on as friends. Don't gossip about your friend. That will hurt your friend's feelings and damage the relationship. Keep secrets safe. If your friend tells you something personal, don't share it with other people.\n4. ______: If one friend moves far away, keep in touch. People often move far away to go to different schools or move to a new career. That doesn't mean the friendship has to end. Call your friend regularly. It's a good idea to schedule video chats online.\n\nWhat do these refer to?\n1. them ('help them grow', line 3)\n2. it ('offer advice only if they ask for it', tip 2)",
       "model_answer": "1. close friendships\n2. advice"
     },
     {
       "id": 22,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (making friends):\n\nFriends have a huge impact on your happiness. Good friends relieve stress, provide comfort and joy, and even strengthen your health. But close friendships don't just happen. Friendships require some work to maintain and help them grow. Here are some tips you can follow to be a great friend.\n1. ______: Sometimes when you have known people for a long time, you can start to take them for granted. This doesn't have to be the case. Always thank your friend when he or she does something for you. Return favors when your friend goes out of his or her way to help you.\n2. ______: A good friendship should be two-sided and hopefully, you have a friend who shows interest in you as well. When your friend talks to you about something that's going on in his or her life. Take the time to really hear what they're saying, and offer advice only if they ask for it.\n3. ______: This seems simple, but you have to both constantly show each other that you can be trusted and depended on as friends. Don't gossip about your friend. That will hurt your friend's feelings and damage the relationship. Keep secrets safe. If your friend tells you something personal, don't share it with other people.\n4. ______: If one friend moves far away, keep in touch. People often move far away to go to different schools or move to a new career. That doesn't mean the friendship has to end. Call your friend regularly. It's a good idea to schedule video chats online.\n\nTrue or False: Your friend has no effect on your life.",
       "options": [
         "True",
@@ -225,6 +247,7 @@
     {
       "id": 23,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (making friends):\n\nFriends have a huge impact on your happiness. Good friends relieve stress, provide comfort and joy, and even strengthen your health. But close friendships don't just happen. Friendships require some work to maintain and help them grow. Here are some tips you can follow to be a great friend.\n1. ______: Sometimes when you have known people for a long time, you can start to take them for granted. This doesn't have to be the case. Always thank your friend when he or she does something for you. Return favors when your friend goes out of his or her way to help you.\n2. ______: A good friendship should be two-sided and hopefully, you have a friend who shows interest in you as well. When your friend talks to you about something that's going on in his or her life. Take the time to really hear what they're saying, and offer advice only if they ask for it.\n3. ______: This seems simple, but you have to both constantly show each other that you can be trusted and depended on as friends. Don't gossip about your friend. That will hurt your friend's feelings and damage the relationship. Keep secrets safe. If your friend tells you something personal, don't share it with other people.\n4. ______: If one friend moves far away, keep in touch. People often move far away to go to different schools or move to a new career. That doesn't mean the friendship has to end. Call your friend regularly. It's a good idea to schedule video chats online.\n\nTrue or False: Friends have their own reasons to move away.",
       "options": [
         "True",
@@ -236,6 +259,7 @@
     {
       "id": 24,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Read the text (making friends):\n\nFriends have a huge impact on your happiness. Good friends relieve stress, provide comfort and joy, and even strengthen your health. But close friendships don't just happen. Friendships require some work to maintain and help them grow. Here are some tips you can follow to be a great friend.\n1. ______: Sometimes when you have known people for a long time, you can start to take them for granted. This doesn't have to be the case. Always thank your friend when he or she does something for you. Return favors when your friend goes out of his or her way to help you.\n2. ______: A good friendship should be two-sided and hopefully, you have a friend who shows interest in you as well. When your friend talks to you about something that's going on in his or her life. Take the time to really hear what they're saying, and offer advice only if they ask for it.\n3. ______: This seems simple, but you have to both constantly show each other that you can be trusted and depended on as friends. Don't gossip about your friend. That will hurt your friend's feelings and damage the relationship. Keep secrets safe. If your friend tells you something personal, don't share it with other people.\n4. ______: If one friend moves far away, keep in touch. People often move far away to go to different schools or move to a new career. That doesn't mean the friendship has to end. Call your friend regularly. It's a good idea to schedule video chats online.\n\nTrue or False: According to the text, you can offer your advice any time to help your friend.",
       "options": [
         "True",
@@ -247,6 +271,7 @@
     {
       "id": 25,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Replace the underlined part: It was a long journey because we had to get to London (by going through) Paris.",
       "options": [
         "fantasy",
@@ -261,6 +286,7 @@
     {
       "id": 26,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "Replace the underlined part: She has a lot of (things that she knows) about this subject because she has studied it for years.",
       "options": [
         "fantasy",
@@ -275,6 +301,7 @@
     {
       "id": 27,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "Replace the underlined part: Whenever I ask him why his essay's late, he just comes out with the same old (untrue reason).",
       "options": [
         "fantasy",
@@ -289,6 +316,7 @@
     {
       "id": 28,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "Replace the underlined part: It is sometimes hard to distinguish between reality and (unreality).",
       "options": [
         "fantasy",
@@ -303,6 +331,7 @@
     {
       "id": 29,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "Replace the underlined part: I was (really very angry) by the rude comments in his article.",
       "options": [
         "fantasy",
@@ -317,6 +346,7 @@
     {
       "id": 30,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "The system was introduced on a ______ basis for one month.",
       "options": [
         "justified",
@@ -331,6 +361,7 @@
     {
       "id": 31,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "The school has a system of ______ and punishments to encourage good behaviour.",
       "options": [
         "justified",
@@ -345,6 +376,7 @@
     {
       "id": 32,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "Two agreements were signed, in 1990 and 1998, but only ______ was considered valid.",
       "options": [
         "justified",
@@ -359,6 +391,7 @@
     {
       "id": 33,
       "unit": "Vocabulary",
+      "lesson": "english-u4",
       "text": "She felt fully ______ in asking for her money back because it's her right.",
       "options": [
         "justified",
@@ -373,6 +406,7 @@
     {
       "id": 34,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The ______ on this kind of investment are quite low at the moment.",
       "options": [
         "justified",
@@ -387,6 +421,7 @@
     {
       "id": 35,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "After missing a term through illness, he had to work hard to ______ the others.",
       "options": [
         "come out",
@@ -401,6 +436,7 @@
     {
       "id": 36,
       "unit": "Vocabulary",
+      "lesson": "english-vocabulary",
       "text": "I didn't want the secret to ______, but now everyone knows.",
       "options": [
         "come out",
@@ -415,6 +451,7 @@
     {
       "id": 37,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "You may have to ______ job satisfaction and a high salary.",
       "options": [
         "come out",
@@ -429,6 +466,7 @@
     {
       "id": 38,
       "unit": "Vocabulary",
+      "lesson": "english-vocabulary",
       "text": "Sorry, I interrupted you. Please ______.",
       "options": [
         "come out",
@@ -443,6 +481,7 @@
     {
       "id": 39,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "Just be reasonable with your diet; ______ what sugary food and drinks can do to your teeth.",
       "options": [
         "come out",
@@ -459,6 +498,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-tenses",
+      "lesson": "english-grammar",
       "text": "Complete with the correct form of the verbs:\n1. When the boss walked into the room, we ______ that someone was going to get fired. (know)\n2. While Laila ______ (come) into the office, she realised that she ______ (forget) her mobile at home.\n3. She ______ (work) in the evenings, but today she ______ (take) her children on a picnic.\n4. I ______ to study for hours, but my brother keeps on interrupting me. (try)\n5. Watch out! Everyone ______ (look) out of the window at the man that ______ strange. (look)",
       "model_answer": "1. knew\n2. was coming / had forgotten\n3. works / is taking\n4. have been trying\n5. is looking / looks",
       "lab": {
@@ -475,6 +515,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-reported",
+      "lesson": "english-u5",
       "text": "Report the following:\na. 'What have I done to deserve such a severe punishment?' The student asked the head teacher ...\nb. 'Do Palestinian students usually choose technical subjects?' The Education Minister asked ...\nc. 'It is not a good idea to wait too long before making up your mind.' My parents warned me that ...",
       "model_answer": "a. The student asked the head teacher what he had done to deserve such a severe punishment.\nb. The Education Minister asked if/whether Palestinian students usually chose technical subjects.\nc. My parents warned me that it was not a good idea to wait too long before making up my mind."
     },
@@ -483,6 +524,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-rewrite",
+      "lesson": "english-u7",
       "text": "Rewrite using the given words:\na. I didn't go to the college and I think that was one of my biggest mistakes. (I wish)\nb. I wasn't serious while discussing the problem. (I regret)",
       "model_answer": "a. I wish I had gone to the college.\nb. I regret not being (not having been) serious while discussing the problem."
     },
@@ -491,6 +533,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-ving",
+      "lesson": "english-u2",
       "text": "Complete with the infinitive or -ing form:\na. We stopped ______ the tyres after an hour of driving. (check)\nb. He promised ______ the same mistake again. (not make)\nc. Ahmad avoids ______ chemicals on the vegetables he grows. (use)",
       "model_answer": "a. to check\nb. not to make\nc. using"
     },
@@ -499,6 +542,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-tags",
+      "lesson": "english-u5",
       "text": "Add question tags:\na. The man I met downtown was our previous teacher, ______?\nb. You'd never say a thing behind my back, ______?",
       "model_answer": "a. wasn't he?\nb. would you?"
     },
@@ -507,6 +551,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-future",
+      "lesson": "english-u4",
       "text": "Complete using going to, will or the present continuous:\na. Ali ______ a garage sale this weekend. He's put out signs and organised everything he wants to sell. (have)\nb. There's no milk. Really? In that case I ______ and get some. (go)\nc. A: Why are you carrying a hammer? B: I ______ up some pictures. (put)",
       "model_answer": "a. is having\nb. will go ('ll go)\nc. am going to put"
     },
@@ -515,6 +560,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-relative",
+      "lesson": "english-grammar",
       "text": "Rewrite using reduced relative clauses:\na. The students who will be selected tomorrow will be offered a scholarship.\nb. I saw a bird that had the most beautifully coloured feathers.",
       "model_answer": "a. The students to be selected tomorrow will be offered a scholarship.\nb. I saw a bird having (with) the most beautifully coloured feathers."
     },
@@ -523,6 +569,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-articles",
+      "lesson": "english-grammar",
       "text": "Complete with a, an, the or – (no article):\na. Like ___ people, products have identities.\nb. They are building ___ new mall downtown. ___ mall will contain a movie theatre and an ice skating rink.",
       "model_answer": "a. – (people in general)\nb. a / The"
     },
@@ -531,6 +578,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-rewrite",
+      "lesson": "english-u6",
       "text": "Rewrite using have/get + object + past participle: The dentist took out one of my teeth only yesterday. (I ...)",
       "model_answer": "I had/got one of my teeth taken out (by the dentist) only yesterday."
     },
@@ -539,6 +587,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-correct",
+      "lesson": "english-grammar",
       "text": "Correct the mistake:\n1. There is no need to get annoying just because I'm a few minutes late.\n2. All what you have done is disappointed. Everyone got angry.\n3. I'm not sure yet but I won't probably catch the 10 o'clock train.",
       "model_answer": "1. annoying → annoyed\n2. disappointed → disappointing\n3. won't probably → probably won't"
     },
@@ -546,6 +595,7 @@
       "id": 50,
       "type": "written",
       "unit": "Writing",
+      "lesson": "english-writing",
       "text": "Choose one (three paragraphs):\n1. Some people say that the internet / social media / IT is important for many reasons; others worry about its negative effects. Write about (1) the benefits, (2) the problems, (3) your opinion.\n2. When choosing your subjects for future study, which is more important: subjects you are interested in or those useful for getting a job? Write about (1) the criteria for choosing subjects, (2) the importance of choosing subjects you are interested in, (3) suggestions for students to develop their job prospects.",
       "model_answer": "Model answer (marking points): correct layout for the text type; all the guided points covered in clear, well-organised paragraphs; suitable linking words (firstly, in addition, however, therefore); accurate grammar, spelling and punctuation; polite, appropriate tone and a clear closing."
     }

@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'answer_stats.dart';
 import 'backup.dart';
+import 'book_units.dart';
 import 'custom_exam.dart';
 import 'daily_goal.dart';
 import 'exam_results.dart';
@@ -28,6 +29,9 @@ class Store extends ChangeNotifier {
 
   /// Loaded with the catalog; empty until then, and while none is confirmed.
   Exemptions exemptions = Exemptions.none;
+
+  /// Loaded with the catalog too.
+  BookUnits bookUnits = BookUnits.none;
 
   void setExemptions(Exemptions e) {
     exemptions = e;

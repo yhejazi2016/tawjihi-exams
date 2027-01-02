@@ -159,6 +159,10 @@ class Question {
   /// `data/topics.json` (see most_repeated.dart).
   final String? topic;
 
+  /// The lesson the question is studied in, for subjects whose units are
+  /// skills; an id of `data/book_units.json` (see book_units.dart).
+  final String? lesson;
+
   /// The experiment that shows this question, with its numbers (see lab.dart).
   final Map<String, dynamic>? lab;
   final List<String> options;
@@ -177,6 +181,7 @@ class Question {
     this.image,
     this.unit,
     this.topic,
+    this.lesson,
     this.lab,
     required this.options,
     required this.answer,
@@ -200,6 +205,7 @@ class Question {
       image: j['image'],
       unit: j['unit'],
       topic: j['topic'],
+      lesson: j['lesson'],
       lab: j['lab'],
       options: List<String>.from(t['options'] ?? const []),
       answer: j['answer'] ?? 1,
@@ -318,10 +324,14 @@ class PracticeItem {
   final ExamSummary exam;
   final int index;
   final Question question;
-  PracticeItem(this.exam, this.index, this.question);
+
+  /// The unit of the book the question is listed under, when the student
+  /// chooses by the book's units and not by skill.
+  final String? bookUnit;
+  PracticeItem(this.exam, this.index, this.question, {this.bookUnit});
 
   String get key => questionKey(exam.id, index);
-  String get unit => question.unit ?? 'أخرى';
+  String get unit => bookUnit ?? question.unit ?? 'أخرى';
 }
 
 String questionKey(String examId, int index) => '$examId#$index';

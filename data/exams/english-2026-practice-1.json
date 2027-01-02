@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "Please don't make any noise. The baby ______.",
       "options": [
         "slept",
@@ -24,6 +25,7 @@
     {
       "id": 2,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "My brother usually ______ to school on foot, but today he is taking the bus.",
       "options": [
         "is going",
@@ -37,6 +39,7 @@
     {
       "id": 3,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "I ______ what you mean. Could you explain it again?",
       "options": [
         "don't understand",
@@ -50,6 +53,7 @@
     {
       "id": 4,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "She ______ Rana since they were in the first grade.",
       "options": [
         "has known",
@@ -63,6 +67,7 @@
     {
       "id": 5,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "You look tired. ______ hard since this morning?",
       "options": [
         "Have you been working",
@@ -76,6 +81,7 @@
     {
       "id": 6,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "Water ______ at 100 degrees Celsius at sea level.",
       "options": [
         "is boiling",
@@ -89,6 +95,7 @@
     {
       "id": 7,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "We ______ for the bus for forty minutes, and it still hasn't come.",
       "options": [
         "have been waited",
@@ -102,6 +109,7 @@
     {
       "id": 8,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "How many emails ______ so far this morning?",
       "options": [
         "have you been sending",
@@ -115,6 +123,7 @@
     {
       "id": 9,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "Don't give up now! Your English ______ better, and everyone has noticed it.",
       "options": [
         "get",
@@ -128,6 +137,7 @@
     {
       "id": 10,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "I can't come to the phone now. I ______ a shower.",
       "options": [
         "have had",
@@ -141,6 +151,7 @@
     {
       "id": 11,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "My uncle ______ two cars and a motorbike.",
       "options": [
         "has been having",
@@ -154,6 +165,7 @@
     {
       "id": 12,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "This soup ______ delicious. Can I have some more?",
       "options": [
         "is tasting",
@@ -167,6 +179,7 @@
     {
       "id": 13,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "______ ever been to Jerusalem?",
       "options": [
         "Do you",
@@ -180,6 +193,7 @@
     {
       "id": 14,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "He ______ his keys, so he can't get into the house.",
       "options": [
         "has been losing",
@@ -193,6 +207,7 @@
     {
       "id": 15,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "What ______ about? You look worried.",
       "options": [
         "are you thinking",
@@ -206,6 +221,7 @@
     {
       "id": 16,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "I ______ this book yet, so please don't tell me the ending.",
       "options": [
         "didn't finished",
@@ -219,6 +235,7 @@
     {
       "id": 17,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "They ______ married for ten years, and they have three children.",
       "options": [
         "have been",
@@ -232,6 +249,7 @@
     {
       "id": 18,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "My sister ______ at the hospital this week because one of the nurses is ill. Normally she works at a clinic.",
       "options": [
         "was worked",
@@ -245,6 +263,7 @@
     {
       "id": 19,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "It ______ since early morning, and the streets are full of water.",
       "options": [
         "has been rained",
@@ -258,6 +277,7 @@
     {
       "id": 20,
       "unit": "Grammar",
+      "lesson": "english-u1",
       "text": "The shop ______ at nine every morning except Friday.",
       "options": [
         "has opened",

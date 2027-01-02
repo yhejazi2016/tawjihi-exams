@@ -11,6 +11,7 @@
     {
       "id": 1,
       "unit": "Reading",
+      "lesson": "english-u5",
       "text": "Two texts: Text A (Milton Secondary School) prepares pupils for work: an interview at primary school, work experience, careers advice. Text B (The Education Minister talks job prospects) is about the Minister's advice to choose science, and reactions to it.\nWhich text has different opinions about students' choices?",
       "options": [
         "Text A",
@@ -21,6 +22,7 @@
     {
       "id": 2,
       "unit": "Reading",
+      "lesson": "english-u5",
       "text": "Two texts: Text A (Milton Secondary School) prepares pupils for work: an interview at primary school, work experience, careers advice. Text B (The Education Minister talks job prospects) is about the Minister's advice to choose science, and reactions to it.\nWhich text is about training students for their future work?",
       "options": [
         "Text A",
@@ -31,6 +33,7 @@
     {
       "id": 3,
       "unit": "Reading",
+      "lesson": "english-u5",
       "text": "Two texts: Text A (Milton Secondary School) prepares pupils for work: an interview at primary school, work experience, careers advice. Text B (The Education Minister talks job prospects) is about the Minister's advice to choose science, and reactions to it.\nWhich text contains argument about the importance of certain subjects?",
       "options": [
         "Text A",
@@ -41,6 +44,7 @@
     {
       "id": 4,
       "unit": "Reading",
+      "lesson": "english-u5",
       "text": "Two texts: Text A (Milton Secondary School) prepares pupils for work: an interview at primary school, work experience, careers advice. Text B (The Education Minister talks job prospects) is about the Minister's advice to choose science, and reactions to it.\nWhich text talks about school stages?",
       "options": [
         "Text A",
@@ -51,6 +55,7 @@
     {
       "id": 5,
       "unit": "Reading",
+      "lesson": "english-u5",
       "text": "Milton School / Education Minister texts. True or False: Both texts are about the connection between education and work.",
       "options": [
         "True",
@@ -62,6 +67,7 @@
     {
       "id": 6,
       "unit": "Reading",
+      "lesson": "english-u5",
       "text": "Milton School / Education Minister texts. True or False: Harriet Downs believes that the career advisor deserves the salary they pay.",
       "options": [
         "True",
@@ -73,6 +79,7 @@
     {
       "id": 7,
       "unit": "Reading",
+      "lesson": "english-u5",
       "text": "Milton School / Education Minister texts. True or False: Milton School arranges work experience with local companies for their students.",
       "options": [
         "True",
@@ -84,6 +91,7 @@
     {
       "id": 8,
       "unit": "Reading",
+      "lesson": "english-u5",
       "text": "Milton School / Education Minister texts. True or False: The word (one) in text B refers to the Minister of Education.",
       "options": [
         "True",
@@ -95,6 +103,7 @@
     {
       "id": 9,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Coincidences text: match the title with the strategy.\nStrategy 1: Coincidences happen to people who are mindful and notice things...",
       "options": [
         "Write it down",
@@ -107,6 +116,7 @@
     {
       "id": 10,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Coincidences text: match the title with the strategy.\nStrategy 2: Whether it is through repeated numbers or running into the right person at exactly the right time, try to understand the hidden message...",
       "options": [
         "Write it down",
@@ -119,6 +129,7 @@
     {
       "id": 11,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Coincidences text: match the title with the strategy.\nStrategy 3: Coincidences often increase when talking to someone you don't know...",
       "options": [
         "Write it down",
@@ -131,6 +142,7 @@
     {
       "id": 12,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Coincidences text: match the title with the strategy.\nStrategy 4: Note down the coincidences that occur in your daily life on a piece of paper...",
       "options": [
         "Write it down",
@@ -143,6 +155,7 @@
     {
       "id": 13,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Coincidences text: The writer suggests some strategies to ________ the number of coincidences we face.",
       "options": [
         "decrease",
@@ -156,6 +169,7 @@
     {
       "id": 14,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Coincidences text: Coincidences often happen more to people who are ________ the surroundings.",
       "options": [
         "aware of",
@@ -169,6 +183,7 @@
     {
       "id": 15,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Coincidences text: Trying to find the meaning of any coincidence ________ the occurrence of coincidences.",
       "options": [
         "affects",
@@ -182,6 +197,7 @@
     {
       "id": 16,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Coincidences text: You can find some connections with your neighbor if you ________ him.",
       "options": [
         "avoid",
@@ -195,6 +211,7 @@
     {
       "id": 17,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "\"You are on holiday in Paris. You write a postcard to a friend at home and set off to post it.\" The pronoun (it) refers to ________.",
       "options": [
         "Paris",
@@ -208,6 +225,7 @@
     {
       "id": 18,
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "\"Some notice their occurring all the time while others dismiss and miss their happening all the time.\" The pronoun (others) refers to ________.",
       "options": [
         "people",
@@ -221,6 +239,7 @@
     {
       "id": 19,
       "unit": "Vocabulary",
+      "lesson": "english-vocabulary",
       "text": "Replace the part in brackets with a word from the box: There is no way (to be sure about) the price of this artistic work.",
       "options": [
         "perseveres",
@@ -234,6 +253,7 @@
     {
       "id": 20,
       "unit": "Vocabulary",
+      "lesson": "english-u4",
       "text": "Replace the part in brackets with a word from the box: Staying (encouraged) is not easy, but other methods could help.",
       "options": [
         "perseveres",
@@ -247,6 +267,7 @@
     {
       "id": 21,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Replace the part in brackets with a word from the box: Food and medicine were (sent to other places) to the poor.",
       "options": [
         "perseveres",
@@ -260,6 +281,7 @@
     {
       "id": 22,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "Replace the part in brackets with a word from the box: My friend works as a volunteer at a homeless (non-profit organization) in Syria.",
       "options": [
         "perseveres",
@@ -273,6 +295,7 @@
     {
       "id": 23,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "Replace the part in brackets with a word from the box: She (doesn't give up) in her studies and is expected to graduate top of her class.",
       "options": [
         "perseveres",
@@ -286,6 +309,7 @@
     {
       "id": 24,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "Complete with a word from the box: The report ________ the plans for the new building.",
       "options": [
         "criteria",
@@ -299,6 +323,7 @@
     {
       "id": 25,
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "Complete with a word from the box: What are the ________ for being accepted into the course?",
       "options": [
         "criteria",
@@ -312,6 +337,7 @@
     {
       "id": 26,
       "unit": "Vocabulary",
+      "lesson": "english-vocabulary",
       "text": "Complete with a word from the box: Of course I'm proud of what I've done but I don't want to ________ about it.",
       "options": [
         "criteria",
@@ -325,6 +351,7 @@
     {
       "id": 27,
       "unit": "Vocabulary",
+      "lesson": "english-u1",
       "text": "Complete with a word from the box: There must be one ________ of laws for the whole of the country.",
       "options": [
         "criteria",
@@ -338,6 +365,7 @@
     {
       "id": 28,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "Complete with a word from the box: You could speed up progress at work by giving your ________ a helping hand.",
       "options": [
         "criteria",
@@ -351,6 +379,7 @@
     {
       "id": 29,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Complete with the suitable expression from the box: If you asked me to add 99 and 88, I would not have the brain power to ________ it.",
       "options": [
         "ran into",
@@ -364,6 +393,7 @@
     {
       "id": 30,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "Complete with the suitable expression from the box: He was completely ________ his achievement in the final test.",
       "options": [
         "ran into",
@@ -377,6 +407,7 @@
     {
       "id": 31,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Complete with the suitable expression from the box: ________ what services are available in your area, helps you a lot.",
       "options": [
         "ran into",
@@ -390,6 +421,7 @@
     {
       "id": 32,
       "unit": "Vocabulary",
+      "lesson": "english-u3",
       "text": "Complete with the suitable expression from the box: I ________ a few co-workers there. That was a nice surprise.",
       "options": [
         "ran into",
@@ -403,6 +435,7 @@
     {
       "id": 33,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "Complete with the suitable expression from the box: Their plan to ________ the company's main computer network has failed.",
       "options": [
         "ran into",
@@ -416,6 +449,7 @@
     {
       "id": 34,
       "unit": "Vocabulary",
+      "lesson": "english-u5",
       "text": "(Job prospect / Job description) states the job's duties, tasks, responsibilities, and qualifications.",
       "options": [
         "Job prospect",
@@ -427,6 +461,7 @@
     {
       "id": 35,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "I have to tell my driver (in danger / in advance) what time to pick me up from the hotel.",
       "options": [
         "in danger",
@@ -438,6 +473,7 @@
     {
       "id": 36,
       "unit": "Vocabulary",
+      "lesson": "english-vocabulary",
       "text": "Her old car was unreliable, so the trip was postponed because of (break downs / breakdowns).",
       "options": [
         "break downs",
@@ -449,6 +485,7 @@
     {
       "id": 37,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "The company is trying to attract customers with (upmarket / financial markets) luxury products.",
       "options": [
         "upmarket",
@@ -460,6 +497,7 @@
     {
       "id": 38,
       "unit": "Vocabulary",
+      "lesson": "english-u6",
       "text": "I decided not to (hand on / hand over) this document to the police.",
       "options": [
         "hand on",
@@ -471,6 +509,7 @@
     {
       "id": 39,
       "unit": "Vocabulary",
+      "lesson": "english-u2",
       "text": "Why were there not more policemen (on business / on duty) when the accident happened?",
       "options": [
         "on business",
@@ -483,6 +522,7 @@
       "id": 40,
       "unit": "Grammar",
       "topic": "english-modals",
+      "lesson": "english-u4",
       "text": "She is not an active student and doesn't study hard, so she (probably won't / could) pass her final exams.",
       "options": [
         "probably won't",
@@ -495,6 +535,7 @@
       "id": 41,
       "unit": "Grammar",
       "topic": "english-future",
+      "lesson": "english-u4",
       "text": "When he finishes his research, he's (going to publish / publishing) it in world journals.",
       "options": [
         "going to publish",
@@ -507,6 +548,7 @@
       "id": 42,
       "unit": "Grammar",
       "topic": "english-modals",
+      "lesson": "english-u4",
       "text": "Only experts and qualified scientists (may / may well) find the solution to this problem.",
       "options": [
         "may",
@@ -519,6 +561,7 @@
       "id": 43,
       "unit": "Grammar",
       "topic": "english-ving",
+      "lesson": "english-u2",
       "text": "The doctor advised me to stop (eating / to eat) sweets before meals.",
       "options": [
         "eating",
@@ -531,6 +574,7 @@
       "id": 44,
       "unit": "Grammar",
       "topic": "english-ving",
+      "lesson": "english-u2",
       "text": "Thank you for agreeing (helping / to help) me with this work.",
       "options": [
         "helping",
@@ -543,6 +587,7 @@
       "id": 45,
       "unit": "Grammar",
       "topic": "english-ving",
+      "lesson": "english-u2",
       "text": "I'd love (to attend / attending) the party, but I won't be able to.",
       "options": [
         "to attend",
@@ -555,6 +600,7 @@
       "id": 46,
       "unit": "Grammar",
       "topic": "english-participles",
+      "lesson": "english-grammar",
       "text": "I had a (mistaking / mistaken) view of what was happening.",
       "options": [
         "mistaking",
@@ -567,6 +613,7 @@
       "id": 47,
       "unit": "Grammar",
       "topic": "english-participles",
+      "lesson": "english-grammar",
       "text": "My new co-worker is so (annoying / annoyed). He is too talkative!",
       "options": [
         "annoying",
@@ -579,6 +626,7 @@
       "id": 48,
       "unit": "Grammar",
       "topic": "english-participles",
+      "lesson": "english-grammar",
       "text": "Many have tried to find the ruins of the (lost / losing) city.",
       "options": [
         "lost",
@@ -591,6 +639,7 @@
       "id": 49,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u5",
       "text": "Milton Secondary School text (Text A) and the Education Minister text (Text B). Answer:\n1. What are students encouraged to do before joining Milton School?\n2. What does Milton Secondary School focus on each year? a. The first and second years  b. The third year  c. The fourth and fifth years\n3. Why does the Minister of Education advise students to study science subjects?",
       "model_answer": "1. They have an informal interview at their primary school to discuss their hopes and preferences for the future.\n2. a. The emphasis is on employment (preparing for the world of work).\n b. All pupils spend a day doing work experience at a local company.\n c. Students spend a whole week with a company, usually arranged by themselves (two years later).\n3. To improve their job prospects, because science, technology and engineering are now the best subjects for keeping their options open."
     },
@@ -598,6 +647,7 @@
       "id": 50,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-u5",
       "text": "Complete the table with the suitable reasons (Milton School / Education Minister texts):\n1. Milton School brought in professional career advisors. (3 reasons)\n2. Some students in the past tended to study arts subjects. (2 reasons)\n3. Arts and technical subjects are equally important according to the university head. (2 reasons)",
       "model_answer": "1. a. Teachers aren't trained as careers advisers. b. It is part of a co-ordinated programme to make students aware of the employment options available. c. To show them how to make the most of these options (it's too late to talk about work in the final year).\n2. a. They didn't have a clear idea of what they wanted to do in the future. b. They felt arts subjects involved skills useful for many different jobs.\n3. a. Arts provide important skills and an understanding of the world and people in general. b. The economy depends as much on creativity as on technical knowledge."
     },
@@ -605,6 +655,7 @@
       "id": 51,
       "type": "written",
       "unit": "Reading",
+      "lesson": "english-texts",
       "text": "Coincidences text: complete the sentences:\n1. Meeting a friend while going to post him a postcard has two possible results: a. ____ b. ____\n2. We can define coincidences as ____.\n3. Types of coincidences that happen more frequently according to the website analysis are ____ while the lowest are ____.\n4. People's reactions towards coincidences are different: some ____ and ____ while others ____ and ____ their existence.\n5. According to David Hand, things may take place frequently if we ____.",
       "model_answer": "1. a. It saves you the cost of a stamp. b. It provides a great holiday story.\n2. \"surprising occurrence of events, realized as meaningfully related with no clear causal connection\".\n3. Sharing a birthday with someone (11%) (then books, TV, radio or the news 10%); the lowest are coincidences related to marriage or in-laws (5.3%).\n4. Some notice them all the time and are more likely to face them, while others dismiss and miss their existence.\n5. notice the events (\"The more you notice the events, the more they happen\")."
     },
@@ -612,6 +663,7 @@
       "id": 52,
       "type": "written",
       "unit": "Vocabulary",
+      "lesson": "english-u7",
       "text": "Match the prefixes (mis- / co- / under- / over-) with the words (lead / operation / charged / cook), then complete:\n1. The customer was ____ because the auto-machine scanned the item twice.\n2. Effective management depends on international ____.\n3. I'd like to ____ this cake ever so slightly so that it stays nice and soft.\n4. Information in adverts isn't usually untrue, but it can ____ people and give them the wrong idea.",
       "model_answer": "1. overcharged\n2. cooperation\n3. undercook\n4. mislead"
     },
@@ -620,6 +672,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-tenses",
+      "lesson": "english-grammar",
       "text": "Complete the sentences with the correct tense of the verbs in brackets:\n1. Currently, I ____ of buying a new phone. I ____ this old one for four years. (think / have)\n2. I ____ on my communication skills for a year but still need more practice. (work)\n3. Did anyone call me while I ____? (sleep)\n4. We ____ happy after we had lost the race. (not feel)",
       "model_answer": "1. am thinking / have had\n2. have been working\n3. was sleeping\n4. didn't feel",
       "lab": {
@@ -636,6 +689,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-causative",
+      "lesson": "english-u6",
       "text": "Rewrite using a causative structure (have/get + object + p.p):\n1. I couldn't see well; so I asked the doctor to test my eyes.\n2. You need to ask the technician to update your laptop.",
       "model_answer": "1. I couldn't see well; so I had (got) my eyes tested (by the doctor).\n2. You need to have (get) your laptop updated (by the technician)."
     },
@@ -644,6 +698,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-reported",
+      "lesson": "english-u5",
       "text": "Report the following:\n1. \"Do you want me to tag you in the post?\" I asked Sami ____.\n2. \"Which topic did you choose to talk about?\" They asked her ____.\n3. \"It is not a good idea to write your password down.\" The programmer advised us ____.",
       "model_answer": "1. I asked Sami if (whether) he wanted me to tag him in the post.\n2. They asked her which topic she had chosen to talk about.\n3. The programmer advised us not to write our password down."
     },
@@ -652,6 +707,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-relative",
+      "lesson": "english-grammar",
       "text": "Rewrite the sentences using reduced relative clauses:\n1. Teams that have won the first round can join the finals.\n2. The man who had been injured in the accident was given immediate help.",
       "model_answer": "1. Teams having won the first round can join the finals.\n2. The man injured in the accident was given immediate help."
     },
@@ -660,6 +716,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-rewrite",
+      "lesson": "english-u7",
       "text": "Rewrite the sentences using the words between brackets:\n1. They weren't active in their work. (They regret)\n2. She bought a lot of expensive clothes. (She wishes)\n(Question Five: answer two parts only of A, B, C.)",
       "model_answer": "1. They regret not being (not having been) active in their work.\n2. She wishes she hadn't bought a lot of expensive clothes."
     },
@@ -668,6 +725,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-tags",
+      "lesson": "english-u5",
       "text": "Add question tags:\n1. It never snows in spring, ____?\n2. He's run fifty miles so far, ____?",
       "model_answer": "1. does it? (never is negative, so the tag is positive)\n2. hasn't he? (He's = He has)"
     },
@@ -676,6 +734,7 @@
       "type": "written",
       "unit": "Grammar",
       "topic": "english-correct",
+      "lesson": "english-grammar",
       "text": "Correct the following sentences (there is one mistake in each):\n1. Sara has already booked a ticket. She's going to travel to France next week.\n2. I've just missed the 7:30 bus, but it's OK. I'm going to wait for the next one.\n3. She felt like to scream at him, but she didn't want to lose her self-control.\n4. You aren't looking 15 years old; you seem older.\n5. We were able to stay at the hotel since we were reserving a room in advance.",
       "model_answer": "1. She's travelling (fixed arrangement: the ticket is booked).\n2. I'll wait (decision made at the moment of speaking).\n3. felt like screaming.\n4. You don't look (stative verb).\n5. had reserved.",
       "lab": {
@@ -691,6 +750,7 @@
       "id": 60,
       "type": "written",
       "unit": "Writing",
+      "lesson": "english-writing",
       "text": "Choose one of the following topics:\n1. \"It is sometimes said that social media friends are not real friends.\" Write an essay comparing between online and real-life friends. (P1: importance of having friends; P2: differences between real-life and online friends; P3: how to keep strong friendships.)\n2. \"Anyone can start a money-making online business with a computer, that's it!\" Write an essay mentioning the advantages of starting an online business. (P1: importance of online companies; P2: advantages, e.g. no experience needed, low cost, run it anywhere at any speed; P3: advise young Palestinians to create such companies.)",
       "model_answer": "Self-check guide (no single answer):\n• Three paragraphs following the given ideas, each with a topic sentence and supporting details.\n• Use linking words (Firstly, In addition, However, On the other hand, In conclusion).\n• Topic 1: friends give support and happiness; real-life friends share time face to face and help in hard times, online friends may be many but superficial or fake; keep friendships through honesty, time and respect.\n• Topic 2: online business creates jobs and reaches global markets; low cost, no office, flexible time and place; advise young Palestinians to start small, learn digital marketing and use e-payment platforms.\n• Check grammar, spelling and punctuation."
     }
