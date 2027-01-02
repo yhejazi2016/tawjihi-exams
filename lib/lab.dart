@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'access.dart';
 import 'circuit.dart';
 import 'collision.dart';
+import 'diptote.dart';
 import 'genetics.dart';
 import 'mag_force.dart';
 import 'models.dart';
@@ -10,6 +11,7 @@ import 'screens/access_query_screen.dart';
 import 'screens/access_screen.dart';
 import 'screens/acid_base_screen.dart';
 import 'screens/collision_screen.dart';
+import 'screens/diptote_screen.dart';
 import 'screens/genetics_screen.dart';
 import 'screens/mag_force_screen.dart';
 import 'screens/secant_screen.dart';
@@ -111,6 +113,15 @@ final experiments = [
     () => const SecantScreen(literary: true),
     topics: {'mathlit-rate'},
   ),
+  Experiment(
+    'diptote',
+    'arabic',
+    'الممنوع من الصرف',
+    'بدّل الاسم في الجملة، وخمّن علامة آخره، ثم شاهدها تتغير واعرف السبب',
+    Icons.edit_note,
+    () => const DiptoteScreen(),
+    topics: {'arabic-diptotes'},
+  ),
 ];
 
 List<Experiment> experimentsOf(String subjectId) => [
@@ -141,6 +152,7 @@ Widget? labScreen(Map<String, dynamic>? lab) {
         note: lab['note'] as String?,
       ),
       'circuit' => CircuitScreen(preset: Circuit.fromJson(lab!), note: lab['note'] as String?),
+      'diptote' => DiptoteScreen(preset: Phrase.fromJson(lab!), note: lab['note'] as String?),
       'genetics' => GeneticsScreen(preset: Cross.fromJson(lab!), note: lab['note'] as String?),
       _ => null,
     };
