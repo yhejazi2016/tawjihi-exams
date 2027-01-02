@@ -17,8 +17,10 @@ import 'screens/mag_force_screen.dart';
 import 'screens/secant_screen.dart';
 import 'screens/circuit_screen.dart';
 import 'screens/tenses_screen.dart';
+import 'screens/timeline_screen.dart';
 import 'secant.dart';
 import 'tenses.dart';
+import 'timeline.dart';
 
 /// The lab: experiments the student runs inside the app, offline. To add one,
 /// add it to [experiments] and teach [labScreen] its `kind`.
@@ -133,6 +135,15 @@ final experiments = [
     () => const TensesScreen(),
     topics: {'english-tenses'},
   ),
+  Experiment(
+    'timeline',
+    'history',
+    'الخط الزمني',
+    'رتّب الأحداث وخمّن سنواتها، ثم حرّك الخط الزمني وشاهد ما الذي مهّد لكل حدث',
+    Icons.history_edu,
+    () => const TimelineScreen(),
+    topics: {for (final l in timelines) l.topic},
+  ),
 ];
 
 List<Experiment> experimentsOf(String subjectId) => [
@@ -170,6 +181,7 @@ Widget? labScreen(Map<String, dynamic>? lab) {
         from: lab['from'] as String?,
         note: lab['note'] as String?,
       ),
+      'timeline' => TimelineScreen.fromJson(lab!),
       _ => null,
     };
   } catch (_) {
