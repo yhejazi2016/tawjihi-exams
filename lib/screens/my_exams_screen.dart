@@ -7,6 +7,7 @@ import '../review_service.dart';
 import '../shared_exam.dart';
 import '../ui.dart';
 import 'custom_exam_screen.dart';
+import 'paper_sheet.dart';
 
 /// The exams a teacher made for their students, each with its code and link.
 class MyExamsScreen extends StatefulWidget {
@@ -153,6 +154,11 @@ class _MyExamsScreenState extends State<MyExamsScreen> {
                   onPressed: () => _copy(e.message(subject), 'نُسخت الرسالة وفيها الرابط والرمز'),
                   icon: const Icon(Icons.copy),
                   label: const Text('نسخ'),
+                ),
+                TextButton.icon(
+                  onPressed: () => showPaperSheet(context, () async => paperOf(await loadCustomExam(e.toCustom()), subject)),
+                  icon: const Icon(Icons.picture_as_pdf_outlined),
+                  label: const Text('ملف PDF'),
                 ),
                 TextButton.icon(
                   onPressed: () => _delete(e),
