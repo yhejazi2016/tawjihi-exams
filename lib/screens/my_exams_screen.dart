@@ -209,6 +209,7 @@ class _MyExamsScreenState extends State<MyExamsScreen> {
               '$subject · ${questionsCount(e.keys.length)} · ${e.duration} دقيقة · ${formatDate(e.created)}',
               style: theme.textTheme.bodySmall,
             ),
+            if (e.bubbleSheet) Text('الإجابة بورقة الدوائر', style: theme.textTheme.bodySmall),
             if (e.sections.isNotEmpty) Text('الشعب: ${e.sections.join('، ')}', style: theme.textTheme.bodySmall),
             const SizedBox(height: 8),
             Row(

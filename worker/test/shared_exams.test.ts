@@ -114,6 +114,19 @@ test('an exam for all students waits for the admin, and only then is listed', as
   assert.deepEqual(await listed(), []);
 });
 
+test('students are told when an exam is answered on a sheet of circles', async (t) => {
+  const { call } = setup(t);
+  const { code: me } = await call('t'.repeat(30), 'POST', '/admin/reviewers', { name: 'أحمد', subjects: ['math'] });
+  const body = { subject: 'math', title: 'اختبار', duration: 40, questions: ['math-2025-s1#0'] };
+  const send = async (more: object) => (await call(me, 'POST', '/reviewer/exams', { ...body, ...more })).exam;
+  const opened = async (code: string) => (await call('', 'GET', `/exams/shared?code=${code}`)).exam.bubble;
+  assert.equal(await opened((await send({ bubble: true })).code), true);
+  assert.equal(await opened((await send({})).code), false); // an older version of the app
+  const { code } = await send({ bubble: true, audience: 'all', branches: ['science'] });
+  await call('t'.repeat(30), 'POST', '/admin/exams/publish', { codes: [code] });
+  assert.equal((await call('', 'GET', '/exams/public?subject=math')).exams[0].bubble, true);
+});
+
 test('only the admin reaches the exams waiting for publishing', async (t) => {
   const { call } = setup(t);
   t.mock.method(globalThis, 'fetch', async () => Response.json({ permissions: { push: false } }));

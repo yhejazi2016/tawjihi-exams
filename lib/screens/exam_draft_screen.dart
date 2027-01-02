@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../bubble_exam.dart';
 import '../custom_exam.dart';
 import '../exam_paper.dart';
 import '../models.dart';
@@ -41,7 +42,10 @@ class _ExamDraftScreenState extends State<ExamDraftScreen> {
   late final _items = [...widget.picked];
   Audience _audience = const Audience.myClass();
   List<String> _sections = const [];
-  bool _changed = false, _sending = false;
+  bool _changed = false, _sending = false, _bubbleSheet = false;
+
+  /// The sheet has no place for a written answer.
+  bool get _canUseSheet => !_items.any((i) => i.question.isWritten);
 
   @override
   void dispose() {
@@ -83,6 +87,7 @@ class _ExamDraftScreenState extends State<ExamDraftScreen> {
         keys: [for (final i in _items) i.key],
         audience: _audience,
         sections: _sections,
+        bubbleSheet: _bubbleSheet && _canUseSheet,
       );
       if (mounted) Navigator.pop(context, exam);
     } on ReviewError catch (e) {
@@ -197,7 +202,22 @@ class _ExamDraftScreenState extends State<ExamDraftScreen> {
         const SizedBox(height: 8),
         Text('${questionsCount(_items.length)} · ${widget.minutes} دقيقة', style: theme.textTheme.titleMedium),
         Text('لا يمكن تعديل الاختبار بعد إنشائه، حتى يحلّ الجميع الأسئلة نفسها.', style: theme.textTheme.bodySmall),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          secondary: const Icon(Icons.checklist_rtl),
+          title: const Text('الإجابة بورقة الدوائر'),
+          subtitle: Text(
+            !_canUseSheet
+                ? 'لأسئلة الاختيار من متعدد وحدها. احذف الأسئلة الكتابية أو استبدلها لتستعملها.'
+                : _bubbleSheet && _items.any((i) => i.question.options.length > bubbleOptions)
+                ? 'يظلّل الطالب الدوائر كما في امتحان 2027. وفي الورقة أربع دوائر، فيُحذف خيار خاطئ من كل سؤال له خمسة خيارات.'
+                : 'يظلّل الطالب الدوائر كما في امتحان 2027.',
+          ),
+          value: _bubbleSheet && _canUseSheet,
+          onChanged: _sending || !_canUseSheet ? null : (v) => setState(() => _bubbleSheet = v),
+        ),
+        const SizedBox(height: 8),
         AudiencePicker(
           subject: widget.subject,
           value: _audience,

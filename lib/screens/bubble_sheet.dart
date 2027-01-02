@@ -123,6 +123,7 @@ class BubbleRow extends StatelessWidget {
         Semantics(
           button: onNumber != null,
           label: 'سؤال ${index + 1}',
+          onTap: onNumber,
           excludeSemantics: true,
           child: InkWell(
             borderRadius: BorderRadius.circular(8),
@@ -192,6 +193,7 @@ class _Bubble extends StatelessWidget {
       selected: shaded,
       enabled: exists,
       label: 'سؤال $question، الدائرة $letter',
+      onTap: exists ? onTap : null,
       excludeSemantics: true,
       child: InkResponse(
         radius: 26,

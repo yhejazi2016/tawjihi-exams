@@ -165,4 +165,15 @@ void main() {
       semantics.dispose();
     });
   });
+
+  testWidgets('a screen reader can shade a circle', (t) async {
+    final semantics = t.ensureSemantics();
+    int? shaded;
+    await t.pumpWidget(MaterialApp(home: Scaffold(body: BubbleRow(
+      index: 0, shaded: null, onShade: (o) => shaded = o,
+      question: Question(id: 1, text: 'س', options: const ['أ', 'ب', 'ج', 'د'], answer: 0)))));
+    t.semantics.tap(find.semantics.byLabel('سؤال 1، الدائرة ب'));
+    expect(shaded, 1);
+    semantics.dispose();
+  });
 }
