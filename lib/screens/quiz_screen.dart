@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../celebrate.dart';
 import '../math_text.dart';
 import '../models.dart';
 import '../store.dart';
@@ -21,6 +20,9 @@ class QuizScreen extends StatefulWidget {
 class _QuizScreenState extends State<QuizScreen> {
   final _pages = PageController();
   final _answers = <int, int>{};
+
+  /// Written questions answered: the text, or empty when solved on paper.
+  final _written = <int, String>{};
   final _flagged = <int>{};
   late int _remaining;
   int _index = 0;
@@ -41,6 +43,11 @@ class _QuizScreenState extends State<QuizScreen> {
     if (saved != null) {
       _remaining = saved['remaining'] as int;
       (saved['answers'] as Map).forEach((k, v) => _answers[int.parse(k)] = v as int);
+      (saved['written'] as Map?)?.forEach((k, v) => _written[int.parse(k)] = v as String);
+      // Older versions let the student mark themselves during the exam.
+      for (var i = 0; i < exam.questions.length; i++) {
+        if (exam.questions[i].isWritten && _answers.remove(i) != null) _written.putIfAbsent(i, () => '');
+      }
       _flagged.addAll((saved['flagged'] as List).cast<int>());
     }
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -58,12 +65,21 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   void _save() {
-    if (!_submitted) Store.instance.saveProgress(exam.id, _answers, _flagged, _remaining);
+    if (!_submitted) Store.instance.saveProgress(exam.id, _answers, _flagged, _remaining, written: _written);
   }
+
+  int get _answered => _answers.length + _written.length;
 
   void _choose(int option) {
     setState(() => _answers[_index] = option);
     _save();
+  }
+
+  void _write(int question, String? answer) {
+    final changed = _written.containsKey(question) != (answer != null);
+    setState(() => answer == null ? _written.remove(question) : _written[question] = answer);
+    // Typing itself is saved with the timer and on leaving the question.
+    if (changed) _save();
   }
 
   /// Shades a circle on the answer sheet, or erases it.
@@ -90,7 +106,7 @@ class _QuizScreenState extends State<QuizScreen> {
   Future<void> _submit({bool timeUp = false}) async {
     if (_submitted) return;
     if (!timeUp) {
-      final missing = exam.questions.length - _answers.length;
+      final missing = exam.questions.length - _answered;
       final ok = await showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
@@ -115,6 +131,7 @@ class _QuizScreenState extends State<QuizScreen> {
       finishedAt: DateTime.now(),
       seconds: exam.duration * 60 - _remaining.clamp(0, exam.duration * 60),
       answers: Map.of(_answers),
+      written: Map.of(_written),
       correct: correct,
       total: exam.questions.length,
     );
@@ -141,7 +158,7 @@ class _QuizScreenState extends State<QuizScreen> {
                 for (var i = 0; i < exam.questions.length; i++)
                   _NavDot(
                     number: i + 1,
-                    answered: _answers.containsKey(i),
+                    answered: _answers.containsKey(i) || _written.containsKey(i),
                     flagged: _flagged.contains(i),
                     current: i == _index,
                     onTap: () {
@@ -233,14 +250,17 @@ class _QuizScreenState extends State<QuizScreen> {
           ],
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(4),
-            child: LinearProgressIndicator(value: _answers.length / total, minHeight: 4),
+            child: LinearProgressIndicator(value: _answered / total, minHeight: 4),
           ),
         ),
         body: _withSheet(wide: wide, open: sheetOpen, questions: PageView.builder(
           key: _pagesKey,
           controller: _pages,
           itemCount: total,
-          onPageChanged: (i) => setState(() => _index = i),
+          onPageChanged: (i) {
+            setState(() => _index = i);
+            _save();
+          },
           itemBuilder: (context, i) {
             final q = exam.questions[i];
             return ListView(
@@ -281,9 +301,8 @@ class _QuizScreenState extends State<QuizScreen> {
                 if (q.isWritten)
                   _WrittenAnswer(
                     key: ValueKey(i),
-                    question: q,
-                    mark: _answers[i],
-                    onMark: _choose,
+                    answer: _written[i],
+                    onChanged: (v) => _write(i, v),
                   ),
                 for (var o = 0; o < q.options.length; o++)
                   Padding(
@@ -330,13 +349,13 @@ class _QuizScreenState extends State<QuizScreen> {
               ),
               Expanded(
                 child: wide
-                    ? Text('${_answers.length}/$total مُجاب', textAlign: TextAlign.center)
+                    ? Text('$_answered/$total مُجاب', textAlign: TextAlign.center)
                     : TextButton.icon(
                         onPressed: exam.bubbleSheet ? () => setState(() => _sheetOpen = true) : _openNavigator,
                         icon: Icon(exam.bubbleSheet ? Icons.checklist_rtl : Icons.grid_view),
                         label: Text(exam.bubbleSheet
-                            ? 'ورقة الإجابة ${_answers.length}/$total'
-                            : '${_answers.length}/$total مُجاب'),
+                            ? 'ورقة الإجابة $_answered/$total'
+                            : '$_answered/$total مُجاب'),
                       ),
               ),
               if (_index < total - 1)
@@ -391,109 +410,56 @@ class _OptionTile extends StatelessWidget {
   }
 }
 
-/// A written question: the student writes the answer (here or on paper),
-/// opens the model answer and marks themselves right or wrong.
+/// A written question: the student writes the answer here, or on paper. The
+/// model answer waits for the review, after the exam is handed in.
 class _WrittenAnswer extends StatefulWidget {
-  final Question question;
-  final int? mark;
-  final ValueChanged<int> onMark;
-  const _WrittenAnswer({super.key, required this.question, required this.mark, required this.onMark});
+  /// Null when unanswered, empty when solved on paper.
+  final String? answer;
+  final ValueChanged<String?> onChanged;
+  const _WrittenAnswer({super.key, required this.answer, required this.onChanged});
   @override
   State<_WrittenAnswer> createState() => _WrittenAnswerState();
 }
 
 class _WrittenAnswerState extends State<_WrittenAnswer> {
-  late bool _shown = widget.mark != null;
+  late final _text = TextEditingController(text: widget.answer);
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final model = widget.question.modelAnswer ?? widget.question.explanation ?? '';
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const TextField(
-        minLines: 3,
-        maxLines: 8,
-        decoration: InputDecoration(
-          border: OutlineInputBorder(),
-          hintText: 'اكتب إجابتك هنا أو على ورقة، ثم اعرض الحل النموذجي',
-        ),
-      ),
-      const SizedBox(height: 12),
-      if (!_shown)
-        OutlinedButton.icon(
-          icon: const Icon(Icons.visibility_outlined),
-          label: const Text('عرض الحل النموذجي'),
-          onPressed: () => setState(() => _shown = true),
-        )
-      else ...[
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.secondaryContainer,
-            borderRadius: BorderRadius.circular(12),
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        TextField(
+          controller: _text,
+          minLines: 3,
+          maxLines: 8,
+          decoration: const InputDecoration(
+            border: OutlineInputBorder(),
+            hintText: 'اكتب إجابتك هنا، أو حلّ السؤال على ورقة',
           ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('الحل النموذجي', style: theme.textTheme.titleSmall),
-            const SizedBox(height: 6),
-            MathText(model, plain: bidiProse, style: const TextStyle(fontSize: 16, height: 1.6)),
-          ]),
+          onChanged: (v) => widget.onChanged(v.trim().isEmpty ? null : v),
         ),
-        const SizedBox(height: 12),
-        Text('قارن إجابتك بالحل:', style: theme.textTheme.titleSmall),
+        if (widget.answer?.isNotEmpty != true)
+          CheckboxListTile(
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            title: const Text('حللته على ورقة'),
+            value: widget.answer != null,
+            onChanged: (v) => widget.onChanged(v! ? '' : null),
+          ),
         const SizedBox(height: 8),
         Row(children: [
+          const Icon(Icons.lock_clock_outlined, size: 18),
+          const SizedBox(width: 8),
           Expanded(
-            child: _MarkButton(
-              label: 'أصبت',
-              icon: Icons.check_circle_outline,
-              color: Colors.green,
-              selected: widget.mark == 1,
-              onTap: () {
-                // Only written questions cheer here: a multiple choice answer
-                // must not be given away before the exam is submitted.
-                if (widget.mark != 1) celebrate(context);
-                widget.onMark(1);
-              },
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: _MarkButton(
-              label: 'لم أُصب',
-              icon: Icons.highlight_off,
-              color: Colors.red,
-              selected: widget.mark == 0,
-              onTap: () => widget.onMark(0),
-            ),
+            child: Text('يظهر الحل النموذجي بعد تسليم الامتحان، لتقارن إجابتك به وتقيّمها.',
+                style: Theme.of(context).textTheme.bodySmall),
           ),
         ]),
-      ],
-    ]);
-  }
-}
-
-class _MarkButton extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final Color color;
-  final bool selected;
-  final VoidCallback onTap;
-  const _MarkButton({required this.label, required this.icon, required this.color, required this.selected, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) => selected
-      ? FilledButton.icon(
-          style: FilledButton.styleFrom(backgroundColor: color),
-          onPressed: onTap,
-          icon: Icon(icon),
-          label: Text(label),
-        )
-      : OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(foregroundColor: color),
-          onPressed: onTap,
-          icon: Icon(icon),
-          label: Text(label),
-        );
+      ]);
 }
 
 class _NavDot extends StatelessWidget {

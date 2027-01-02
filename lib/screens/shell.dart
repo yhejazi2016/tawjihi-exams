@@ -408,6 +408,7 @@ class _ScoreChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final a = attempt;
     if (a == null) return const SizedBox.shrink();
+    if (a.pending > 0) return Text('قيّم إجاباتك', style: TextStyle(color: Colors.orange.shade800, fontWeight: FontWeight.bold));
     return Text('${a.percent.round()}%',
         style: TextStyle(color: gradeColor(a.percent), fontWeight: FontWeight.bold, fontSize: 16));
   }
@@ -463,7 +464,9 @@ class _History extends StatelessWidget {
         Padding(padding: EdgeInsets.all(16), child: BackupCard()),
       ]);
     }
-    final avg = attempts.map((a) => a.percent).reduce((a, b) => a + b) / attempts.length;
+    // An attempt still waiting for the student's own marks has no score yet.
+    final scores = [for (final a in attempts) if (a.pending == 0) a.percent];
+    final avg = scores.isEmpty ? null : scores.reduce((a, b) => a + b) / scores.length;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -472,7 +475,7 @@ class _History extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
               _Stat('${attempts.length}', 'محاولة'),
-              _Stat('${avg.round()}%', 'المعدل'),
+              _Stat(avg == null ? '—' : '${avg.round()}%', 'المعدل'),
               _Stat('${{for (final a in attempts) a.examId}.length}', 'نموذج مختلف'),
             ]),
           ),
@@ -487,7 +490,7 @@ class _History extends StatelessWidget {
               child: Card(
                 child: ListTile(
                   title: Text('${catalog.subject(e.subjectId)?.name ?? ''} · ${e.title}'),
-                  subtitle: Text('${formatDate(a.finishedAt)} · ${a.correct}/${a.total} · ${formatDuration(a.seconds)}'),
+                  subtitle: Text('${formatDate(a.finishedAt)} · ${a.correct}/${a.graded} · ${formatDuration(a.seconds)}'),
                   trailing: _ScoreChip(a),
                   onTap: () async {
                     final exam = await fetchExam(e.id);

@@ -8,21 +8,38 @@ import 'bubble_sheet.dart';
 import 'review_screen.dart';
 import 'weak_units.dart';
 
-class ResultScreen extends StatelessWidget {
+class ResultScreen extends StatefulWidget {
   final Exam exam;
   final Attempt attempt;
 
   /// True right after submitting; false when reopened from the history.
   final bool fresh;
   const ResultScreen({super.key, required this.exam, required this.attempt, this.fresh = false});
+  @override
+  State<ResultScreen> createState() => _ResultScreenState();
+}
+
+class _ResultScreenState extends State<ResultScreen> {
+  Exam get exam => widget.exam;
+  Attempt get attempt => widget.attempt;
+
+  /// Turns true once the score is final and on screen: a new result with
+  /// written answers is celebrated only after the student marks them.
+  bool _cheer = false;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: Store.instance, builder: (context, _) => _result(context));
+
+  void _open(Widget screen) => Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+
+  Widget _result(BuildContext context) {
+    final pending = attempt.pending;
+    _cheer |= widget.fresh && pending == 0 && (ModalRoute.of(context)?.isCurrent ?? true);
     final theme = Theme.of(context);
     final pct = attempt.percent;
-    final color = gradeColor(pct);
+    final color = pending > 0 ? theme.colorScheme.primary : gradeColor(pct);
     final wrong = attempt.answers.length - attempt.correct;
-    final skipped = attempt.total - attempt.answers.length;
+    final skipped = attempt.graded - attempt.answers.length;
     // The student's result in what they are examined in, when some is not.
     final required = [
       for (var i = 0; i < exam.questions.length; i++)
@@ -47,9 +64,9 @@ class ResultScreen extends StatelessWidget {
                 )),
                 Center(
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Text('${pct.round()}%',
+                    Text(attempt.graded == 0 ? '—' : '${pct.round()}%',
                         style: theme.textTheme.displaySmall?.copyWith(color: color, fontWeight: FontWeight.bold)),
-                    Text('${attempt.correct} من ${attempt.total}'),
+                    Text('${attempt.correct} من ${attempt.graded}'),
                   ]),
                 ),
               ]),
@@ -57,21 +74,43 @@ class ResultScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            pct >= 80 ? 'ممتاز! أداء رائع' : pct >= 50 ? 'جيد، راجع الأخطاء لتتحسن' : 'تحتاج مراجعة أكثر، لا تستسلم',
+            pending > 0 ? 'نتيجة أولية قبل إكمال التقييم' : pct >= 80 ? 'ممتاز! أداء رائع' : pct >= 50 ? 'جيد، راجع الأخطاء لتتحسن' : 'تحتاج مراجعة أكثر، لا تستسلم',
             textAlign: TextAlign.center,
             style: theme.textTheme.titleLarge,
           ),
-          if (fresh) ResultCheer(attempt: attempt),
+          if (_cheer) ResultCheer(attempt: attempt),
+          if (pending > 0) ...[
+            const SizedBox(height: 16),
+            Card(
+              color: Colors.amber.shade50,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Text('أسئلة كتابية بانتظار تقييمك: $pending', style: theme.textTheme.titleMedium),
+                  const SizedBox(height: 4),
+                  const Text('قارن إجابتك بالحل النموذجي، لتُحسب نتيجتك النهائية.'),
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                    onPressed: () => _open(ReviewScreen(exam: exam, attempt: attempt, marking: true)),
+                    icon: const Icon(Icons.rate_review_outlined),
+                    label: const Text('عرض الحلول وتقييم إجاباتي'),
+                  ),
+                ]),
+              ),
+            ),
+          ],
           const SizedBox(height: 24),
           Card(
             child: Column(children: [
               ListTile(leading: const Icon(Icons.check_circle, color: Colors.green), title: const Text('إجابات صحيحة'), trailing: Text('${attempt.correct}')),
               ListTile(leading: const Icon(Icons.cancel, color: Colors.red), title: const Text('إجابات خاطئة'), trailing: Text('$wrong')),
               ListTile(leading: const Icon(Icons.remove_circle_outline), title: const Text('بدون إجابة'), trailing: Text('$skipped')),
+              if (pending > 0)
+                ListTile(leading: const Icon(Icons.hourglass_top, color: Colors.orange), title: const Text('بانتظار تقييمك'), trailing: Text('$pending')),
               ListTile(leading: const Icon(Icons.timer_outlined), title: const Text('الوقت المستغرق'), trailing: Text(formatDuration(attempt.seconds))),
             ]),
           ),
-          if (required.length < exam.questions.length) ...[
+          if (pending == 0 && required.length < exam.questions.length) ...[
             const SizedBox(height: 16),
             Card(
               color: Colors.amber.shade50,
@@ -88,8 +127,7 @@ class ResultScreen extends StatelessWidget {
           if (exam.bubbleSheet) ...[
             FilledButton.icon(
               style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
-              onPressed: () => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => MarkedSheetScreen(exam: exam, attempt: attempt))),
+              onPressed: () => _open(MarkedSheetScreen(exam: exam, attempt: attempt)),
               icon: const Icon(Icons.checklist_rtl),
               label: const Text('ورقة إجابتك بعد التصحيح'),
             ),
@@ -97,8 +135,7 @@ class ResultScreen extends StatelessWidget {
           ],
           FilledButton.icon(
             style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
-            onPressed: () => Navigator.push(context,
-                MaterialPageRoute(builder: (_) => ReviewScreen(exam: exam, attempt: attempt))),
+            onPressed: () => _open(ReviewScreen(exam: exam, attempt: attempt)),
             icon: const Icon(Icons.fact_check_outlined),
             label: const Text('مراجعة الإجابات'),
           ),
