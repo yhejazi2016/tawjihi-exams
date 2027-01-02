@@ -32,8 +32,10 @@ function toast(msg, kind = '') {
   toastTimer = setTimeout(() => (t.hidden = true), kind === 'error' ? 9000 : 4000);
 }
 
+let shownStep = 'upload';
 const STEPS = ['stats', 'missed', 'reports', 'reviewers', 'upload', 'review', 'settings'];
 function show(step) {
+  shownStep = step;
   for (const s of STEPS) $(`step-${s}`).hidden = s !== step;
   document.querySelectorAll('.tab').forEach((b) => b.classList.toggle('active', b.dataset.step === step));
   if (step === 'stats') openStats();
@@ -62,8 +64,9 @@ function openStats() {
 }
 
 // ---------- most missed, reports ----------
+const views = {}; // element id -> {view, loaded: time in ms}
 function openServerView(View, id) {
-  new View($(id), {
+  const view = new View($(id), {
     server: __TUTOR_URL__,
     repo: settings.repo || DEFAULT_REPO,
     token: settings.githubToken,
@@ -72,7 +75,26 @@ function openServerView(View, id) {
     github,
     errorMessage,
     onRequests: showJoinCount,
-  }).load();
+  });
+  views[id] = { view, loaded: Date.now() };
+  view.load();
+}
+
+/** True while reloading a page would lose typing, a code shown once, or work under way. */
+const inUse = (id) => Boolean($(id).querySelector('form, textarea, .invite, button:disabled'));
+
+/**
+ * The panel often stays open on a phone for hours. Coming back to it must show
+ * what arrived meanwhile, and not the list as it was when it was opened.
+ */
+const STALE_MS = 30_000;
+function refreshShown() {
+  checkJoinRequests();
+  const id = `step-${shownStep}`;
+  if (!['reports', 'reviewers'].includes(shownStep) || !views[id]) return;
+  if (Date.now() - views[id].loaded < STALE_MS || inUse(id)) return;
+  views[id].loaded = Date.now();
+  views[id].view.load();
 }
 
 /** Teachers' requests and questions waiting for an answer, on the tab itself so they are not missed. */
@@ -511,6 +533,16 @@ fillSettings();
 renderReview();
 // The button under a Telegram alert opens the tab it is about.
 const linked = location.hash.slice(1);
+// The same button when the panel is already open in this tab.
+window.addEventListener('hashchange', () => {
+  const step = location.hash.slice(1);
+  if (!settings.githubToken || !STEPS.includes(step)) return;
+  if (step === shownStep) refreshShown();
+  else show(step);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') refreshShown();
+});
 if (settings.githubToken && STEPS.includes(linked)) show(linked);
 else if (!settings.anthropicKey || !settings.githubToken) show('settings');
 else if (draft) show('review');
