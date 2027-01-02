@@ -54,6 +54,9 @@ class SharedExam {
   /// The teacher's sections it was sent to; the student says which is theirs.
   final List<String> sections;
 
+  /// Answered by shading circles on an answer sheet (see bubble_exam.dart).
+  final bool bubbleSheet;
+
   /// How many students' results have arrived.
   final int results;
 
@@ -66,6 +69,7 @@ class SharedExam {
       keys = List<String>.from(j['questions']),
       results = j['results'] ?? 0,
       sections = List<String>.from(j['sections'] ?? const []),
+      bubbleSheet = j['bubble'] ?? false,
       audience = Audience.fromJson(j),
       status = j['status'] ?? 'published',
       note = j['note'] ?? '';
@@ -91,6 +95,7 @@ class SharedExam {
     created: created,
     keys: keys,
     sections: sections,
+    bubbleSheet: bubbleSheet,
   );
 }
 
@@ -139,6 +144,7 @@ class SharedExamService {
     required List<String> keys,
     Audience audience = const Audience.myClass(),
     List<String> sections = const [],
+    bool bubbleSheet = false,
   }) async => SharedExam.fromJson(
     (await ReviewService.call(
       'reviewer/exams',
@@ -150,6 +156,7 @@ class SharedExamService {
         'questions': keys,
         ...audience.toJson(),
         if (!audience.all) 'sections': sections,
+        'bubble': bubbleSheet,
       },
     ))['exam'],
   );

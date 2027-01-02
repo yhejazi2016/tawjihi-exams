@@ -130,7 +130,8 @@ void main() {
       ..devicePixelRatio = 1;
     addTearDown(t.view.reset);
     final custom = CustomExam(
-      id: id, subjectId: 'math', title: 't', duration: 10, created: DateTime(2026), keys: ['math-2025-s1-p1#0']);
+      id: id, subjectId: 'math', title: 't', duration: 10, created: DateTime(2026), keys: ['math-2025-s1-p1#0'],
+      sections: ['علمي أ', 'علمي ب']);
     await t.runAsync(() => store.addCustomExam(custom));
     Future<bool> practiceIsOpen() async {
       await t.pumpWidget(MaterialApp(home: ExamDetailScreen(key: UniqueKey(), summary: custom.summary)));
@@ -144,6 +145,8 @@ void main() {
 
     expect(await practiceIsOpen(), isFalse);
     expect(find.textContaining('بعد أن تسلّم محاولتك الأولى'), findsOneWidget);
+    expect(find.text('عند البدء تكتب اسمك وتختار شعبتك'), findsOneWidget);
+    expect(find.text('الشعب: علمي أ، علمي ب'), findsOneWidget);
     await t.runAsync(() => store.addAttempt(attempt(1000)));
     expect(await practiceIsOpen(), isTrue);
   });

@@ -22,7 +22,7 @@ export function examCard(view, exam) {
       <b>${esc(exam.title)}</b>
       ${status ? `<span class="badge${exam.status === 'returned' ? ' low' : ''}">${status}</span>` : ''}
     </div>
-    <p class="muted">${esc(view.subjects.get(exam.subject) || exam.subject)} · عدد الأسئلة: ${exam.questions.length} · ${exam.duration} دقيقة</p>
+    <p class="muted">${esc(view.subjects.get(exam.subject) || exam.subject)} · عدد الأسئلة: ${exam.questions.length} · ${exam.duration} دقيقة${exam.bubble ? ' · بورقة الدوائر' : ''}</p>
     <p>يراه: <b>${esc(audienceText(exam, view.index))}</b></p>
     <p class="muted">كوّنه ${esc(exam.name)} · ${esc(day(exam.created))}</p>
     ${view.isTest(exam) ? '<p class="notes">حساب فحص جوجل بلاي: لا يُنشر مع «نشر الكل».</p>' : ''}

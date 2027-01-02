@@ -7,7 +7,7 @@
 //   GET  /reviewer/exams                                        ->  {exams}  (teacher)
 //   POST /reviewer/exams {subject, title, duration, questions,
 //                         audience?, branches?, region?,
-//                         sections?}                            ->  {exam}   (teacher)
+//                         sections?, bubble?}                   ->  {exam}   (teacher)
 //   GET  /reviewer/exams/sections                               ->  {sections}  (teacher)
 //   POST /reviewer/exams/sections {sections}                    ->  {sections}  (teacher)
 //   POST /reviewer/exams/delete {code}                          ->  {ok}     (teacher)
@@ -51,7 +51,7 @@ export function parseSharedExam(body: any) {
   const audience = parseAudience(body);
   // One for all students takes no names, so it has no sections either.
   const sections = audience.audience === 'class' ? parseSections(body.sections ?? []) : [];
-  return { subject, title, duration: duration as number, questions: questions as string[], ...audience, sections };
+  return { subject, title, duration: duration as number, questions: questions as string[], ...audience, sections, bubble: body.bubble === true };
 }
 
 /** Names of sections or groups, tidied. Students read them. */
@@ -77,12 +77,13 @@ function parseAudience(body: any) {
   return { audience: 'all' as const, branches: [...new Set<string>(branches)], region: region as string };
 }
 
-const FIELDS = 'e.code, e.subject, e.title, e.duration, e.questions, e.created, e.audience, e.branches, e.region, e.status, e.note, e.sections';
+const FIELDS = 'e.code, e.subject, e.title, e.duration, e.questions, e.created, e.audience, e.branches, e.region, e.status, e.note, e.sections, e.bubble';
 const toJson = (row: any) => ({
   ...row,
   questions: JSON.parse(row.questions),
   branches: row.branches ? row.branches.split(',') : [],
   sections: JSON.parse(row.sections ?? '[]'),
+  bubble: !!row.bubble, // answered on a sheet of circles
 });
 
 /** Stops working when the teacher deletes the exam or the admin stops the teacher. */
@@ -106,7 +107,7 @@ export async function sharedExam(code: string | null, env: Pick<ReportEnv, 'DB'>
 export async function publicExams(subject: string | null, env: Pick<ReportEnv, 'DB'>) {
   if (!subject || !/^[a-z]{2,32}$/.test(subject)) throw new ReportError(400, 'المبحث غير صالح');
   const { results } = await env.DB.prepare(
-    `SELECT e.code, e.subject, e.title, e.duration, e.questions, e.created, e.audience, e.branches, e.region
+    `SELECT e.code, e.subject, e.title, e.duration, e.questions, e.created, e.audience, e.branches, e.region, e.bubble
      FROM shared_exams e JOIN reviewers r ON r.id = e.reviewer
      WHERE e.audience = 'all' AND e.status = 'published' AND e.subject = ?1 AND r.active = 1
      ORDER BY e.created DESC LIMIT ${MAX_LISTED}`,
@@ -192,10 +193,10 @@ export async function handleTeacherExams(
       const code = newCode();
       const res = await db
         .prepare(
-          `INSERT INTO shared_exams (code, reviewer, subject, title, duration, questions, created, audience, branches, region, status, sections)
-           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12) ON CONFLICT (code) DO NOTHING`,
+          `INSERT INTO shared_exams (code, reviewer, subject, title, duration, questions, created, audience, branches, region, status, sections, bubble)
+           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13) ON CONFLICT (code) DO NOTHING`,
         )
-        .bind(code, me.id, e.subject, e.title, e.duration, JSON.stringify(e.questions), created, e.audience, e.branches.join(','), e.region, status, JSON.stringify(e.sections))
+        .bind(code, me.id, e.subject, e.title, e.duration, JSON.stringify(e.questions), created, e.audience, e.branches.join(','), e.region, status, JSON.stringify(e.sections), e.bubble ? 1 : 0)
         .run();
       if (!res.meta.changes) continue;
       if (e.audience === 'all') notify?.({ type: 'exam', name: me.name, subject: e.subject, title: e.title, count: e.questions.length });
