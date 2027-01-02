@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tawjihi_exams/custom_exam.dart';
 import 'package:tawjihi_exams/exam_results.dart';
 import 'package:tawjihi_exams/models.dart';
+import 'package:tawjihi_exams/screens/exam_detail_screen.dart';
 import 'package:tawjihi_exams/screens/exam_results_screen.dart';
 import 'package:tawjihi_exams/screens/section_picker.dart';
 import 'package:tawjihi_exams/screens/student_name_dialog.dart';
@@ -121,6 +122,30 @@ void main() {
     await settle();
     expect(sent, isEmpty);
     expect(store.needsStudentName(id), isFalse);
+  });
+
+  testWidgets('practice opens once the first attempt is handed in', (t) async {
+    t.view
+      ..physicalSize = const Size(1000, 3000)
+      ..devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final custom = CustomExam(
+      id: id, subjectId: 'math', title: 't', duration: 10, created: DateTime(2026), keys: ['math-2025-s1-p1#0']);
+    await t.runAsync(() => store.addCustomExam(custom));
+    Future<bool> practiceIsOpen() async {
+      await t.pumpWidget(MaterialApp(home: ExamDetailScreen(key: UniqueKey(), summary: custom.summary)));
+      for (var i = 0; i < 50 && find.textContaining('وضع التدريب:').evaluate().isEmpty; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+        await t.pump();
+      }
+      final button = find.ancestor(of: find.textContaining('وضع التدريب:'), matching: find.bySubtype<OutlinedButton>());
+      return t.widget<OutlinedButton>(button).enabled;
+    }
+
+    expect(await practiceIsOpen(), isFalse);
+    expect(find.textContaining('بعد أن تسلّم محاولتك الأولى'), findsOneWidget);
+    await t.runAsync(() => store.addAttempt(attempt(1000)));
+    expect(await practiceIsOpen(), isTrue);
   });
 
   testWidgets('the student is told who sees the name, and must write one', (t) async {

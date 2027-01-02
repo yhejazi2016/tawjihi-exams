@@ -56,6 +56,7 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
             for (var i = 0; i < exam.questions.length; i++)
               if (Store.instance.isExtra(exam.keyOf(i))) i,
           ].length;
+          final practiceClosed = Store.instance.awaitsFirstAttempt(exam.id);
           final missing = exam.origins?.where((o) => o == null).length ?? 0;
           return ListView(
             padding: const EdgeInsets.all(20),
@@ -153,7 +154,7 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
               const SizedBox(height: 8),
               OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(padding: const EdgeInsets.all(14)),
-                onPressed: () => startPractice(context, exam.title, [
+                onPressed: practiceClosed ? null : () => startPractice(context, exam.title, [
                   if (exam.origins case final origins?)
                     ...origins.nonNulls
                   else
@@ -162,6 +163,12 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
                 icon: const Icon(Icons.school_outlined),
                 label: const Text('وضع التدريب: الحل بعد كل سؤال، دون مؤقت'),
               ),
+              if (practiceClosed)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text('يُفتح وضع التدريب بعد أن تسلّم محاولتك الأولى.',
+                      textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
+                ),
             ],
           );
         },

@@ -338,12 +338,15 @@ class Store extends ChangeNotifier {
     return null;
   }
 
+  /// Whether the student got this exam from their teacher and has not handed
+  /// it in yet. Until then practice mode, which shows the solutions, is closed.
+  bool awaitsFirstAttempt(String examId) =>
+      examId.startsWith(CustomExam.teacherPrefix) && !attempts.any((a) => a.examId == examId);
+
   /// Whether to ask for the student's name: the teacher gets the first
   /// attempt only, and nothing solved before the student was told of it.
   bool needsStudentName(String examId) =>
-      examId.startsWith(CustomExam.teacherPrefix) &&
-      examReports.nameFor(examId) == null &&
-      !attempts.any((a) => a.examId == examId);
+      awaitsFirstAttempt(examId) && examReports.nameFor(examId) == null;
 
   /// A teacher's exam opened again keeps its place and its attempts.
   Future<void> addCustomExam(CustomExam exam) async {
