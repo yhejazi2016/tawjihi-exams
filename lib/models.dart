@@ -31,6 +31,16 @@ class ExamSummary {
   /// Questions written by the app's teachers (see admin/src/teacher_sets.js).
   bool get isByTeachers => id.contains('-teachers-');
 
+  /// Put together by a teacher for all students (see shared_exam.dart).
+  bool get isForAll => id.startsWith('custom-p-');
+
+  /// The section of a subject's exams it is listed in.
+  String get section => isPractice
+      ? 'practice'
+      : isByTeachers || isForAll
+      ? 'teachers'
+      : type;
+
   /// Written for the app to fill gaps in the past papers.
   bool get isPractice => id.contains('-practice-');
 
@@ -62,7 +72,7 @@ class ExamSummary {
 
   /// Opened with a code from the student's own teacher (see shared_exam.dart).
   bool get isFromTeacher => id.startsWith('custom-t-');
-  String get label => isFromTeacher ? 'من معلمك' : isCustom ? 'مخصّص' : typeLabel;
+  String get label => isFromTeacher ? 'من معلمك' : isForAll ? 'من المعلمين' : isCustom ? 'مخصّص' : typeLabel;
 }
 
 class Subject {

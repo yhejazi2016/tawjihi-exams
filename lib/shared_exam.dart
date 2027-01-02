@@ -1,6 +1,36 @@
 import 'custom_exam.dart';
 import 'models.dart';
+import 'regions.dart';
 import 'review_service.dart';
+
+/// Who a teacher's exam is for: the students they send its code to, or every
+/// student of some branches, in one region or both ([region] null).
+class Audience {
+  final bool all;
+  final Set<String> branches;
+  final Region? region;
+  const Audience.myClass() : all = false, branches = const {}, region = null;
+  const Audience.everyone(this.branches, {this.region}) : all = true;
+
+  factory Audience.fromJson(Map<String, dynamic> j) => j['audience'] == 'all'
+      ? Audience.everyone({...List<String>.from(j['branches'])}, region: Region.of(j['region']))
+      : const Audience.myClass();
+
+  Map<String, dynamic> toJson() => {
+    'audience': all ? 'all' : 'class',
+    if (all) ...{'branches': branches.toList(), 'region': region?.name ?? ''},
+  };
+
+  /// Whether a student finds the exam in its subject. One who has not said
+  /// where they study sees those of both regions.
+  bool includes({required String? branch, required Region? region}) =>
+      all && branches.contains(branch) && (this.region == null || region == null || this.region == region);
+
+  String label(Catalog catalog) => [
+    [for (final b in catalog.branches) if (branches.contains(b.id)) b.name].join('، '),
+    region?.label ?? 'غزة والضفة',
+  ].join(' · ');
+}
 
 /// An exam a teacher put together for their students. It cannot be changed
 /// once it has a code, so every student gets the same questions in the same
@@ -10,6 +40,13 @@ class SharedExam {
   final int duration;
   final DateTime created;
   final List<String> keys;
+  final Audience audience;
+
+  /// open | published | returned. Only one for all students waits to be published.
+  final String status;
+
+  /// Why the admin returned it.
+  final String note;
 
   SharedExam.fromJson(Map<String, dynamic> j)
     : code = j['code'],
@@ -17,7 +54,10 @@ class SharedExam {
       title = j['title'],
       duration = j['duration'],
       created = DateTime.parse(j['created']).toLocal(),
-      keys = List<String>.from(j['questions']);
+      keys = List<String>.from(j['questions']),
+      audience = Audience.fromJson(j),
+      status = j['status'] ?? 'published',
+      note = j['note'] ?? '';
 
   static const _app = 'https://yhejazi2016.github.io/tawjihi-exams/app/';
 
@@ -33,7 +73,7 @@ class SharedExam {
 
   /// The copy the student keeps and solves like an exam of their own.
   CustomExam toCustom() => CustomExam(
-    id: '${CustomExam.teacherPrefix}$code',
+    id: '${audience.all ? CustomExam.publicPrefix : CustomExam.teacherPrefix}$code',
     subjectId: subjectId,
     title: title,
     duration: duration,
@@ -70,6 +110,11 @@ class SharedExamService {
   static Future<SharedExam> open(String code) async =>
       SharedExam.fromJson((await ReviewService.call('exams/shared?code=$code'))['exam']);
 
+  /// The exams teachers offer to all students in a subject, newest first.
+  static Future<List<SharedExam>> forAll(String subjectId) async => [
+    for (final e in (await ReviewService.call('exams/public?subject=$subjectId'))['exams'] as List) SharedExam.fromJson(e),
+  ];
+
   static Future<List<SharedExam>> mine(String teacher) async => [
     for (final e in (await ReviewService.call('reviewer/exams', code: teacher))['exams'] as List) SharedExam.fromJson(e),
   ];
@@ -80,11 +125,12 @@ class SharedExamService {
     required String title,
     required int duration,
     required List<String> keys,
+    Audience audience = const Audience.myClass(),
   }) async => SharedExam.fromJson(
     (await ReviewService.call(
       'reviewer/exams',
       code: teacher,
-      body: {'subject': subject, 'title': title, 'duration': duration, 'questions': keys},
+      body: {'subject': subject, 'title': title, 'duration': duration, 'questions': keys, ...audience.toJson()},
     ))['exam'],
   );
 

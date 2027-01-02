@@ -97,7 +97,7 @@ function refreshShown() {
   views[id].view.load();
 }
 
-/** Teachers' requests and questions waiting for an answer, on the tab itself so they are not missed. */
+/** Teachers' requests, questions and exams waiting for an answer, on the tab itself so they are not missed. */
 function showJoinCount(n) {
   $('joinCount').textContent = n;
   $('joinCount').hidden = !n;
@@ -109,8 +109,8 @@ async function checkJoinRequests() {
     headers: { Authorization: `Bearer ${settings.githubToken}` },
   }).catch(() => null);
   if (!res?.ok) return;
-  const { requests, questions } = await res.json();
-  showJoinCount(requests.length + questions);
+  const { requests, questions, exams = 0 } = await res.json();
+  showJoinCount(requests.length + questions + exams);
 }
 
 function github() {

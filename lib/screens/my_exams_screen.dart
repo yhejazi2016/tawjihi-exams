@@ -9,7 +9,8 @@ import '../shared_exam.dart';
 import '../ui.dart';
 import 'custom_exam_screen.dart';
 
-/// The exams a teacher made for their students, each with its code and link.
+/// The exams a teacher made: for their students, each with its code and link,
+/// or for all students, each with where its publishing stands.
 class MyExamsScreen extends StatefulWidget {
   final List<String> subjects;
 
@@ -50,7 +51,11 @@ class _MyExamsScreenState extends State<MyExamsScreen> {
       MaterialPageRoute(builder: (_) => CustomExamScreen(subject: subject, teacher: widget.code)),
     );
     if (exam == null || !mounted) return;
-    _say('الاختبار جاهز. أرسل رابطه إلى طلابك.');
+    _say(
+      exam.audience.all
+          ? 'أُرسل الاختبار، ويظهر للطلاب بعد أن تنشره إدارة التطبيق.'
+          : 'الاختبار جاهز. أرسل رابطه إلى طلابك.',
+    );
     setState(() => _future = _load());
   }
 
@@ -64,7 +69,11 @@ class _MyExamsScreenState extends State<MyExamsScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: const Text('حذف الاختبار؟'),
-        content: const Text('يتوقف الرمز والرابط نهائياً. ومن فتح الاختبار من قبل يبقى عنده.'),
+        content: Text(
+          exam.audience.all
+              ? 'لا يظهر للطلاب بعد ذلك. ومن فتحه من قبل يبقى في سجله.'
+              : 'يتوقف الرمز والرابط نهائياً. ومن فتح الاختبار من قبل يبقى عنده.',
+        ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c), child: const Text('إلغاء')),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('حذف')),
@@ -102,18 +111,80 @@ class _MyExamsScreenState extends State<MyExamsScreen> {
               'تبقى نتيجة الطالب على جهازه، ولا تصل إليك.',
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.6),
             ),
+            const SizedBox(height: 8),
+            Text(
+              'وإذا اخترت «كل الطلاب» ظهر الاختبار داخل المادة لطلاب الفرع والمنطقة التي تحددها، بعد أن تنشره إدارة التطبيق.',
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.6),
+            ),
             const SizedBox(height: 12),
             if (exams.isEmpty)
               const Padding(
                 padding: EdgeInsets.only(top: 32),
                 child: EmptyState(Icons.assignment_ind_outlined, 'لم تكوّن اختباراً بعد'),
               ),
-            for (final e in exams) _card(context, e, catalog.subjectLabel(e.subjectId)),
+            for (final e in exams)
+              e.audience.all
+                  ? _publicCard(context, e, catalog)
+                  : _card(context, e, catalog.subjectLabel(e.subjectId)),
           ],
         );
       },
     ),
   );
+
+  Widget _pdfButton(SharedExam e, String subject) => TextButton.icon(
+    onPressed: () => showPaperSheet(context, () async => paperOf(await loadCustomExam(e.toCustom()), subject)),
+    icon: const Icon(Icons.picture_as_pdf_outlined),
+    label: const Text('ملف PDF'),
+  );
+
+  /// It has no code to send: students find it in its subject.
+  Widget _publicCard(BuildContext context, SharedExam e, Catalog catalog) {
+    final theme = Theme.of(context);
+    final (icon, color, status) = switch (e.status) {
+      'published' => (Icons.check_circle, Colors.green.shade700, 'منشور لكل الطلاب'),
+      'returned' => (Icons.undo, Colors.orange.shade900, 'لم يُنشر. احذفه وكوّن غيره بعد قراءة الملاحظة'),
+      _ => (Icons.hourglass_top, theme.colorScheme.onSurfaceVariant, 'بانتظار النشر من إدارة التطبيق'),
+    };
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(e.title, style: theme.textTheme.titleMedium),
+            Text(
+              '${catalog.subjectLabel(e.subjectId)} · ${questionsCount(e.keys.length)} · ${e.duration} دقيقة · ${formatDate(e.created)}',
+              style: theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 8),
+            Text('لكل الطلاب: ${e.audience.label(catalog)}'),
+            const SizedBox(height: 4),
+            Row(
+              children: [
+                Icon(icon, size: 20, color: color),
+                const SizedBox(width: 6),
+                Expanded(child: Text(status, style: TextStyle(color: color))),
+              ],
+            ),
+            if (e.note.isNotEmpty) ...[const SizedBox(height: 4), Text('ملاحظة الإدارة: ${e.note}')],
+            Wrap(
+              spacing: 4,
+              children: [
+                _pdfButton(e, catalog.subjectLabel(e.subjectId)),
+                TextButton.icon(
+                  onPressed: () => _delete(e),
+                  icon: const Icon(Icons.delete_outline),
+                  label: const Text('حذف'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   Widget _card(BuildContext context, SharedExam e, String subject) {
     final theme = Theme.of(context);
@@ -155,11 +226,7 @@ class _MyExamsScreenState extends State<MyExamsScreen> {
                   icon: const Icon(Icons.copy),
                   label: const Text('نسخ'),
                 ),
-                TextButton.icon(
-                  onPressed: () => showPaperSheet(context, () async => paperOf(await loadCustomExam(e.toCustom()), subject)),
-                  icon: const Icon(Icons.picture_as_pdf_outlined),
-                  label: const Text('ملف PDF'),
-                ),
+                _pdfButton(e, subject),
                 TextButton.icon(
                   onPressed: () => _delete(e),
                   icon: const Icon(Icons.delete_outline),
