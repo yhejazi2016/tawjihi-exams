@@ -3,11 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../models.dart';
+import '../screens/paper_sheet.dart';
 import '../review_service.dart';
 import '../shared_exam.dart';
 import '../ui.dart';
 import 'custom_exam_screen.dart';
-import 'paper_sheet.dart';
 
 /// The exams a teacher made for their students, each with its code and link.
 class MyExamsScreen extends StatefulWidget {
