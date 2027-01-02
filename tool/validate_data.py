@@ -124,6 +124,13 @@ def tense_errors(lab, question):
     return []
 
 
+def timeline_errors(lab):
+    """An event on a timeline. test/timeline_test.dart also checks that the lab has it."""
+    if not lab.get("line") or not lab.get("event"):
+        return ["the experiment needs a line and an event"]
+    return []
+
+
 def genetics_errors(lab):
     """A cross. test/genetics_test.dart also opens each one and checks its solution."""
     traits = lab.get("traits") or []
@@ -152,6 +159,8 @@ def lab_errors(lab, subject, question):
         return diptote_errors(lab)
     if lab.get("kind") == "tense":
         return tense_errors(lab, question)
+    if lab.get("kind") == "timeline":
+        return timeline_errors(lab)
     if lab.get("kind") == "genetics":
         return genetics_errors(lab)
     if lab.get("kind") == "secant":
