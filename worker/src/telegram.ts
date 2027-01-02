@@ -1,6 +1,6 @@
 // Telegram alerts to the admin: a teacher asks to join, a student reports a
 // mistake or flags a reply of the AI tutor, a teacher asks for a change in a
-// question or writes a new one, or the AI tutor stops or comes back (see outage.ts).
+// question, writes a new one or offers an exam to all students, or the AI tutor stops or comes back (see outage.ts).
 //
 //   GET  /admin/telegram                  ->  {configured, bot?, linked?}
 //   POST /admin/telegram/link {code}      ->  {ok}   (after the admin sent the code to the bot)
@@ -27,13 +27,14 @@ export type Alert =
   | { type: 'join'; name: string; school: string; subjects: string }
   | { type: 'review'; name: string; exam: string; question: number; note: string }
   | { type: 'question'; name: string; subject: string; text: string; edit: boolean }
+  | { type: 'exam'; name: string; subject: string; title: string; count: number }
   | { type: 'tutor'; state: 'down'; cause: keyof typeof CAUSES; detail: string; since: string; reminder: boolean }
   | { type: 'tutor'; state: 'up'; since: string };
 
 export type Notify = (alert: Alert) => void;
 
 export const MAX_ALERTS_PER_DAY = 50; // of each type
-const TABS = { report: 'reports', ai: 'reports', join: 'reviewers', review: 'reviewers', question: 'reviewers', tutor: 'settings' } as const;
+const TABS = { report: 'reports', ai: 'reports', join: 'reviewers', review: 'reviewers', question: 'reviewers', exam: 'reviewers', tutor: 'settings' } as const;
 const KINDS: Record<string, string> = {
   answer: 'الإجابة المعتمدة خاطئة',
   solution: 'خطأ في الحل أو الشرح',
@@ -102,6 +103,10 @@ export function alertText(a: Alert, index: Index | null, last = false): string {
     const subject = index?.subjects.find((s) => s.id === a.subject)?.name ?? a.subject;
     lines.push(a.edit ? `✏️ سؤال صححه المعلم ${a.name}` : `➕ سؤال جديد من المعلم ${a.name}`, `المبحث: ${subject}`, '');
     lines.push(a.text.length > 300 ? `${a.text.slice(0, 300)}…` : a.text);
+  } else if (a.type === 'exam') {
+    const subject = index?.subjects.find((s) => s.id === a.subject)?.name ?? a.subject;
+    lines.push(`📝 اختبار لكل الطلاب من المعلم ${a.name}`, `المبحث: ${subject}`, `الاسم: ${a.title}`, `عدد الأسئلة: ${a.count}`);
+    lines.push('', 'لا يراه الطلاب حتى تنشره من لوحة الإدارة.');
   } else {
     lines.push(a.type === 'report' ? '⚠️ بلاغ عن خطأ في سؤال' : `✏️ تعديل يطلبه المعلم ${a.name}`);
     const subject = index?.subjects.find((s) => s.exams.some((e) => e.id === a.exam));
@@ -223,7 +228,7 @@ export async function handleTelegram(req: Request, url: URL, env: TelegramEnv, f
     const updates = await call(env, 'getUpdates', { offset: -100, limit: 100, allowed_updates: ['message'] }, fetcher);
     const chat = findChat(updates, code);
     if (!chat) throw new ReportError(404, 'لم تصل رسالتك إلى البوت بعد. افتح البوت واضغط Start ثم أعد المحاولة');
-    await send(env, chat, '✅ تم الربط. ستصلك هنا طلبات انضمام المعلمين وبلاغات الأخطاء والتعديلات والأسئلة الجديدة التي يرسلها المعلمون، وتنبيه إن توقف المعلم الذكي.', 'settings', fetcher);
+    await send(env, chat, '✅ تم الربط. ستصلك هنا طلبات انضمام المعلمين وبلاغات الأخطاء والتعديلات والأسئلة والاختبارات الجديدة التي يرسلها المعلمون، وتنبيه إن توقف المعلم الذكي.', 'settings', fetcher);
     await env.DB.prepare(
       "INSERT INTO settings (key, value) VALUES ('telegram_chat', ?1) ON CONFLICT (key) DO UPDATE SET value = excluded.value",
     )

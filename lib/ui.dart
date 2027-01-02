@@ -104,7 +104,10 @@ class ExamTile extends StatelessWidget {
   final Subject? subject;
   final VoidCallback onTap;
   final Widget? trailing;
-  const ExamTile({super.key, required this.exam, this.subject, required this.onTap, this.trailing});
+
+  /// When a teacher's exam that is not on the device yet was made.
+  final DateTime? created;
+  const ExamTile({super.key, required this.exam, this.subject, required this.onTap, this.trailing, this.created});
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +116,7 @@ class ExamTile extends StatelessWidget {
         : exam.isFinal
             ? Colors.red.shade700
             : Colors.teal.shade700;
-    final created = Store.instance.customExam(exam.id)?.created;
+    final created = this.created ?? Store.instance.customExam(exam.id)?.created;
     final when = exam.isCustom ? (created == null ? '' : ' · ${formatDate(created)}') : ' · ${exam.year} ${exam.session}';
     return Card(
       child: ListTile(
@@ -121,7 +124,7 @@ class ExamTile extends StatelessWidget {
         leading: CircleAvatar(
           backgroundColor: color.withValues(alpha: .12),
           child: exam.isCustom
-              ? Icon(exam.isFromTeacher ? Icons.assignment_ind_outlined : Icons.tune, color: color)
+              ? Icon(exam.isFromTeacher || exam.isForAll ? Icons.assignment_ind_outlined : Icons.tune, color: color)
               : Text('${exam.year % 100}', style: TextStyle(color: color, fontWeight: FontWeight.bold)),
         ),
         title: Text(subject == null ? exam.title : '${subject!.name} · ${exam.title}'),

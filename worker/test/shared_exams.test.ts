@@ -20,6 +20,11 @@ test('an incomplete exam is refused', () => {
     { ...exam, questions: ['math-2025-s1#1', 'math-2025-s1#1'] },
     { ...exam, questions: ['mathlit-2025-s1#1'] },
     { ...exam, questions: ['math-2025-s1'] },
+    { ...exam, audience: 'everyone' },
+    { ...exam, audience: 'all' },
+    { ...exam, audience: 'all', branches: [] },
+    { ...exam, audience: 'all', branches: ['a,b'] },
+    { ...exam, audience: 'all', branches: ['science'], region: 'jordan' },
   ]) {
     assert.throws(() => parseSharedExam(bad), { status: 400 });
   }
@@ -58,4 +63,61 @@ test('students get the same questions in the same order until the exam is stoppe
   assert.equal((await open(code)).exam.code, code);
   await call(ahmad.code, 'POST', '/reviewer/exams/delete', { code });
   await assert.rejects(open(code), { status: 404 });
+});
+
+test('an exam for all students waits for the admin, and only then is listed', async (t) => {
+  const { call, alerts } = setup(t);
+  const admin = 't'.repeat(30);
+  const { id, code: teacher } = await call(admin, 'POST', '/admin/reviewers', { name: 'أحمد', subjects: ['math'] });
+  const listed = async (subject = 'math') => (await call('', 'GET', `/exams/public?subject=${subject}`)).exams;
+  const mine = async () => (await call(teacher, 'GET', '/reviewer/exams')).exams;
+  const waiting = async () => (await call(admin, 'GET', '/admin/reviewers/requests')).exams;
+
+  const forClass = (await call(teacher, 'POST', '/reviewer/exams', exam)).exam;
+  assert.deepEqual([forClass.audience, forClass.status], ['class', 'published']);
+  assert.deepEqual([alerts.length, await waiting()], [0, 0]);
+
+  const offer = { ...exam, audience: 'all', branches: ['science', 'technology'], region: 'gaza' };
+  const { code, status } = (await call(teacher, 'POST', '/reviewer/exams', offer)).exam;
+  assert.equal(status, 'open');
+  assert.deepEqual(alerts, [{ type: 'exam', name: 'أحمد', subject: 'math', title: 'اختبار الشهر الأول', count: 3 }]);
+  assert.deepEqual([await waiting(), await listed()], [1, []]);
+  await assert.rejects(call('', 'GET', `/exams/shared?code=${code}`), { status: 404 });
+
+  await assert.rejects(call(admin, 'POST', '/admin/exams/publish', { codes: [] }), { status: 400 });
+  // A class exam is never published by its code.
+  assert.equal((await call(admin, 'POST', '/admin/exams/publish', { codes: [code, forClass.code] })).published, 1);
+  const [got, ...others] = await listed();
+  assert.equal(others.length, 0);
+  assert.deepEqual([got.code, got.branches, got.region, got.questions], [code, ['science', 'technology'], 'gaza', exam.questions]);
+  assert.ok(!JSON.stringify(got).includes('أحمد'));
+  assert.deepEqual([await waiting(), await listed('physics')], [0, []]);
+  await assert.rejects(call('', 'GET', '/exams/public'), { status: 400 });
+  // Publishing does not make it open by code.
+  await assert.rejects(call('', 'GET', `/exams/shared?code=${code}`), { status: 404 });
+
+  const active = (on: boolean) => call(admin, 'POST', '/admin/reviewers', { id, name: 'أحمد', subjects: ['math'], active: on });
+  await active(false);
+  assert.deepEqual(await listed(), []);
+  await active(true);
+
+  await assert.rejects(call(admin, 'POST', '/admin/exams/return', { code, note: ' ' }), { status: 400 });
+  await assert.rejects(call(admin, 'POST', '/admin/exams/return', { code: forClass.code, note: 'لا' }), { status: 404 });
+  await call(admin, 'POST', '/admin/exams/return', { code, note: 'الاسم غير واضح' });
+  assert.deepEqual(await listed(), []);
+  assert.deepEqual((await mine()).find((e: any) => e.code === code).note, 'الاسم غير واضح');
+
+  await call(admin, 'POST', '/admin/exams/publish', { codes: [code] });
+  assert.equal((await listed()).length, 1);
+  assert.deepEqual((await call(admin, 'GET', '/admin/exams')).exams.map((e: any) => [e.name, e.status]), [['أحمد', 'published']]);
+  await call(teacher, 'POST', '/reviewer/exams/delete', { code });
+  assert.deepEqual(await listed(), []);
+});
+
+test('only the admin reaches the exams waiting for publishing', async (t) => {
+  const { call } = setup(t);
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ permissions: { push: false } }));
+  for (const [method, path] of [['GET', '/admin/exams'], ['POST', '/admin/exams/publish'], ['POST', '/admin/exams/return']]) {
+    await assert.rejects(call('x'.repeat(30), method, path, method === 'POST' ? { codes: ['K7M2QX'] } : undefined), (e: any) => e.status === 401 || e.status === 403);
+  }
 });

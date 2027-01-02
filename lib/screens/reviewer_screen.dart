@@ -305,7 +305,7 @@ class _ReviewDeskState extends State<ReviewDesk> {
         child: ListTile(
           leading: const Icon(Icons.assignment_ind_outlined),
           title: const Text('اختبارات لطلابك'),
-          subtitle: const Text('كوّن اختباراً وأرسل رابطه، فيحلّ كل طلابك الأسئلة نفسها'),
+          subtitle: const Text('كوّن اختباراً لطلابك برابط، أو انشره لكل الطلاب'),
           trailing: const Icon(Icons.chevron_left),
           onTap: () => Navigator.push(
             context,
