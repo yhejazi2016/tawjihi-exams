@@ -37,7 +37,7 @@ class _ResultScreenState extends State<ResultScreen> {
     _cheer |= widget.fresh && pending == 0 && (ModalRoute.of(context)?.isCurrent ?? true);
     final theme = Theme.of(context);
     final pct = attempt.percent;
-    final color = attempt.graded == 0 ? Colors.grey : gradeColor(pct);
+    final color = pending > 0 ? theme.colorScheme.primary : gradeColor(pct);
     final wrong = attempt.answers.length - attempt.correct;
     final skipped = attempt.graded - attempt.answers.length;
     // The student's result in what they are examined in, when some is not.
@@ -74,7 +74,7 @@ class _ResultScreenState extends State<ResultScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            pending > 0 ? 'نتيجة أولية دون الأسئلة الكتابية' : pct >= 80 ? 'ممتاز! أداء رائع' : pct >= 50 ? 'جيد، راجع الأخطاء لتتحسن' : 'تحتاج مراجعة أكثر، لا تستسلم',
+            pending > 0 ? 'نتيجة أولية قبل إكمال التقييم' : pct >= 80 ? 'ممتاز! أداء رائع' : pct >= 50 ? 'جيد، راجع الأخطاء لتتحسن' : 'تحتاج مراجعة أكثر، لا تستسلم',
             textAlign: TextAlign.center,
             style: theme.textTheme.titleLarge,
           ),
@@ -86,7 +86,7 @@ class _ResultScreenState extends State<ResultScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text('بقي أن تقيّم ${questionsCount(pending)} من الأسئلة الكتابية', style: theme.textTheme.titleMedium),
+                  Text('أسئلة كتابية بانتظار تقييمك: $pending', style: theme.textTheme.titleMedium),
                   const SizedBox(height: 4),
                   const Text('قارن إجابتك بالحل النموذجي، لتُحسب نتيجتك النهائية.'),
                   const SizedBox(height: 12),

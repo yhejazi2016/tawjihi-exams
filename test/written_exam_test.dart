@@ -74,7 +74,7 @@ void main() {
     // Two answers wait; the skipped question counts as unanswered.
     final a = store.attempts.single;
     expect((a.correct, a.graded, a.pending), (1, 2, 2));
-    expect(find.text('نتيجة أولية دون الأسئلة الكتابية'), findsOneWidget);
+    expect(find.text('نتيجة أولية قبل إكمال التقييم'), findsOneWidget);
     expect(find.byType(ResultCheer), findsNothing);
     expect(store.bestFor('e'), isNull);
     expect(store.stats.keys, ['e#0']);
