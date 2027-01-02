@@ -4,6 +4,7 @@ import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
 import 'quiz_screen.dart';
+import 'student_name_dialog.dart';
 import 'units_screen.dart';
 
 class ExamDetailScreen extends StatefulWidget {
@@ -17,6 +18,12 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
   late Future<Exam> _exam = fetchExam(widget.summary.id);
 
   Future<void> _start(Exam exam, {required bool resume}) async {
+    final store = Store.instance;
+    if (store.needsStudentName(exam.id)) {
+      final name = await askStudentName(context, initial: store.examReports.lastName);
+      if (name == null) return;
+      await store.examReports.setName(exam.id, name);
+    }
     if (!resume) await Store.instance.clearProgress(exam.id);
     if (!mounted) return;
     await Navigator.push(context, MaterialPageRoute(builder: (_) => QuizScreen(exam: exam)));

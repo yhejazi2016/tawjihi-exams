@@ -34,7 +34,7 @@ class Audience {
 
 /// An exam a teacher put together for their students. It cannot be changed
 /// once it has a code, so every student gets the same questions in the same
-/// order. Results stay on the student's device.
+/// order. Their first results reach the teacher (see exam_results.dart).
 class SharedExam {
   final String code, subjectId, title;
   final int duration;
@@ -48,6 +48,9 @@ class SharedExam {
   /// Why the admin returned it.
   final String note;
 
+  /// How many students' results have arrived.
+  final int results;
+
   SharedExam.fromJson(Map<String, dynamic> j)
     : code = j['code'],
       subjectId = j['subject'],
@@ -55,6 +58,7 @@ class SharedExam {
       duration = j['duration'],
       created = DateTime.parse(j['created']).toLocal(),
       keys = List<String>.from(j['questions']),
+      results = j['results'] ?? 0,
       audience = Audience.fromJson(j),
       status = j['status'] ?? 'published',
       note = j['note'] ?? '';

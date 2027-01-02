@@ -115,7 +115,7 @@ export async function deleteDevice(body: any, env: ReportEnv) {
   const device = body?.device;
   if (typeof device !== 'string' || !/^[A-Za-z0-9-]{8,64}$/.test(device)) throw new ReportError(400, 'معرّف الجهاز غير صالح');
   const results = await env.DB.batch(
-    ['usage_daily', 'reports', 'ai_reports', 'reviewer_requests'].map((t) =>
+    ['usage_daily', 'reports', 'ai_reports', 'reviewer_requests', 'exam_results'].map((t) =>
       env.DB.prepare(`DELETE FROM ${t} WHERE device = ?1`).bind(device),
     ),
   );

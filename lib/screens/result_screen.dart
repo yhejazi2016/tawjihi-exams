@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../celebrate.dart';
+import '../exam_results.dart';
 import '../models.dart';
 import '../store.dart';
 import '../ui.dart';
@@ -99,6 +100,7 @@ class _ResultScreenState extends State<ResultScreen> {
               ),
             ),
           ],
+          if (Store.instance.examReports.isReported(attempt)) _ReportStatus(attempt.examId),
           const SizedBox(height: 24),
           Card(
             child: Column(children: [
@@ -148,4 +150,31 @@ class _ResultScreenState extends State<ResultScreen> {
       ),
     );
   }
+}
+
+/// Whether the teacher who sent the exam has this result yet.
+class _ReportStatus extends StatelessWidget {
+  final String examId;
+  const _ReportStatus(this.examId);
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Store.instance.examReports,
+    builder: (context, _) {
+      final (icon, text) = switch (Store.instance.examReports.stateOf(examId)) {
+        ReportState.sent => (Icons.mark_email_read_outlined, 'وصلت نتيجتك إلى معلمك'),
+        ReportState.earlier => (Icons.info_outline, 'لدى معلمك نتيجة محاولة سابقة لك، ولا تتغيّر بهذه المحاولة'),
+        ReportState.refused => (Icons.info_outline, 'لم تصل نتيجتك: أوقف المعلم هذا الاختبار أو تعذّر قبولها. أخبره بها بنفسك'),
+        _ => (Icons.schedule_send, 'لم تصل نتيجتك إلى معلمك بعد. تُرسل عند فتح التطبيق مع وجود الإنترنت'),
+      };
+      return Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Icon(icon, size: 20),
+          const SizedBox(width: 8),
+          Flexible(child: Text(text)),
+        ]),
+      );
+    },
+  );
 }

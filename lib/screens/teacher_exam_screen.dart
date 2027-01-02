@@ -106,7 +106,7 @@ class _TeacherExamScreenState extends State<TeacherExamScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            'نتيجتك تبقى على جهازك، ولا تصل إلى معلمك إلا إذا أخبرته بها.',
+            'تكتب اسمك قبل أن تبدأ، فتصل علامة محاولتك الأولى إلى المعلم الذي أرسل الاختبار.',
             textAlign: TextAlign.center,
             style: theme.textTheme.bodySmall,
           ),
