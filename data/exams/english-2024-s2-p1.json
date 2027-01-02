@@ -543,7 +543,15 @@
       "unit": "Grammar",
       "topic": "english-tenses",
       "text": "Complete with the correct tense:\n1. That car ______ a very strange noise. ______ you ______ it's all right? (make / think)\n2. She can't go to the movie. She ______ her homework yet. (not do)\n3. Amir, why don't you take some time off? You ______ too hard lately. (work)\n4. He ______ us to go out in the boat yesterday because a strong wind ______. (not allow / blow)\n5. My mother ______ that honesty is always the best policy. (believe)",
-      "model_answer": "1. is making / Do ... think\n2. hasn't done\n3. have been working\n4. didn't allow / was blowing\n5. believes"
+      "model_answer": "1. is making / Do ... think\n2. hasn't done\n3. have been working\n4. didn't allow / was blowing\n5. believes",
+      "lab": {
+        "kind": "tense",
+        "verb": "believe",
+        "tense": "present-simple",
+        "who": "she",
+        "from": "My mother ______ that honesty is always the best policy. (believe)",
+        "note": "believe فعل حالة، فلا يأتي في زمن مستمر."
+      }
     },
     {
       "id": 47,
@@ -599,7 +607,15 @@
       "unit": "Grammar",
       "topic": "english-correct",
       "text": "Correct the mistake in each sentence:\n1. He should have apologize for his mistake instead of ignoring it.\n2. Who did phone, Ahmad? – Jamal.\n3. I'll try to finish this project, but I couldn't be able to.\n4. What subjects have you studied last year?\n5. She has her bank account check before making any purchase.",
-      "model_answer": "1. apologize → apologized\n2. Who did phone → Who phoned\n3. couldn't → may not\n4. have you studied → did you study\n5. check → checked"
+      "model_answer": "1. apologize → apologized\n2. Who did phone → Who phoned\n3. couldn't → may not\n4. have you studied → did you study\n5. check → checked",
+      "lab": {
+        "kind": "tense",
+        "verb": "study",
+        "tense": "past-simple",
+        "who": "they",
+        "from": "What subjects have you studied last year?",
+        "note": "last year وقت انتهى، فالزمن ماضٍ بسيط. اختر «سؤال» لترى did."
+      }
     },
     {
       "id": 54,

@@ -200,7 +200,15 @@
         "has been sleeping"
       ],
       "answer": 1,
-      "explanation": "Present perfect continuous for a continuing action."
+      "explanation": "Present perfect continuous for a continuing action.",
+      "lab": {
+        "kind": "tense",
+        "verb": "sleep",
+        "tense": "perfect-continuous",
+        "who": "she",
+        "from": "We must wake her. She ______ for 15 hours.",
+        "note": "النوم بدأ وما زال مستمراً."
+      }
     },
     {
       "id": 17,
@@ -212,7 +220,15 @@
         "think"
       ],
       "answer": 0,
-      "explanation": "Action in progress now."
+      "explanation": "Action in progress now.",
+      "lab": {
+        "kind": "tense",
+        "verb": "think-about",
+        "tense": "present-continuous",
+        "who": "i",
+        "from": "Don't interrupt me! I ______ about my exam now.",
+        "note": "think about فعل يجري الآن في الذهن، فيأتي مستمراً."
+      }
     },
     {
       "id": 18,
@@ -224,7 +240,15 @@
         "been finishing"
       ],
       "answer": 0,
-      "explanation": "Completed action: have finished."
+      "explanation": "Completed action: have finished.",
+      "lab": {
+        "kind": "tense",
+        "verb": "cook",
+        "tense": "perfect-simple",
+        "who": "i",
+        "from": "I have already ______ my homework. I'm ready to go for a walk with you.",
+        "note": "إنجاز تمّ، ونتيجته ظاهرة الآن. الزمن نفسه بفعل مشابه."
+      }
     },
     {
       "id": 19,
@@ -236,7 +260,15 @@
         "don't like"
       ],
       "answer": 1,
-      "explanation": "Plural subject: don't."
+      "explanation": "Plural subject: don't.",
+      "lab": {
+        "kind": "tense",
+        "verb": "believe",
+        "tense": "present-simple",
+        "who": "they",
+        "from": "My parents ______ roller-skates because they are dangerous.",
+        "note": "like مثل believe: فعل حالة، فلا يأتي في زمن مستمر. ومع they نقول don't. اختر «نفي» لترى ذلك."
+      }
     },
     {
       "id": 20,
@@ -623,7 +655,15 @@
       "topic": "english-tenses",
       "text": "Circle the correct answer: Mr Smith (retire / retired) last year after he (had been / has been) with his company for over 30 years.",
       "model_answer": "retired ... had been",
-      "explanation": "Past simple for 'last year'; past perfect for the earlier, longer period."
+      "explanation": "Past simple for 'last year'; past perfect for the earlier, longer period.",
+      "lab": {
+        "kind": "tense",
+        "verb": "wait",
+        "tense": "past-perfect",
+        "who": "she",
+        "from": "Mr Smith (retire / retired) last year after he (had been / has been) with his company for over 30 years.",
+        "note": "عمله في الشركة سبق تقاعده، فهو ماضٍ تام. الزمن نفسه بفعل مشابه."
+      }
     },
     {
       "id": 53,

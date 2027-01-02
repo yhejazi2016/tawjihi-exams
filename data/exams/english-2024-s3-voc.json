@@ -409,7 +409,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Complete with the correct tense:\n1. After she ______ (read) the letter, she called her friend.\n2. Where ______ you ______ (go) yesterday?\n3. Emily ______ (not complete) her project yet.\n4. My colleague and I ______ (work) together on many projects for over ten years. We still collaborate.\n5. This machine ______ (make) a loud noise right now. Do you think it needs maintenance?",
-      "model_answer": "1. had read\n2. did ... go\n3. hasn't completed\n4. have worked (have been working)\n5. is making"
+      "model_answer": "1. had read\n2. did ... go\n3. hasn't completed\n4. have worked (have been working)\n5. is making",
+      "lab": {
+        "kind": "tense",
+        "verb": "repair",
+        "tense": "present-continuous",
+        "who": "she",
+        "from": "This machine ______ (make) a loud noise right now.",
+        "note": "right now تدل على فعل يجري الآن. الزمن نفسه بفعل مشابه."
+      }
     },
     {
       "id": 36,

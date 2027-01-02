@@ -460,7 +460,15 @@
       "unit": "Grammar",
       "topic": "english-tenses",
       "text": "Complete with the correct form of the verbs:\n1. When the boss walked into the room, we ______ that someone was going to get fired. (know)\n2. While Laila ______ (come) into the office, she realised that she ______ (forget) her mobile at home.\n3. She ______ (work) in the evenings, but today she ______ (take) her children on a picnic.\n4. I ______ to study for hours, but my brother keeps on interrupting me. (try)\n5. Watch out! Everyone ______ (look) out of the window at the man that ______ strange. (look)",
-      "model_answer": "1. knew\n2. was coming / had forgotten\n3. works / is taking\n4. have been trying\n5. is looking / looks"
+      "model_answer": "1. knew\n2. was coming / had forgotten\n3. works / is taking\n4. have been trying\n5. is looking / looks",
+      "lab": {
+        "kind": "tense",
+        "verb": "cook",
+        "tense": "past-perfect",
+        "who": "she",
+        "from": "While Laila ______ (come) into the office, she realised that she ______ (forget) her mobile at home.",
+        "note": "نسيان الهاتف سبق وصولها، فهو ماضٍ تام. الزمن نفسه بفعل مشابه."
+      }
     },
     {
       "id": 41,

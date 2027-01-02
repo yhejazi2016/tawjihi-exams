@@ -207,7 +207,15 @@
         "kept"
       ],
       "answer": 1,
-      "explanation": "Past simple for a past event."
+      "explanation": "Past simple for a past event.",
+      "lab": {
+        "kind": "tense",
+        "verb": "look-seem",
+        "tense": "past-simple",
+        "who": "she",
+        "from": "As soon as he started his speech, everyone ______ silent.",
+        "note": "حدثان متتاليان في الماضي، فكلاهما ماضٍ بسيط. الزمن نفسه بفعل مشابه."
+      }
     },
     {
       "id": 18,
@@ -219,7 +227,15 @@
         "is looking"
       ],
       "answer": 0,
-      "explanation": "'look' meaning 'seem' is stative."
+      "explanation": "'look' meaning 'seem' is stative.",
+      "lab": {
+        "kind": "tense",
+        "verb": "look-seem",
+        "tense": "present-continuous",
+        "who": "she",
+        "from": "He ______ happy, yet I know he's struggling inside.",
+        "note": "look هنا بمعنى يبدو، وهو فعل حالة، فلا يأتي في زمن مستمر."
+      }
     },
     {
       "id": 19,
@@ -567,7 +583,15 @@
       "unit": "Grammar",
       "topic": "english-tenses",
       "text": "Complete with the correct tense:\n1. What time ______ the train ______ on Sundays? (leave)\n2. I ______ to you from Canada right now. (write)\n3. About four years ago, Ali ______ to become a restaurant manager. (decide)\n4. They ______ a movie at a cinema before it was released on DVD. (watch)\n5. We ______ any complaints so far. (not/have)",
-      "model_answer": "1. does ... leave\n2. am writing\n3. decided\n4. had watched\n5. haven't had"
+      "model_answer": "1. does ... leave\n2. am writing\n3. decided\n4. had watched\n5. haven't had",
+      "lab": {
+        "kind": "tense",
+        "verb": "write",
+        "tense": "present-continuous",
+        "who": "i",
+        "from": "I ______ to you from Canada right now. (write)",
+        "note": "right now تدل على فعل يجري الآن."
+      }
     },
     {
       "id": 49,
@@ -615,7 +639,15 @@
       "unit": "Grammar",
       "topic": "english-correct",
       "text": "Correct the mistake in each sentence:\n1. I'm getting used to work from home.\n2. We were hearing a loud noise while we were sleeping.\n3. Look at those dark clouds! It may rain soon.\n4. They managed getting the tickets, but they didn't find parking.\n5. They don't object to pay local taxes.",
-      "model_answer": "1. work → working\n2. were hearing → heard\n3. may rain → is going to rain\n4. getting → to get\n5. pay → paying"
+      "model_answer": "1. work → working\n2. were hearing → heard\n3. may rain → is going to rain\n4. getting → to get\n5. pay → paying",
+      "lab": {
+        "kind": "tense",
+        "verb": "sleep",
+        "tense": "past-continuous",
+        "who": "they",
+        "from": "We were hearing a loud noise while we were sleeping.",
+        "note": "النوم كان يجري، و hear مثل know: فعل حالة، فلا يأتي في زمن مستمر."
+      }
     },
     {
       "id": 55,

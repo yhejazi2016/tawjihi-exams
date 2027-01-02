@@ -168,7 +168,15 @@
         "went out"
       ],
       "answer": 1,
-      "explanation": "Past simple interrupts past continuous."
+      "explanation": "Past simple interrupts past continuous.",
+      "lab": {
+        "kind": "tense",
+        "verb": "study",
+        "tense": "past-continuous",
+        "who": "they",
+        "from": "They were talking on the phone when the power ______.",
+        "note": "الحدث القصير ماضٍ بسيط، والطويل الذي قُطع ماضٍ مستمر."
+      }
     },
     {
       "id": 15,
@@ -223,7 +231,15 @@
         "did you study"
       ],
       "answer": 1,
-      "explanation": "'last year' needs past simple."
+      "explanation": "'last year' needs past simple.",
+      "lab": {
+        "kind": "tense",
+        "verb": "study",
+        "tense": "past-simple",
+        "who": "they",
+        "from": "What subjects ______ last year?",
+        "note": "last year وقت انتهى، فالزمن ماضٍ بسيط. اختر «سؤال» لترى did."
+      }
     },
     {
       "id": 20,
@@ -563,7 +579,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Complete with the correct tense:\n1. Look! He ______ (try) to see over the top of the wall.\n2. She ______ (do) the housework since 7.30 and she hasn't finished yet.\n3. While Jamal ______ (travel) home, he realized that he ______ (lose) the keys.\n4. What hobbies ______ you ______ in regularly? (engage)\n5. Before they joined the match, the players ______ (train) very well.",
-      "model_answer": "1. is trying\n2. has been doing\n3. was travelling / had lost\n4. do ... engage\n5. had trained"
+      "model_answer": "1. is trying\n2. has been doing\n3. was travelling / had lost\n4. do ... engage\n5. had trained",
+      "lab": {
+        "kind": "tense",
+        "verb": "cook",
+        "tense": "perfect-continuous",
+        "who": "she",
+        "from": "She ______ (do) the housework since 7.30 and she hasn't finished yet.",
+        "note": "since ولم تنتهِ بعد: فعل ما زال مستمراً. الزمن نفسه بفعل مشابه."
+      }
     },
     {
       "id": 49,
@@ -591,7 +615,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Correct the mistake (one in each sentence):\n1. I'm thinking she's a very selfish person.\n2. I'm sure we are getting our freedom very soon.\n3. I questioned if was Ali working in Jerusalem.\n4. The Ministry promised us to not postpone the payment of our salaries.\n5. They'll decide staying when they see how enjoyable the place is.",
-      "model_answer": "1. I'm thinking → I think (state verb)\n2. are getting → will get (prediction)\n3. if was Ali working → if Ali was working\n4. to not postpone → not to postpone\n5. staying → to stay"
+      "model_answer": "1. I'm thinking → I think (state verb)\n2. are getting → will get (prediction)\n3. if was Ali working → if Ali was working\n4. to not postpone → not to postpone\n5. staying → to stay",
+      "lab": {
+        "kind": "tense",
+        "verb": "believe",
+        "tense": "present-continuous",
+        "who": "i",
+        "from": "I'm thinking she's a very selfish person.",
+        "note": "think هنا رأي مثل believe: فعل حالة، فلا يأتي في زمن مستمر."
+      }
     },
     {
       "id": 53,

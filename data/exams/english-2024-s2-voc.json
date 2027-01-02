@@ -192,7 +192,15 @@
         "have you done"
       ],
       "answer": 0,
-      "explanation": "Routine: present simple."
+      "explanation": "Routine: present simple.",
+      "lab": {
+        "kind": "tense",
+        "verb": "work",
+        "tense": "present-simple",
+        "who": "i",
+        "from": "What ______ on Sundays?",
+        "note": "on Sundays عادة تتكرر. اختر «سؤال» لترى do."
+      }
     },
     {
       "id": 17,
@@ -203,7 +211,15 @@
         "hadn't seen"
       ],
       "answer": 1,
-      "explanation": "Past perfect before a past event."
+      "explanation": "Past perfect before a past event.",
+      "lab": {
+        "kind": "tense",
+        "verb": "know",
+        "tense": "past-perfect",
+        "who": "i",
+        "from": "I ______ snow before I moved to Canada.",
+        "note": "حالة سبقت حدثاً آخر في الماضي. الزمن نفسه بفعل مشابه."
+      }
     },
     {
       "id": 18,
@@ -554,7 +570,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Complete with the correct tense:\n1. I ______ since the morning. I'm dead! (work)\n2. Our teacher is happy because we ______ better quickly in English. (get)\n3. Clubs and societies ______ a vital part of college life. (be)\n4. I went to the shop to buy the shirt that I ______ before. (see)\n5. Someone ______ the door while I was trying to sleep. (knock)",
-      "model_answer": "1. have been working\n2. are getting\n3. are\n4. had seen\n5. knocked"
+      "model_answer": "1. have been working\n2. are getting\n3. are\n4. had seen\n5. knocked",
+      "lab": {
+        "kind": "tense",
+        "verb": "work",
+        "tense": "perfect-continuous",
+        "who": "i",
+        "from": "I ______ since the morning. I'm dead! (work)",
+        "note": "since تدل على فعل بدأ وما زال مستمراً."
+      }
     },
     {
       "id": 48,
@@ -582,7 +606,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Correct the mistake (one in each sentence):\n1. The computer goes off while I was writing my report.\n2. Would you like going to the theatre with us?\n3. She had her nails doing at the salon.\n4. I shouldn't buy that jacket; it was very expensive. I felt sorry for that.\n5. I'm helping you with your homework if you need assistance.",
-      "model_answer": "1. goes off → went off\n2. going → to go\n3. doing → done\n4. shouldn't buy → shouldn't have bought\n5. I'm helping → I'll help"
+      "model_answer": "1. goes off → went off\n2. going → to go\n3. doing → done\n4. shouldn't buy → shouldn't have bought\n5. I'm helping → I'll help",
+      "lab": {
+        "kind": "tense",
+        "verb": "write",
+        "tense": "past-continuous",
+        "who": "i",
+        "from": "The computer goes off while I was writing my report.",
+        "note": "الحدث القصير ماضٍ بسيط، والطويل الذي قُطع ماضٍ مستمر."
+      }
     },
     {
       "id": 52,

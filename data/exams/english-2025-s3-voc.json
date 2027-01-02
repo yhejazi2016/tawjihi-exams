@@ -402,7 +402,15 @@
       "type": "written",
       "unit": "Grammar",
       "text": "Complete with the correct tense:\n1. The factory ______ new prototypes every month. (produce)\n2. Yesterday, the technician installed a new machine, and it ______ working immediately. (start)\n3. While we ______ dinner, the lights turned off. (have)\n4. The phone ______ loudly right now. Can you answer it? (ring)\n5. My brother and I ______ with my grandma for a long time. (live)",
-      "model_answer": "1. produces\n2. started\n3. were having\n4. is ringing\n5. have lived (have been living)"
+      "model_answer": "1. produces\n2. started\n3. were having\n4. is ringing\n5. have lived (have been living)",
+      "lab": {
+        "kind": "tense",
+        "verb": "have-lunch",
+        "tense": "past-continuous",
+        "who": "they",
+        "from": "While we ______ dinner, the lights turned off. (have)",
+        "note": "have هنا فعل يجري وليس ملكية، فيأتي مستمراً."
+      }
     },
     {
       "id": 35,
