@@ -56,6 +56,7 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
             for (var i = 0; i < exam.questions.length; i++)
               if (Store.instance.isExtra(exam.keyOf(i))) i,
           ].length;
+          final sections = Store.instance.customExam(exam.id)?.sections ?? const [];
           final practiceClosed = Store.instance.awaitsFirstAttempt(exam.id);
           final missing = exam.origins?.where((o) => o == null).length ?? 0;
           return ListView(
@@ -131,6 +132,16 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
                   '• سؤال في كل صفحة، ويمكنك التنقل بين الأسئلة وتعليم أي سؤال للمراجعة.\n'
                   '• يُسلَّم الامتحان تلقائياً عند انتهاء الوقت.\n'
                   '• إذا أغلقت التطبيق، تُحفظ إجاباتك وتستطيع المتابعة لاحقاً.'),
+              if (Store.instance.needsStudentName(exam.id)) ...[
+                const SizedBox(height: 16),
+                Card(
+                  child: ListTile(
+                    leading: Icon(Icons.badge_outlined, color: theme.colorScheme.primary),
+                    title: Text(sections.isEmpty ? 'عند البدء تكتب اسمك' : 'عند البدء تكتب اسمك وتختار شعبتك'),
+                    subtitle: sections.isEmpty ? null : Text('الشعب: ${sections.join('، ')}'),
+                  ),
+                ),
+              ],
               const SizedBox(height: 24),
               if (progress != null) ...[
                 FilledButton.icon(
