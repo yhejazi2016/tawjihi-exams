@@ -217,6 +217,8 @@ for subject in index["subjects"]:
             image = q.get("image")
             if image and "/data/images/" in image and not (root / "images" / image.rsplit("/", 1)[1]).exists():
                 errors.append(f"{summary['id']} Q{n}: missing image {image}")
+            elif image and not (root / "app_images" / f"{image.rsplit('/', 1)[1]}.webp").exists():
+                print(f"Warning: {summary['id']} Q{n}: no copy of the image inside the app, run tool/app_images.py")
             if not image and FIGURE.search(q["text"]):
                 print(f"Warning: {summary['id']} Q{n} refers to a figure but has no image")
             if "lab" in q:
